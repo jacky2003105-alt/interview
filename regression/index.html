@@ -1,0 +1,1050 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回歸與時間數列分析｜從假設到面試回答</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/katex/katex.min.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script><style id="course-navigation-style">
+.course-switcher{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:28px;padding:13px 20px;background:#102f32;color:white;border-bottom:1px solid #2d5255;line-height:1.5}.course-brand{font-size:13px;letter-spacing:.08em;white-space:nowrap}.course-tabs{display:flex;gap:8px;flex-wrap:wrap}.course-tabs a{color:#d5e6df;text-decoration:none;font-size:14px;border:1px solid #527270;border-radius:6px;padding:8px 14px;white-space:nowrap}.course-tabs a[aria-current]{color:#143d36;background:#e0eee6;border-color:#e0eee6;font-weight:650}.course-tabs a:hover{background:#325857;color:#fff}.course-tabs a:focus-visible,.interview-links a:focus-visible{outline:3px solid #dbb66c;outline-offset:3px}nav[aria-label="筆記目錄"]{top:var(--coursebar-height,65px)}html{scroll-padding-top:calc(var(--coursebar-height,65px) + 100px)}.hero-links{flex-wrap:wrap}.interview-focus{margin-top:28px;padding:22px;background:#e6f0ea;border:1px solid #b9cfc4;border-radius:10px}.interview-focus h2{font-size:21px;margin:0 0 7px;line-height:1.5}.interview-focus p{font-size:14px;margin:0 0 13px;color:#415b58}.interview-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px}.interview-links a{font-size:14px;text-decoration:none;line-height:1.6;padding:5px 0}.interview-links a:hover{text-decoration:underline}.interview-links .qnum{display:inline-block;width:26px;color:#6a8077;font-variant-numeric:tabular-nums}.course-bridge{font-size:14px;padding:12px 16px;border-left:3px solid #8ab3a3;background:#f3f8f5;margin:25px 0}.print-mode .course-switcher,.print-mode .course-bridge{display:none}@media print{.course-switcher{display:none}}@media(max-width:650px){.course-switcher{gap:7px;padding:8px 12px;flex-direction:column}.course-brand{font-size:11px}.course-tabs a{font-size:12px;padding:7px 10px}.interview-focus{padding:16px}.interview-links{grid-template-columns:1fr}.interview-focus h2{font-size:19px}}
+</style><script>document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.course-switcher');const resize=()=>document.documentElement.style.setProperty('--coursebar-height',Math.ceil(b.getBoundingClientRect().height)+'px');resize();new ResizeObserver(resize).observe(b);});</script></head><body><div class="course-switcher" role="navigation" aria-label="切換課程"><span class="course-brand">面試學習筆記</span><div class="course-tabs"><a data-course="regression" href="../regression/index.html" aria-current="page">回歸與時間數列</a><a data-course="derivatives" href="../derivatives/index.html">衍生性金融商品</a></div></div><header><div class="eyebrow">REGRESSION & TIME SERIES · INTERVIEW NOTES</div><h1>回歸與時間數列分析</h1><p class="subtitle">把假設、定義與模型用途串成一條線</p><p class="intro">以24份課程教材為主線，從回歸估計與推論走到平穩、ARIMA、預測及波動模型。38節循序說明，附24題面試練習；重點是條件為什麼需要、公式如何得到，以及模型何時有用。</p><div class="hero-links"><a href="pdf/回歸與時間數列分析_整合筆記.pdf" download>下載整合 PDF</a><a href="#s34">選模比較</a><a href="#s35">面試自我測驗</a><a href="#s38">教材與詞彙索引</a></div><aside class="course-bridge">衍生性商品面試延伸：<a href="../derivatives/index.html#s48">Martingale 與獨立</a> · <a href="../derivatives/index.html#s53">IV 能否預測未來波動？</a> · <a href="../derivatives/index.html#s59">隨機漫步與布朗運動</a></aside></header><nav aria-label="筆記目錄"><label for="section-select">閱讀章節</label><select id="section-select"><option value="s01">01　先看整體：我們究竟在估什麼？</option><option value="s02">02　資料、抽樣與探索：模型之前的判斷</option><option value="s03">03　不偏、一致、標準誤與檢定：四個不同問題</option><option value="s04">04　OLS 的由來：為什麼要解這個方程？</option><option value="s05">05　回歸假設各自負責什麼？</option><option value="s06">06　控制變數、FWL 與遺漏變數偏誤</option><option value="s07">07　t、F、信賴區間與預測區間</option><option value="s08">08　R²、調整 R² 與額外平方和</option><option value="s09">09　診斷：圖形是在檢查哪一個假設？</option><option value="s10">10　異質變異與相關誤差：修正的是什麼？</option><option value="s11">11　類別、交互作用與共線性</option><option value="s12">12　離群、槓桿與影響：為何不是同一件事？</option><option value="s13">13　模型選擇：解釋、預測與複雜度的取捨</option><option value="s14">14　Logistic regression：為什麼不是直接回歸 0 和 1？</option><option value="s15">15　從回歸走進時間數列：相依改變了什麼？</option><option value="s16">16　Stationarity：為什麼需要平穩性？</option><option value="s17">17　白噪音、獨立與不可預測：把邏輯分清楚</option><option value="s18">18　ACF 與 CCF：估的是哪一種關係？</option><option value="s19">19　AR(1)：從一條遞迴看懂平穩、衝擊與預測</option><option value="s20">20　MA：今天是過去衝擊的加權和</option><option value="s21">21　ARMA 與根：判斷穩定的通用語言</option><option value="s22">22　PACF：把中間的傳遞排除後還剩多少？</option><option value="s23">23　趨勢、差分與單根：同樣上升可能是不同機制</option><option value="s24">24　季節性、過度差分與指數平滑</option><option value="s25">25　時間數列如何估計：條件概似與初始值</option><option value="s26">26　AIC、BIC：為什麼不能只比較配適好壞？</option><option value="s27">27　預測定理：從投影到未來衝擊</option><option value="s28">28　怎麼評估預測，才不會偷看到未來？</option><option value="s29">29　ARCH：均值沒訊號，波動仍可能有記憶</option><option value="s30">30　GARCH、非對稱與 SV：三種波動建模方式</option><option value="s31">31　ARX 與有 ARMA 誤差的回歸：係數不能混讀</option><option value="s32">32　VAR、交叉動態與 Granger 可預測性</option><option value="s33">33　共整合與誤差修正：避免把長期關係差掉</option><option value="s34">34　面試選模地圖：先決定要解決的問題</option><option value="s35">35　面試練習一：回歸的核心追問</option><option value="s36">36　面試練習二：時間數列的概念界線</option><option value="s37">37　面試練習三：把模型用在情境中</option><option value="s38">38　詞彙索引、教材對應與閱讀順序</option></select><button id="answers" aria-pressed="false">隱藏答案，自我測驗</button></nav><main><article class="unit" id="s01"><div class="unit-label">回歸與時間數列分析 · 01</div><h2>01　先看整體：我們究竟在估什麼？</h2><div class="origin">
+<p>課程主線：R01–R09、T01–T13；代碼與完整教材名稱見<a class="xref" href="#s38">第 38 節</a>。推導、反例與面試練習為重新編寫的教學說明。</p>
+</div>
+<p>回歸分析與時間數列分析不是兩套互不相干的工具。兩者都要把「可以根據資訊解釋的部分」和「剩餘的不確定性」分開。差別首先在於資訊如何取得：橫斷面回歸常比較不同人或公司；時間數列則在同一個對象上按時間累積觀察，昨天通常包含今天的資訊。</p>
+<p>令 $\mathcal F_{t-1}$ 表示預測時已知的資訊。最一般的起點是
+\[
+Y_t=m_t+\varepsilon_t,\qquad m_t=E(Y_t\mid\mathcal F_{t-1}),\qquad E(\varepsilon_t\mid\mathcal F_{t-1})=0.
+\]
+為什麼選條件期望？把任何預測 $a$ 的平方誤差拆開，交叉項因條件均值為零而消失：
+\[
+E[(Y_t-a)^2\mid\mathcal F_{t-1}]=\operatorname{Var}(Y_t\mid\mathcal F_{t-1})+(m_t-a)^2.
+\]
+第一項是資訊已固定後仍無法消除的風險；第二項因預測偏離條件均值而增加。因此平方損失下最好的預測是 $a=m_t$。不同損失可能要求不同目標，例如絕對損失對應條件中位數。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>問題</th>
+<th>主要工具</th>
+<th>回答的對象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制其他變數後，X 與 Y 如何相關？</td>
+<td>多元回歸</td>
+<td>條件均值或最佳線性近似</td>
+</tr>
+<tr>
+<td>改變 X 真的會改變 Y 嗎？</td>
+<td>實驗、識別假設與因果方法</td>
+<td>干預效果，不能只靠配適度</td>
+</tr>
+<tr>
+<td>歷史能否預測未來？</td>
+<td>AR、MA、ARIMA、動態回歸</td>
+<td>條件均值及預測分布</td>
+</tr>
+<tr>
+<td>明天風險會有多大？</td>
+<td>ARCH、GARCH、SV</td>
+<td>條件變異數</td>
+</tr>
+<tr>
+<td>多個變數如何相互延遲影響？</td>
+<td>VAR、共整合模型</td>
+<td>動態聯合分布與長短期關係</td>
+</tr>
+</tbody>
+</table></div>
+<p>面試先說目標，再說模型。預測好不等於係數有因果意義；報酬的均值難預測，也不等於波動無法預測。全篇以這兩個分界串起課程。</p><div class="note-footer">回歸與時間數列分析 · 01</div></article><article class="unit" id="s02"><div class="unit-label">回歸與時間數列分析 · 02</div><h2>02　資料、抽樣與探索：模型之前的判斷</h2><div class="origin">
+<p>R01、S01、S02；面試情境為教學補充。</p>
+</div>
+<p>母體（population）是想推論的對象，樣本（sample）是實際取得的資料；參數（parameter）描述母體，統計量（statistic）是樣本的函數。「平均值」要說清楚是樣本平均，還是未知的母體平均。估計標的（estimand）則更早一步：你究竟想估平均薪資、教育的條件關聯，還是多讀一年書的因果效果？</p>
+<p>先確認一列資料代表什麼、資料的時間頻率、是否重複追蹤同一人、缺值與極端值如何產生。選擇偏誤不會因樣本變大自動消失。例如只觀察已就業者，估到的是這個選定群體的薪資關係；不能無條件外推所有人。隨機抽樣有助母體推論，隨機分派處置有助因果識別，兩者解決不同問題。</p>
+<p>探索性資料分析（EDA）用來發現需要解釋的結構。直方圖看分布、散佈圖看關係、時間圖看趨勢與變動、分組圖檢查混合群體。密度圖的帶寬太小會把雜訊看成峰，太大會抹掉結構；圖形不是不受設定影響的事實。</p>
+<p>相關係數 $\operatorname{Corr}(X,Y)$ 只衡量線性關聯，零相關不代表沒有關係。例如對稱且具有適當有限矩的 $X$，令 $Y=X^2$，則 $\operatorname{Cov}(X,Y)=E(X^3)-E(X)E(X^2)=0$，但知道 $X$ 就知道 $Y$。這個例子稍後也會用來理解「白噪音不等於獨立」。</p>
+<p>資料處理要符合預測當下的資訊。若先用全期間平均補值、再切訓練測試集，測試資訊已流入訓練。時間數列尤其要問：這個變數當時真的已公布嗎？修訂後 GDP、隔日才知道的收盤價，都可能形成前視偏誤。</p><div class="note-footer">回歸與時間數列分析 · 02</div></article><article class="unit" id="s03"><div class="unit-label">回歸與時間數列分析 · 03</div><h2>03　不偏、一致、標準誤與檢定：四個不同問題</h2><div class="origin">
+<p>S01、R02、R03。</p>
+</div>
+<p>不偏性（unbiasedness）是 $E(\hat\theta)=\theta$，對重複抽樣平均而言不偏離真值；一致性（consistency）是樣本增大時 $\hat\theta\xrightarrow{p}\theta$。一個估計可有小樣本偏誤卻一致，也可不偏卻不一致。例如不論收集多少資料都只使用第一筆 $X_1$ 估母體平均，它可不偏，但不會隨樣本數增加而變穩。</p>
+<p>準確度要同時看偏誤與變動：
+\[
+E[(\hat\theta-\theta)^2]=\operatorname{Var}(\hat\theta)+[E(\hat\theta)-\theta]^2.
+\]
+因此帶來一點偏誤、卻大幅降低變異的正則化可能改善預測。標準差描述觀測值的分散；標準誤（standard error）描述估計量的抽樣變動，不能互換。</p>
+<p>虛無假設 $H_0$ 指定一個可被資料挑戰的基準。p 值是在 $H_0$ 與檢定條件下，得到目前這麼極端或更極端統計量的機率；不是 $H_0$ 為真的機率。顯著水準 $\alpha$ 控制第一類錯誤；檢定力 $1-\beta$ 是在指定替代情況下正確拒絕的機率。樣本大會讓很小的效果顯著，所以還要報效果大小與區間。</p>
+<p>95% 信賴區間的意思是：用同一方法重複抽樣建構區間，長期有約95%涵蓋固定的真參數。對已實現的這一個頻率學派區間，不把真參數描述成有95%機率落在其中。檢定未拒絕也不是證明零效果，可能只是標準誤太大。</p>
+<p>中央極限定理不是「任何樣本大了都常態」。相依資料需要相應的弱相依、矩與極限條件；重尾或高度持續的序列可能讓常用近似失效。<a class="xref" href="#s15">第 15 節</a>會算出為什麼把相依觀測當獨立會低估不確定性。</p><div class="note-footer">回歸與時間數列分析 · 03</div></article><article class="unit" id="s04"><div class="unit-label">回歸與時間數列分析 · 04</div><h2>04　OLS 的由來：為什麼要解這個方程？</h2><div class="origin">
+<p>R02、R06。</p>
+</div>
+<p>先寫 $Y_i=\beta_0+\beta_1X_i+\varepsilon_i$。普通最小平方法（OLS）選係數讓殘差平方和最小。平方能避免正負誤差抵銷，且給出可微的凸問題；它是一種損失選擇，不是資料天生必須服從平方規則。
+\[
+S(b_0,b_1)=\sum_{i=1}^n(Y_i-b_0-b_1X_i)^2.
+\]
+對截距微分為零，得到 $\sum e_i=0$，所以 $\hat\beta_0=\bar Y-\hat\beta_1\bar X$。把它代回，再對斜率微分：
+\[
+\sum_i(X_i-\bar X)[(Y_i-\bar Y)-\hat\beta_1(X_i-\bar X)]=0,
+\qquad
+\hat\beta_1=\frac{\sum_i(X_i-\bar X)(Y_i-\bar Y)}{\sum_i(X_i-\bar X)^2}.
+\]
+分子是 X、Y 共同變動，分母是 X 可用來辨識斜率的變動。若 X 全相同，分母為零，就無法分辨截距與斜率。這不是計算器壞掉，而是資料沒有提供那個方向的資訊。</p>
+<p>多元版本把 $p$ 個係數（含截距）放進 $\beta$，寫 $Y=X\beta+\varepsilon$。對 $(Y-Xb)&#x27;(Y-Xb)$ 微分，得到正規方程 $X&#x27;X\hat\beta=X&#x27;Y$；在 X 的欄向量線性獨立（full column rank）時，
+\[
+\hat\beta=(X&#x27;X)^{-1}X&#x27;Y,\qquad \hat Y=HY,\qquad H=X(X&#x27;X)^{-1}X&#x27;.
+\]
+$H$ 把 Y 投影到 X 各欄形成的空間，殘差 $e=(I-H)Y$ 與該空間垂直，所以 $X&#x27;e=0$。這是<strong>樣本內最小化的代數結果</strong>，任何 Y 都成立；它不能證明真實誤差滿足 $E(\varepsilon\mid X)=0$。漏掉能力變數的薪資回歸仍會有 $X&#x27;e=0$，係數卻可能帶有遺漏變數偏誤。</p>
+<p>「線性」主要指對參數線性。$Y=\beta_0+\beta_1X+\beta_2X^2+\varepsilon$ 仍是線性模型；曲線形狀與線性估計並不衝突。</p><div class="note-footer">回歸與時間數列分析 · 04</div></article><article class="unit" id="s05"><div class="unit-label">回歸與時間數列分析 · 05</div><h2>05　回歸假設各自負責什麼？</h2><div class="origin">
+<p>R02、R03、R06；補充閱讀：<a href="https://online.stat.psu.edu/stat501/Lesson04">Penn State 回歸診斷</a>。</p>
+</div>
+<p>不要把「線性、獨立、常態、等變異」當成四個同等重要的口訣。從估計誤差直接看：
+\[
+\hat\beta-\beta=(X&#x27;X)^{-1}X&#x27;\varepsilon.
+\]
+只要 X 滿秩就能唯一算出 OLS；若再有 $E(\varepsilon\mid X)=0$，取條件期望便得到 $E(\hat\beta\mid X)=\beta$。到這一步完全沒有使用常態或等變異。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>條件</th>
+<th>提供的保證</th>
+<th>不滿足時的重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正確的條件均值形式、外生性</td>
+<td>係數對目標條件均值的正確解釋；適當條件下不偏／一致</td>
+<td>遺漏、反向因果、測量誤差；換標準誤救不了偏誤</td>
+</tr>
+<tr>
+<td>X 滿秩</td>
+<td>所有係數可唯一辨識</td>
+<td>完全共線使逆矩陣不存在</td>
+</tr>
+<tr>
+<td>$\operatorname{Var}(\varepsilon\mid X)=\sigma^2I$</td>
+<td>傳統變異公式、Gauss–Markov 效率</td>
+<td>異質變異／相關誤差需要改變推論或估計</td>
+</tr>
+<tr>
+<td>條件聯合常態</td>
+<td>小樣本精確 t、F 分布</td>
+<td>可考慮適當大樣本近似，不等於 OLS 失去意義</td>
+</tr>
+<tr>
+<td>足夠矩、弱相依、穩定設計等</td>
+<td>大樣本一致性及漸近推論</td>
+<td>樣本大不是萬靈丹</td>
+</tr>
+</tbody>
+</table></div>
+<p>一般誤差共變異矩陣為 $\Omega$ 時，線性轉換的變異公式給出
+\[
+\operatorname{Var}(\hat\beta\mid X)=(X&#x27;X)^{-1}X&#x27;\Omega X(X&#x27;X)^{-1}.
+\]
+若 $\Omega=\sigma^2I$，中間的 $X&#x27;X$ 才能消去，變成 $\sigma^2(X&#x27;X)^{-1}$。所以等變異與無相關不是為了「算得出係數」，而是為了這個簡化及特定效率結論。</p>
+<p>Gauss–Markov 定理說，在線性模型、解釋矩陣滿欄秩、零條件均值與球狀誤差下，OLS 是最佳線性不偏估計（BLUE）。最佳指共變異矩陣意義下，不比其他線性不偏估計更差；不是所有可能估計方法、所有損失下都最佳，也不保證因果解釋。若別的線性不偏估計為 $(A+D)Y$，其中 $A=(X&#x27;X)^{-1}X&#x27;$、$DX=0$，其變異為 OLS 變異加上 $\sigma^2DD&#x27;$；後者半正定，這就是效率結論的來源。</p><div class="note-footer">回歸與時間數列分析 · 05</div></article><article class="unit" id="s06"><div class="unit-label">回歸與時間數列分析 · 06</div><h2>06　控制變數、FWL 與遺漏變數偏誤</h2><div class="origin">
+<p>R06–R08；偏誤推導為概念補充。</p>
+</div>
+<p>多元回歸的「其他條件固定」不是把資料真的變成實驗。它是在指定模型中，比較其他解釋變數相同時的條件均值。用 Frisch–Waugh–Lovell（FWL）定理可看出係數究竟來自哪段變動。</p>
+<p>把解釋矩陣分成控制變數 Z 與關心的 x，令 $M_Z=I-Z(Z&#x27;Z)^{-1}Z&#x27;$。先把 x 對 Z 回歸取得 $\tilde x=M_Zx$，把 Y 對 Z 回歸取得 $\tilde Y=M_ZY$，再做無截距回歸：
+\[
+\hat\beta_x=\frac{\tilde x&#x27;\tilde Y}{\tilde x&#x27;\tilde x}=\frac{x&#x27;M_ZY}{x&#x27;M_Zx}.
+\]
+因 $M_ZZ=0$，原模型中 Z 的部分被消去，留下 x 中「不能由 Z 線性解釋的部分」。若教育與工作年資高度重疊，控制年資後可辨識教育係數的剩餘變動很少，標準誤就可能很大。</p>
+<p>遺漏變數偏誤也從同一觀點理解。設真模型為 $Y=\beta_0+\beta_1X+\gamma Z+u$，且 $\operatorname{Cov}(X,u)=0$。只回歸 X 的母體斜率為
+\[
+\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}=\beta_1+\gamma\frac{\operatorname{Cov}(X,Z)}{\operatorname{Var}(X)}.
+\]
+所以 Z 既要影響 Y，又要和 X 相關，才會透過這條路徑產生偏誤。多加變數也不是一定更好：控制處置後變數可能切斷真正機制，控制碰撞變數可能引入新偏誤。因果分析須先說明變數如何生成，不能只看 p 值選控制。</p><div class="note-footer">回歸與時間數列分析 · 06</div></article><article class="unit" id="s07"><div class="unit-label">回歸與時間數列分析 · 07</div><h2>07　t、F、信賴區間與預測區間</h2><div class="origin">
+<p>R03、R06、R07。</p>
+</div>
+<p>估計值離虛無假設多遠，必須除以它的抽樣不確定性。若條件常態與球狀誤差等傳統假設成立，令 $s^2=\mathrm{SSE}/(n-p)$，則
+\[
+t=\frac{\hat\beta_j-\beta_{j,0}}{s\sqrt{[(X&#x27;X)^{-1}]_{jj}}}\sim t_{n-p}.
+\]
+分母用估計的 $\sigma$ 代替真值，額外的不確定性產生 t 分布；常態誤差下，殘差平方和除以 $\sigma^2$ 具有 $n-p$ 自由度的卡方分布，且與係數估計獨立，這才是精確 t 的依據。</p>
+<p>聯合檢查 q 個限制，用受限模型 R 與完整模型 U 的差異：
+\[
+F=\frac{(\mathrm{SSE}_R-\mathrm{SSE}_U)/q}{\mathrm{SSE}_U/(n-p_U)}.
+\]
+分子問「放寬每個限制多解釋多少變動」，分母用完整模型剩餘雜訊校準。限制無用時兩者量級相近；新增效果大時 F 變大。模型要巢狀、同一批觀測與同一應變數。單一係數限制時相同設定下 $F=t^2$；異質變異時應改用適當穩健 Wald 檢定。</p>
+<p>在 $x_0$ 預測平均反應，估計為 $x_0&#x27;\hat\beta$，標準誤為 $s\sqrt{x_0&#x27;(X&#x27;X)^{-1}x_0}$。預測一個獨立的新觀測則還要加入新誤差：
+\[
+\text{平均反應 CI}:\quad x_0&#x27;\hat\beta\pm t_*s\sqrt{x_0&#x27;(X&#x27;X)^{-1}x_0},
+\]
+\[
+\text{個別觀測 PI}:\quad x_0&#x27;\hat\beta\pm t_*s\sqrt{1+x_0&#x27;(X&#x27;X)^{-1}x_0}.
+\]
+那個 1 代表即使真實回歸線已知，新個體仍有自身雜訊。時間數列的新誤差若與歷史相關，不能直接照搬這個獨立新觀測公式。外推時區間也未必涵蓋模型形式錯誤；公式窄不代表推到樣本範圍外仍可靠。</p>
+<p>同時看很多係數會提高至少一次誤拒機率。Bonferroni 將每個檢定水準設為 $\alpha/m$，用聯集上界控制整體錯誤；不需要檢定彼此獨立，但可能保守。</p><div class="note-footer">回歸與時間數列分析 · 07</div></article><article class="unit" id="s08"><div class="unit-label">回歸與時間數列分析 · 08</div><h2>08　R²、調整 R² 與額外平方和</h2><div class="origin">
+<p>R03、R07、R08。</p>
+</div>
+<p>含截距 OLS 下，殘差與配適值正交，且殘差總和零，故
+\[
+\underbrace{\sum(Y_i-\bar Y)^2}_{\mathrm{SST}}=\underbrace{\sum(\hat Y_i-\bar Y)^2}_{\mathrm{SSR}}+\underbrace{\sum e_i^2}_{\mathrm{SSE}},\qquad R^2=1-\frac{\mathrm{SSE}}{\mathrm{SST}}.
+\]
+它衡量樣本內相對於「一律猜平均」減少多少平方誤差。它不是因果證據，也不是未來預測正確的機率。無截距時這個中心化分解未必成立，不能把軟體的非中心化 R² 與普通 R² 直接比較。</p>
+<p>新增解釋變數使可選的擬合空間變大，舊模型仍是新模型中的一個選項，所以最小 SSE 只會下降，R² 只會上升。調整 R² 用自由度抵銷部分機械改善：
+\[
+\bar R^2=1-\frac{\mathrm{SSE}/(n-p)}{\mathrm{SST}/(n-1)}.
+\]
+它仍是訓練資料指標，不等於交叉驗證。偏 R² 則問：在原模型尚未解釋的部分，新變數再減少多少？
+\[
+R^2_{\mathrm{partial}}=\frac{\mathrm{SSE}_R-\mathrm{SSE}_U}{\mathrm{SSE}_R}.
+\]
+逐次平方和（Type I）依變數加入順序分配解釋量，因此相關解釋變數換順序可能得不同結果；部分 F 檢定是在控制指定其他變數後檢查一組限制，回答的是另一個問題。</p><div class="note-footer">回歸與時間數列分析 · 08</div></article><article class="unit" id="s09"><div class="unit-label">回歸與時間數列分析 · 09</div><h2>09　診斷：圖形是在檢查哪一個假設？</h2><div class="origin">
+<p>R04、R06、R08。</p>
+</div>
+<p>誤差 $\varepsilon_i$ 是相對於未知真均值的偏離，殘差 $e_i$ 是相對於估計線的偏離。殘差可觀察，但即使真誤差獨立等變異，仍有
+\[
+\operatorname{Var}(e\mid X)=\sigma^2(I-H).
+\]
+所以殘差通常互有相關，且 $\operatorname{Var}(e_i\mid X)=\sigma^2(1-h_{ii})$。不能把有限樣本殘差當成原封不動的 iid 誤差樣本。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>檢查</th>
+<th>看見什麼值得追查</th>
+<th>對應問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>殘差對配適值、X</td>
+<td>曲線、系統性方向</td>
+<td>均值形式不足、遺漏交互作用</td>
+</tr>
+<tr>
+<td>殘差散布寬度</td>
+<td>漏斗形、群組尺度不同</td>
+<td>異質變異</td>
+</tr>
+<tr>
+<td>殘差對時間、殘差 ACF</td>
+<td>連續同號、週期、延遲相關</td>
+<td>動態結構未解釋</td>
+</tr>
+<tr>
+<td>Q–Q 圖</td>
+<td>尾部偏離、偏斜</td>
+<td>誤差分布與常態近似不合</td>
+</tr>
+<tr>
+<td>分組圖</td>
+<td>同一 X 下仍分成幾條線</td>
+<td>遺漏類別或群組結構</td>
+</tr>
+</tbody>
+</table></div>
+<p>Breusch–Pagan 檢定把平方殘差對可能解釋變異的變數回歸，因若變異固定，這些變數不應系統性解釋誤差大小；常見 LM 形式為 $nR^2$，其參考分布有相應的條件與版本。Brown–Forsythe 用各組距離組內中位數的絕對偏差比較尺度，較不受極端值影響。拒絕只指出與假設不相容，不直接指定該換哪個模型。</p>
+<p>有同一 X 的重複觀測時，可以把 SSE 分成純誤差與失配誤差。純誤差衡量同一設定下 Y 的自然分散；失配誤差衡量各設定平均與指定回歸線的偏離。以兩者平均平方相除的 lack-of-fit F 檢定，才能較直接檢查均值形式；沒有重複點不能憑空拆出純誤差。</p>
+<p>Q–Q 圖不直不是「X 不常態」：一般線性回歸沒有要求 X 本身常態。診斷要先確認是哪個隨機對象的哪個性質，才選修正方法。</p><div class="note-footer">回歸與時間數列分析 · 09</div></article><article class="unit" id="s10"><div class="unit-label">回歸與時間數列分析 · 10</div><h2>10　異質變異與相關誤差：修正的是什麼？</h2><div class="origin">
+<p>R05、R06；HC／HAC 為串接時間數列的補充。</p>
+</div>
+<p>若零條件均值仍成立，異質變異不會單獨使 OLS 有偏；它破壞的是傳統標準誤與效率。異質變異穩健標準誤（HC）把一般變異公式中的未知誤差變異以殘差平方近似；HAC 則再保留跨期誤差乘積並對延遲加權。兩者通常不改變原 OLS 係數，只改推論，且需要適當的大樣本條件。HAC 不能修補遺漏變數或單根造成的錯誤模型。</p>
+<p>若已知各觀測誤差變異為 $\sigma_i^2$，將模型每列除以 $\sigma_i$ 後誤差尺度一致，於是加權最小平方（WLS）最小化 $\sum e_i^2/\sigma_i^2$。雜訊越大者資訊越少，權重越低。一般化最小平方（GLS）進一步用 $\Omega^{-1}$ 消除誤差相關：
+\[
+\hat\beta_{GLS}=(X&#x27;\Omega^{-1}X)^{-1}X&#x27;\Omega^{-1}Y.
+\]
+實務以估計的 $\Omega$ 代入叫 feasible GLS；若共變異模型指定錯誤，預期的效率改善未必實現。</p>
+<p>轉換應變數則改變了建模尺度。$\log Y=\alpha+\beta X+u$ 中，X 增1對幾何尺度的乘數為 $e^\beta$，小係數時約為 $100\beta\%$。若 $u\mid X\sim N(0,\sigma^2)$，
+\[
+E(Y\mid X)=\exp(\alpha+\beta X+\sigma^2/2),
+\]
+不是直接把預測 log Y 指數化就得到算術平均。雙對數模型的斜率是彈性。Box–Cox 對正 Y 使用 $(Y^\lambda-1)/\lambda$，$\lambda\to0$ 時為 $\log Y$；取對數需要考慮零與負值，不可任意加常數後忽略解釋已改變。</p><div class="note-footer">回歸與時間數列分析 · 10</div></article><article class="unit" id="s11"><div class="unit-label">回歸與時間數列分析 · 11</div><h2>11　類別、交互作用與共線性</h2><div class="origin">
+<p>R06、R07。</p>
+</div>
+<p>K 個類別在含截距模型通常使用 K−1 個指示變數；若 K 個全放入，指示變數總和等於截距欄，形成完全共線。基準組改變會改變參數表示，但相同模型空間的配適值不變。</p>
+<p>令 D 表示群組，$Y=\beta_0+\beta_1X+\beta_2D+\beta_3XD+\varepsilon$。D=0 的斜率是 $\beta_1$，D=1 是 $\beta_1+\beta_3$；群組差異為 $\beta_2+\beta_3X$。因此有交互作用時，不能把 $\beta_2$ 說成所有 X 下固定的組間差，它只是在 X=0 時的差。把 X 減去有意義的中心值，可讓截距與主效果更容易解釋。</p>
+<p>多重共線性（multicollinearity）指解釋變數間高度線性依賴。控制其他變數後，$X_j$ 的剩餘平方和為原平方和乘上 $1-R_j^2$，所以等變異下
+\[
+\operatorname{Var}(\hat\beta_j\mid X)=\frac{\sigma^2}{\sum_i(X_{ij}-\bar X_j)^2(1-R_j^2)},\qquad \mathrm{VIF}_j=\frac{1}{1-R_j^2}.
+\]
+這裡 $R_j^2$ 是用其他 X 解釋 $X_j$ 的 R²，不是應變數 Y 的 R²。高度共線使個別係數不穩、標準誤變大，並不自動使 OLS 有偏。模型可能整體預測好，卻難分清各變數的貢獻。</p>
+<p>對多項式先中心化可改善數值條件、降低某些非必要共線，但不創造新資訊；真正幾乎重複的兩個量仍難以分離。條件數與小特徵值是在找 X 空間中資訊薄弱的方向，門檻只能作警示，不能機械刪變數。</p><div class="note-footer">回歸與時間數列分析 · 11</div></article><article class="unit" id="s12"><div class="unit-label">回歸與時間數列分析 · 12</div><h2>12　離群、槓桿與影響：為何不是同一件事？</h2><div class="origin">
+<p>R08；診斷量以 p 表示含截距的係數個數。</p>
+</div>
+<p>離群值（outlier）是 Y 相對於模型預期很不尋常；高槓桿（leverage）是 X 在設計空間的位置特殊；影響力（influence）是拿掉此點後模型改變很多。高槓桿點若落在趨勢線附近，可能殘差很小；但也可能把線拉向自己，讓原始殘差掩蓋問題。</p>
+<p>帽子矩陣對角 $h_{ii}$ 衡量槓桿，$\sum h_{ii}=p$，平均為 p/n。內部學生化殘差 $e_i/[s\sqrt{1-h_{ii}}]$ 先修正各殘差自身不同的變異；外部學生化則用刪除此點後的 $s_{(i)}$，避免極端點同時把分母膨脹。</p>
+<p>刪除第 i 點後對該點的預測誤差為 $e_i/(1-h_{ii})$。因此不用真的重估 n 次也可算線性 OLS 的留一法：
+\[
+\mathrm{PRESS}=\sum_i\left(\frac{e_i}{1-h_{ii}}\right)^2.
+\]
+當 $h_{ii}$ 接近1，即使原殘差小，移除自己支撐後誤差可能很大。Cook 距離把刪點後所有配適值的變化標準化：
+\[
+D_i=\frac{e_i^2}{p s^2}\frac{h_{ii}}{(1-h_{ii})^2}.
+\]
+DFFITS 專看該點配適變化，DFBETAS 專看各係數變化；它們定位的是不同影響面向。任何門檻都只是篩查線索。先查輸入錯誤、特殊族群與模型不足，再做包含／不包含的敏感度分析，不為了讓結果顯著而刪除真實資料。時間數列隨機留一點會使用其未來資訊，不能直接把 PRESS 當成真正即時預測評估。</p><div class="note-footer">回歸與時間數列分析 · 12</div></article><article class="unit" id="s13"><div class="unit-label">回歸與時間數列分析 · 13</div><h2>13　模型選擇：解釋、預測與複雜度的取捨</h2><div class="origin">
+<p>R08；正則化為面試延伸。</p>
+</div>
+<p>全子集搜尋評估多種變數組合，forward／backward／stepwise 是較便宜的局部搜尋；逐步法不保證找到全域最佳模型。更重要的是，同一資料既選變數又報普通 p 值，忽略了選擇本身的不確定性。選出後的顯著不能當成事前指定模型的顯著。</p>
+<p>Mallows $C_p=\mathrm{SSE}_p/\hat\sigma^2-n+2p$ 用足夠完整模型提供的雜訊估計校準配適誤差；若那個基準本身不可靠，Cp 判斷也會受影響。AIC／BIC 在<a class="xref" href="#s26">第 26 節</a>從概似推導。R²、Cp、AIC 與測試誤差回答不同問題，不需期待永遠選同一模型。</p>
+<p>正則化直接限制係數大小。標準化解釋變數後，ridge 最小化 $\|Y-X\beta\|^2+\lambda\sum_j\beta_j^2$；在不懲罰截距的適當設計下，其斜率解相當於替 $X&#x27;X$ 的小特徵值加上 $\lambda$，避免資訊薄弱方向的係數劇烈擺動。Lasso 用 $\lambda\sum_j|\beta_j|$，折角可使某些係數恰為零。兩者引入偏誤換取穩定，不能自動解決內生性。</p>
+<p>調參應在訓練資料內完成；最終測試集保留作一次較誠實的評估。若反覆看測試分數挑模型，測試集也變成訓練流程的一部分。時間資料則改用符合預測時間順序的驗證，見<a class="xref" href="#s28">第 28 節</a>。</p><div class="note-footer">回歸與時間數列分析 · 13</div></article><article class="unit" id="s14"><div class="unit-label">回歸與時間數列分析 · 14</div><h2>14　Logistic regression：為什麼不是直接回歸 0 和 1？</h2><div class="origin">
+<p>R09；概似與分離問題為推導補充。</p>
+</div>
+<p>二元 Y 的條件期望就是事件機率 $p(x)$。普通線性機率模型可能預測小於0或大於1，而且 $\operatorname{Var}(Y\mid X)=p(1-p)$ 自然隨 X 變動。Logistic 模型改把勝算 $p/(1-p)$ 的對數設為線性：
+\[
+\log\frac{p}{1-p}=x&#x27;\beta=\eta\quad\Longrightarrow\quad p=\frac{e^\eta}{1+e^\eta}.
+\]
+左側能取任意實數，反轉後右側卻一定介於0和1，所以線性預測子不會產生不可能的機率。Xj 增1使 log odds 增加 $\beta_j$，勝算乘以 $e^{\beta_j}$；這不是機率乘數。若原機率0.2，勝算0.25，勝算加倍後機率是 $0.5/(1+0.5)=1/3$，不是0.4。</p>
+<p>對條件獨立的 Bernoulli 觀測，將各觀測發生的機率相乘再取 log：
+\[
+\ell(\beta)=\sum_i[y_i\log p_i+(1-y_i)\log(1-p_i)],\qquad \nabla\ell=X&#x27;(Y-p).
+\]
+仍像「讓預測誤差與解釋變數平衡」，但 p 非線性依賴係數，通常用數值最佳化。機率的邊際變化為 $\partial p/\partial x_j=\beta_jp(1-p)$，依基準機率而異；有交互作用時再依其線性預測子微分。</p>
+<p>若一條超平面完美分開0與1，無懲罰 MLE 可能沒有有限解，係數趨向無窮；這叫完全分離。預測評估除分類正確率，還要看校準、log loss、類別不平衡與錯誤成本。機率模型本身不規定一定用0.5作決策門檻。把0／1編碼改了，係數符號與事件意義也會跟著變。</p><div class="note-footer">回歸與時間數列分析 · 14</div></article><article class="unit" id="s15"><div class="unit-label">回歸與時間數列分析 · 15</div><h2>15　從回歸走進時間數列：相依改變了什麼？</h2><div class="origin">
+<p>T01、T02；與 R02、R06 的估計理論對照。</p>
+</div>
+<p>時間數列是一族依時間索引的隨機變數 $\{Y_t\}$，手上的資料只是這個隨機過程的一條實現。多收一個相鄰日期，不一定像多抽一個獨立個體那樣增加資訊。若相鄰資料很像，樣本數雖多，有效資訊可能少很多。</p>
+<p>假設序列弱平穩，均值 $\mu$，自共變異數 $\gamma(h)$。樣本平均的變異必須保留所有交叉項：
+\[
+\operatorname{Var}(\bar Y)=\frac{1}{n^2}\sum_{t=1}^n\sum_{s=1}^n\operatorname{Cov}(Y_t,Y_s)
+=\frac{\gamma(0)}{n}\left[1+2\sum_{h=1}^{n-1}\left(1-\frac hn\right)\rho(h)\right].
+\]
+距離 h 的觀測對有 n−h 組，且上下三角各出現一次，這就是權重與係數2的來源。獨立或跨期不相關時其餘項為零，才回到熟悉的 $\sigma^2/n$。正自相關常使平均值的不確定性高於 iid 公式；負自相關可降低它。</p>
+<p>若共變異可絕對加總，大樣本的長期變異數為 $\gamma(0)+2\sum_{h\ge1}\gamma(h)$。對平穩 AR(1)，$\rho(h)=\phi^h$，幾何級數給出樣本平均變異膨脹比約 $(1+\phi)/(1-\phi)$。$\phi=0.8$ 時約為9，平均估計的有效樣本量約 n/9；這只是針對樣本平均與此設定的近似，不是所有模型通用的樣本折扣。</p>
+<p>回歸中的 Y 有自相關，不一定是問題：X 可能已解釋這段持續性。真正影響傳統誤差公式的是控制 X 後的誤差相關。反過來，殘差沒有明顯線性自相關，也不能證明沒有非線性相依或外生性問題。</p>
+<p>靜態回歸若嚴格外生仍成立，相關誤差可只影響效率與標準誤；加入落後 Y 後，落後 Y 與當期誤差是否相關又必須重新檢查。動態回歸不能直接繼承固定 X 模型的小樣本不偏結論。</p><div class="note-footer">回歸與時間數列分析 · 15</div></article><article class="unit" id="s16"><div class="unit-label">回歸與時間數列分析 · 16</div><h2>16　Stationarity：為什麼需要平穩性？</h2><div class="origin">
+<p>T02–T04；遍歷反例為補充說明。</p>
+</div>
+<p>弱平穩（weak／covariance stationarity）要求有限二階矩、$E(Y_t)=\mu$ 不隨 t 變、$\operatorname{Cov}(Y_t,Y_{t-h})=\gamma(h)$ 只依間隔 h。這讓不同時期距離相同的觀測對，可以共同提供估計同一個相關結構的資訊。若每一天均值、變異與關係都任意改變，一條歷史很難告訴我們明天的規則。</p>
+<p>嚴格平穩（strict stationarity）要求任意有限組時間點的聯合分布，在整體平移後不變。它涉及整個分布；弱平穩只涉及前兩階矩。嚴格平穩若有有限二階矩，會推出弱平穩；弱平穩一般不推出嚴格平穩。<strong>聯合高斯過程</strong>是重要例外：均值與共變異決定全部有限維分布，所以弱平穩可推出嚴格平穩。每一期單獨常態仍不足以宣稱整個過程聯合高斯。</p>
+<p>平穩不是「值不動」，也不是「沒有自相關」。$Y_t=0.8Y_{t-1}+\varepsilon_t$ 在平穩初始化下可以大幅上下波動，卻有固定的長期分布。也不是樣本圖看起來平就已證明平穩：很短的隨機漫步可能碰巧像均值回歸。</p>
+<p>還需要遍歷性（ergodicity）等條件，才能把一條長路徑的時間平均當成母體期望。反例：抽一次非退化 Z，之後永遠令 $Y_t=Z$。過程嚴格平穩，但 $\bar Y=Z$ 永遠不收斂到 $E(Z)$。因此「平穩，所以樣本平均一定一致」少了一步。</p>
+<p>隨機漫步 $Y_t=Y_{t-1}+\varepsilon_t$，若 $Y_0=0$、創新 iid 且變異 $\sigma^2$，則 $Y_t=\sum_{j=1}^t\varepsilon_j$，$\operatorname{Var}(Y_t)=t\sigma^2$。它不弱平穩，不是因圖上有斜線，而是衝擊永久累積使分布隨時間改變。即使漂移為零、均值恆為零，仍不平穩。</p><div class="note-footer">回歸與時間數列分析 · 16</div></article><article class="unit" id="s17"><div class="unit-label">回歸與時間數列分析 · 17</div><h2>17　白噪音、獨立與不可預測：把邏輯分清楚</h2><div class="origin">
+<p>T02、T04、T11、T12。</p>
+</div>
+<p>本筆記的白噪音（white noise）採弱定義：均值零、固定有限變異、不同期不相關。iid 噪音則進一步要求獨立同分布。常說的高斯白噪音若指聯合高斯且協方差為零，才可推出獨立。</p>
+<p>鞅差序列（martingale difference sequence, MDS）相對資訊集滿足 $E(\varepsilon_t\mid\mathcal F_{t-1})=0$。在平方可積等條件下，對過去已知的任何平方可積變數 Z，
+\[
+E(\varepsilon_t Z)=E\{Z E(\varepsilon_t\mid\mathcal F_{t-1})\}=0.
+\]
+所以 MDS 與過去誤差不相關；但其條件變異可以變動。若另外有固定無條件變異，它也是弱白噪音。反過來，弱白噪音只排除線性相關，未必排除可預測的非線性均值。</p>
+<p>ARCH 的例子最有用：$\varepsilon_t=\sqrt{h_t}z_t$，其中 $z_t$ iid、均值0、變異1且獨立於過去，$h_t=\omega+\alpha\varepsilon_{t-1}^2$。於是條件均值0，但
+\[
+E(\varepsilon_t^2\mid\mathcal F_{t-1})=h_t=\omega+\alpha\varepsilon_{t-1}^2.
+\]
+昨天的大幅波動能預測今天的<strong>幅度</strong>，卻不預測今天的<strong>正負方向</strong>。適當平穩有限變異下，原序列可為白噪音，平方序列卻相關，所以不能說它 iid。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>說法</th>
+<th>能否直接成立？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iid、均值零、有限變異 ⇒ 弱白噪音</td>
+<td>可以</td>
+</tr>
+<tr>
+<td>弱白噪音 ⇒ iid</td>
+<td>不可以，ARCH 是反例</td>
+</tr>
+<tr>
+<td>平穩 ⇒ 白噪音</td>
+<td>不可以，平穩 AR 有相關</td>
+</tr>
+<tr>
+<td>零自相關 ⇒ 完全不能預測</td>
+<td>不可以，只排除相應線性資訊</td>
+</tr>
+<tr>
+<td>條件均值不可預測 ⇒ 風險不可預測</td>
+<td>不可以，條件變異可預測</td>
+</tr>
+</tbody>
+</table></div>
+<p>「innovation」通常指相對指定過去資訊的預測誤差。必須交代資訊集；只說「誤差」不會自動賦予獨立或不可預測性。</p><div class="note-footer">回歸與時間數列分析 · 17</div></article><article class="unit" id="s18"><div class="unit-label">回歸與時間數列分析 · 18</div><h2>18　ACF 與 CCF：估的是哪一種關係？</h2><div class="origin">
+<p>T02、T03。</p>
+</div>
+<p>對弱平穩序列，$\gamma(h)=\operatorname{Cov}(Y_t,Y_{t-h})$，自相關函數 ACF 為 $\rho(h)=\gamma(h)/\gamma(0)$。$\rho(0)=1$、$\rho(-h)=\rho(h)$；它描述相隔 h 期的線性關係，不是因果效果。</p>
+<p>常用樣本估計為
+\[
+\hat\gamma(h)=\frac1n\sum_{t=h+1}^n(Y_t-\bar Y)(Y_{t-h}-\bar Y),\qquad \hat\rho(h)=\frac{\hat\gamma(h)}{\hat\gamma(0)}.
+\]
+分母用 n 而不是 n−h，不是疏忽。這種一致的定義可保留樣本共變異結構的半正定性，利於後續預測矩陣；改用 n−h 雖看似對每個延遲校正，未必保留整體相容性。</p>
+<p>iid 白噪音下，固定非零延遲的樣本 ACF 常用約 $\pm1.96/\sqrt n$ 的漸近參考帶。這不是所有時間序列都適用的精確信賴區間，也不是同時檢查全部延遲的95%帶。看20個延遲時偶有超界很正常；趨勢未移除也會讓 ACF 緩慢衰減。</p>
+<p>Ljung–Box 統計量匯總前 m 階相關：
+\[
+Q=n(n+2)\sum_{h=1}^m\frac{\hat\rho(h)^2}{n-h}.
+\]
+模型估計會影響自由度；對已配適 ARMA 常依設定使用約 m−p−q 的卡方參考，不宜忽略參數估計或使用非正自由度。未拒絕不代表 iid，還可檢查平方殘差 ACF。</p>
+<p>交叉相關採本篇慣例 $\gamma_{XY}(h)=\operatorname{Cov}(X_t,Y_{t-h})$，因此 h&gt;0 表示 Y 的過去對 X 的現在。其他軟體可能反向，必須先讀定義。兩個序列各自的持續性可製造寬廣 CCF；prewhitening 先擬合其中一序列的動態，再對兩序列施加相同濾波，以較清楚觀察領先落後關係，但仍不自動證明因果。採樣頻率太低也會有混疊（aliasing）：不同高頻波動看成同一低頻模式。</p><div class="note-footer">回歸與時間數列分析 · 18</div></article><article class="unit" id="s19"><div class="unit-label">回歸與時間數列分析 · 19</div><h2>19　AR(1)：從一條遞迴看懂平穩、衝擊與預測</h2><div class="origin">
+<p>T03、T04；數值例為教學示例。</p>
+</div>
+<p>自我迴歸 AR(1) 寫作 $Y_t=c+\phi Y_{t-1}+\varepsilon_t$。若有固定均值，取期望可得 $\mu=c+\phi\mu$，所以 $\mu=c/(1-\phi)$。令 $X_t=Y_t-\mu$，則 $X_t=\phi X_{t-1}+\varepsilon_t$。</p>
+<p>不斷代入過去值：
+\[
+X_t=\phi^kX_{t-k}+\sum_{j=0}^{k-1}\phi^j\varepsilon_{t-j}.
+\]
+若 $|\phi|&lt;1$，遠古初始值的影響消失，且白噪音變異有限時平方權重可加總，得到因果平穩表示 $X_t=\sum_{j\ge0}\phi^j\varepsilon_{t-j}$。這裡因果（causal）指只用現在及過去的衝擊表示，<strong>不是經濟因果識別</strong>。</p>
+<p>由於跨期創新不相關，總和變異是各項變異相加：
+\[
+\operatorname{Var}(X_t)=\sigma^2\sum_{j\ge0}\phi^{2j}=\frac{\sigma^2}{1-\phi^2}.
+\]
+再把方程與 $X_{t-h}$ 取共變異，創新與過去 X 正交，得到 $\gamma(h)=\phi\gamma(h-1)$，所以 $\rho(h)=\phi^{|h|}$。正 phi 讓同向影響漸退，負 phi 使影響正負交替。</p>
+<p>若創新為 iid、均值零且變異為 $\sigma^2$，h 期條件均值與忽略參數估計的條件誤差變異為
+\[
+\hat Y_{t+h|t}=\mu+\phi^h(Y_t-\mu),\qquad
+\operatorname{Var}(Y_{t+h}-\hat Y_{t+h|t})=\sigma^2\sum_{j=0}^{h-1}\phi^{2j}.
+\]
+例如 $\mu=10,\phi=0.8,\sigma=1,Y_t=15$，下一期預測14，兩期後13.2；一步誤差變異1，兩步1.64，長期趨近2.7778。<strong>無條件變異</strong>描述不知道當前狀態時的長期分散；<strong>條件預測變異</strong>利用已知狀態，所以短期較小。</p>
+<p>邊界要說精確：標準以過去衝擊驅動的因果平穩 AR(1) 要求 $|\phi|&lt;1$。對 $|\phi|&gt;1$ 數學上可構造使用未來衝擊的非因果平穩解 $X_t=-\sum_{j\ge1}\phi^{-j}\varepsilon_{t+j}$，但此時 $\varepsilon_t$ 不再是相對 X 過去的標準創新。面試談通常的預測 AR 模型，應表明採因果創新設定。</p><div class="interactive"><h3>AR(1) 互動：調整持續性，看衝擊怎麼消退</h3><p>假設標準因果平穩模型，創新變異為1，參數已知。橫軸為間隔 h；圖中為理論 ACF，也等於一次單位衝擊的傳遞係數。</p><label for="phi-slider">phi <input id="phi-slider" type="range" min="-95" max="95" value="80" step="5"> <output id="phi-value">0.80</output></label><svg id="acf-plot" viewBox="0 0 760 260" role="img" aria-label="AR1 理論自相關隨間隔的變化"></svg><p id="live-ar" aria-live="polite"></p></div><div class="note-footer">回歸與時間數列分析 · 19</div></article><article class="unit" id="s20"><div class="unit-label">回歸與時間數列分析 · 20</div><h2>20　MA：今天是過去衝擊的加權和</h2><div class="origin">
+<p>T04、T05。</p>
+</div>
+<p>移動平均模型 MA(q) 指 $X_t=\varepsilon_t+\theta_1\varepsilon_{t-1}+\cdots+\theta_q\varepsilon_{t-q}$，不是平滑圖上那條移動平均線。它用有限個過去衝擊描述當前值，因此在白噪音創新下，任意有限係數都給出弱平穩過程。</p>
+<p>MA(1) 為 $X_t=\varepsilon_t+\theta\varepsilon_{t-1}$。X 的變異為 $(1+\theta^2)\sigma^2$；相鄰兩期只共享 $\varepsilon_{t-1}$，所以 $\gamma(1)=\theta\sigma^2$；間隔超過1就無共同衝擊，得到
+\[
+\rho(1)=\frac{\theta}{1+\theta^2},\qquad \rho(h)=0\quad(|h|&gt;1).
+\]
+這解釋了 MA 的 ACF 截尾。對一般 MA(q)，$\gamma(h)=\sigma^2\sum_{j=0}^{q-h}\theta_j\theta_{j+h}$，其中 $\theta_0=1$，h&gt;q 則為零。</p>
+<p>可逆性（invertibility）問另一個問題：能否用現在與過去的 X 穩定重建不可觀察的創新？MA(1) 中
+\[
+\varepsilon_t=X_t-\theta\varepsilon_{t-1}=X_t-\theta X_{t-1}+\theta^2X_{t-2}-\cdots.
+\]
+當 $|\theta|&lt;1$，權重衰減，過去的未知初始誤差不會爆炸。這不是平穩條件，而是重建創新與選擇唯一參數表示的條件。</p>
+<p>為何需要選唯一表示？theta 與 1/theta 有相同 ACF。例如 $\theta=5,\sigma^2=1$ 與 $\theta=0.2,\sigma^2=25$ 都有變異26、lag1共變異5。可逆限制選出後者，否則只靠二階結構無法分辨。平穩控制 X 的分布是否穩定，可逆控制從 X 回推衝擊是否穩定，不能互換。</p><div class="note-footer">回歸與時間數列分析 · 20</div></article><article class="unit" id="s21"><div class="unit-label">回歸與時間數列分析 · 21</div><h2>21　ARMA 與根：判斷穩定的通用語言</h2><div class="origin">
+<p>T05。</p>
+</div>
+<p>令落後算子 B 滿足 $BX_t=X_{t-1}$，寫
+\[
+\phi(B)X_t=\theta(B)\varepsilon_t,\qquad
+\phi(z)=1-\phi_1z-\cdots-\phi_pz^p,\quad
+\theta(z)=1+\theta_1z+\cdots+\theta_qz^q.
+\]
+AR 描述狀態的延續，MA 描述衝擊的短期傳遞；ARMA 將兩種結構用較少參數結合。若已消去共同因子，AR 多項式根全在單位圓外使標準因果表示存在；MA 多項式根全在單位圓外使可逆表示存在。根在外，是因為 AR(1) 的根為 $1/\phi$，其倒數才是逐期遞迴係數。</p>
+<p>不要把「多項式根在圓外」與「動態矩陣特徵值在圓內」當成矛盾：它們是倒數的不同表示。</p>
+<p>例如
+\[
+(1-0.4B-0.45B^2)X_t=(1+0.25B-0.125B^2)\varepsilon_t.
+\]
+左邊為 $(1-0.9B)(1+0.5B)$，右邊為 $(1+0.5B)(1-0.25B)$；消去共同因子後就是 ARMA(1,1)。未約簡時，名義階數多於真正需要的動態，估計可能出現近乎抵銷、識別薄弱與不穩參數。</p>
+<p>也可直接由比值 $\psi(B)=\theta(B)/\phi(B)$ 展開成 $X_t=\sum_{j\ge0}\psi_j\varepsilon_{t-j}$。$\psi_j$ 是一次衝擊在 j 期後剩下多少，後面預測變異數就是把尚未知道的衝擊權重平方相加。這比單獨背根條件更能連結模型用途。</p><div class="note-footer">回歸與時間數列分析 · 21</div></article><article class="unit" id="s22"><div class="unit-label">回歸與時間數列分析 · 22</div><h2>22　PACF：把中間的傳遞排除後還剩多少？</h2><div class="origin">
+<p>T05、T10；與<a class="xref" href="#s06">第 06 節</a> FWL 對照。</p>
+</div>
+<p>AR(1) 的 $X_t$ 與 $X_{t-2}$ 有相關，但這可能全經由 $X_{t-1}$ 傳遞。偏自相關函數（PACF）在 lag h 把中間 $X_{t-1},\ldots,X_{t-h+1}$ 的線性影響，分別從 $X_t$ 和 $X_{t-h}$ 移除，再算兩個殘差的相關。</p>
+<p>弱平穩且共變異矩陣非奇異時，它等於把 $X_t$ 線性回歸到前 h 期時，最後一個落後項的係數 $\phi_{hh}$。這正是 FWL 的時間版本；不代表控制這些期數後就取得經濟上的直接因果效果。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>理論 ACF</th>
+<th>理論 PACF</th>
+<th>直覺</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>因果 AR(p)</td>
+<td>通常衰減，可能震盪</td>
+<td>p 階後為零</td>
+<td>超過 p 期的線性訊息已被中間狀態吸收</td>
+</tr>
+<tr>
+<td>可逆 MA(q)</td>
+<td>q 階後為零</td>
+<td>通常衰減</td>
+<td>不共享衝擊即不相關，但反推創新需長歷史</td>
+</tr>
+<tr>
+<td>一般 ARMA</td>
+<td>通常兩者都衰減</td>
+<td>通常兩者都衰減</td>
+<td>延續與衝擊混合</td>
+</tr>
+</tbody>
+</table></div>
+<p>截尾是母體性質，樣本圖不會剛好全為零。小樣本、近單根、季節性、共同因子與過度差分都可能讓圖形難辨；因此 ACF／PACF 用來提出候選模型，還要結合資訊準則、殘差與樣本外表現。</p><div class="note-footer">回歸與時間數列分析 · 22</div></article><article class="unit" id="s23"><div class="unit-label">回歸與時間數列分析 · 23</div><h2>23　趨勢、差分與單根：同樣上升可能是不同機制</h2><div class="origin">
+<p>T02、T03、T07；ADF／KPSS 為面試延伸，檢定定義參照 <a href="https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html">ADF 文件</a> 與 <a href="https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.kpss.html">KPSS 文件</a>。</p>
+</div>
+<p>確定性趨勢模型 $Y_t=a+bt+u_t$ 中，若 u 平穩，移除 a+bt 後即可分析穩定波動。隨機趨勢 $Y_t=Y_{t-1}+d+\varepsilon_t$ 則每次衝擊永久改變路徑；減去直線不能清除累積衝擊，需要差分 $\Delta Y_t=Y_t-Y_{t-1}=d+\varepsilon_t$。</p>
+<p>I(d) 表示通常需 d 次差分才成為 I(0) 型穩定短記憶過程。ARIMA(p,d,q) 是對 $W_t=(1-B)^dY_t$ 配適 ARMA(p,q)，不是說原 Y 自己平穩。差分後截距的解釋也改變：隨機漫步差分中的常數是原水準的漂移。</p>
+<p>從 AR(1) 移項可得 $\Delta Y_t=(\phi-1)Y_{t-1}+\varepsilon_t$，所以單根 $\phi=1$ 對應差分回歸的水準係數為0。ADF 再加入若干落後差分以處理短期相關，並依問題選截距、趨勢。虛無是有單根；其統計量不是普通 t 分布，必須使用單根檢定的參考分布。KPSS 的虛無則是水準或趨勢平穩，方向相反。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ADF</th>
+<th>KPSS</th>
+<th>初步判讀，並非定案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拒絕單根</td>
+<td>不拒絕平穩</td>
+<td>支持所指定的平穩形式</td>
+</tr>
+<tr>
+<td>不拒絕單根</td>
+<td>拒絕平穩</td>
+<td>支持差分或其他非平穩結構</td>
+</tr>
+<tr>
+<td>都不拒絕</td>
+<td>—</td>
+<td>資料可能不足以辨別</td>
+</tr>
+<tr>
+<td>都拒絕</td>
+<td>—</td>
+<td>檢查斷點、模型設定、檢定大小與其他結構</td>
+</tr>
+</tbody>
+</table></div>
+<p>近單根時檢定力可能低，結構斷點也可能被誤當單根。應結合時間圖、制度變動與檢定設定。兩條無關隨機漫步直接回歸可能產生高 R² 與漂亮 t 值，稱虛假回歸；一般平穩回歸的極限推論失效。若其某個線性組合平穩則可能共整合，見<a class="xref" href="#s33">第 33 節</a>，不能一律把所有水準資訊差掉。</p><div class="note-footer">回歸與時間數列分析 · 23</div></article><article class="unit" id="s24"><div class="unit-label">回歸與時間數列分析 · 24</div><h2>24　季節性、過度差分與指數平滑</h2><div class="origin">
+<p>T07；補充閱讀：<a href="https://otexts.com/fpp3/arima.html">Forecasting: Principles and Practice，ARIMA</a>。</p>
+</div>
+<p>固定月份平均差異可用季節指示變數；季節隨機趨勢則可能需要 $\Delta_sY_t=Y_t-Y_{t-s}$。前者每年重複一組固定均值，後者同一季節的衝擊可能持續累積，兩者不是看見12月高峰就能判定。</p>
+<p>SARIMA 以 $\phi(B)\Phi(B^s)(1-B)^d(1-B^s)^DY_t=\theta(B)\Theta(B^s)\varepsilon_t$ 組合非季節與季節動態。乘法會產生交互延遲，例如 $(1-\phi B)(1-\Phi B^{12})$ 展開有 lag1、12、13；不是漏寫或多添一個任意參數。</p>
+<p>差分越多不一定越好。若原本 $Y_t$ 已是隨機漫步，一次差分是白噪音，再差分得到 $\varepsilon_t-\varepsilon_{t-1}$，是一個 theta=−1 的邊界不可逆 MA(1)。平白加了負 lag1 相關，還可能放大預測不確定性。選 d 的目標是消除必要的非平穩結構，不是讓圖看起來最亂。</p>
+<p>ARIMA(0,1,1) 使用本篇 MA 正號慣例：$Y_t=Y_{t-1}+\varepsilon_t+\theta\varepsilon_{t-1}$。令 $\ell_t=\hat Y_{t+1|t}=Y_t+\theta\varepsilon_t$，且 $\varepsilon_t=Y_t-\ell_{t-1}$，代入得
+\[
+\ell_t=(1+\theta)Y_t-\theta\ell_{t-1}=\alpha Y_t+(1-\alpha)\ell_{t-1},\quad\alpha=1+\theta.
+\]
+這就是簡單指數平滑的更新式。通常 $0&lt;\alpha&lt;1$ 對應 $-1&lt;\theta&lt;0$；不能把所有可逆 MA 參數都當成通常範圍的平滑係數。此等價以相容初始化與無漂移等設定為前提。</p><div class="note-footer">回歸與時間數列分析 · 24</div></article><article class="unit" id="s25"><div class="unit-label">回歸與時間數列分析 · 25</div><h2>25　時間數列如何估計：條件概似與初始值</h2><div class="origin">
+<p>T06、T10。</p>
+</div>
+<p>OLS 的想法可估 AR 係數，但時間相依、初始值與未觀察的 MA 創新需要處理。Yule–Walker 用 $\gamma(h)=\sum_{j=1}^p\phi_j\gamma(h-j)$ 的理論共變異關係，代入樣本共變異求係數；它是矩方法，不必與有限樣本 OLS 完全相同。</p>
+<p>概似不必假設各 Y 獨立才能寫出。聯合密度永遠可以分解為一連串條件密度：
+\[
+f(y_1,\ldots,y_n)=f(y_1)\prod_{t=2}^nf(y_t\mid y_1,\ldots,y_{t-1}).
+\]
+若模型為高斯，定義一步預測誤差 $v_t=y_t-\hat y_{t|t-1}$ 與變異 $P_t$，則忽略固定常數的負二倍 log 概似為
+\[
+-2\ell=\sum_t\left(\log P_t+\frac{v_t^2}{P_t}\right)+\text{常數}.
+\]
+平方誤差除以 P 是按可預期的不確定性標準化；log P 則避免模型把變異無限放大以壓低前項。這也連到 GARCH 的估計。</p>
+<p>精確高斯概似會按模型處理初始觀測的分布；條件概似固定部分初值或條件於早期觀測；條件平方和常將未觀察早期創新設零。短樣本與高度持續模型對初始化較敏感，長樣本下在適當穩定條件下差異常減少。AR 含落後應變數時有限樣本估計可有偏，不能僅因用了最小平方法就宣稱精確不偏。</p>
+<p>Bootstrap 也要保留相依結構。直接逐筆重抽原始時間點會打散動態；可考慮在充分擬合後重抽置中的 iid 創新並遞迴生成，或使用適當區塊 bootstrap。若殘差還有波動叢聚，單純 iid 創新重抽仍會漏掉它。重抽方法的假設須和待模擬的資料機制一致。</p><div class="note-footer">回歸與時間數列分析 · 25</div></article><article class="unit" id="s26"><div class="unit-label">回歸與時間數列分析 · 26</div><h2>26　AIC、BIC：為什麼不能只比較配適好壞？</h2><div class="origin">
+<p>R08、T08、T09。</p>
+</div>
+<p>增加參數通常提高最大化訓練概似，但同一資料同時挑參數與評分會樂觀。AIC 的目的，是近似修正訓練 log 概似對新資料預期 log 分數的偏差。</p>
+<p>以真密度 f 與候選密度 g 比較，KL 距離為 $E_f[\log f(Y)-\log g(Y)]$。第一項不受候選模型影響，所以最小化 KL 等於最大化新資料的期望 log 概似。它不是「模型擬合訓練資料最緊」的問題。</p>
+<p>在正則、正確指定等標準推導條件下，令 $\delta=\hat\theta-\theta_0$，令 I 為每筆觀測的 Fisher 資訊矩陣（期望負二階導數，衡量概似對參數的辨識曲率），局部概似曲率約為 nI，而 $\operatorname{Var}(\delta)\approx(nI)^{-1}$，因此
+\[
+E[\delta&#x27;(nI)\delta]\approx\operatorname{tr}[nI(nI)^{-1}]=k.
+\]
+二次展開帶有1/2：訓練資料最佳化平均獲得約 k/2 的 log 分數提升，獨立新資料則因參數估計誤差平均損失約 k/2；兩者差約 k。於是對 $-2\ell$ 尺度應加2k：
+\[
+\mathrm{AIC}=-2\hat\ell+2k,\qquad \mathrm{BIC}=-2\hat\ell+k\log n.
+\]
+k 計入概似中估計的參數，通常包含創新變異，不只是 AR／MA 階數。BIC 的懲罰可由邊際概似的 Laplace 近似理解：k 維參數的高概似區域寬度約每維 $n^{-1/2}$，積分產生 $n^{-k/2}$，轉成負二倍 log 後就是 $k\log n$。</p>
+<p>AIC 偏向預測分布的近似品質；BIC 在真模型位於固定候選集合與正則等條件下有選模一致性，不表示任何現實資料都能找出「真模型」。常見 AICc 形式為 $\mathrm{AIC}+2k(k+1)/(n-k-1)$，是特定設定的小樣本修正，不能不看軟體定義就套到所有模型。</p>
+<p>比較須有相容的應變數、樣本與概似尺度。不同差分階數直接使用不同變換後資料的條件概似，可能不在同一比較基準；不同轉換也要處理 Jacobian。先界定變換與樣本，再比較階數，較不易用漂亮數字誤選模型。</p><div class="note-footer">回歸與時間數列分析 · 26</div></article><article class="unit" id="s27"><div class="unit-label">回歸與時間數列分析 · 27</div><h2>27　預測定理：從投影到未來衝擊</h2><div class="origin">
+<p>T06、T10。</p>
+</div>
+<p>若只允許線性預測，用歷史向量 Z 預測已置中的 X，選 a 最小化 $E[(X-a&#x27;Z)^2]$。展開得到 $E(X^2)-2a&#x27;E(ZX)+a&#x27;E(ZZ&#x27;)a$，微分為零：
+\[
+\Gamma a=\gamma,\qquad a=\Gamma^{-1}\gamma,\qquad \mathrm{MSPE}=\operatorname{Var}(X)-\gamma&#x27;\Gamma^{-1}\gamma.
+\]
+因此最佳線性預測誤差與每個用到的歷史變數正交。這和 OLS 的投影同一概念，但這裡用母體共變異，OLS 用樣本內積。聯合高斯時條件均值是線性的，最佳線性預測等於最佳平方損失預測；一般非高斯時不一定。</p>
+<p>平穩過程的共變異矩陣為 Toeplitz 結構，可用 Durbin–Levinson 遞迴。若前 m−1 期最佳預測係數為 $\phi_{m-1,j}$、誤差變異 $P_{m-1}$，新增第 m 期資訊的係數為
+\[
+\kappa_m=\frac{\gamma(m)-\sum_{j=1}^{m-1}\phi_{m-1,j}\gamma(m-j)}{P_{m-1}},\qquad P_m=P_{m-1}(1-\kappa_m^2).
+\]
+分子是排除中間延遲後剩下的共變異；$\kappa_m$ 就是 PACF。其他係數更新為 $\phi_{m,j}=\phi_{m-1,j}-\kappa_m\phi_{m-1,m-j}$。新增資訊不會讓母體最佳線性預測變差，因 $P_m\le P_{m-1}$；但估計太多係數可讓樣本外變差，兩者不可混淆。</p>
+<p>對因果、可逆 ARMA，若理想化地可由無限過去恢復創新，$X_t=\sum_{j\ge0}\psi_j\varepsilon_{t-j}$。預測 h 期後時，已知過去創新可保留，未來創新最佳線性預測為零，誤差為
+\[
+X_{t+h}-\hat X_{t+h|t}=\sum_{j=0}^{h-1}\psi_j\varepsilon_{t+h-j},\qquad V_h=\sigma^2\sum_{j=0}^{h-1}\psi_j^2.
+\]
+只有弱白噪音時這首先是線性投影；要稱條件期望需額外條件如 MDS 創新。常態創新且參數已知時可用 $\hat X\pm1.96\sqrt{V_h}$ 建立95%預測區間；有限歷史、參數估計、未來外生變數與非高斯尾部可能帶來額外不確定性。</p><div class="note-footer">回歸與時間數列分析 · 27</div></article><article class="unit" id="s28"><div class="unit-label">回歸與時間數列分析 · 28</div><h2>28　怎麼評估預測，才不會偷看到未來？</h2><div class="origin">
+<p>T09、T10；與 R08 的交叉驗證對照。</p>
+</div>
+<p>時間序列的實際任務是用當時已知資料預測之後。隨機打散再交叉驗證，常使訓練資料包含驗證點的未來，評到的就不是部署任務。採 rolling origin：在 t 時刻訓練、預測 t+h，再把起點往前推。擴展視窗保留全部歷史，滾動固定視窗捨棄太舊資料；前者較有效率，後者可能較能適應結構變化。</p>
+<p>每個起點都只用當時資料做標準化、補值、選變數及調參。多期預測要依 h 分開評估，且重疊的預測誤差常相依。未來 X 若未知，需另預測或提供情境，不能用事後實現值冒充當時預測表現。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指標</th>
+<th>定義／特性</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAE</td>
+<td>平均絕對誤差</td>
+<td>對極端誤差較不敏感，單位同 Y</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>平均平方誤差開根號</td>
+<td>更重罰大錯誤，與平方損失吻合</td>
+</tr>
+<tr>
+<td>MAPE</td>
+<td>平均 $|e_t/Y_t|$ 乘100%</td>
+<td>Y=0無定義，接近0時失真</td>
+</tr>
+<tr>
+<td>MASE</td>
+<td>MAE 除以訓練期樸素預測平均絕對差</td>
+<td>適合跨尺度，但分母須非零並正確定義季節基準</td>
+</tr>
+<tr>
+<td>Log score、區間分數</td>
+<td>評估整個預測分布</td>
+<td>同時關心校準與集中程度</td>
+</tr>
+</tbody>
+</table></div>
+<p>先與合理基準比：隨機漫步用最後值、季節資料用去年同月、均值穩定資料可用歷史平均。複雜模型若打不贏基準，需要說明增加複雜度的理由。</p>
+<p>95%區間的覆蓋率接近95%還不夠，把區間開得無限寬也能高覆蓋；還要比較寬度或合適的區間分數。殘差診斷是模型內部檢查，樣本外驗證是泛化檢查，兩者互補而非互相取代。</p><div class="note-footer">回歸與時間數列分析 · 28</div></article><article class="unit" id="s29"><div class="unit-label">回歸與時間數列分析 · 29</div><h2>29　ARCH：均值沒訊號，波動仍可能有記憶</h2><div class="origin">
+<p>T11。</p>
+</div>
+<p>金融價格常先轉成報酬：簡單報酬 $R_t=P_t/P_{t-1}-1$；對數報酬 $r_t=\log P_t-\log P_{t-1}=\log(1+R_t)$。對數報酬可跨期相加，但只有小報酬時才近似簡單報酬。價格非平穩不代表報酬一定平穩，仍需診斷。</p>
+<p>先擬合適當條件均值 $m_t$，令 $\varepsilon_t=r_t-m_t$。ARCH(1) 設
+\[
+\varepsilon_t=\sqrt{h_t}z_t,\quad h_t=\omega+\alpha\varepsilon_{t-1}^2,\quad \omega&gt;0,\ \alpha\ge0,
+\]
+其中 $z_t$ iid、均值0、變異1，獨立於過去。因 h 在前一期已知，$E(\varepsilon_t\mid\mathcal F_{t-1})=0$，$\operatorname{Var}(\varepsilon_t\mid\mathcal F_{t-1})=h_t$。昨日平方誤差大，今日條件風險高，就是波動叢聚。</p>
+<p>若存在平穩有限二階矩，取無條件期望：$E(\varepsilon_t^2)=E(h_t)=\omega+\alpha E(\varepsilon_{t-1}^2)$，所以
+\[
+E(\varepsilon_t^2)=\frac{\omega}{1-\alpha}\quad\text{需 }\alpha&lt;1.
+\]
+令 $v_t=\varepsilon_t^2-h_t=h_t(z_t^2-1)$，它是 MDS，於是 $\varepsilon_t^2=\omega+\alpha\varepsilon_{t-1}^2+v_t$。形式上平方誤差像 AR(1)，所以平方殘差 ACF 可診斷 ARCH；要把它當成通常有限變異的 AR 過程還需原誤差有四階矩。</p>
+<p>為何條件常態仍有厚尾？若 z 標準常態，$E(z^4)=3$。令 $m_2=E(\varepsilon^2)$、$m_4=E(\varepsilon^4)$，平方條件變異後取期望：
+\[
+m_4=3E(h_t^2)=3(\omega^2+2\omega\alpha m_2+\alpha^2m_4).
+\]
+因此有限四階矩需要 $3\alpha^2&lt;1$，且峰度為
+\[
+\frac{m_4}{m_2^2}=\frac{3(1-\alpha^2)}{1-3\alpha^2}&gt;3\quad(0&lt;\alpha&lt;1/\sqrt3).
+\]
+每期條件於 h 是常態，不同時期卻混合不同尺度，產生較厚的無條件尾部。有限變異不保證有限四階矩；計算風險或使用高階漸近理論時須分清楚。</p>
+<p>ARCH-LM 可將平方殘差對其若干落後值回歸，檢查係數是否聯合為零。它檢查的是條件變異動態，與原殘差的 Ljung–Box 檢查均值動態不同。</p><div class="note-footer">回歸與時間數列分析 · 29</div></article><article class="unit" id="s30"><div class="unit-label">回歸與時間數列分析 · 30</div><h2>30　GARCH、非對稱與 SV：三種波動建模方式</h2><div class="origin">
+<p>T12；模型命名對照：<a href="https://arch.readthedocs.io/en/latest/univariate/univariate_volatility_modeling.html">ARCH 套件官方說明</a>。</p>
+</div>
+<p>ARCH 需要很多落後期才能表示緩慢波動衰減。GARCH(1,1) 加入昨日條件變異：
+\[
+h_t=\omega+\alpha\varepsilon_{t-1}^2+\beta h_{t-1},\quad\omega&gt;0,\ \alpha,\beta\ge0.
+\]
+alpha 是新消息對風險的反應，beta 是舊風險的延續。在通常平穩有限變異設定下，$\alpha+\beta&lt;1$，$\bar h=\omega/(1-\alpha-\beta)$。這是有限二階矩的條件，不是所有嚴格平穩解的必要條件；對適當 iid z，嚴格平穩常以 $E\log(\alpha z_t^2+\beta)&lt;0$ 這種乘法收縮條件描述。</p>
+<p>預測 h 要考慮未來平方衝擊尚未知，但其條件期望就是相應條件變異，因此
+\[
+E_t(h_{t+k})=\bar h+(\alpha+\beta)^{k-1}(h_{t+1}-\bar h),\quad k\ge1.
+\]
+假設 $\alpha=0.08,\beta=0.90$，持續性0.98；風險偏離長期均值的部分每期剩98%。若用半衰期 $\log(1/2)/\log(0.98)$，約34.3期；期可以是日或週，須與資料頻率一致。</p>
+<p>對 $v_t=\varepsilon_t^2-h_t$，代入 $h_{t-1}=\varepsilon_{t-1}^2-v_{t-1}$ 得
+\[
+\varepsilon_t^2=\omega+(\alpha+\beta)\varepsilon_{t-1}^2+v_t-\beta v_{t-1}.
+\]
+平方誤差呈 ARMA(1,1) 型式，解釋為何 GARCH 能用少量參數描述長波動記憶；一般二階 ARMA 理論對 v 仍要求有限變異。</p>
+<p>GJR-GARCH 讓負消息有額外反應：$h_t=\omega+\alpha\varepsilon_{t-1}^2+\gamma I(\varepsilon_{t-1}&lt;0)\varepsilon_{t-1}^2+\beta h_{t-1}$。正衝擊係數 alpha，負衝擊 alpha+gamma；須確保相應係數非負。對稱、單位變異 z 下有限二階矩常需 $\alpha+\beta+\gamma/2&lt;1$。不同文獻 TARCH／TGARCH 的命名可能涉及標準差而非變異數的遞迴，實務要看方程本身。</p>
+<p>隨機波動 SV 則把 log 變異設成額外潛在狀態：
+\[
+\varepsilon_t=e^{h_t/2}z_t,\qquad h_t=\mu+\phi(h_{t-1}-\mu)+\eta_t.
+\]
+在基本獨立衝擊設定，$\operatorname{Var}(\varepsilon_t\mid h_t)=e^{h_t}$。h 不可直接觀察且受新狀態衝擊影響，所以只條件於可觀察過去時，變異為 $E(e^{h_t}\mid\mathcal F_{t-1})$。GARCH 的 h 是給定參數、初始化與過去資料可遞迴算出的量；SV 還要濾出隱藏狀態。</p>
+<p>估好波動模型後，檢查標準化殘差 $z_t=\varepsilon_t/\sqrt{h_t}$ 及其平方，而不是要求未標準化平方誤差完全沒有相關。</p><div class="note-footer">回歸與時間數列分析 · 30</div></article><article class="unit" id="s31"><div class="unit-label">回歸與時間數列分析 · 31</div><h2>31　ARX 與有 ARMA 誤差的回歸：係數不能混讀</h2><div class="origin">
+<p>T13；補充閱讀：<a href="https://otexts.com/fpp3/dynamic-regression.html">FPP 動態回歸</a>。</p>
+</div>
+<p>ARX 把過去 Y 與外部 X 一起放入條件均值。例如
+\[
+Y_t=c+\phi Y_{t-1}+\beta X_t+\varepsilon_t.
+\]
+在相應外生性與穩定條件下，beta 是給定昨日 Y 的當期反應。若 X 永久提高1、$|\phi|&lt;1$，影響依序傳遞 beta、phi beta、phi² beta……，長期水準效果為 $\beta/(1-\phi)$。這需要把其他條件固定及永久變動的情境說清楚。</p>
+<p>另一種模型是 $Y_t=a+bX_t+u_t$、$u_t=\phi u_{t-1}+\varepsilon_t$。它說 X 的回歸關係外，剩餘誤差有持續性。代入 $u_{t-1}=Y_{t-1}-a-bX_{t-1}$ 得
+\[
+Y_t=(1-\phi)a+\phi Y_{t-1}+bX_t-\phi bX_{t-1}+\varepsilon_t.
+\]
+可見它對 X 的當期與落後係數施加特殊限制，不等於只放當期 X 的 ARX。對永久 X 變動，其長期回歸水準差為 b；不能再隨意除以 $1-\phi$。這是動態模型最容易解讀錯的地方之一。</p>
+<p>當期 X 若與創新相關，稱它「外部變數」也不會自動外生。即時預測還要確認 X 當時可觀察；若預測未來銷量需要未來天氣，必須使用當時的天氣預報或情境，而非事後實際天氣。當 X 本身與 Y 相互動態決定，多變量系統可能更合適。</p><div class="note-footer">回歸與時間數列分析 · 31</div></article><article class="unit" id="s32"><div class="unit-label">回歸與時間數列分析 · 32</div><h2>32　VAR、交叉動態與 Granger 可預測性</h2><div class="origin">
+<p>T13；Granger 檢定為面試延伸，參照 <a href="https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.grangercausalitytests.html">statsmodels 官方定義</a>。</p>
+</div>
+<p>向量自我迴歸 VAR(p) 令多個變數一起隨歷史演化：$Y_t=c+A_1Y_{t-1}+\cdots+A_pY_{t-p}+u_t$。每一條方程同時使用自己與其他變數的落後值。標準相同右側變數的縮減式 VAR 可逐方程 OLS 估計；仍需創新與既有資訊的適當正交、足夠樣本與動態設定。</p>
+<p>VAR(1) 去均值後迭代為 $X_t=A^kX_{t-k}+\sum_{j=0}^{k-1}A^ju_{t-j}$。要讓初始影響衰退，A 的特徵值絕對值須小於1。AR 的單一 phi 換成矩陣的動態方向，原理相同。VAR(p) 則看 companion matrix 的特徵值。</p>
+<p>向量交叉共變異為 $\Gamma(h)=E[(Y_t-\mu)(Y_{t-h}-\mu)&#x27;]$，滿足 $\Gamma(-h)=\Gamma(h)&#x27;$；同一正延遲矩陣不必對稱，因 X 領先 Y 與 Y 領先 X 不同。衝擊反應中，$A^j$ 描述縮減式衝擊 j 期後如何傳播。</p>
+<p>但縮減式 u 的各分量可能同時相關。要說「純貨幣政策衝擊」需要額外結構識別：例如遞迴排序、符號限制或外部工具。Cholesky 正交化依賴變數排序，不是資料自動揭示唯一因果衝擊。VARMA 中不同衝擊座標及參數表示也可能產生相同觀察分布，需正規化與識別限制。</p>
+<p>Granger 不因果的虛無，是在已包含 Y 過去及指定資訊後，X 的落後係數整組為零，即 X 的過去沒有額外線性預測力。拒絕表示有增額預測資訊，可能受共同驅動、遺漏變數與取樣頻率影響，不等於干預 X 會造成 Y 改變。單根與共整合時檢定分布及模型形式需另處理，不能原樣套平穩 VAR 的檢定。</p><div class="note-footer">回歸與時間數列分析 · 32</div></article><article class="unit" id="s33"><div class="unit-label">回歸與時間數列分析 · 33</div><h2>33　共整合與誤差修正：避免把長期關係差掉</h2><div class="origin">
+<p>面試延伸，連結 T07 的差分與 T13 的多變量模型；不是另附講義的逐頁內容。檢定參照 <a href="https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.coint.html">Engle–Granger 文件</a>。</p>
+</div>
+<p>兩個 I(1) 序列各自漂移，卻可能有某個組合 $z_t=Y_t-bX_t$ 為 I(0)。這稱共整合（cointegration）：個別水準沒有固定長期均值，但偏離某種長期關係的程度受到約束。例如若 $X_t$ 是隨機漫步，$Y_t=2X_t+v_t$ 且 v 平穩，則 $Y_t-2X_t=v_t$。共同趨勢消去，與兩條無關隨機漫步的虛假回歸不同。</p>
+<p>誤差修正模型（ECM）可寫為
+\[
+\Delta Y_t=\alpha(Y_{t-1}-bX_{t-1})+\delta\Delta X_t+\text{落後差分項}+\varepsilon_t.
+\]
+假設括號代表 Y 過高，alpha&lt;0 時下一期 Y 變動向下，修正偏離。delta 描述短期共同變動，b 描述長期關係；不能把兩者當成同一個彈性。只有差分回歸會丟掉「目前離長期關係多遠」這項資訊。</p>
+<p>從 VAR(1) 也可看到來源：$Y_t=AY_{t-1}+u_t$ 移項為 $\Delta Y_t=(A-I)Y_{t-1}+u_t$。在多變量共整合設定，長期矩陣可分解為 $\Pi=\alpha\beta&#x27;$，$\beta&#x27;Y_{t-1}$ 是平穩長期組合，alpha 是各變數調整速度；一般 VAR(p) 還產生落後差分項。</p>
+<p>Engle–Granger 兩階段先估長期關係、再檢查其估計殘差是否具有單根；虛無是沒有共整合。因殘差來自先估計的關係，不能直接拿普通 ADF 的臨界值。共整合也不單憑統計關係保證經濟因果、套利可實現或未來制度永不改變。</p><div class="note-footer">回歸與時間數列分析 · 33</div></article><article class="unit" id="s34"><div class="unit-label">回歸與時間數列分析 · 34</div><h2>34　面試選模地圖：先決定要解決的問題</h2><div class="origin">
+<p>R01–R09、T01–T13 的整合比較。</p>
+</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>主要適用問題</th>
+<th>關鍵條件／風險</th>
+<th>該查什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLS 多元回歸</td>
+<td>連續 Y 的條件均值、線性關聯</td>
+<td>均值形式、外生性、秩</td>
+<td>殘差、異質變異、影響點、共線性</td>
+</tr>
+<tr>
+<td>Logistic</td>
+<td>二元事件機率</td>
+<td>logit 形式、分離、資料相依</td>
+<td>校準、log loss、穩健推論需求</td>
+</tr>
+<tr>
+<td>AR／MA／ARMA</td>
+<td>平穩短期均值動態</td>
+<td>因果、可逆、有限矩</td>
+<td>根、ACF／PACF、殘差</td>
+</tr>
+<tr>
+<td>ARIMA／SARIMA</td>
+<td>差分與季節差分後的動態</td>
+<td>差分是否必要、斷點</td>
+<td>水準與差分圖、過度差分、基準預測</td>
+</tr>
+<tr>
+<td>ARX／動態回歸</td>
+<td>外部資訊加上時間動態</td>
+<td>外生性、未來 X 可得性</td>
+<td>係數的短長期解讀、預測情境</td>
+</tr>
+<tr>
+<td>ARCH／GARCH</td>
+<td>條件風險、波動叢聚</td>
+<td>正變異、矩與持續性條件</td>
+<td>標準化殘差及平方</td>
+</tr>
+<tr>
+<td>SV</td>
+<td>潛在隨機風險狀態</td>
+<td>狀態識別、濾波與分布設定</td>
+<td>狀態不確定性、預測分布</td>
+</tr>
+<tr>
+<td>VAR／VECM</td>
+<td>多變數動態、長短期共同結構</td>
+<td>穩定性或共整合、參數數量</td>
+<td>系統殘差、排序、結構識別</td>
+</tr>
+</tbody>
+</table></div>
+<p>一個完整回答可依序說：<strong>目標 → 資訊集 → 模型 → 假設 → 診斷 → 樣本外驗證 → 限制</strong>。例如預測下月銷量：先界定預測期限，查看季節性與促銷資料發布時點，建立季節樸素基準，再考慮含促銷的動態回歸；檢查殘差是否仍相關，用滾動起點驗證，最後說明未來促銷計畫變動的風險。</p>
+<p>回歸與時間數列共有投影、概似、偏誤變異取捨與模型診斷。差異不在「有沒有回歸式」：AR 本身就是用落後值作解釋變數的回歸。差異在序列相依、資訊先後、穩定結構與多步誤差如何傳遞。不要只把時間 t 加進普通回歸，就以為已處理所有動態。</p><div class="note-footer">回歸與時間數列分析 · 34</div></article><article class="unit" id="s35"><div class="unit-label">回歸與時間數列分析 · 35</div><h2>35　面試練習一：回歸的核心追問</h2><div class="origin">
+<p>依 R01–R09 自編；可用頁面按鈕隱藏解答。先口述自己的理由，再展開核對。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>1. OLS 一定需要常態誤差嗎？</p></div>
+<div class="exans">
+<p>不需要才能計算，也不需要才能在外生性下不偏。常態加上傳統共變異假設讓小樣本 t／F 精確成立；BLUE 用的是 Gauss–Markov 條件。若不用常態，要說明採用哪個大樣本或其他推論依據。見<a class="xref" href="#s05">第 05 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>2. 異質變異會使係數有偏嗎？那改 robust SE 能修正什麼？</p></div>
+<div class="exans">
+<p>在零條件均值等條件不變時，不會單獨導致 OLS 有偏。穩健 SE 改的是變異估計，通常不改係數；內生性、錯誤均值與遺漏變數不能靠它修補。若誤差還跨期相關，要考慮 HAC 等相應方法。見<a class="xref" href="#s10">第 10 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>3. R² 很高但所有係數都不顯著，可能嗎？</p></div>
+<div class="exans">
+<p>可能。X 們共同解釋 Y 很好，但彼此高度共線，使個別效果難以分離；整體 F 與個別 t 問不同問題。也要檢查樣本量、自由度與時間趨勢，避免把虛假回歸當成好模型。見<a class="xref" href="#s08">第 08 節</a>、<a class="xref" href="#s11">第 11 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>4. 殘差和 X 的相關是零，能否證明外生性？</p></div>
+<div class="exans">
+<p>不能。OLS 正規方程強制樣本內 X'e=0；外生性是不可直接觀察的真誤差與 X 的母體條件。遺漏重要變數的 OLS 同樣滿足樣本正交。見<a class="xref" href="#s04">第 04 節</a>、<a class="xref" href="#s06">第 06 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>5. 為什麼個體預測區間比平均值信賴區間寬？</p></div>
+<div class="exans">
+<p>個體預測除回歸線估計誤差，還包含新個體自身不可消除的誤差。在獨立新觀測、等變異設定下，根號內多一個1；不是任意加保守程度。見<a class="xref" href="#s07">第 07 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>6. 有個 Cook 距離很大的觀測，要直接刪嗎？</p></div>
+<div class="exans">
+<p>先查資料錯誤與特殊情境，再比較包含／不包含的結果。真實極端個案可能是目標母體的重要部分，刪除會改變問題。槓桿、離群與影響需分辨；Cook 大只表示結果對該點敏感。見<a class="xref" href="#s12">第 12 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>7. Logistic 係數0.693，是否表示事件機率加倍？</p></div>
+<div class="exans">
+<p>是勝算約加倍，不是機率加倍。原機率20%時，勝算0.25變0.5，機率變約33.3%。要報預測機率或邊際效果時還需基準機率及其他 X。見<a class="xref" href="#s14">第 14 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>8. 逐步選出顯著變數後，能照原樣報所有 p 值嗎？</p></div>
+<div class="exans">
+<p>普通 p 值通常忽略同一資料選模型的過程，因此不具有事先固定模型時的相同解釋。預測應用獨立或巢狀驗證；推論需要事前設定、資料分割或相應選擇後推論。不能只把選出的結果當成預先提出的假設。見<a class="xref" href="#s13">第 13 節</a>。</p>
+</div><div class="note-footer">回歸與時間數列分析 · 35</div></article><article class="unit" id="s36"><div class="unit-label">回歸與時間數列分析 · 36</div><h2>36　面試練習二：時間數列的概念界線</h2><div class="origin">
+<p>依 T01–T10 自編。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>9. 平穩、獨立、白噪音是同義詞嗎？</p></div>
+<div class="exans">
+<p>不是。平穩描述分布或二階結構不隨時間改變；白噪音只要求零均值、固定變異、無跨期相關；獨立是更強的聯合分布條件。平穩 AR 可以相關，ARCH 誤差可無相關但不獨立。見<a class="xref" href="#s16">第 16 節</a>、<a class="xref" href="#s17">第 17 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>10. 嚴格平穩一定有固定變異嗎？</p></div>
+<div class="exans">
+<p>若二階矩存在，會有固定變異；但嚴格平穩本身不保證變異有限。弱平穩則把有限二階矩放入定義。平穩也未必遍歷，時間平均的一致性需要額外條件。見<a class="xref" href="#s16">第 16 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>11. AR(1) 的 phi=0.9 是不是接近隨機漫步，所以等於不平穩？</p></div>
+<div class="exans">
+<p>不等於。在標準因果模型、平穩初始化下，絕對值小於1仍可平穩，只是衝擊衰退慢、有限樣本難辨。phi=1 才是單根邊界，衝擊不消失、變異隨時間累積。初始狀態固定而非平穩分布時，初期過渡也要區分。見<a class="xref" href="#s19">第 19 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>12. MA(1) 的 theta=2 是否不平穩？</p></div>
+<div class="exans">
+<p>仍可平穩，因它只是兩個白噪音的有限線性組合；但在本篇符號慣例下不是可逆表示。可逆是能否穩定地從觀測回推創新，與平穩不同。見<a class="xref" href="#s20">第 20 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>13. 為什麼 AR 看 PACF、MA 看 ACF？</p></div>
+<div class="exans">
+<p>AR(p) 的遠期關聯透過中間 p 個狀態傳遞，控制它們後不再增加線性資訊，故 PACF 截尾。MA(q) 間隔超過 q 不共享衝擊，故 ACF 截尾。這是母體規律，樣本圖只能用作候選線索。見<a class="xref" href="#s22">第 22 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>14. ADF p 值大，能說序列一定有單根嗎？</p></div>
+<div class="exans">
+<p>只能說未拒絕單根虛無。可能檢定力不足、落後階數或確定性項不合，或有結構斷點。可結合以平穩為虛無的 KPSS，但兩者都不是免除建模判斷的判決器。見<a class="xref" href="#s23">第 23 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>15. 為什麼時間數列不直接隨機 k-fold？</p></div>
+<div class="exans">
+<p>部署時無法用未來預測過去，隨機切分常讓未來資訊或相鄰高度相關觀測洩漏到訓練，任務已不同。用符合實際期限的 rolling origin，且每次切分內重新處理特徵、補值與調參。見<a class="xref" href="#s28">第 28 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>16. 預測均值長期回到固定值，是不是表示遠期風險變成零？</p></div>
+<div class="exans">
+<p>不是。平穩 AR 的均值預測回歸長期均值，但預測誤差變異隨期限增加，趨近無條件變異；隨機漫步的均值可等於目前值，誤差變異卻持續增加。均值的圖形不能代替不確定性。見<a class="xref" href="#s19">第 19 節</a>、<a class="xref" href="#s27">第 27 節</a>。</p>
+</div><div class="note-footer">回歸與時間數列分析 · 36</div></article><article class="unit" id="s37"><div class="unit-label">回歸與時間數列分析 · 37</div><h2>37　面試練習三：把模型用在情境中</h2><div class="origin">
+<p>課程整合與延伸情境；含基本數值核對。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>17. 報酬 ACF 幾乎為零，是否沒有必要再建模型？</p></div>
+<div class="exans">
+<p>先問目標。線性均值訊號可能弱，但平方或絕對報酬仍可能相關，表示風險可預測；可檢查 ARCH 效應與 GARCH。若目標是方向預測，波動預測改善也不直接等於方向更準。見<a class="xref" href="#s29">第 29 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>18. GARCH 的 alpha+beta=0.98，應該怎麼解釋？</p></div>
+<div class="exans">
+<p>在標準有限變異設定下，波動偏離長期均值的預期每期保留98%，高度持續但小於1。不是報酬自相關0.98。若其他條件成立，偏離半衰期約34.3個資料期。還要交代 alpha 與 beta 分別代表新消息和既有風險。見<a class="xref" href="#s30">第 30 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>19. AR(1) phi=0.8、創新變異1，兩步預測誤差變異是多少？</p></div>
+<div class="exans">
+<p>兩步後尚未知的衝擊為 $\varepsilon_{t+2}+0.8\varepsilon_{t+1}$，跨期正交所以變異 $1+0.8^2=1.64$。不能直接用無條件變異 $1/(1-0.8^2)=2.7778$，因為現在狀態已知。此值忽略參數估計不確定性。見<a class="xref" href="#s19">第 19 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>20. ARX 中 Y 的落後係數0.5、X 當期係數2，X 永久增加1會怎樣？</p></div>
+<div class="exans">
+<p>在穩定、外生且其他條件固定的設定下，當期效果2，之後額外傳遞1、0.5……，長期效果4。若模型其實是 b=2 的回歸配 AR(1) 誤差，長期效果仍是2；要先讀完整方程，不能看到落後係數就除以1−phi。見<a class="xref" href="#s31">第 31 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>21. 兩個有趨勢的變數回歸 R²=0.99，如何追問？</p></div>
+<div class="exans">
+<p>先看是否 I(1)、是否共同確定性趨勢、是否存在平穩的長期組合。無關隨機漫步可能虛假回歸；若共整合則可用 ECM 保留長期關係。還要檢查斷點，不能只因高 R² 就稱有經濟機制。見<a class="xref" href="#s23">第 23 節</a>、<a class="xref" href="#s33">第 33 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>22. X Granger causes Y，可以建議干預 X 嗎？</p></div>
+<div class="exans">
+<p>不可以單憑這個檢定。它表示 X 過去對 Y 有額外預測力，可能反映共同驅動或資訊到達順序。干預效果需要另外的因果識別，VAR 的結構衝擊也需要限制。見<a class="xref" href="#s32">第 32 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>23. AIC 選 ARMA(2,1)，BIC 選 AR(1)，哪個才正確？</p></div>
+<div class="exans">
+<p>兩者目標與懲罰不同，不能以票數決定。確認可比較的資料與概似，查兩模型診斷，再依預測或識別目的選擇；若目標是預測，用真正樣本外表現評估，保留簡單模型作基準。見<a class="xref" href="#s26">第 26 節</a>。</p>
+</div>
+<div class="exbox"><span class="tag">題目</span><p>24. 面試給一份公司月銷售資料，請你提出完整分析流程。</p></div>
+<div class="exans">
+<p>先界定預測下個月或未來一年、資料可得時點及損失。檢查缺值、促銷、趨勢、季節與斷點；建立季節樸素基準。考慮 SARIMA 或含可得外部 X 的動態回歸，檢查殘差均值與尺度。用滾動起點、匹配期限的驗證比較點預測與區間；若未來 X 未知，提出預測或情境。最後交代模型對制度變化與外推的限制。工具名稱應服務這些決策，而非先把所有模型都跑一遍。見<a class="xref" href="#s34">第 34 節</a>。</p>
+</div><div class="note-footer">回歸與時間數列分析 · 37</div></article><article class="unit" id="s38"><div class="unit-label">回歸與時間數列分析 · 38</div><h2>38　詞彙索引、教材對應與閱讀順序</h2><div class="origin">
+<p>本頁將24份教材依主題整合；沒有以簡報影像代替正文。公式與反例重新推導；額外延伸已在相應節標示。</p>
+</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文詞彙</th>
+<th>中文與記憶線索</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exogeneity / endogeneity</td>
+<td>外生／內生：X 是否與誤差中的未解釋因素相關</td>
+<td><a class="xref" href="#s05">第 05 節</a>、<a class="xref" href="#s06">第 06 節</a></td>
+</tr>
+<tr>
+<td>Identifiability / rank</td>
+<td>可識別性／秩：資料是否能區分不同參數</td>
+<td><a class="xref" href="#s04">第 04 節</a>、<a class="xref" href="#s11">第 11 節</a></td>
+</tr>
+<tr>
+<td>BLUE / efficiency</td>
+<td>最佳線性不偏／效率：限定估計類別下的變異比較</td>
+<td><a class="xref" href="#s05">第 05 節</a></td>
+</tr>
+<tr>
+<td>Heteroskedasticity / HAC</td>
+<td>異質變異／異質變異與自相關一致共變異估計</td>
+<td><a class="xref" href="#s10">第 10 節</a></td>
+</tr>
+<tr>
+<td>Leverage / influence</td>
+<td>槓桿看 X，影響看刪點後模型變化</td>
+<td><a class="xref" href="#s12">第 12 節</a></td>
+</tr>
+<tr>
+<td>Stationarity / ergodicity</td>
+<td>平穩看時間平移，遍歷連接時間平均與母體</td>
+<td><a class="xref" href="#s16">第 16 節</a></td>
+</tr>
+<tr>
+<td>White noise / MDS</td>
+<td>白噪音排除線性相關，鞅差排除已知資訊下的均值訊號</td>
+<td><a class="xref" href="#s17">第 17 節</a></td>
+</tr>
+<tr>
+<td>ACF / PACF / CCF</td>
+<td>自相關／偏自相關／交叉相關</td>
+<td><a class="xref" href="#s18">第 18 節</a>、<a class="xref" href="#s22">第 22 節</a></td>
+</tr>
+<tr>
+<td>Causality / invertibility</td>
+<td>過去衝擊能否生成觀測／觀測能否恢復衝擊</td>
+<td><a class="xref" href="#s19">第 19 節</a>、<a class="xref" href="#s20">第 20 節</a></td>
+</tr>
+<tr>
+<td>Unit root / integration</td>
+<td>單根／整合階數：衝擊是否累積、需幾次差分</td>
+<td><a class="xref" href="#s23">第 23 節</a></td>
+</tr>
+<tr>
+<td>Innovation / forecast error</td>
+<td>創新／預測誤差：相對資訊集剩下的意外</td>
+<td><a class="xref" href="#s25">第 25 節</a>、<a class="xref" href="#s27">第 27 節</a></td>
+</tr>
+<tr>
+<td>Conditional / unconditional variance</td>
+<td>已知過去後的風險／長期分布的風險</td>
+<td><a class="xref" href="#s19">第 19 節</a>、<a class="xref" href="#s29">第 29 節</a></td>
+</tr>
+<tr>
+<td>Volatility clustering</td>
+<td>波動叢聚：大幅波動之後仍常有大幅波動</td>
+<td><a class="xref" href="#s29">第 29 節</a>、<a class="xref" href="#s30">第 30 節</a></td>
+</tr>
+<tr>
+<td>Cointegration / ECM</td>
+<td>共整合／誤差修正：漂移水準間的穩定組合與調整</td>
+<td><a class="xref" href="#s33">第 33 節</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>第一次讀依01–34的概念順序，先建立均值、誤差與資訊集的框架；第二次用35–37口述作答，卡住再回到推導。若時間有限，優先04–07、15–23、27–32，再做情境題。背定義後要能說出一個反例、一個用途，以及條件失效時改什麼。</p>
+<h3>原始教材對應</h3>
+<p>Rnn 對應使用者提供的 <code>Lecture nn.pdf</code>；Snn 對應檔名拼作 <code>Supplementray nn.pdf</code>；Tnn 對應 <code>2026_Spring_Time_Series_Analysis__Lecture_n_.pdf</code>，其中第1份結尾為 <code>_Lecture_1.pdf</code>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>教材</th>
+<th>原教材主題</th>
+<th>本頁主要位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01 · Lecture 01</td>
+<td>回歸導論、統計關係與模型</td>
+<td>01–02</td>
+</tr>
+<tr>
+<td>R02 · Lecture 02</td>
+<td>簡單線性回歸估計與性質</td>
+<td>03–05</td>
+</tr>
+<tr>
+<td>R03 · Lecture 03</td>
+<td>SLR 推論、ANOVA、區間</td>
+<td>07–08</td>
+</tr>
+<tr>
+<td>R04 · Lecture 04</td>
+<td>回歸診斷、失配與變異檢查</td>
+<td>09</td>
+</tr>
+<tr>
+<td>R05 · Lecture 05</td>
+<td>轉換與修正方法</td>
+<td>10</td>
+</tr>
+<tr>
+<td>R06 · Lecture 06</td>
+<td>多元回歸、矩陣、聯合推論</td>
+<td>04–07、11</td>
+</tr>
+<tr>
+<td>R07 · Lecture 07</td>
+<td>額外平方和、交互作用、共線性</td>
+<td>06–08、11</td>
+</tr>
+<tr>
+<td>R08 · Lecture 08</td>
+<td>選模、驗證、影響診斷</td>
+<td>12–13</td>
+</tr>
+<tr>
+<td>R09 · Lecture 09</td>
+<td>Logistic regression</td>
+<td>14</td>
+</tr>
+<tr>
+<td>S01 · Supplementray 01</td>
+<td>基礎統計複習</td>
+<td>02–03</td>
+</tr>
+<tr>
+<td>S02 · Supplementray 02</td>
+<td>探索性資料分析</td>
+<td>02、09</td>
+</tr>
+<tr>
+<td>T01 · Time Series Lecture 1</td>
+<td>時間相依與模型錯設</td>
+<td>01、15</td>
+</tr>
+<tr>
+<td>T02 · Time Series Lecture 2</td>
+<td>過程、平穩、ACF／CCF</td>
+<td>15–18</td>
+</tr>
+<tr>
+<td>T03 · Time Series Lecture 3</td>
+<td>相關估計、趨勢與差分</td>
+<td>18–19、23</td>
+</tr>
+<tr>
+<td>T04 · Time Series Lecture 4</td>
+<td>AR／MA、因果與可逆</td>
+<td>19–20</td>
+</tr>
+<tr>
+<td>T05 · Time Series Lecture 5</td>
+<td>ARMA、根、PACF</td>
+<td>21–22</td>
+</tr>
+<tr>
+<td>T06 · Time Series Lecture 6</td>
+<td>概似、遞迴與重抽樣</td>
+<td>25、27</td>
+</tr>
+<tr>
+<td>T07 · Time Series Lecture 7</td>
+<td>ARIMA、SARIMA、平滑</td>
+<td>23–24</td>
+</tr>
+<tr>
+<td>T08 · Time Series Lecture 8</td>
+<td>KL 與資訊準則推導</td>
+<td>26</td>
+</tr>
+<tr>
+<td>T09 · Time Series Lecture 9</td>
+<td>選模與預測評估</td>
+<td>26、28</td>
+</tr>
+<tr>
+<td>T10 · Time Series Lecture 10</td>
+<td>線性預測與誤差變異</td>
+<td>27</td>
+</tr>
+<tr>
+<td>T11 · Time Series Lecture 11</td>
+<td>金融序列、ARCH 與矩</td>
+<td>29</td>
+</tr>
+<tr>
+<td>T12 · Time Series Lecture 12</td>
+<td>GARCH、非對稱、SV</td>
+<td>30</td>
+</tr>
+<tr>
+<td>T13 · Time Series Lecture 13</td>
+<td>多變量、VAR、ARX、VARMA</td>
+<td>31–32</td>
+</tr>
+</tbody>
+</table></div>
+<h3>補充資料怎麼使用</h3>
+<p><a href="https://online.stat.psu.edu/stat501/">Statistics Online：回歸課程</a> 可查回歸診斷與名詞；<a href="https://otexts.com/fpp3/">Forecasting: Principles and Practice</a> 可讀預測工作流程；<a href="https://www.statsmodels.org/stable/tsa.html">statsmodels 時間數列工具</a> 可核對實作中的檢定虛無、參數與符號；<a href="https://arch.readthedocs.io/en/latest/">ARCH 官方文件</a> 可核對波動模型。各節所列直接連結對應具體補充概念，外部網頁需要網路。</p>
+<p>本頁以面試理解為目的，保留教材理論主線，未逐項重製講義中的軟體操作畫面、行政資訊或所有資料表。正則化、HAC、ADF／KPSS、Granger 與共整合是為補足脈絡而明確加入的延伸；不將延伸敘述冒充教師授課逐字內容。</p><div class="note-footer">回歸與時間數列分析 · 38</div></article></main><footer>回歸與時間數列分析 · 文字、公式與重繪圖整合筆記</footer></body></html>
