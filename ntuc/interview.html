@@ -1,0 +1,394 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>台大財金丙組：風管×保險×統計面試速讀｜面試學習筆記</title><link rel="stylesheet" href="../shared/interview.css"><link rel="stylesheet" href="../derivatives/assets/katex/katex.min.css"><script defer src="../derivatives/assets/katex/katex.min.js"></script><script defer src="../derivatives/assets/katex/auto-render.min.js"></script><script defer src="../shared/interview.js"></script></head><body class="interview-page"><nav class="site-nav" aria-label="課程與閱讀模式"><a class="brand" href="../index.html">面試學習筆記</a><a href="../question-bank.html">題庫導覽</a><label for="course-select">課程<select id="course-select"><option value="../ntuc/interview.html" selected>台大財金丙組：風管×保險×統計</option><option value="../statistics/interview.html">統計學</option><option value="../regression/interview.html">回歸與時間數列</option><option value="../investments/interview.html">投資學</option><option value="../corporate/interview.html">財務管理</option><option value="../international/interview.html">國際金融</option><option value="../derivatives/interview.html">衍生性金融商品</option><option value="../risk/interview.html">風險管理</option><option value="../insurance/interview.html">IFRS 17／保險經營</option><option value="../micro/interview.html">個體經濟</option><option value="../macro/interview.html">總體經濟</option><option value="../money/interview.html">貨幣銀行學</option><option value="../programming/interview.html">程式設計與金融實作</option><option value="../current/interview.html">近期財經時事</option></select></label><div class="mode-links"><a href="interview.html" aria-current="page">面試速讀</a><a href="index.html">展開詳解</a></div></nav><header class="study-hero"><div class="eyebrow">INTERVIEW PRACTICE · 22 ANSWERS</div><h1>台大財金丙組：風管×保險×統計<br>面試時，可以這樣回答。</h1><p>丙組口試最常把三件事串在一起問：保險公司承諾了什麼（商品）、這個承諾的風險怎麼量（統計與精算）、量出來之後怎麼處理（避險、再保、資本）。這一區的 22 題就照這條線排：長壽風險與新型年金 → 用統計衡量風險 → 用衍生性商品定價與避險。每題先講「考官想確認什麼」，再給結論與邏輯。114 年丙組確實問過「如何衡量風險趨避程度」，早年也問過逆選擇怎麼解決、地震險投保率為何偏低，這些都收在這裡。商品與制度資料查核日 2026/11/04。</p><div class="hero-actions"><a href="index.html">需要更多推理？讀筆記／展開詳解</a><a href="../pdf/跨課程_面試擬答與解析.pdf">下載跨課程擬答 PDF</a></div></header><div class="study-toolbar"><label class="sr-label" for="question-select">題目</label><select id="question-select"><option value="all">全部擬答</option><option value="q01">01 長壽風險是什麼？保險公司要推什麼商品、自己又怎麼接住這個風險？</option><option value="q02">02 GMxB 是什麼？為什麼說附保證變額年金是保險公司「賣出一個賣權」？</option><option value="q03">03 GMWB／GLWB 怎麼定價與避險？保險公司最怕什麼？</option><option value="q04">04 FIA 為什麼能保本又有上檔？參與率、cap 由什麼決定？</option><option value="q05">05 傳統、利變、變額、指數連結年金：誰承擔投資風險？各適合誰？</option><option value="q06">06 長壽風險為什麼不能靠大數法則分散？怎麼建模（Lee–Carter）與移轉？</option><option value="q07">07 年金化謎題：終身年金能保長壽，為什麼很少人買？延壽年金、強化年金在解決什麼？</option><option value="q08">08 長照險怎麼定價？為什麼理賠認定與道德風險特別重要？</option><option value="q09">09 外溢保單真的讓人更健康嗎？要怎麼用統計證明？</option><option value="q10">10 保險為什麼能運作？大數法則、中央極限定理和相關性告訴我們什麼？</option><option value="q11">11 理賠資料怎麼建模？頻率×幅度、GLM 為什麼比 OLS 合適？</option><option value="q12">12 資料很少的團體或新商品怎麼定價？信賴度理論與貝氏更新</option><option value="q13">13 損失分配有厚尾時怎麼辦？常態假設為什麼會低估 VaR？</option><option value="q14">14 VaR 模型怎麼回測？例外次數太多代表什麼？</option><option value="q15">15 相關係數夠不夠描述共同風險？copula、尾部相依與風險彙總</option><option value="q16">16 死亡率怎麼估計？生命表、死亡力與最大概似</option><option value="q17">17 有附加保費時，風險趨避者為什麼不會買全額保險？如何衡量風險趨避程度？</option><option value="q18">18 逆選擇和道德風險能不能用資料區分？要怎麼解決逆選擇？</option><option value="q19">19 GMMB 怎麼用 Black–Scholes 定價？利率與波動率為什麼會讓保證變貴？</option><option value="q20">20 Delta 避險為什麼不完美？保險公司動態避險的誤差從哪來？</option><option value="q21">21 為什麼台灣住宅地震險投保率只有約四成？巨災風險要怎麼分散？</option><option value="q22">22 如果進丙組，你想研究什麼？統計與衍生性的背景怎麼用上？</option></select><button id="toggle-reasoning" aria-pressed="false">展開推理與例子</button><button id="toggle-spoken" aria-pressed="false">隱藏擬答</button></div><main class="study-main"><article class="answer-card" id="q01"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 01</span><h2>長壽風險是什麼？保險公司要推什麼商品、自己又怎麼接住這個風險？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你分不分得清「個人的長壽風險」和「保險公司的長壽風險」，以及能不能把它接到具體商品與管理工具，而不是只說「人越活越久」。</p>
+<p><strong>結論：</strong>對個人，長壽風險是錢比命短；解法是把一部分退休資產換成「活著就有收入」的終身給付。對保險公司，風險在於整群保戶的死亡率改善比定價假設快，這是系統性風險，不能靠多賣保單分散，要靠保守定價、資產負債管理、移轉與商品設計來接。</p>
+<ol>
+<li><strong>商品這一側，依「誰承擔投資風險」排成一條光譜。</strong>傳統終身年金由公司保證給付；利變年金依宣告利率累積，公司與保戶共擔；變額年金的帳戶隨投資表現，保戶自擔，國外再加上 GMWB／GLWB 這類「活多久就能領多久」的保證；指數連結年金 FIA 則是保本加有限的上檔參與，國外常再附終身收入附約。另外，延壽年金把起領年齡延到 80、85 歲，專門保高齡的尾端；強化年金讓健康較差的人拿較高年金率。</li>
+<li><strong>台灣的現況要講清楚。</strong>依《人身保險商品審查應注意事項》第 151-1 條，投資型保險附保證給付只能提供最低身故保證，金額也不得高於所繳保費，所以國外用來保長壽的 GMWB／GLWB 在台灣不能新設計。FIA 金管會正在研議，業界消息指向「必須保本」等規則，截至 2026 年 5 月官方仍說尚未定案。因此台灣目前處理長壽，主力仍是傳統與利變年金，以及外幣利變年金。</li>
+<li><strong>公司這一側：</strong>定價用含死亡率改善的年金生命表並保留安全邊際；用長天期資產或利率交換匹配年金的長 duration；把超出胃納的部分透過長壽再保險、長壽交換移出；並利用壽險死亡給付與年金給付方向相反的自然避險。TW-ICS 也會對長壽風險要求資本。</li>
+</ol>
+<p>所以我的建議是：公司應該賣年金，因為這正是保戶最需要的保障，但要搭配保守的死亡率假設與移轉機制，而不是因為怕風險就只賣壽險。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>為什麼年金對個人有效？靠的是「死亡率貼水」（mortality credit）。</strong>同年齡的人把錢放在同一池，先過世者沒領完的部分支撐仍存活者。假設 85 歲的人一年內死亡率 12%、利率 3%，存活者一年後的報酬是 $1.03/0.88-1\approx17\%$，遠高於自己投資的 3%。年紀越大，這份貼水越大，這也是延壽年金很划算的原因。</p>
+<p><strong>延壽年金為什麼便宜、對公司卻更敏感？</strong>用一條示意的 Gompertz 死亡率（平均壽命約 80 歲）、利率 2.5% 計算每年給付 1 元：65 歲起領的終身年金現值約 15.2，65 歲買、85 歲才起領的延壽年金只要約 2.0，約 13.5%。若全體死亡率比假設低 20%，前者現值上升約 7%，後者卻上升約 30%。對保戶是用很少的錢買到尾端保障；對公司則是把長壽風險集中在最難估計的高齡區段。</p>
+<p><strong>純生存年金的現值：</strong>
+\[a_x=\sum_{t\ge1}\frac{{}_tp_x}{(1+r)^t}.\]
+每一期先乘「那一期還活著」的機率再折現。死亡率改善讓每個 ${}_tp_x$ 變大，現值就上升。</p>
+<p><strong>追問一：死亡率下降對壽險公司是好是壞？</strong>要按商品看。定期壽險的理賠減少，有利；年金與長期照護的給付變多、變久，不利。所以「自然避險」是讓兩種商品的死亡率敏感度方向相反，但年齡層、金額與期間不同，只能部分抵銷。</p>
+<p><strong>追問二：為什麼台灣只准 GMDB？</strong>監理的考量是生存型保證（保本、保證提領）的避險成本高、風險移轉給公司，過去也有承諾過頭的商品。2020 年保險局就提出「附保證給付不得超出身故保證類型、保證金額不得超過總繳保費」等規範，現行條文維持這個方向。面試時說「台灣監理只允許有限的身故保證，生存保證在國外才普遍」就夠精確。</p>
+<p>資料：<a href="https://law.lia-roc.org.tw/Law/Article?lsid=FL040352&amp;lawno=151-1">人身保險商品審查應注意事項第 151-1 條</a>、<a href="https://www.cna.com.tw/news/afe/202605190378.aspx">中央社：金管會稱指數型保險商品尚待定案（2026/05/19）</a>、<a href="https://www.oecd.org/en/publications/mortality-assumptions-and-longevity-risk_9789264222748-en.html">OECD：死亡率假設與長壽風險</a>。串聯：<a href="#q02">GMxB 是賣出賣權</a>、<a href="#q04">FIA 的機制</a>、<a href="#q06">長壽風險怎麼建模</a>。</p></div></details></article><article class="answer-card" id="q02"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 02</span><h2>GMxB 是什麼？為什麼說附保證變額年金是保險公司「賣出一個賣權」？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能不能把保險條款翻譯成選擇權的 payoff，看出公司承擔的是市場下跌風險，而且這個風險要用衍生性商品的方法定價。</p>
+<p><strong>結論：</strong>GMxB 是在變額年金的投資帳戶上加一個最低給付保證。帳戶價值 $A_T$ 跌破保證金額 $G$ 時，公司要補 $\max(G-A_T,0)$，這正是以帳戶為標的、履約價 $G$ 的賣權。保戶付的保證費就是權利金，公司是賣方。</p>
+<ol>
+<li><strong>五種保證差在「什麼事件、什麼時點」觸發。</strong>GMDB 是身故時至少給付保證額；GMAB／GMMB 是累積期滿時至少有保證額；GMIB 是年金化時保證可轉換的年金金額；GMWB 是在提領期間每期保證可領一定金額；GLWB 是 GMWB 的終身版，活多久就能領多久。</li>
+<li><strong>觸發條件決定它還混了哪種風險。</strong>GMDB 要「死亡且帳戶低於保證」才賠，是市場風險乘上死亡率；GMAB 要「活到期滿且帳戶不足」；GLWB 則是「帳戶用完之後人還活著」，把市場風險和長壽風險綁在一起，最難避險。</li>
+<li><strong>所以定價不能用傳統精算的「期望值加附加費用」就結束。</strong>保證的價值取決於標的波動度、利率與期間，要用風險中立評價或模擬，並且搭配動態避險；費用與避險成本一旦估錯，就是公司在市場大跌時同時面對帳戶縮水、保證被觸發、收費基礎變小三重打擊。</li>
+</ol>
+<p>台灣現行規定只允許附最低身故保證，且不得高於所繳保費，所以國內實際能看到的主要是 GMDB。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>把保單拆成兩塊：</strong>
+\[\text{期滿給付}=\max(A_T,G)=A_T+(G-A_T)^+.\]
+第一塊是保戶自己的帳戶，第二塊是公司賣出的賣權。帳戶 70、保證 100，公司補 30；帳戶 120，公司不用付。</p>
+<p><strong>GMDB 為什麼最「便宜」？</strong>它只在死亡時才看帳戶是否低於保證，所以價值約為「各期死亡機率 × 該時點賣權價值」的加總；年輕被保險人死亡率低，保證成本小。GMAB 則要乘上活到期滿的機率，期間長、帳戶跌破保證的機率較高，成本明顯更高。</p>
+<p><strong>保證費為什麼常按帳戶價值的百分比收？</strong>這讓收入在市場好時多、壞時少，偏偏壞時正是保證價值暴增的時候，收入與負債往相反方向走。這是 2008 年美國變額年金業者受傷的關鍵之一。</p>
+<p><strong>追問：IFRS 17 怎麼處理？</strong>變額年金若符合直接參與特性，可用 VFA，帳戶的公允價值變動與公司分享的部分會影響 CSM；保證的時間價值要用與市場一致的方法估。TW-ICS 下保證也會吃市場風險資本。串聯：<a href="../insurance/interview.html#q03">投資型保單與 VFA</a>、<a href="#q19">GMMB 的 B–S 定價例</a>。</p></div></details></article><article class="answer-card" id="q03"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 03</span><h2>GMWB／GLWB 怎麼定價與避險？保險公司最怕什麼？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道終身提領保證同時含市場、利率、波動度、長壽與保戶行為五種風險，而且知道動態避險只能處理其中一部分。</p>
+<p><strong>結論：</strong>GLWB 可以看成「帳戶歸零之後，公司要繼續付到保戶過世」的承諾。定價要用風險中立模擬帳戶路徑，再乘上存活機率；避險用期貨、交換與選擇權調整 delta、rho、vega，長壽和保戶行為這兩塊則只能靠保守假設、再保險與資本。</p>
+<ol>
+<li><strong>現金流怎麼長：</strong>保戶每年提領保證比率（例如基數的 5%），先從自己的帳戶扣；帳戶被提領與市場下跌拖到零之後，公司接手付款。公司收入是每年按帳戶價值收的保證費。</li>
+<li><strong>價值對什麼敏感：</strong>股價下跌與波動上升會讓帳戶更早歸零，保證變貴；利率下降使未來給付現值上升；保戶越長壽，公司付越久；提領與解約行為改變現金流，例如市場跌時保戶更不會解約，因為保證變值錢了。</li>
+<li><strong>怎麼處理：</strong>市場風險用股價指數期貨或選擇權對沖 delta，用利率交換對沖 rho，用選擇權對沖 vega；這些要每天再平衡。長壽與行為風險沒有流動市場，靠保守的死亡率與「動態解約」假設、再保險、限制保戶可選的基金（控制波動）以及資本。</li>
+</ol>
+<p>最怕的情境是股市大跌、利率同時下跌、波動率飆高，保戶又不解約，這是所有不利因素同時出現的尾部情境。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>用一個數字看「誰先付錢」。</strong>基數 100、每年保證提領 5，帳戶年報酬若長期只有 0%，扣掉提領與 1% 的保證費，帳戶約在第 19 年歸零；保戶若 65 歲開始領、活到 95 歲，公司就要自掏腰包付最後約 11 年。若市場好、帳戶始終不歸零，公司一毛不用補，還一直收保證費。這是典型的尾部負債：平均看起來很賺，壞情境才集中虧損。</p>
+<p><strong>為什麼要「風險中立」而不是用預期報酬模擬？</strong>保證是可以用市場工具（部分）複製的權利，價格要和避險成本一致；若用真實世界較高的預期報酬模擬，帳戶看起來很少歸零，就會把保證定得太便宜。真實世界情境仍然需要，用來看資本與尾部損失，這兩種模擬回答不同問題。</p>
+<p><strong>避險誤差的四個來源：</strong>離散再平衡造成的 gamma 誤差、隱含波動與實現波動不同、基金與避險標的不同的基差、以及死亡與提領行為偏離假設。所以避險後要看「避險有效性」與剩餘風險的資本，不能宣稱已經完全避掉。</p>
+<p><strong>追問：再保險能不能直接把 GLWB 丟出去？</strong>可以部分移轉，但再保人也會要求高價或限制條件，且仍有再保人信用風險。歐美很多公司在 2008 年後把保證條件改弱、提高費用，或乾脆停售，這也說明這類保證本質上很貴。串聯：<a href="#q20">Delta 避險為什麼不完美</a>、<a href="../derivatives/interview.html#q18">Monte Carlo 與 Greeks</a>。</p></div></details></article><article class="answer-card" id="q04"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 04</span><h2>FIA 為什麼能保本又有上檔？參與率、cap 由什麼決定？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能把 FIA 拆成「債券＋選擇權」，並說出利率與波動度如何決定保戶能分到多少上檔。</p>
+<p><strong>結論：</strong>保險公司把大部分保費放在一般帳戶的固定收益資產，確保期末至少還得出本金；剩下的利息收入扣掉公司費用，就是「選擇權預算」，拿去買指數的買權或買權價差。參與率和上限（cap）是由這筆預算除以選擇權價格決定的，不是公司隨便訂的。</p>
+<ol>
+<li><strong>保本從哪來：</strong>若一年期殖利率 4%，今天投 96.15 到債券，一年後剛好回到 100，所以本金保得住。</li>
+<li><strong>上檔從哪來：</strong>剩下約 3.85，假設公司保留 1 作為費用與利潤，2.85 拿去買一年期指數買權。若平價買權每 100 名目要 7.5，參與率約 $2.85/7.5\approx38\%$；若改成「100% 參與但設上限」，同一筆預算大約買得起上限約 6.6% 的買權價差。</li>
+<li><strong>所以利率越高，FIA 越有吸引力：</strong>同樣條件但利率只有 2% 時，預算剩不到 1，參與率掉到約 15%，cap 約 2%。這解釋了為什麼 FIA 在美國高利率期間銷售創新高，也是台灣在高利率環境下研議開放的背景。</li>
+</ol>
+<p>FIA 屬於一般帳戶商品，投資配置由公司決定，風險是公司與保戶共擔：保戶放棄股利與超過 cap 的報酬，公司則承擔利率、信用與避險執行風險。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>每年計息公式（點對點、年度重設）：</strong>
+\[\text{計入利率}=\max\{0,\ \min(\text{參與率}\times R_{index},\ \text{cap})\}\ \text{或}\ \max(0,R_{index}-\text{spread}).\]
+外面那個 $\max(0,\cdot)$ 就是保本；每年重設等於每年買一個新的一年期選擇權，鎖住已入帳的利息，所以叫 ratchet 或 cliquet。</p>
+<p><strong>數字來源（教學假設：指數 100、股利率 1.5%、波動度 16%、一年期）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>利率</th>
+<th>債券成本</th>
+<th>選擇權預算</th>
+<th>平價買權價格</th>
+<th>參與率</th>
+<th>可買到的 cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4%</td>
+<td>96.15</td>
+<td>2.85</td>
+<td>7.50</td>
+<td>約 38%</td>
+<td>約 6.6%</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>98.04</td>
+<td>0.96</td>
+<td>6.51</td>
+<td>約 15%</td>
+<td>約 2.2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>波動度的影響：</strong>波動度從 16% 升到 22%，平價買權變貴，參與率從約 38% 降到約 29%；買權價差的價格對波動度比較不敏感，cap 變動很小。所以業者在高波動期間偏好上限型設計，或改連結「波動度控制指數」來壓低選擇權成本，簡報裡提到的波動度控制指數正是這個原因。</p>
+<p><strong>追問一：FIA 和變額年金差在哪？</strong>FIA 的錢在一般帳戶，帳戶不會因指數下跌而減少；變額年金在分離帳戶，保戶直接承擔漲跌。FIA 是「保證下限、犧牲上檔」，變額年金是「完整參與、自擔下檔」。</p>
+<p><strong>追問二：保險公司在 FIA 上會虧嗎？</strong>會。若買不到對應的選擇權而用動態避險，會有避險誤差；若一般帳戶資產違約或利率下降使續年的預算不足，公司要嘛降低 cap（保戶可能解約），要嘛吃下利差損。所以監理才會關心連結指數的條件、銷售資格與資訊揭露。</p>
+<p>資料：<a href="https://udn.com/news/story/7239/9510808">聯合報：指數連結型保單規劃（2026/05/19，業界消息）</a>、<a href="https://www.cna.com.tw/news/afe/202605190378.aspx">中央社：金管會稱尚待定案</a>。串聯：<a href="../derivatives/interview.html#q01">買權、賣權與平價</a>、<a href="../derivatives/interview.html#q05">B–S 五個輸入</a>。</p></div></details></article><article class="answer-card" id="q05"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 05</span><h2>傳統、利變、變額、指數連結年金：誰承擔投資風險？各適合誰？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能用「投資風險由誰承擔、放在哪個帳戶、給付能不能預估」三個維度比較商品，並推出各自適合的客群與時機。</p>
+<p><strong>結論：</strong>風險承擔從公司移到保戶的順序是：傳統型（公司）→ 利變型與指數連結型（共擔）→ 變額型（保戶）。越靠公司，給付越確定、但公司要的保費或資本越高；越靠保戶，潛在報酬越高、但退休金額越難預估。</p>
+<ol>
+<li><strong>傳統年金：</strong>依預定利率計算，買的當下就知道未來年金金額，投資風險全在公司、放一般帳戶。利率高的時候買最划算，利率低時保費會很貴，公司也最怕鎖住高預定利率後碰上降息。</li>
+<li><strong>利變年金：</strong>依宣告利率累積，宣告利率反映公司投資收益與市場利率，有最低保證。適合利率上升期，保戶與公司共擔。監理也限制宣告利率不得高於區隔資產近 24 個月平均報酬率加 2 碼，避免削價競爭。</li>
+<li><strong>變額年金：</strong>放分離帳戶，帳戶隨基金漲跌，保戶自擔投資風險，適合可以承受波動、離退休還遠的人；國外可加 GMxB 保證，台灣只能加有限的身故保證。</li>
+<li><strong>指數連結年金：</strong>放一般帳戶，給付依指數表現與參與率、cap 決定，有保本，適合接近退休、怕虧本又想參與市場的人。</li>
+</ol>
+<p>所以年輕、可承受波動的人可以多放變額；接近退休、需要穩定收入的人偏向傳統、利變或 FIA；真正怕活太久的人，終身年金化或延壽年金才是直接解方。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><table>
+<thead>
+<tr>
+<th></th>
+<th>傳統</th>
+<th>利變</th>
+<th>變額</th>
+<th>指數連結</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>累積速度</td>
+<td>預定利率，固定</td>
+<td>宣告利率，浮動</td>
+<td>投資報酬，浮動</td>
+<td>連結標的，浮動</td>
+</tr>
+<tr>
+<td>投資風險</td>
+<td>公司</td>
+<td>共擔</td>
+<td>保戶</td>
+<td>共擔</td>
+</tr>
+<tr>
+<td>帳戶</td>
+<td>一般帳戶</td>
+<td>一般帳戶</td>
+<td>分離帳戶</td>
+<td>一般帳戶</td>
+</tr>
+<tr>
+<td>優點</td>
+<td>給付確定</td>
+<td>跟上升息</td>
+<td>報酬潛力高</td>
+<td>保本又有上檔</td>
+</tr>
+<tr>
+<td>缺點</td>
+<td>低利時貴</td>
+<td>給付難預估</td>
+<td>可能虧本</td>
+<td>上檔被限制</td>
+</tr>
+</tbody>
+</table>
+<p>（整理自課程教材 RFA 第 9 章。）</p>
+<p><strong>為什麼台灣的外幣利變年金賣得多？</strong>美元利率較高，宣告利率可以訂到 4% 以上（2026 年 10 月部分美元利變商品最高宣告利率約 4.35%～4.42%），對保戶有吸引力；對公司則是美元負債配美元資產，可降低匯率錯配。但保戶自己承擔換回台幣的匯率風險，這點要講出來。</p>
+<p><strong>追問：利率從低轉高時，保戶和公司各發生什麼？</strong>保戶會想解約改買新商品（解約選擇權被觸發），公司債券跌價時若被迫賣債付解約金，就可能實現損失。利變商品的宣告利率可以跟著調，但調得太慢會流失客戶，調得太快又可能侵蝕利差，這就是 2022 年利變型商品銷售一度低迷的背景。</p>
+<p>串聯：<a href="../insurance/interview.html#q18">保單的嵌入式選擇權</a>、<a href="../insurance/interview.html#q01">升息對保險業的影響</a>。</p></div></details></article><article class="answer-card" id="q06"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 06</span><h2>長壽風險為什麼不能靠大數法則分散？怎麼建模（Lee–Carter）與移轉？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能分清「個別差異」和「趨勢估錯」兩種長壽風險，並說出一個常用的死亡率預測模型與市場上的移轉工具。</p>
+<p><strong>結論：</strong>每個人活多久的隨機差異，保戶越多越能互相抵銷；但如果整體死亡率改善得比假設快，所有保單會同方向多付，保戶再多也不會消失。後者是系統性風險，要用隨機死亡率模型量化，再用長壽交換、再保險或資本承接。</p>
+<ol>
+<li><strong>為什麼大數法則失效：</strong>大數法則需要風險彼此獨立。死亡率趨勢是所有人共同的因子，等於每張保單都對同一個隨機變數有暴險，平均之後剩下的就是這個共同因子的變異。</li>
+<li><strong>怎麼建模：</strong>Lee–Carter 模型把各年齡、各年度的對數死亡率拆成 $\ln m_{x,t}=a_x+b_xk_t+\varepsilon_{x,t}$。$a_x$ 是各年齡的平均水準，$k_t$ 是隨時間下降的整體死亡率指數，$b_x$ 是各年齡對這個趨勢的敏感度。$k_t$ 通常用帶漂移的隨機漫步預測，因此能產生未來死亡率的機率分配，而不只是一條點估計。</li>
+<li><strong>怎麼移轉：</strong>長壽交換是公司支付固定的預期年金給付，換取對手支付實際給付，等於把「活得比預期久」的部分賣出去；q-forward 是針對特定族群死亡率的遠期契約；長壽債券的票息隨死亡指數變動。另一種是內部自然避險，用壽險部位抵銷年金部位。</li>
+</ol>
+<p>風險不會因移轉消失：用全國死亡指數避險，和自己保戶的死亡率仍有基差；交易對手也有信用風險。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>用數字看分散的極限。</strong>若每位保戶的給付變異數為 $\sigma^2$，兩兩相關係數為 $\rho$，平均每人給付的變異數是
+\[\operatorname{Var}(\bar X)=\sigma^2\left[\rho+\frac{1-\rho}{n}\right].\]
+$n$ 變大時第二項趨近零，第一項 $\rho\sigma^2$ 留著。死亡率趨勢就是讓 $\rho&gt;0$ 的那個共同因子。</p>
+<p><strong>Lee–Carter 和統計課的連結：</strong>估計時先令 $a_x$ 為各年齡對數死亡率的時間平均，再對去平均後的矩陣做奇異值分解（SVD），取第一主成分得到 $b_x$ 與 $k_t$，這和殖利率曲線的 PCA 是同一種降維想法；預測 $k_t$ 則是時間數列問題，$k_t=k_{t-1}+d+e_t$ 就是帶漂移的隨機漫步，預測區間隨期數變寬。常見追問是模型的限制：只有一個時間因子，年齡間的改善型態被固定；高齡資料稀少；疫情等跳躍會干擾估計。延伸模型有 Cairns–Blake–Dowd、加入世代效果的模型等。</p>
+<p><strong>長壽交換的現金流：</strong>公司每期付固定腿（依約定死亡率算出的預期給付），收浮動腿（實際存活人數乘給付）。實際存活比預期多時，浮動腿變大，正好補公司多付的年金。</p>
+<p><strong>追問：TW-ICS 怎麼看長壽風險？</strong>清償能力制度對長壽風險以死亡率下降的壓力情境計算淨資產減少多少作為資本要求，所以長壽風險越高的年金業務，占用的資本越多；移轉出去的部分，在符合條件下可以降低資本需求。實際衝擊幅度以適用年度的監理文件為準。</p>
+<p>串聯：<a href="../regression/interview.html#q13">PCA 與殖利率曲線</a>、<a href="../regression/interview.html#q09">隨機漫步與單根</a>、<a href="#q16">死亡率怎麼估計</a>。</p></div></details></article><article class="answer-card" id="q07"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 07</span><h2>年金化謎題：終身年金能保長壽，為什麼很少人買？延壽年金、強化年金在解決什麼？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道理論（Yaari：沒有遺贈動機時應全部年金化）和現實不同，並能說出原因與對應的商品設計。</p>
+<p><strong>結論：</strong>終身年金在理論上最有效率，但現實中有遺產動機、流動性需求、對健康衝擊的擔心、價格被逆選擇墊高、已有社會保險年金，以及「早死就虧」的心理框架，所以自願購買的人少。延壽年金、保證期間、部分年金化和強化年金，就是針對這些障礙設計的。</p>
+<ol>
+<li><strong>遺贈與流動性：</strong>年金化後本金不能留給子女，也不能應付突然的大筆醫療或長照支出。解法是只把一部分資產年金化，或加保證期間、身故退還未領餘額。</li>
+<li><strong>價格偏貴：</strong>自願買年金的人通常預期自己長壽，公司必須用比一般人口更低的死亡率定價，對一般人就顯得不划算，這是年金市場的逆選擇。強化年金反過來，讓健康較差的人用核保拿到較高年金率，擴大可承保族群。</li>
+<li><strong>社會保險排擠：</strong>勞保年金、國民年金已經提供一部分終身給付，私人年金需求自然較小。</li>
+<li><strong>心理框架：</strong>很多人把年金看成「賭自己活多久」，早死覺得虧，忽略了它其實是在保「活太久」。延壽年金把成本降到很低（示意計算約只要立即年金的一成多），專門買高齡尾端的保障，比較容易被接受。</li>
+</ol>
+<p>所以這題的重點是：問題不是年金沒用，而是商品要同時處理流動性、遺贈、價格與框架。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>逆選擇在年金與壽險方向相反。</strong>壽險怕的是「自認短命的人」來買，年金怕的是「自認長壽的人」來買。對年金公司來說，「好風險」是健康較差、預期壽命較短的人，這就是簡報說強化年金把不健康者視為 good risk 的原因。</p>
+<p><strong>強化年金的四種核保依據（英國市場）：</strong>吸菸狀況、職業與居住地、健康指標（血壓、糖尿病）、特定疾病（如阿茲海默症）。依據越細，價格越貼近個人風險，但也牽涉資料使用與公平性的問題。</p>
+<p><strong>延壽年金的取捨：</strong>保戶用少量保費換高齡保障，但 85 歲前過世就沒有給付，需要搭配前段的自有資產規劃；公司則承擔最難估的高齡死亡率，前面計算顯示死亡率下降 20% 時延壽年金現值上升約 30%，因此公司要更保守的假設或再保險。</p>
+<p><strong>追問：如何提高年金化意願？</strong>預設選項（例如退休金預設部分年金化、可選擇退出）、更透明的資訊揭露、稅賦誘因、以及結合長照給付的年金，讓「活太久」與「需要照顧」兩個擔憂一起被處理。</p>
+<p>串聯：<a href="../insurance/interview.html#q13">逆選擇與道德風險</a>、<a href="#q01">長壽風險</a>。</p></div></details></article><article class="answer-card" id="q08"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 08</span><h2>長照險怎麼定價？為什麼理賠認定與道德風險特別重要？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道長照險的給付是由「狀態」觸發，定價要估「進入失能的機率」和「失能持續多久」，以及認定標準為何直接影響道德風險與爭議。</p>
+<p><strong>結論：</strong>長照險適合用多狀態模型定價：健康、失能、死亡三個狀態，估每一年從健康轉到失能、失能恢復、各狀態死亡的轉移機率。保費取決於失能發生率乘上平均給付期間，再折現。由於「是否失能」帶有判定空間，條款用 ADL 量表、持續期間與醫師診斷來客觀化，避免道德風險與理賠爭議。</p>
+<ol>
+<li><strong>認定方式決定商品類型：</strong>長照險依失能或失智狀態給付，例如六項日常生活活動中有三項以上無法自理，或認知功能障礙；類長照的特定傷病險依指定疾病給付；殘扶險依失能等級表給付。前者最貼近照護需求，但判定最主觀；後兩者標準明確，卻可能「需要照顧卻不符合理賠」。</li>
+<li><strong>定價的兩個關鍵變數：</strong>失能發生率隨年齡快速上升；失能持續期間長，給付現金流可能拉到十幾年。兩者都缺乏長期資料，而且醫療進步可能延長失能存活期間，這是長期的趨勢風險。</li>
+<li><strong>控制道德風險：</strong>免責期（例如持續 90 天）、每年提供醫師診斷證明、給付以定額而非實支實付，讓保戶沒有誘因誇大失能或過度使用照護服務。</li>
+</ol>
+<p>台灣也有承保到 75 歲的熟齡長照商品搭配健康促進計畫給予保費折減，背後的邏輯是用健康管理壓低失能發生率。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>多狀態模型的一年期轉移矩陣（示意）：</strong>
+\[P=\begin{pmatrix}p^{HH}&amp;p^{HD}&amp;p^{H\dagger}\\p^{DH}&amp;p^{DD}&amp;p^{D\dagger}\\0&amp;0&amp;1\end{pmatrix}.\]
+H 是健康、D 是失能、†是死亡。給付現值等於「每年處於 D 的機率 × 年給付」的折現加總，處於 D 的機率由矩陣連乘得到。這和馬可夫鏈的計算完全一樣，是統計與精算的直接交集。</p>
+<p><strong>為什麼不能只用「平均失能期間」？</strong>同樣平均 5 年，若分配很偏斜（少數人失能 15 年以上），尾部給付會集中；再保險與資本要看整個分配，而不只是平均。</p>
+<p><strong>基差風險：</strong>類長照與殘扶險的理賠條件和真實照護需求不完全一致，保戶以為有長照保障，實際卻不符合條款，這是銷售與揭露要處理的問題。</p>
+<p><strong>追問：長照險的保費為什麼常比預期上漲（國外經驗）？</strong>早期定價低估了失能存活期間、高估了解約率（實際上長照險保戶很少解約，因為越老越需要），加上低利率。這說明長期健康保險的假設風險和利率風險一樣重要。</p>
+<p>資料：課程教材 RFA 第 9 章長期看護保險章節（保費示意與認定方式比較）。串聯：<a href="#q16">死亡率怎麼估計</a>、<a href="#q09">外溢保單</a>。</p></div></details></article><article class="answer-card" id="q09"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 09</span><h2>外溢保單真的讓人更健康嗎？要怎麼用統計證明？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能不能分辨「選擇效果」和「處理效果」。參加者理賠比較少，可能只是本來就健康的人才會參加，不代表計畫讓人變健康。</p>
+<p><strong>結論：</strong>直接比較參加者與未參加者的理賠率，會把自我選擇混進去，高估計畫效果。要證明因果，最好的是隨機分派；做不到時，用前後對照的差異中的差異（DiD）、傾向分數配對、或利用門檻規則的斷點設計，並且檢查共同趨勢等識別假設。</p>
+<ol>
+<li><strong>偏誤從哪來：</strong>運動習慣好、健康意識高的人更願意參加 Vitality、Cathay Walker 這類計畫，他們不參加也比較少生病。觀察到的差異＝真正的計畫效果＋兩群人原本的差異。</li>
+<li><strong>怎麼拆開：</strong>隨機邀請一部分保戶參加，兩組事前條件相同，差異才是效果。只有觀察資料時，DiD 比較「參加者加入前後的變化」減去「未參加者同期間的變化」，可去掉固定的個人差異；傾向分數則讓年齡、性別、病史、過去理賠相近的人互相比較。</li>
+<li><strong>對保險公司的意義：</strong>即使效果主要來自選擇，公司仍可能受益，因為吸引到低風險客戶，簡報裡 Discovery 說的「正向選擇、較低解約率」就是這件事。但定價就不能假設「折減的保費會被未來理賠下降補回來」，而要承認折減買到的是客戶篩選。</li>
+</ol>
+<p>所以我會說：外溢保單有價值，但「效果多大」要用設計好的比較來回答，不能看參加者的理賠率就下結論。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>用公式寫出偏誤：</strong>令 $Y_1,Y_0$ 為參加與不參加時的理賠，$D=1$ 表示參加。
+\[E[Y\mid D=1]-E[Y\mid D=0]=\underbrace{E[Y_1-Y_0\mid D=1]}_{\text{對參加者的效果}}+\underbrace{E[Y_0\mid D=1]-E[Y_0\mid D=0]}_{\text{選擇偏誤}}.\]
+健康的人自己選擇參加時，第二項為負，讓計畫看起來比實際更有效。</p>
+<p><strong>DiD 的數字例：</strong>參加者年理賠率從 10% 降到 8%，未參加者同期從 12% 降到 11.5%。直接比較加入後的 8% 與 11.5% 會說效果是 3.5 個百分點；DiD 的估計是 $(8-10)-(11.5-12)=-1.5$ 個百分點。關鍵假設是：沒有計畫的話，兩群人的理賠會同方向變動（共同趨勢）。</p>
+<p><strong>資料本身的問題：</strong>步數、睡眠由穿戴裝置上傳，可能被灌水（Goodhart 定律：指標一旦變成目標就不再是好指標）；退出計畫的人可能正好是健康變差的人，造成存活者偏誤；健康資料的蒐集與使用也要符合個資規範與保戶同意。</p>
+<p><strong>追問：台灣外溢保單發展到哪？</strong>依課程教材整理，截至 2026 年上半年共 15 家壽險公司、338 張具外溢效果商品，上半年初年度保費約 488 億元，較前一年同期成長約 152%。形式包括步數折扣、體檢獎勵、弱體（如糖尿病）外溢保單與團體險健康促進。</p>
+<p>串聯：<a href="../regression/interview.html#q01">回歸係數能不能當因果</a>、<a href="../regression/interview.html#q17">工具變數</a>、<a href="../insurance/interview.html#q14">核保與外溢保單的公平性</a>。</p></div></details></article><article class="answer-card" id="q10"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 10</span><h2>保險為什麼能運作？大數法則、中央極限定理和相關性告訴我們什麼？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道保險不是「賭保戶不出險」，而是靠風險彙集讓平均損失可預測；也知道這件事在風險相關時會失效。</p>
+<p><strong>結論：</strong>大數法則保證保戶夠多、彼此獨立時，每人平均理賠會接近期望值，所以公司能用期望損失定純保費。中央極限定理告訴我，平均值附近的波動大約是常態、而且按 $1/\sqrt n$ 縮小，所以安全附加與資本可以算出來。但只要損失有共同因子，例如地震、疫情、死亡率趨勢，波動就有一塊不會隨人數縮小，必須靠再保險、巨災債券與資本。</p>
+<ol>
+<li><strong>純保費：</strong>每張保單 1% 機率理賠 100 萬，期望損失 1 萬，這是純保費。</li>
+<li><strong>附加多少才不會倒：</strong>要求總理賠超過總保費的機率不超過 0.5%，每張保單需要的安全附加約為 $z\sigma/\sqrt n$。1 萬張保單時約需加 25.6%，100 萬張時只要約 2.6%。規模越大，每人要的附加越少，這就是保險的規模經濟。</li>
+<li><strong>相關性讓分散有下限：</strong>若保戶之間有很小的相關（相關係數 0.0005），即使有 100 萬張保單，所需附加仍約 57%，幾乎不隨規模下降。巨災與共同衝擊就是這種情況。</li>
+</ol>
+<p>所以保險能運作的前提是「獨立、可量化、損失有上限」；不符合這些條件的風險，要用分層承保、限額與資本市場工具處理。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>安全附加的推導：</strong>令 $S_n=\sum_{i=1}^nX_i$，每張保單收 $\mu(1+\theta)$。要 $P(S_n&gt;n\mu(1+\theta))\le\varepsilon$，由中央極限定理 $S_n\approx N(n\mu,n\sigma^2)$，得到
+\[n\mu\theta\ge z_{1-\varepsilon}\sigma\sqrt n\ \Rightarrow\ \theta\ge\frac{z_{1-\varepsilon}}{\sqrt n}\cdot\frac{\sigma}{\mu}.\]
+本例 $\mu=1$ 萬、$\sigma=\sqrt{0.01\times0.99}\times100$ 萬 $\approx9.95$ 萬、$z_{0.995}\approx2.576$。總資本需求隨 $\sqrt n$ 成長，但每人分攤隨 $1/\sqrt n$ 下降。</p>
+<p><strong>有相關時：</strong>$\operatorname{Var}(S_n/n)=\sigma^2[\rho+(1-\rho)/n]$。$\rho=0.0005$ 看起來很小，但 $n=10^6$ 時 $(1-\rho)/n=10^{-6}$，遠小於 $\rho$，共同部分主導。</p>
+<p><strong>中央極限定理的限制：</strong>理賠是高度右偏的分配，人數不夠多或損失有厚尾時，常態近似會低估尾部，99.5% 這種高分位要用模擬、厚尾分配或極值方法。</p>
+<p><strong>追問：所以保險公司越大越安全嗎？</strong>對獨立風險是；對共同風險不是。規模大反而可能累積同一地區、同一事件的暴險，要看累積限額與再保安排。串聯：<a href="../statistics/interview.html#q02">大數法則與中央極限定理</a>、<a href="../insurance/interview.html#q16">巨災債券</a>、<a href="#q13">厚尾</a>。</p></div></details></article><article class="answer-card" id="q11"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 11</span><h2>理賠資料怎麼建模？頻率×幅度、GLM 為什麼比 OLS 合適？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道保險定價最常用的統計工具是廣義線性模型（GLM），並能說出為什麼理賠資料不適合直接用 OLS。</p>
+<p><strong>結論：</strong>純保費＝理賠頻率 × 平均理賠金額。頻率是非負整數，用 Poisson 或負二項 GLM、log 連結，並把曝險量當 offset；金額為正且右偏，用 Gamma 或對數常態 GLM、log 連結。兩個模型的係數取指數就是各風險因子的費率相對數，乘起來得到每位保戶的純保費。</p>
+<ol>
+<li><strong>為什麼不用 OLS：</strong>OLS 預設誤差常態、變異數固定，但理賠次數是 0、1、2 這種整數，平均越高變異越大；理賠金額又有很長的右尾。直接用 OLS 會預測出負的次數，標準誤也錯。</li>
+<li><strong>為什麼用 log 連結：</strong>$\ln E[N]=\ln(\text{曝險})+x^\top\beta$，係數變成乘法效果。例如「20 歲以下」的係數 0.4，代表頻率是基準組的 $e^{0.4}\approx1.49$ 倍，這和費率表的相對數形式一致。</li>
+<li><strong>為什麼放 offset：</strong>保單有效 6 個月和 12 個月的曝險不同，係數固定為 1 的 $\ln(\text{曝險})$ 讓模型比的是「每單位曝險的頻率」。</li>
+</ol>
+<p>模型做完要用樣本外資料檢驗，並檢查過度分散（變異數遠大於平均時改用負二項）和零理賠過多的問題。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>完整設定：</strong>
+\[N_i\sim\text{Poisson}(\lambda_i),\quad\ln\lambda_i=\ln e_i+x_i^\top\beta;\qquad Y_{ij}\sim\text{Gamma},\quad\ln E[Y_{ij}]=x_i^\top\gamma.\]
+純保費 $=e_i\exp(x_i^\top\beta)\exp(x_i^\top\gamma)$。另一種做法是直接用 Tweedie 分配（功效參數介於 1 和 2 之間）對每張保單的總損失建模，它在零點有質量、正值部分連續，正好符合「大多數人零理賠、少數人有金額」的資料。</p>
+<p><strong>估計：</strong>GLM 用最大概似估計，透過反覆加權最小平方法（IRLS）求解；模型比較用偏差（deviance）、AIC，以及樣本外的 Gini 係數或提升圖。這和統計課的最大概似、回歸診斷是同一套觀念。</p>
+<p><strong>追問一：機器學習比 GLM 好嗎？</strong>梯度提升樹能抓到交互作用、預測可能更準，但費率要能解釋、送審與符合公平性，所以實務常用 GLM 為主、機器學習找遺漏的交互作用再放回 GLM。</p>
+<p><strong>追問二：哪些變數不能用？</strong>即使有預測力，涉及歧視或法規禁止的變數（例如基因資訊的使用限制）不能直接放進費率。預測準確和可以使用是兩個問題。</p>
+<p>串聯：<a href="../statistics/interview.html#q06">OLS 與最大概似</a>、<a href="../regression/interview.html#q12">Logistic 與 VAR</a>。</p></div></details></article><article class="answer-card" id="q12"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 12</span><h2>資料很少的團體或新商品怎麼定價？信賴度理論與貝氏更新</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道小樣本的經驗資料波動很大，不能直接拿來定價，而要在「自己的經驗」與「整體經驗」之間加權，並能說出權重怎麼決定。</p>
+<p><strong>結論：</strong>用信賴度加權：費率＝$Z\times$本團體經驗＋$(1-Z)\times$整體或手冊費率。$Z$ 隨資料量增加而接近 1；Bühlmann 模型給出 $Z=n/(n+k)$，其中 $k$ 是「團體內部的隨機波動」除以「團體之間真正的差異」。這其實就是貝氏後驗平均。</p>
+<ol>
+<li><strong>直覺：</strong>一個 50 人的團體去年理賠特別高，可能只是運氣差；若直接用它定價，下一年會大幅高估。整體經驗穩定但不夠個人化，信賴度在兩者間取捨。</li>
+<li><strong>數字例：</strong>手冊費率每人 1,000 元，團體自身經驗 1,200 元，若 $n=300$ 人年、$k=200$，$Z=300/500=0.6$，費率為 $0.6\times1200+0.4\times1000=1{,}120$ 元。</li>
+<li><strong>$k$ 的意義：</strong>團體內個人損失很分散（過程變異大）時 $k$ 大，要更多資料才信任自身經驗；團體之間本來就差很多時 $k$ 小，自身經驗很快就有參考價值。</li>
+</ol>
+<p>新商品完全沒有資料時，先用再保人、國外或類似商品的經驗當先驗，再隨實際理賠逐年更新，並搭配承保限額，避免在資訊不足時累積太多暴險。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>Bühlmann 公式：</strong>
+\[Z=\frac{n}{n+k},\qquad k=\frac{E[\operatorname{Var}(X\mid\Theta)]}{\operatorname{Var}(E[X\mid\Theta])}=\frac{\text{期望過程變異 EPV}}{\text{假設平均數的變異 VHM}}.\]
+分子是每個團體內部的隨機雜訊，分母是團體之間真實風險差異。這正好對應總變異數拆解 $\operatorname{Var}(X)=E[\operatorname{Var}(X\mid\Theta)]+\operatorname{Var}(E[X\mid\Theta])$。</p>
+<p><strong>和貝氏的關係：</strong>若理賠次數為 Poisson($\lambda$)、$\lambda$ 的先驗為 Gamma($\alpha,\beta$)，觀察 $n$ 期共 $\sum x$ 次後，後驗平均為
+\[\frac{\alpha+\sum x}{\beta+n}=Z\bar x+(1-Z)\frac{\alpha}{\beta},\quad Z=\frac{n}{n+\beta}.\]
+後驗平均剛好寫成信賴度加權，$k=\beta$。所以信賴度理論是「線性的貝氏估計」。</p>
+<p><strong>有限波動信賴度（古典法）：</strong>若要求理賠次數有 90% 機率落在真值 ±5% 內，完全信賴所需理賠件數約 $(1.645/0.05)^2\approx1{,}082$ 件；不足時用 $Z=\sqrt{n/1082}$。這種方法簡單，但沒有用到團體之間差異的資訊。</p>
+<p><strong>追問：這和統計的收縮估計有什麼關係？</strong>James–Stein、隨機效果模型、ridge 都是同一個想法：用一點偏誤換大幅降低變異數，讓均方誤差變小。串聯：<a href="../statistics/interview.html#q05">不偏、一致與 MSE</a>、<a href="../insurance/interview.html#q14">新風險定價</a>。</p></div></details></article><article class="answer-card" id="q13"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 13</span><h2>損失分配有厚尾時怎麼辦？常態假設為什麼會低估 VaR？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道金融與保險損失常有厚尾，常態假設在高信賴水準下會嚴重低估，並知道怎麼檢查與修正。</p>
+<p><strong>結論：</strong>常態分配的尾部衰退太快，同樣變異數下，厚尾分配在 99.5%、99.9% 這種分位數會大得多。先用 QQ 圖、峰態與尾部指數檢查，再改用 t 分配、混合分配，或用極值理論只對超過門檻的資料配一般化柏拉圖分配（GPD）來估高分位。</p>
+<ol>
+<li><strong>差多少：</strong>變異數相同時，自由度 4 的 t 分配，99.5% 分位比常態大約 26%，99.9% 分位大約 64%。保險資本用的正是 99.5% 這種高分位，常態假設會直接少算資本。</li>
+<li><strong>怎麼檢查：</strong>QQ 圖的兩端偏離直線、峰態遠大於 3、平均超額函數隨門檻上升，都表示尾部比常態厚。</li>
+<li><strong>怎麼估：</strong>極值理論說，超過高門檻的部分近似 GPD，形狀參數 $\xi&gt;0$ 表示厚尾。只用尾部資料估尾部，避免被中間大量資料主導；代價是資料少、門檻選擇會影響結果，所以要做敏感度分析。</li>
+</ol>
+<p>最後還是要配合壓力測試，因為歷史資料可能根本沒出現過那個災難。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>常態與 t 的比較（已把 t 的變異數標準化為 1）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>信賴水準</th>
+<th>常態分位</th>
+<th>t(4) 分位</th>
+<th>多出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99%</td>
+<td>2.33</td>
+<td>2.65</td>
+<td>約 14%</td>
+</tr>
+<tr>
+<td>99.5%</td>
+<td>2.58</td>
+<td>3.26</td>
+<td>約 26%</td>
+</tr>
+<tr>
+<td>99.9%</td>
+<td>3.09</td>
+<td>5.07</td>
+<td>約 64%</td>
+</tr>
+</tbody>
+</table>
+<p>信賴水準越高，差距越大，這就是「厚尾」在決策上的意義。</p>
+<p><strong>POT 方法的 VaR：</strong>門檻 $u$ 以上的超額量服從 GPD$(\xi,\beta)$，在 $N$ 筆資料中有 $N_u$ 筆超過門檻時，
+\[VaR_p=u+\frac{\beta}{\xi}\left[\left(\frac{N}{N_u}(1-p)\right)^{-\xi}-1\right].\]
+$\xi$ 可用最大概似估計；Hill 估計量也常用來估尾部指數。</p>
+<p><strong>追問：既然厚尾，為什麼 Basel 改用 ES？</strong>VaR 只看門檻，不管門檻後多嚴重；ES 是超過門檻的平均，對尾部形狀敏感，且滿足次可加性。保險的國際資本標準仍以 99.5% VaR 校準，兩種指標各有用途。串聯：<a href="../risk/interview.html#q03">VaR、CTE 的優缺點</a>、<a href="../statistics/interview.html#q03">t 分配為什麼尾巴厚</a>。</p></div></details></article><article class="answer-card" id="q14"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 14</span><h2>VaR 模型怎麼回測？例外次數太多代表什麼？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能把「VaR 準不準」轉成可以檢定的統計問題，而不是只說「看實際損失有沒有超過」。</p>
+<p><strong>結論：</strong>若 99% 一日 VaR 正確，每天實際損失超過 VaR 的機率是 1%，而且各天彼此獨立。250 個交易日的例外次數就該服從二項分配 Binomial(250, 1%)，期望約 2.5 次。可以用 Kupiec 檢定看例外比例對不對，再用 Christoffersen 檢定看例外是否集中出現。</p>
+<ol>
+<li><strong>比例檢定：</strong>250 天出現 8 次例外，在模型正確下發生至少 8 次的機率約 0.4%；Kupiec 概似比統計量約 7.7，大於卡方(1) 的 5% 臨界值 3.84，拒絕「模型正確」。</li>
+<li><strong>獨立性檢定：</strong>就算總次數正確，例外若連續好幾天一起出現，代表模型沒跟上波動變化，例如用了太長的歷史視窗，市場轉趨動盪時反應太慢。</li>
+<li><strong>監理的紅綠燈：</strong>Basel 對 250 天、99% VaR 的例外次數，0～4 次是綠燈、5～9 次黃燈、10 次以上紅燈，越往上要乘越大的資本倍數。</li>
+</ol>
+<p>例外太多表示低估風險，太少也有問題，可能代表模型過度保守、浪費資本。回測失敗後要檢查資料、波動估計方式、厚尾與相關性假設。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>Kupiec 概似比：</strong>例外次數 $x$、樣本 $n$、名目機率 $p$，觀察比例 $\hat p=x/n$，
+\[LR_{POF}=-2\ln\frac{(1-p)^{n-x}p^x}{(1-\hat p)^{n-x}\hat p^x}\ \overset{a}{\sim}\ \chi^2_1.\]
+分子是模型宣稱的機率下觀察到這組結果的概似，分母是用實際比例的最大概似；兩者差太多就拒絕。$n=250$、$x=8$、$p=1\%$ 時 $LR\approx7.73$，p 值約 0.005。</p>
+<p><strong>第一型與第二型錯誤：</strong>250 天其實很短，一個真正低估風險的模型也可能只出現 3、4 次例外而通過（第二型錯誤）；所以回測要搭配更長期間、不同信賴水準與 ES 的回測方法。這是「檢定力」在風險管理中的直接應用。</p>
+<p><strong>為什麼例外會群聚：</strong>若用等權的一年歷史模擬，危機開始時 VaR 上升很慢；EWMA 或 GARCH 讓近期資料權重大，例外比較不會群聚。</p>
+<p>串聯：<a href="../statistics/interview.html#q04">p 值與檢定力</a>、<a href="../regression/interview.html#q10">GARCH</a>、<a href="../derivatives/interview.html#q11">如何估計未來 sigma</a>。</p></div></details></article><article class="answer-card" id="q15"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 15</span><h2>相關係數夠不夠描述共同風險？copula、尾部相依與風險彙總</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道線性相關係數只描述平均的線性共動，看不到「危機時一起崩」的尾部相依，以及這對資本彙總的影響。</p>
+<p><strong>結論：</strong>不夠。Pearson 相關只抓線性關係，又受邊際分配影響；兩個風險平常相關不高，危機時卻可能同時出現極端值。copula 把「各自的分配」和「相依結構」分開建模，可以選擇有尾部相依的結構，例如 t copula；常用的 Gaussian copula 尾部相依為零，會低估同時大損失的機率。</p>
+<ol>
+<li><strong>Sklar 定理：</strong>任何聯合分配都可以寫成 $F(x,y)=C(F_X(x),F_Y(y))$，$C$ 就是 copula。這讓我可以用厚尾的邊際分配，再搭配合適的相依結構。</li>
+<li><strong>尾部相依：</strong>相關係數 0.5 時，Gaussian copula 的上尾相依係數為 0；自由度 4 的 t copula 約 0.25，也就是一個風險跌到極端時，另一個也極端的機率不會消失。2008 年 CDO 定價低估違約同時發生的機率，就是這個問題。</li>
+<li><strong>資本彙總：</strong>監理常用相關矩陣彙總各風險模組：$\sqrt{K^\top RK}$。這等於假設橢圓分配的線性相依；若真實尾部相依更強，分散效果被高估。</li>
+</ol>
+<p>所以我會用相關矩陣做日常彙總，但用壓力情境和尾部相依的模擬檢查分散利益是否在危機時還存在。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>為什麼相關係數會誤導：</strong>令 $X\sim N(0,1)$、$Y=X^2$，兩者相關為零但完全相依；再如兩個對數常態變數，即使完全正相依，Pearson 相關也可能遠小於 1。等級相關（Spearman、Kendall）只看排序，不受邊際分配的單調轉換影響，是 copula 的自然搭配。</p>
+<p><strong>上尾相依係數：</strong>
+\[\lambda_U=\lim_{u\to1}P\big(F_Y(Y)&gt;u\mid F_X(X)&gt;u\big).\]
+t copula 在 $\nu=4$、$\rho=0.5$ 時 $\lambda_U\approx0.25$；Gaussian copula 只要 $\rho&lt;1$，$\lambda_U=0$。Clayton copula 則有下尾相依，適合描述「一起崩跌」。</p>
+<p><strong>彙總的數字感：</strong>兩個模組各需 100，相關係數 0.25 時 $\sqrt{100^2+100^2+2(0.25)(100)(100)}\approx158$，比直接相加 200 少 42，這 42 就是分散利益。若危機時相關跳到 0.75，彙總變約 187，分散利益只剩 13。</p>
+<p>串聯：<a href="../statistics/interview.html#q07">獨立與不相關</a>、<a href="../insurance/interview.html#q06">RBC 彙總</a>。</p></div></details></article><article class="answer-card" id="q16"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 16</span><h2>死亡率怎麼估計？生命表、死亡力與最大概似</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能把生命表的 $q_x$ 和統計的估計連起來，知道估計量從哪來、誤差多大，以及高齡資料少時怎麼辦。</p>
+<p><strong>結論：</strong>用「死亡人數除以曝險人年」估中央死亡率：假設各年齡死亡力在一年內固定，死亡數 $D_x$ 近似 Poisson($E_x\mu_x$)，最大概似估計就是 $\hat\mu_x=D_x/E_x$，標準誤約 $\sqrt{D_x}/E_x$。各年齡的粗估值會跳動，再用修勻或參數模型（例如 Gompertz）讓曲線平滑，高齡資料少的部分用模型外推。</p>
+<ol>
+<li><strong>曝險為什麼重要：</strong>年中加入或退保的人只貢獻部分年度，所以分母要用人年而不是年初人數；否則死亡率會被低估或高估。</li>
+<li><strong>誤差多大：</strong>某年齡 1,000 人年、30 人死亡，$\hat\mu=3\%$，標準誤約 0.55%，95% 信賴區間約 1.9%～4.1%。小族群的死亡率估計很不精確，這也是需要信賴度加權或借用全國資料的原因。</li>
+<li><strong>平滑與外推：</strong>Gompertz 假設 $\mu_x=Bc^x$，取對數後 $\ln\mu_x=\ln B+x\ln c$ 是一條直線，可以用加權回歸估計；超高齡（如 95 歲以上）資料極少，常用 Kannisto 等模型外推。</li>
+</ol>
+<p>年金與壽險用的生命表不同：年金表的死亡率較低，反映投保年金者較長壽，也為死亡率改善預留空間。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>最大概似的推導：</strong>在 Poisson 近似下，$\ell(\mu)=D\ln(E\mu)-E\mu-\ln D!$，對 $\mu$ 微分令為零得 $D/\mu-E=0$，所以 $\hat\mu=D/E$。費雪資訊為 $E/\mu$，因此 $\operatorname{Var}(\hat\mu)\approx\mu/E$，代入估計值得 $D/E^2$，標準誤 $\sqrt D/E$。</p>
+<p><strong>$q_x$ 與 $\mu_x$ 的關係：</strong>死亡力固定時 $q_x=1-e^{-\mu_x}$；死亡率很小時兩者接近。存活機率 ${}_tp_x=\exp(-\int_0^t\mu_{x+s}ds)$，這是存活分析的基本式，和統計的危險函數（hazard function）是同一件事。</p>
+<p><strong>追問：如何判斷公司自己的死亡經驗和生命表不同？</strong>計算實際死亡數與依生命表預期死亡數的比值（A/E ratio），在 Poisson 假設下檢定比值是否顯著異於 1；比值穩定偏低，就要調整定價或準備金假設。</p>
+<p>串聯：<a href="#q06">長壽風險與 Lee–Carter</a>、<a href="#q12">信賴度理論</a>、<a href="../statistics/interview.html#q06">OLS 與最大概似</a>。</p></div></details></article><article class="answer-card" id="q17"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 17</span><h2>有附加保費時，風險趨避者為什麼不會買全額保險？如何衡量風險趨避程度？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>這是 114 年丙組問過的題型。考官要聽到你能從效用函數出發，說出衡量方法（理論指標＋實際怎麼測），再接到保險需求。</p>
+<p><strong>結論：</strong>風險趨避程度用 Arrow–Pratt 係數衡量：絕對風險趨避 $A(w)=-u&#x27;&#x27;(w)/u&#x27;(w)$，相對風險趨避 $R(w)=wA(w)$；實際上則用「確定等值」或「願意付多少保費消除風險」來測，願付的風險貼水越高越趨避。接到保險：保費若剛好等於期望損失，風險趨避者會買全額保險；只要保費有附加費用，最適選擇就變成部分保險，例如共保或自負額（Mossin 定理）。</p>
+<ol>
+<li><strong>為什麼用比值而不是二階導數：</strong>效用函數乘一個正數，選擇不變、二階導數卻跟著變；除以一階導數才能比較不同人。它還有金錢意義：小風險下風險貼水約 $\frac12A(w)\operatorname{Var}$。</li>
+<li><strong>實際怎麼測：</strong>給受試者一串賭局與確定金額的選擇題（Holt–Laury 這類多重價格表），找出他在哪裡從「選賭局」切換到「選確定金額」，就能推出確定等值與風險趨避係數；保險市場則可以從保戶選的自負額高低推估。</li>
+<li><strong>為什麼附加費用會讓人少買：</strong>最後一塊保障的邊際好處是「把壞狀態的錢移到好狀態」，在接近全額時這個好處趨近零，但附加費用造成的邊際成本不會消失，所以停在全額之前。</li>
+</ol>
+<p>數字例：財富 100、10% 機率損失 50、效用 $\ln w$，期望損失 5，最高願付全額保費約 6.70，風險貼水 1.70。若保費按期望損失加 30%，最適保障比例約只有一半，或等價地選約 25 的自負額。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>Mossin 的一階條件：</strong>買保障比例 $\alpha$，保費 $\alpha(1+\lambda)E[L]$，期末財富 $W_\alpha=W-\alpha(1+\lambda)E[L]-(1-\alpha)L$。在 $\alpha=1$ 時，
+\[\frac{d\,E[u(W_\alpha)]}{d\alpha}\Big|_{\alpha=1}=u&#x27;(W-(1+\lambda)E[L])\,\big(E[L]-(1+\lambda)E[L]\big)=-\lambda E[L]\,u&#x27;(\cdot).\]
+全額保險時財富固定，所以 $u&#x27;$ 可提出來；$\lambda&gt;0$ 時導數為負，表示再往回減少一點保障會提高期望效用，最適 $\alpha&lt;1$。$\lambda=0$ 時導數為零，全額保險最適。Arrow 進一步證明，在保費與期望給付成比例時，最適契約型態是自負額。</p>
+<p><strong>數字例怎麼來：</strong>$E[u]=0.9\ln100+0.1\ln50$，解 $\ln(CE)=E[u]$ 得 $CE\approx93.30$，所以最高願付 $100-93.30=6.70$。附加 30% 時數值求解得最適保障約 50%。</p>
+<p><strong>追問一：同一個人可能同時買保險又買樂透，風險趨避還有意義嗎？</strong>有。期望效用下可以用 Friedman–Savage 那種局部凹凸不同的效用解釋；行為財務則用展望理論的機率加權，人會高估極小機率事件。重點是風險態度會依情境與金額而變，衡量時要固定情境。</p>
+<p><strong>追問二：絕對風險趨避隨財富遞減代表什麼？</strong>財富越多，對固定金額的風險越不在意，這通常符合觀察，例如富人更願意承擔一萬元的賭局；CARA 效用（$-e^{-aw}$）的絕對係數固定，常用在推導上但較不符現實。</p>
+<p>串聯：<a href="../risk/interview.html#q07">風險趨避指標推導</a>、<a href="../risk/interview.html#q05">50% 樂透實驗</a>、<a href="../risk/interview.html#q13">為什麼有人買樂透也買保險</a>。</p></div></details></article><article class="answer-card" id="q18"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 18</span><h2>逆選擇和道德風險能不能用資料區分？要怎麼解決逆選擇？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>早年丙組考生被問「怎麼解決逆選擇」時答了徵信與自負額，教授指出那是道德風險的工具。考官要的是兩者發生在不同時點、對應不同工具，以及能不能用資料檢驗。</p>
+<p><strong>結論：</strong>逆選擇發生在簽約前，問題是公司看不到風險類型；解法是讓類型被辨識或讓風險池不崩解，包括核保分類、設計契約選單讓不同風險的人自我選擇（篩選）、讓保戶提供可信資訊（訊號），以及強制或團體投保。道德風險發生在簽約後，問題是看不到行為；解法是自負額、共保、理賠查核與經驗費率。資料上，兩者都會造成「保障越高、理賠越多」的正相關，所以單看相關無法區分，要靠時間結構或外生變動。</p>
+<ol>
+<li><strong>正相關檢定：</strong>控制公司定價用到的所有變數後，若選高保障的人理賠率仍比較高，表示存在資訊不對稱，這是 Chiappori–Salanié 的檢定。</li>
+<li><strong>怎麼分開：</strong>逆選擇是「本來就高風險的人選高保障」，所以高保障者在投保前的特徵或早期理賠就比較高；道德風險是「保障改變行為」，所以同一個人保障提高之後理賠才增加。用契約條件的外生變動（例如公司改了自負額、法規改變），或用無賠款減費（bonus–malus）制度下理賠如何隨過去紀錄改變，就能把兩者分開。</li>
+<li><strong>自負額的雙重角色：</strong>同一個自負額，放在選單裡讓人自己挑，是篩選逆選擇的工具；強制每個人都承擔一部分損失，是降低道德風險的工具。回答時要說清楚是哪一種用法。</li>
+</ol></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>Rothschild–Stiglitz 的篩選：</strong>公司提供「全額保障、高保費」與「部分保障、低保費」兩種契約。高風險者寧願付高價買全額，低風險者願意承擔一部分損失換低保費，兩種人自己分開。代價是低風險者拿不到全額保障，這是資訊不對稱的效率損失。</p>
+<p><strong>逆選擇的死亡螺旋：</strong>用平均費率時，低風險者覺得不划算而退出，風險池變差，費率再調高，又有更多人退出。強制保險（如健保）用擴大風險池打斷這個循環。</p>
+<p><strong>實證上的教訓：</strong>有些市場（例如部分壽險研究）反而發現「買較多保險的人風險較低」，因為風險趨避高的人既多買保險、也更小心，叫做有利選擇（advantageous selection）。所以正相關檢定沒有發現相關，不代表沒有資訊不對稱，可能是兩種力量互相抵銷。</p>
+<p><strong>追問：檸檬車與信用市場一樣嗎？</strong>一樣的機制。銀行提高利率可能讓安全的借款人退出、留下願意冒險的人，所以銀行會用信用配給而不是一直加價，這是 Stiglitz–Weiss 的結論。</p>
+<p>串聯：<a href="../insurance/interview.html#q13">逆選擇與道德風險的定義</a>、<a href="#q09">外溢保單的選擇效果</a>。</p></div></details></article><article class="answer-card" id="q19"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 19</span><h2>GMMB 怎麼用 Black–Scholes 定價？利率與波動率為什麼會讓保證變貴？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能把保證條款寫成賣權，正確處理費用與死亡率，並解釋為什麼低利率環境讓這類商品幾乎賣不下去。</p>
+<p><strong>結論：</strong>期滿保證最低給付 $G$，帳戶跟著基金走、每年扣費率 $m$，保證價值就是「以帳戶為標的、股利率 $m$ 的歐式賣權」乘上活到期滿的機率。定價時用無風險利率折現，不用基金的預期報酬。</p>
+<ol>
+<li><strong>數字例：</strong>帳戶 100、保證 100、十年、無風險利率 3%、波動度 18%、帳戶費用每年 1.5%，B–S 賣權價值約 12.5；乘上假設 60 歲活到 70 歲的機率 93%，保證價值約 11.7，等於保費的一成以上。若改成按帳戶價值每年收保證費，示意計算大約要 1.7%～1.8% 才打平。</li>
+<li><strong>利率的影響：</strong>利率從 3% 降到 1%，同一個保證的價值從約 12.5 升到約 22.1；升到 5% 則降到約 6.6。因為利率低時，帳戶在風險中立下成長慢、而保證的折現值高，兩者都讓賣權變貴。</li>
+<li><strong>波動率的影響：</strong>波動度 12% 時約 7.0，25% 時約 19.0。所以保險公司會限制可選基金的波動，或連結波動度控制的標的。</li>
+</ol>
+<p>這也是 2008 年後與長期低利率期間，各國業者紛紛提高費用、削弱保證或停售的原因。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>為什麼帳戶費用像股利率：</strong>帳戶價值 $A_t=A_0\frac{S_t}{S_0}e^{-mt}$，費用每年從帳戶拿走 $m$，對帳戶持有人而言就像標的每年配出 $m$ 的股利。風險中立下帳戶漂移是 $r-m$，所以用連續股利率 $q=m$ 的 B–S 賣權：
+\[P=Ge^{-rT}N(-d_2)-A_0e^{-mT}N(-d_1),\quad d_{1,2}=\frac{\ln(A_0/G)+(r-m\pm\sigma^2/2)T}{\sigma\sqrt T}.\]</p>
+<p><strong>死亡率怎麼加進來：</strong>若死亡與市場獨立，保證價值＝${}_Tp_x\times P$。這個「獨立」假設讓精算與金融可以相乘，是 Brennan 與 Schwartz（1976）定價權益連結保險的起點。大數法則讓死亡風險在大量保單中被平均掉，但市場風險是所有保單共同的，不會被分散，所以要避險。</p>
+<p><strong>敏感度整理（其他條件同上）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>參數</th>
+<th>保證價值（每 100）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>利率 1% / 3% / 5%</td>
+<td>約 22.1 / 12.5 / 6.6</td>
+</tr>
+<tr>
+<td>波動度 12% / 18% / 25%</td>
+<td>約 7.0 / 12.5 / 19.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>追問：真實世界為什麼還是會虧？</strong>B–S 假設常數波動、連續避險、沒有交易成本，現實中波動會跳、基金和避險工具有基差、保戶會在帳戶跌時更不解約。這些都讓實際成本高於公式價。串聯：<a href="#q02">GMxB 是賣出賣權</a>、<a href="../derivatives/interview.html#q09">B–S 為什麼兩項相減</a>、<a href="../derivatives/interview.html#q13">哪些假設建構出 B–S</a>。</p></div></details></article><article class="answer-card" id="q20"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 20</span><h2>Delta 避險為什麼不完美？保險公司動態避險的誤差從哪來？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道 delta 避險只消除一階、局部的價格風險，殘留的 gamma、vega 與模型誤差會變成損益，而保證商品的公司剛好是「賣方」，承擔這些殘差。</p>
+<p><strong>結論：</strong>Delta 避險讓部位對股價的小變動不敏感，但股價一大動，delta 本身就變（gamma），而且只能離散地調整；波動度若和定價假設不同，避險後的損益大約等於 $\frac12\Gamma S^2(\sigma_{實現}^2-\sigma_{隱含}^2)\Delta t$ 的累積。賣出選擇權的保險公司是負 gamma：市場劇烈波動時，避險一路「追高殺低」，實現波動越大虧越多。</p>
+<ol>
+<li><strong>Gamma 誤差：</strong>每次再平衡之間股價變動 $\Delta S$，未被避掉的損益約 $\frac12\Gamma(\Delta S)^2$。再平衡越頻繁誤差越小，但交易成本越高，誤差的標準差大約與再平衡次數的平方根成反比。</li>
+<li><strong>Vega 與模型風險：</strong>長天期保證對波動度極敏感，市場上卻沒有那麼長、流動的選擇權，只能用短天期工具近似，留下期限基差。</li>
+<li><strong>基差與行為：</strong>保戶投資的基金不等於避險用的指數期貨，追蹤誤差無法用 delta 消除；解約與提領行為又會改變保證的數量。</li>
+</ol>
+<p>所以保險公司會同時做 delta、rho、vega 避險，設定避險有效性指標，並用資本承接剩餘風險。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>避險後損益的推導（單一期間）：</strong>賣出選擇權並持有 $\Delta$ 股，部位價值變動為 $\Delta\,dS-dV$。用泰勒展開 $dV\approx\Delta dS+\frac12\Gamma dS^2+\Theta dt$，並用 B–S 方程 $\Theta=-\frac12\sigma_{imp}^2S^2\Gamma+r(V-\Delta S)$，扣掉融資後得到
+\[\text{避險損益}\approx-\tfrac12\Gamma S^2\left[\left(\tfrac{dS}{S}\right)^2-\sigma_{imp}^2dt\right].\]
+括號是「實際的平方報酬」減「定價時收到的波動補償」。賣方 $\Gamma&gt;0$ 前面是負號，所以實際波動大於隱含波動時虧損。</p>
+<p><strong>2008 年的教訓：</strong>股市大跌讓帳戶縮水、保證價值上升（delta 變大），同時隱含波動飆升（vega 損失）、利率下跌（rho 損失），收入又因帳戶縮水而下降。有做避險的公司損失小很多，但仍有避險誤差與擔保品流動性壓力。</p>
+<p><strong>追問：為什麼不直接買一個一模一樣的長天期賣權？</strong>市場上很少有 20 年、連結特定基金、含死亡條件的選擇權；即使能向投資銀行買客製化選擇權，也有交易對手風險與高昂溢價。所以多數公司選擇自己動態複製，承擔基差。</p>
+<p>串聯：<a href="../derivatives/interview.html#q18">Monte Carlo 與 Greeks</a>、<a href="#q03">GMWB／GLWB 怎麼避險</a>。</p></div></details></article><article class="answer-card" id="q21"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 21</span><h2>為什麼台灣住宅地震險投保率只有約四成？巨災風險要怎麼分散？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>這是丙組早年問過的題目。考官想知道你懂台灣住宅地震基本保險的設計、投保率偏低的原因，以及巨災為什麼不能只靠一家保險公司承擔。</p>
+<p><strong>結論：</strong>住宅地震基本保險和住宅火險一起承保，主要靠辦房貸時配合投保，所以沒有房貸、或房貸還清後沒有續保的住宅就沒有保障。截至 2026 年 6 月底投保率約 39.7%，8 月底約四成。原因除了銷售管道，還有人們低估地震機率、期待政府救助，以及認為保額不足以重建。巨災損失高度相關，要用分層機制讓產險業、地震基金、再保險與資本市場、政府共同承擔。</p>
+<ol>
+<li><strong>商品設計：</strong>全損最高理賠 150 萬元（以重置成本為基礎），另給臨時住宿費 20 萬元；2025 年 7 月起被張貼紅色危險標誌的危樓，未達全損也可領 10 萬元臨時住宿費；全國單一費率，每年 1,350 元。</li>
+<li><strong>為什麼投保率低：</strong>房貸戶比例高的縣市投保率較高（桃園約 48%），房貸少的地區偏低；貸款還清後常因疏忽而斷保。行為面上，大地震後投保率短暫上升、之後又回落，顯示人們依「最近有沒有發生」判斷風險。</li>
+<li><strong>怎麼分散：</strong>同一次地震會讓大量保單同時理賠，大數法則失效，所以要把損失分層，先由業者共保承擔較低層，再由地震基金、再保險與資本市場（如巨災債券）承擔更高層，最後由政府保證。</li>
+</ol>
+<p>提高投保率可以考慮自動續保、在房貸清償時主動提醒、以及讓保戶清楚知道 150 萬元是基本保障、可以加保超額或擴大地震保險。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>為什麼是單一費率？</strong>它是政策性保險，目標是普及基本保障，不是精準定價。好處是簡單、低價；代價是高風險地區（例如斷層帶、老舊建物）與低風險地區付一樣的價格，存在交叉補貼，也缺乏透過價格鼓勵耐震補強的誘因。</p>
+<p><strong>期待救助的道德風險（charity hazard）：</strong>若災後政府一定會發慰助金，民眾自己買保險的誘因就降低。這也是為什麼許多國家把地震保險和房貸、火險綁在一起，或採強制制度。</p>
+<p><strong>參數型保險的可能：</strong>以地震強度或震度觸發給付，理賠快、成本低，但有基差風險：房子壞了卻沒觸發，或觸發了卻沒壞。適合當作快速流動性的補充，而不是取代損失補償。</p>
+<p>資料：<a href="https://wantrich.chinatimes.com/news/20260918900040-420501">時報資訊：住宅地震險投保率約四成（2026/09/18）</a>、<a href="https://www.ctee.com.tw/news/20260730700334-430305">工商時報：6 月底投保率 39.71%（2026/07/30）</a>、<a href="https://www.treif.org.tw/xmdoc/cont?xsmsid=0L302362410977697776">住宅地震基金：保障及危險分散機制</a>。串聯：<a href="../insurance/interview.html#q16">巨災債券</a>、<a href="#q10">保險為什麼能運作</a>。</p></div></details></article><article class="answer-card" id="q22"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 22</span><h2>如果進丙組，你想研究什麼？統計與衍生性的背景怎麼用上？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你的興趣是不是具體到可以變成一個研究問題，以及你知道要用什麼資料與方法。空泛的「我對保險有興趣」最扣分。</p>
+<p><strong>結論：</strong>我會用「問題 → 為什麼重要 → 資料 → 方法 → 預期結果」的順序講一個題目。以下三個方向都能直接用上統計與衍生性商品的訓練，選一個最貼近自己修課與專題經驗的講。</p>
+<ol>
+<li><strong>台灣長壽風險與年金定價：</strong>用內政部歷年生命表估 Lee–Carter 或 Cairns–Blake–Dowd 模型，模擬未來死亡率，計算年金與延壽年金負債在死亡率改善下的分配，並比較在 TW-ICS 下需要多少長壽風險資本、長壽交換能降低多少。方法是時間數列預測與蒙地卡羅模擬。</li>
+<li><strong>指數連結年金（FIA）的設計與避險：</strong>台灣正在研議開放、且規則強調保本。可以研究在不同利率與波動度下，保本條件能給出多少參與率與 cap，保險公司用動態避險時的誤差與資本需求有多大。方法是選擇權定價、隨機利率模型與避險模擬。</li>
+<li><strong>外溢保單的因果效果：</strong>用保戶資料以差異中的差異或傾向分數，估計健康計畫對理賠的真正效果，分離選擇效果與行為改變，回答保費折減是否合理。方法是計量的因果推論。</li>
+</ol>
+<p>收尾可以說：統計讓我知道如何從資料估計與檢驗假設，衍生性讓我知道保證與選擇權如何定價與避險，丙組正好是把兩者用在保險負債上的地方。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>講研究計畫的三個常見追問與回答方向：</strong></p>
+<ul>
+<li><strong>「資料拿得到嗎？」</strong>生命表、人口與死亡資料公開可得；保單層級資料通常要與業者合作，可以先用公開資料與模擬建立方法。</li>
+<li><strong>「和現有文獻差在哪？」</strong>例如台灣的年金市場以利變型為主、監理對保證商品限制較多，研究可以放在「在台灣監理條件下」的設計與資本影響。</li>
+<li><strong>「結果能給誰用？」</strong>保險公司的定價與 ALM、監理機關評估開放新商品的影響、消費者理解商品的取捨。</li>
+</ul>
+<p><strong>提醒：</strong>實際經歷要依自己真正修過的課、做過的專題或實習回答；這裡的方向是框架，不是現成的經歷。若曾在銀行或其他實習接觸過授信、資產負債或資料分析，可以用來說明「我為什麼對保險負債的風險管理有興趣」。</p>
+<p>串聯：<a href="#q06">長壽風險與 Lee–Carter</a>、<a href="#q04">FIA 機制</a>、<a href="#q09">外溢保單的因果推論</a>。</p></div></details></article></main><footer class="study-footer">參考擬答與教學試算。實際經歷請依自己完成的課程或專案回答。制度與時事查核日：2026/11/04。</footer></body></html>
