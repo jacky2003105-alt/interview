@@ -838,9 +838,14 @@ C_0-P_0=S_0-D_0-Ke^{-rT}.
 <h3>用一筆交易證明，而不是說「價格怪怪的」</h3>
 <p>若 $S_0=100,K=100,r=0,C_0=12,P_0=8$，A 成本112，B成本108。賣出 A（賣買權、借入100），買入 B（買股票、買賣權），今天淨收4；到期兩組合付款完全抵消。把4存起來即可鎖住利益。若只有中間價顯示價差，卻不能在該價成交，仍不能證明可執行套利。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試時如何用30秒回答？</p></div>
-<div class="exans"><p>Put–Call parity 是相同標的、履約價與到期日的歐式買權、賣權、股票和無風險債券之間的價格關係。無股利時，買權加上一筆到期可領履約價的存款，等於賣權加股票，也就是 $C+Ke^{-rT}=P+S_0$。</p>
-<p>理由是到期時，不管股價高於或低於履約價，兩個組合都給我股價與履約價之中較大的那個。既然每個狀態的付款相同，今天價格就應相同，否則可以買便宜組合、賣貴組合，把差價鎖定。</p>
-<p>等式需要同樣的契約條件，以及可借貸、交易與必要放空、沒有足以吃掉差價的成本等條件。有股利要調整股票持有期間收到的股利，美式有提前履約權，通常不能直接套這個等式。這個關係不需要先假設股價是常態，也不需要 B–S 模型。</p><p><a href="interview.html#q01">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 46</div></article><article class="unit" id="s47"><div class="unit-label">衍生性金融商品 · 47</div><h2>47　面試 2｜套利與無套利：可執行的現金流才是證明</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你能用「兩個組合到期付款相同」證明平價關係，知道它不需要任何股價分配假設，也知道什麼時候不成立。</p>
+<p><strong>結論：</strong>相同標的、履約價、到期日的歐式選擇權滿足 $C+Ke^{-rT}=P+S_0$（無股利）。左邊是買權加一筆到期值 $K$ 的存款，右邊是賣權加一股股票，兩者到期都給 $\max(S_T,K)$，所以今天價格必須相同，否則可以買便宜的、賣貴的套利。</p>
+<ol>
+<li><strong>驗證：</strong>到期股價 120，左邊 20＋100、右邊 0＋120；股價 80，左邊 0＋100、右邊 20＋80，兩邊永遠相等。</li>
+<li><strong>不需要模型：</strong>只用到無套利，不需要常態或 B–S。</li>
+<li><strong>何時要修正或不成立：</strong>有股利時改成 $C-P=S_0-PV(D)-Ke^{-rT}$；美式選擇權可提前履約，只能得到不等式；交易成本、無法放空或借券也會讓它只在一個區間內成立。</li>
+</ol>
+<p>保險上的應用：附最低保證的帳戶 $\max(A,G)=A+(G-A)^+$，就是「標的＋賣權」，和平價關係同一個拆法。</p><p><a href="interview.html#q01">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 46</div></article><article class="unit" id="s47"><div class="unit-label">衍生性金融商品 · 47</div><h2>47　面試 2｜套利與無套利：可執行的現金流才是證明</h2><div class="origin">
 <p>面試補充，銜接<a class="xref" href="#s06">第 06 節</a>的教材套利表。一般模型的可容許策略與等價鞅測度為延伸。</p>
 </div>
 <p>套利（arbitrage）是一個<strong>可實行、把所有成本算完後，不需淨投入且不承擔虧損可能，卻有正機率取得正收益</strong>的策略。用將初始收入存入銀行後的零淨投入表示，可寫為
@@ -855,9 +860,14 @@ V_0=0,\qquad V_T\ge0\ \text{幾乎必然},\qquad \mathbb P(V_T&gt;0)&gt;0.
 <p>實作時要列出每一腿在今天、途中、到期的現金流：買入付賣價、賣出收買價，計入借券費、股息補償、融資、保證金與交割。中途追加保證金可能使策略無法持續，即使到期理論付款互抵。連續時間還需限制策略為可容許（admissible），排除靠無限信用、不斷加倍下注的形式漏洞。</p>
 <p>在有限離散市場的標準條件下，無套利對應存在等價的風險中立機率，使折現資產價格成為鞅；完備市場再使此測度及可複製請求權價格唯一。一般連續時間的精確定理需更強的無免費午餐條件及技術假設。<strong>無套利不等於市場完備，也不等於每種不可複製商品都有唯一價格。</strong></p>
 <div class="exbox"><span class="tag">題目</span><p>面試時如何說明「可以用套利」的判準？</p></div>
-<div class="exans"><p>套利是可執行的自融資策略，初始不需淨投入，未來在所有可能狀態不虧損，且至少有正機率獲利；也可以等價地把今天先拿到錢、未來不用淨付款的策略視為套利。重點是扣除融資與交易成本後，利潤仍由契約現金流鎖定。</p>
-<p>例如兩個組合到期付款完全一樣，價格卻不同，我可以買便宜的、賣貴的，讓未來收支相抵。無套利定價就是用這種比較限制合理價格。如果能用股票與借貸完全複製選擇權，選擇權價格就必須等於複製成本。</p>
-<p>覺得股票被低估、預期它會漲，仍然可能賠錢，所以是承擔風險的投資，未必是套利。現在和未來價格分配不同也不代表套利，因為時間價值、風險補償與不確定性本來就會讓分配不同。</p><p><a href="interview.html#q02">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 47</div></article><article class="unit" id="s48"><div class="unit-label">衍生性金融商品 · 48</div><h2>48　面試 3｜Martingale、independent 與 zero correlation</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你能精確定義套利（零成本、不會虧、有機會賺），分清套利和「預期會賺的投資」，並知道無套利定價的前提是可以複製。</p>
+<p><strong>結論：</strong>套利是一個自融資策略：期初淨投入為零，未來在所有狀態都不虧，而且至少在某個狀態有正的獲利。無套利定價就是：兩個到期付款完全相同的部位，今天價格必須相同；若選擇權能用股票與借貸複製，它的價格就等於複製成本。</p>
+<ol>
+<li><strong>不是套利的情況：</strong>認為股票被低估而買進，仍可能虧損，那是承擔風險的投資。</li>
+<li><strong>什麼時候能用：</strong>付款能被可交易資產完全複製時，無套利給出唯一價格；市場不完備（例如死亡、長壽風險沒有可交易工具）時，只能給出價格區間，還需要風險偏好或其他假設。</li>
+<li><strong>實務限制：</strong>借券被收回、保證金追繳、無法同時成交，都可能讓理論上的套利失效。</li>
+</ol>
+<p>這也是保險保證難定價的原因：市場風險可以複製，死亡與長壽風險不能，要另外加風險調整。</p><p><a href="interview.html#q02">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 47</div></article><article class="unit" id="s48"><div class="unit-label">衍生性金融商品 · 48</div><h2>48　面試 3｜Martingale、independent 與 zero correlation</h2><div class="origin">
 <p>面試補充，銜接<a class="xref" href="#s23">第 23 節</a>。定義核對：<a href="https://math.mit.edu/~sheffield/2017600/martingalenotes.pdf">MIT martingale 講義</a>。另可切換回歸與時間數列的「白噪音、獨立與不可預測」單元。</p>
 </div>
 <p>鞅（martingale）必須相對於資訊集 $\mathcal F_t$ 和機率測度來說。過程 $M_t$ 要在 t 時已知、具有有限絕對期望，且對 $s&lt;t$ 滿足
@@ -876,9 +886,14 @@ E[(M_t-M_s)M_s]=E\{M_sE[M_t-M_s\mid\mathcal F_s]\}=0,
 <p>平方可積鞅的不同期增量互不相關，因未來增量的條件均值零。但零相關只排除線性關係。若 $X\sim N(0,1)$、$Y=X^2-1$，則 $\operatorname{Cov}(X,Y)=0$，卻有 $E(Y\mid X)=X^2-1$，完全能由 X 預測。若把 X、Y 當兩期增量，累加後不具有所需的鞅性。只有在適當的<strong>聯合高斯</strong>設定下，零共變異才可推出獨立；各變數分別常態不等於聯合高斯。</p>
 <p>在無股息 B–S 下，$e^{-rt}S_t$ 在風險中立測度 $\mathbb Q$ 下為鞅；實際測度 $\mathbb P$ 下若股票期望成長率為 $\mu\ne r$，它通常不是鞅。有股息時還要處理折現累積收益，不能只看除息股價。說「股價是鞅」時，面試官很可能追問：哪個股價、是否折現、在哪個測度、根據哪些資訊？</p>
 <div class="exbox"><span class="tag">題目</span><p>請用一句話串起三個概念。</p></div>
-<div class="exans"><p>Martingale 是在指定機率與資訊下，已知現在所有資訊後，未來值的條件期望等於現在值的過程。也就是資訊可以告訴我波動多大，但不能讓我預測下一步的平均增量是正還是負。</p>
-<p>獨立比這個條件強：若增量彼此獨立、平均為零，累加起來會是 martingale；但 martingale 的增量不必獨立，因為明天的波動大小仍可以受今天影響。在二階動差存在時，不同時點的 martingale 增量互不相關，但水準本身可以高度相關。零相關只排除線性關係，更不等於獨立。</p>
-<p>金融定價常說折現資產價格在風險中立機率下是 martingale，是指定機率下的定價性質，不是說真實世界股價沒有風險溢酬。</p><p><a href="interview.html#q03">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 48</div></article><article class="unit" id="s49"><div class="unit-label">衍生性金融商品 · 49</div><h2>49　面試 4｜Weak／strong stationary：與鞅問的不是同一件事</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你知道 martingale 的條件期望定義，能分清它和獨立、零相關的差別，以及「風險中立下折現價格是 martingale」的意思。</p>
+<p><strong>結論：</strong>Martingale 是在給定目前資訊下，未來值的條件期望等於現在值：$E[M_{t+1}\mid\mathcal F_t]=M_t$。也就是平均而言無法預測下一步往哪走，但波動大小可以是可預測的。</p>
+<ol>
+<li><strong>和獨立的關係：</strong>獨立、平均為零的增量加總會是 martingale；但 martingale 的增量不必獨立，例如明天的波動大小可以取決於今天。</li>
+<li><strong>和零相關的關係：</strong>平方可積時，martingale 的增量彼此不相關；但水準本身高度相關，$\operatorname{Cov}(M_s,M_t)=\operatorname{Var}(M_s)$。零相關也不等於獨立，例如 $X$ 與 $X^2$。</li>
+<li><strong>在定價中：</strong>在風險中立機率下，以無風險利率折現的資產價格是 martingale。這是定價用的機率，不是說真實世界的股價沒有風險溢酬。</li>
+</ol>
+<p>所以一句話：martingale 說的是「平均猜不到」，不是「什麼都猜不到」。</p><p><a href="interview.html#q03">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 48</div></article><article class="unit" id="s49"><div class="unit-label">衍生性金融商品 · 49</div><h2>49　面試 4｜Weak／strong stationary：與鞅問的不是同一件事</h2><div class="origin">
 <p>面試補充；延伸使用既有回歸與時間數列第16–17節的定義與反例。</p>
 </div>
 <p>平穩性（stationarity）問的是把時間原點往後移，統計規則是否保持相同；鞅問的是知道過去後，未來條件均值如何變。兩個問題不能互換。</p>
@@ -922,9 +937,14 @@ E(X_t)=\mu,\qquad \operatorname{Cov}(X_t,X_{t+h})=\gamma(h).
 </table></div>
 <p>還有一個有力的追問：非平凡、平方可積的鞅能否同時弱平穩？因鞅增量與過去正交，$E[(M_t-M_s)^2]=E(M_t^2)-E(M_s^2)$；弱平穩使右側為零，因此每個固定 s、t 間 $M_t=M_s$ 幾乎必然。也就是在這些條件下，只能沒有真正的時間變動；可以是每條路徑各自維持某個隨機常數。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試時如何避免把 stationary 說成「沒有趨勢」？</p></div>
-<div class="exans"><p>平穩性是在說資料的機率規律是否隨時間改變。弱平穩要求平均固定、有限變異數固定，而且兩期的共變異只取決於相隔多久，不取決於是哪一年。嚴格平穩則要求任意多個時點的聯合分配，在全部往後平移後都不變。</p>
-<p>我們需要它，是因為要用過去資料估計今天和未來的規律。如果平均或波動結構一直變，直接把十年前和今天混在一起估計就可能失準。不過平穩不是每一期數值一樣，也不是各期獨立；平穩 AR(1) 仍可有自我相關。</p>
-<p>嚴格平穩加有限二階動差可推出弱平穩，反過來一般不成立。隨機漫步的變異數隨時間累積，所以水準通常不平穩；它的一階差分若是同分配獨立增量，則可以平穩。</p><p><a href="interview.html#q04">讀例子與面試追問</a></p></div><aside class="course-bridge">接著比較：<a href="../regression/index.html#s16">平穩與遍歷</a> · <a href="../regression/index.html#s17">白噪音與獨立</a></aside><div class="note-footer">衍生性金融商品 · 49</div></article><article class="unit" id="s50"><div class="unit-label">衍生性金融商品 · 50</div><h2>50　面試 5｜B–S 的五個輸入，分別在控制什麼？</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你知道弱平穩、嚴格平穩的定義與差別，以及為什麼要平穩才能用歷史資料估計。</p>
+<p><strong>結論：</strong>弱平穩要求平均固定、變異數有限且固定、共變異數只取決於時間間隔；嚴格平穩要求任意時點的聯合分配在時間平移後都不變。嚴格平穩加上二階動差存在才推得出弱平穩；在常態過程中兩者等價。</p>
+<ol>
+<li><strong>為什麼要平穩：</strong>要用過去的資料估計未來的規律，前提是規律不隨時間改變。</li>
+<li><strong>平穩不等於獨立：</strong>平穩的 AR(1) 仍有自我相關，只是衝擊會衰減。</li>
+<li><strong>反例：</strong>隨機漫步的變異數隨時間增加，不平穩，但一階差分可以平穩；獨立同分配的 Cauchy 過程嚴格平穩，但沒有變異數，所以不是弱平穩。</li>
+</ol>
+<p>應用：死亡率指數、利率、匯率常常不平穩，建模前要先檢查單根或做差分。</p><p><a href="interview.html#q04">讀例子與面試追問</a></p></div><aside class="course-bridge">接著比較：<a href="../regression/index.html#s16">平穩與遍歷</a> · <a href="../regression/index.html#s17">白噪音與獨立</a></aside><div class="note-footer">衍生性金融商品 · 49</div></article><article class="unit" id="s50"><div class="unit-label">衍生性金融商品 · 50</div><h2>50　面試 5｜B–S 的五個輸入，分別在控制什麼？</h2><div class="origin">
 <p>面試補充，銜接第 26–34 節。本節先採無股息歐式買權，避免把不同版本的輸入混在一起。</p>
 </div>
 <p>基本 Black–Scholes 模型將歐式買權寫為 $C_0=C(S_0,K,T,r,\sigma)$。若今天不是0，以剩餘期間 $\tau=T-t$ 取代 T。五個輸入都要同一貨幣與時間尺度；本篇利率連續複利、時間以年、sigma 年化。</p>
@@ -967,8 +987,14 @@ E(X_t)=\mu,\qquad \operatorname{Cov}(X_t,X_{t+h})=\gamma(h).
 <p>這裡 sigma 不是股價本身的標準差，也不是平均報酬。若每日對數報酬在常數波動、iid近似下標準差為1%，以一年252個交易日年化，sigma 約為 $0.01\sqrt{252}=15.87\%$；要乘平方根而非252，因獨立增量的<strong>變異</strong>才按時間相加。</p>
 <p>若有連續股息率 q，B–S–Merton 版本就多一個輸入 q；美式、離散股息、外匯、期貨選擇權的形式與輸入也需相應調整。面試問「五個」通常是在問無股息基本版本，最好先交代這個範圍。期限增加是否使價格上升也需指明契約及利率、股息條件，不要把所有選擇權一概而論。</p>
 <div class="exbox"><span class="tag">題目</span><p>為什麼沒有真實期望報酬率 mu？</p></div>
-<div class="exans"><p>無股利歐式選擇權的 B–S 價格使用五個輸入：目前股價、履約價、距離到期的時間、無風險利率，以及年化波動率。買權在股價較高、履約價較低時通常更有價值；波動率越大，上漲的可能利益增加，而買方最大到期損失仍受權利金限制，所以買權和賣權價格都隨波動率增加。</p>
-<p>時間與波動率必須使用一致單位，例如時間用年、波動率也用年化。若股票配息，還要加股息或股息率。真實世界預期報酬率不在這五個輸入裡，是因為複製避險和無套利把股票風險溢酬從定價方程中消去，不是因為股票實際報酬一定等於無風險利率。</p><p><a href="interview.html#q05">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 50</div></article><article class="unit" id="s51"><div class="unit-label">衍生性金融商品 · 51</div><h2>51　面試 6｜隱含波動率：把價格翻譯成模型參數</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你說得出五個輸入與各自的方向，並且知道「預期報酬不在裡面」的原因。</p>
+<p><strong>結論：</strong>無股利歐式選擇權的 B–S 價格用五個輸入：股價 $S_0$、履約價 $K$、到期時間 $T$、無風險利率 $r$、波動率 $\sigma$。股價上升、履約價下降時買權變貴；波動率與到期時間增加時，買權與賣權通常都變貴；利率上升時買權變貴、賣權變便宜。</p>
+<ol>
+<li><strong>為什麼沒有預期報酬：</strong>選擇權可以用股票與債券動態複製，避險把股價的漂移項消掉了，所以價格只取決於複製成本，不取決於大家認為股票會漲多少。</li>
+<li><strong>波動率為什麼都讓選擇權變貴：</strong>買方的損失有上限（權利金），波動大只增加大幅獲利的機會。</li>
+<li><strong>單位要一致：</strong>時間用年、波動率用年化小數，20% 要輸入 0.2；有股利要加入股利率。</li>
+</ol>
+<p>保險連結：保證商品就是長天期選擇權，利率低、波動高時保證特別貴，這就是低利率期間附保證商品紛紛停售的原因。</p><p><a href="interview.html#q05">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 50</div></article><article class="unit" id="s51"><div class="unit-label">衍生性金融商品 · 51</div><h2>51　面試 6｜隱含波動率：把價格翻譯成模型參數</h2><div class="origin">
 <p>面試補充，銜接<a class="xref" href="#s36">第 36 節</a>；實際估計前需先確認契約型態、報價與利率股息輸入。</p>
 </div>
 <p>隱含波動率（implied volatility, IV）是令指定定價模型的價格等於觀察市場價格的波動率。無股息歐式買權中，其定義是
@@ -984,8 +1010,14 @@ C_{BS}(S_0,K,T,r,\sigma_{IV})=C_{mkt}.
 <p>等於下界可能只對應 sigma=0 的邊界解；等於上界通常只能以 sigma 趨無窮逼近；超出範圍則沒有這個模型內的有效解。這時先查報價、單位、股息與契約，不把演算法未收斂當成「波動率一定很大」。</p>
 <p>買價與賣價通常會對應不同 IV，所以報一個中間價 IV 不等於真能用那個價格成交。深度價內／價外或近到期時 vega 小，價格只差一點點就能造成很大的 IV 差異：$\Delta\sigma\approx\Delta C/\mathrm{Vega}$。因此價格精度、資料同步與流動性直接決定反推的穩定性。</p>
 <div class="exbox"><span class="tag">題目</span><p>市場有不同履約價的 IV，是否違反「波動率只有一個」？</p></div>
-<div class="exans"><p>隱含波動率是把市場選擇權價格代進定價模型，反過來找出能讓模型價格等於市場價格的波動率。它不是直接從過去股價算出來的標準差，而是把目前市場報價轉成模型中的波動率尺度，方便比較不同選擇權的貴便宜。</p>
-<p>計算時先固定股價、履約價、到期時間、利率和股利，再找出讓 B–S 價格和市場價相同的 sigma。對一般非退化歐式選擇權，價格隨 sigma 單調增加，因此有效範圍內可以找到唯一的有限解。實務要先檢查契約類型、買賣價差與無套利界限，否則錯誤報價可能根本沒有合理的解。</p><p><a href="interview.html#q06">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 51</div></article><article class="unit" id="s52"><div class="unit-label">衍生性金融商品 · 52</div><h2>52　面試 7｜IV 為什麼要數值求根？怎樣算才穩？</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你知道隱含波動率是從市場價格反推的，它代表市場的定價，而不是歷史波動。</p>
+<p><strong>結論：</strong>隱含波動率是讓 B–S 模型價格等於市場價格的那個 $\sigma$。其他四個輸入都可觀察，只有波動率未知，所以把市場價格代進去反解。它反映的是市場對未來不確定性的定價，包含風險補償與供需。</p>
+<ol>
+<li><strong>為什麼解得出唯一值：</strong>對一般歐式選擇權，價格隨 $\sigma$ 嚴格遞增，所以在合理價格範圍內有唯一解。</li>
+<li><strong>數字例：</strong>$S_0=K=100$、一年、利率 5%，市場買權 10.45，反解 IV 約 20%。</li>
+<li><strong>波動微笑：</strong>同一標的不同履約價反推出不同的 IV，表示真實分配不是 B–S 假設的對數常態，通常反映下跌的厚尾風險。</li>
+</ol>
+<p>所以 IV 是「把價格換成波動率單位」的工具，方便比較不同選擇權貴不貴。</p><p><a href="interview.html#q06">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 51</div></article><article class="unit" id="s52"><div class="unit-label">衍生性金融商品 · 52</div><h2>52　面試 7｜IV 為什麼要數值求根？怎樣算才穩？</h2><div class="origin">
 <p>面試補充，銜接<a class="xref" href="#s36">第 36 節</a>。算法示例使用同一歐式無股息定價式；二分法、Newton 與 Brent 為數值方法補充。</p>
 </div>
 <p>一般沒有把普通 B–S 價格反解為 sigma 的簡單通用閉式公式。困難不是未知數很多，而是 sigma 同時在 $d_1,d_2$ 的分母、平方項以及常態累積函數內，無法像線性方程一樣移項隔離。可以用近似式或特殊情況的反解，但一般任意履約價仍用求根。</p>
@@ -999,8 +1031,14 @@ C_{BS}(S_0,K,T,r,\sigma_{IV})=C_{mkt}.
 <p>以 $S_0=K=100,r=5\%,T=1$、市場價約10.4506為例，sigma=10% 算約6.8050，30%算約14.2313，故根在兩者間；中點20%算約10.4506，已回到報價精度內。程式應同時檢查價格殘差、波動區間寬度、最大迭代次數與輸入有效性。</p>
 <p>特例也值得知道：若零利率、零股息且 $S_0=K$，有 $C/S_0=2N(\sigma\sqrt T/2)-1$，可用逆常態函數得到 $\sigma=2N^{-1}[(1+C/S_0)/2]/\sqrt T$。因此面試最精確的說法是「一般無簡單通用閉式反解，通常數值求根」，而非宣稱所有情況都絕對不可能直接反解。</p>
 <div class="exbox"><span class="tag">題目</span><p>你會在實作選什麼方法？</p></div>
-<div class="exans"><p>一般的 B–S 隱含波動率沒有方便的封閉解，所以把它當成求根問題。二分法先找一個價格偏低、一個價格偏高的 sigma，每次取中間值，穩定但較慢。Newton 法利用價格對 sigma 的導數 Vega 修正猜值，通常較快，但 Vega 太小時可能跳出合理範圍。實務可用 Brent 法，結合區間保護和較快的插值。</p>
-<p>我會先檢查價格在模型可達範圍內，再建立夾住根的區間，最後同時檢查價格誤差和參數變動是否夠小。深度價內、價外或快到期時 Vega 可能很小，即使價格只差一點，反解出的 IV 也可能差很多。</p><p><a href="interview.html#q07">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 52</div></article><article class="unit" id="s53"><div class="unit-label">衍生性金融商品 · 53</div><h2>53　面試 8｜三個月 IV 能否預測三個月後波動？</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你知道 IV 一般沒有封閉解，會用數值方法求根，並知道各方法的優缺點。</p>
+<p><strong>結論：</strong>一般沒有封閉解，要當成求根問題 $C_{BS}(\sigma)-C_{mkt}=0$。常用三種方法：二分法穩定但慢；Newton 法用 Vega 修正，$\sigma_{new}=\sigma_{old}-[C_{BS}(\sigma_{old})-C_{mkt}]/Vega$，收斂快但 Vega 很小時會發散；Brent 法結合兩者，實務最常用。</p>
+<ol>
+<li><strong>先檢查：</strong>市場價格要在無套利界限內，否則根本沒有解。</li>
+<li><strong>Vega 很小的情況：</strong>深度價內、價外或快到期時，價格對波動率不敏感，價格的一點誤差會造成 IV 很大的誤差。</li>
+<li><strong>停止條件：</strong>價格誤差與參數變動都夠小才停。</li>
+</ol>
+<p>這題也在測程式能力，可以補一句：我會先用二分法找到區間，再用 Newton 加速。</p><p><a href="interview.html#q07">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 52</div></article><article class="unit" id="s53"><div class="unit-label">衍生性金融商品 · 53</div><h2>53　面試 8｜三個月 IV 能否預測三個月後波動？</h2><div class="origin">
 <p>面試補充；風險溢酬概念參照 <a href="https://www.bis.org/publications/volatility-concepts-and-risk-premium">BIS 波動率說明</a>，並串接回歸與時間數列的 GARCH 與滾動驗證。</p>
 </div>
 <p>可以當作預測資訊，但不能把它當成未來已知的波動率。回答前先拆開兩個目標：「未來三個月整段期間的實現波動」與「三個月後那一天，或從那天起一個月的波動」。今天三個月到期的選擇權，主要包含<strong>現在到三個月到期</strong>整段期間的定價資訊，不是直接報三個月後那一瞬間的風險。</p>
@@ -1018,8 +1056,14 @@ v_{forward}(T_1,T_2)=\frac{T_2v(T_2)-T_1v(T_1)}{T_2-T_1}.
 這是總變異相減再除以期間，不是兩個波動率直接相減；也不能無條件用兩個 ATM 的 B–S IV 代入就宣稱精確得到遠期實現波動。</p>
 <p>實證上可比較歷史波動、GARCH、IV 及組合預測：以當時已知資訊估計 $RV_{t,H}=a+b\,IV_t^2+u_{t,H}$，採滾動樣本外驗證。重疊的三個月結果會相依，推論需處理重疊誤差；不能把每一天的三個月預測當成獨立觀測。是否改善預測是資料問題，不能先保證 IV 永遠勝過所有方法。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試的精簡回答？</p></div>
-<div class="exans"><p>IV 含有市場對未來不確定性的資訊，所以可以當預測變數，但不能直接當成一定會實現的波動率。因為選擇權價格除了未來波動，還包含風險補償、供需與模型影響；定價使用的風險中立機率，也和預測真實結果的機率不同。</p>
-<p>還要先釐清「三個月」指什麼。三個月到期選擇權的 IV，主要對應現在到三個月這整段期間的波動，不是三個月那一天或之後一個月的波動。要預測未來三個月的實現變異數，我會用相同期間的 IV、歷史波動或 GARCH 做樣本外比較，讓資料決定哪個預測較好。</p><p><a href="interview.html#q08">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 53</div></article><article class="unit" id="s54"><div class="unit-label">衍生性金融商品 · 54</div><h2>54　面試 9｜B–S 為何拆成兩項？N(d₁) 與 N(d₂) 是什麼？</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你知道 IV 有預測力但不是無偏的預測，因為它包含風險溢酬，而且要注意期間對應。</p>
+<p><strong>結論：</strong>IV 可以當作預測變數，而且常比單純歷史波動有資訊，但不能直接當成會實現的波動率。原因是選擇權價格是在風險中立下定的，包含投資人為了避險願意多付的波動率風險溢酬，所以 IV 平均而言高於後來的實現波動。</p>
+<ol>
+<li><strong>期間對應：</strong>三個月到期的 IV 對應的是「從現在到三個月」整段的平均波動，不是三個月後那一刻的波動。</li>
+<li><strong>尺度換算：</strong>年化 IV 20%，三個月的報酬標準差約 $0.2\sqrt{0.25}=10\%$。</li>
+<li><strong>怎麼驗證：</strong>用相同期間的 IV、歷史波動、GARCH 做樣本外預測比較，看哪個誤差小。</li>
+</ol>
+<p>保險應用：保證商品的避險成本取決於 IV，而真實損失取決於實現波動，兩者差就是避險損益的來源。</p><p><a href="interview.html#q08">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 53</div></article><article class="unit" id="s54"><div class="unit-label">衍生性金融商品 · 54</div><h2>54　面試 9｜B–S 為何拆成兩項？N(d₁) 與 N(d₂) 是什麼？</h2><div class="origin">
 <p>面試補充，重組第 21、28、31 節的推導。風險中立表示可參照 <a href="https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/d19208c017ada04f9261cfb41ab8d702_MIT18_S096F13_lecnote19.pdf">MIT B–S 講義</a>；以下用同一付款逐步拆解。</p>
 </div>
 <p>先不要背 $S_0N(d_1)-Ke^{-rT}N(d_2)$。買權到期的實際交易是：「只有股價高於 K 時，拿到一股股票，同時付 K 元。」用指示函數 $I=\mathbf1_{\{S_T&gt;K\}}$ 表示那個開關：
@@ -1062,9 +1106,14 @@ e^{-rT}E^{\mathbb Q}(S_TI)=S_0\int_{-d_1}^{\infty}\phi(u)\,du=S_0N(d_1).
 <p>第二種是動態複製的今天持倉：無股息時 Delta 為 $N(d_1)$，持有這麼多股花 $S_0N(d_1)$，另借入 $Ke^{-rT}N(d_2)$，淨成本是買權價。但持股與借款須隨時間和股價調整；不能把今天這組固定持倉放到到期，就宣稱所有終值仍精確等於買權。</p>
 <p>例如 $S_0=K=100,r=5\%,T=1,\sigma=20\%$ 時，$d_1=0.35,d_2=0.15$，$N(d_1)\approx0.63683$、$N(d_2)\approx0.55962$。收到股票那項約63.6831，付履約款那項約53.2325，差為10.4506。它不是「63.7%真實上漲機率減55.96%真實履約機率」。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試時怎樣回答最有邏輯？</p></div>
-<div class="exans"><p>買權到期只有在股價高於履約價時才會履約。履約時我拿到一股股票，同時支付履約價，所以報酬可以拆成「履約時拿到的股票」減掉「履約時支付的現金」。B–S 的兩項，就是分別計算這兩個有條件現金流的現值。</p>
-<p>第二項 $Ke^{-rT}N(d_2)$ 是履約價的現值乘風險中立履約機率。第一項 $S_0N(d_1)$ 是只有履約才交付股票這個請求權的價值。它不能直接用股價乘同一個履約機率，因為會履約的狀態正好是股票比較貴的狀態，股票價值和是否履約有關，因此加權後出現不同的 $N(d_1)$。</p>
-<p>無股利 B–S 下，$N(d_1)$ 也等於 Delta，也就是目前每張買權用多少股票做局部避險；但不能把它說成真實世界的履約機率。</p><p><a href="interview.html#q09">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 54</div></article><article class="unit" id="s55"><div class="unit-label">衍生性金融商品 · 55</div><h2>55　面試 10｜為什麼理論價和市場價不同？</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你能從到期付款拆出 B–S 的兩項，正確解釋 $N(d_2)$ 與 $N(d_1)$，不會把 $N(d_1)$ 說成履約機率。</p>
+<p><strong>結論：</strong>買權到期付款可拆成 $(S_T-K)^+=S_T\mathbf1_{S_T&gt;K}-K\mathbf1_{S_T&gt;K}$，也就是「履約時拿到一股」減「履約時付出 $K$」。B–S 的兩項就是這兩個有條件付款的現值：$Ke^{-rT}N(d_2)$ 是履約價現值乘上風險中立下的履約機率；$S_0N(d_1)$ 是「只有履約時才拿到的股票」的現值。</p>
+<ol>
+<li><strong>為什麼權重不同：</strong>會履約的狀態正好是股價高的狀態，股票在這些狀態特別值錢，所以股票那一項的權重 $N(d_1)$ 大於 $N(d_2)$。</li>
+<li><strong>$N(d_1)$ 的另一個意義：</strong>它是買權的 Delta，也就是每張買權要持有多少股票避險；也可以看成以股票為計價單位時的履約機率。</li>
+<li><strong>常見錯誤：</strong>$N(d_2)$ 是風險中立機率，不是真實世界的履約機率。</li>
+</ol>
+<p>數字例可以背一組：$S_0=K=100$、一年、利率 5%、波動 20%，兩項約 63.68 減 53.23，買權約 10.45。</p><p><a href="interview.html#q09">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 54</div></article><article class="unit" id="s55"><div class="unit-label">衍生性金融商品 · 55</div><h2>55　面試 10｜為什麼理論價和市場價不同？</h2><div class="origin">
 <p>面試補充，銜接第 32、35、36 節；以模型假設與可交易報價的差異分析。</p>
 </div>
 <p>先分清楚你把哪個 sigma 放進模型。如果使用歷史波動率，B–S 價格與市場不同可能反映市場對未來、尾部風險與供需的評價不同；若已用同一市場價反推出 IV，再代回同一模型與同一其他輸入，理應在數值誤差內回到原價。後者是校準的定義，不是模型成功預測了價格。</p>
@@ -1074,8 +1123,14 @@ e^{-rT}E^{\mathbb Q}(S_TI)=S_0\int_{-d_1}^{\infty}\phi(u)\,du=S_0N(d_1).
 <p>先確認報價時間、買賣方向、履約方式、股息與單位，再查基本無套利界限與 Put–Call parity；接著看 IV 曲面是否呈現系統性偏斜與期限結構，再選合適模型和避險方式。局部波動（local volatility）用股價與時間決定瞬時波動；隨機波動（stochastic volatility）再加一個風險狀態；跳躍模型加入突發價格變動。它們解決不同限制，也增加參數與校準、模型風險，不能只因複雜就保證更好。</p>
 <p>無套利是對可交易現金流的一致性限制；某個模型的準確性則取決於它的動態與交易假設。<strong>違反某個 B–S 報價，不必然違反無套利。</strong> 真正要稱套利，仍須提出在實際限制下可維持、逐狀態無虧損的交易，見<a class="xref" href="#s47">第 47 節</a>。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試時不能只說「因為現實不符合假設」，還能補什麼？</p></div>
-<div class="exans"><p>B–S 是在常數波動率、連續價格路徑、可連續無成本避險等假設下的價格。現實可能有波動率變動、價格跳躍、流動性與交易成本，股利、利率、提前履約或契約規格也可能和輸入不一致，所以模型價格會偏離市場。</p>
-<p>我會先檢查輸入與契約，再看模型假設。特別是，如果我用歷史波動率算 B–S，價格不同可能只是市場對未來風險的評價不同；如果我已經用同一筆市場價反解 IV，再代回同一模型，理論上本來就應重現那筆價格。因此 IV 校準成功不表示模型真的能預測未來，也不代表其他履約價都定得準。</p><p><a href="interview.html#q10">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 55</div></article><article class="unit" id="s56"><div class="unit-label">衍生性金融商品 · 56</div><h2>56　面試 11｜怎樣估計未來 sigma？先決定預測目標</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你能系統地診斷差異來源：輸入、契約、模型假設、市場摩擦。</p>
+<p><strong>結論：</strong>B–S 價格和市場不同，通常有四類原因：輸入錯了（波動率、股利、利率）、契約不同（美式、有股利）、模型假設不成立（波動率會變、價格會跳、尾部較厚）、以及市場摩擦（交易成本、流動性、供需）。最常見的是用歷史波動率代入，而市場用的是對未來的預期與風險溢酬。</p>
+<ol>
+<li><strong>診斷順序：</strong>先查輸入與契約，再看模型假設，最後看市場因素。</li>
+<li><strong>用 IV 代回當然一樣：</strong>用某檔選擇權反推的 IV 代回模型，一定重現那檔價格；但其他履約價可能定不準，這就是波動微笑。</li>
+<li><strong>模型價低於市價不是套利：</strong>模型可能漏掉跳躍風險，實際上也無法無成本地連續避險。</li>
+</ol>
+<p>所以 B–S 是基準，不是真理；差異本身就是在告訴我們模型漏了什麼。</p><p><a href="interview.html#q10">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 55</div></article><article class="unit" id="s56"><div class="unit-label">衍生性金融商品 · 56</div><h2>56　面試 11｜怎樣估計未來 sigma？先決定預測目標</h2><div class="origin">
 <p>面試補充，串接回歸與時間數列的 ARCH、GARCH 與預測評估。方法比較為教學延伸。</p>
 </div>
 <p>先問是預測下一日條件變異、未來三個月平均變異，還是要把一個 sigma 放進 B–S 做報價。真實機率下的風險預測、風險中立定價參數以及已實現樣本標準差，不能因為都叫 volatility 就視為同一物件。</p>
@@ -1128,8 +1183,14 @@ e^{-rT}E^{\mathbb Q}(S_TI)=S_0\int_{-d_1}^{\infty}\phi(u)\,du=S_0N(d_1).
 將其開根號得到常見的 RMS 波動尺度。這裡先加總變異再開根號，不能直接平均每日標準差來替代。由於根號非線性，$\sqrt{E_t(RV)}$ 一般也不等於 $E_t(\sqrt{RV})$；預測變異與預測波動率的最適答案會依損失函數而異。</p>
 <p>評估時用當時可得資訊滾動預測，以未來實現變異或合適代理變數檢查；可比較變異 MSE 或 $L(v,\hat v)=v/\hat v+\log\hat v$ 形式的 QLIKE（忽略只依 v 的常數項，且 $\hat v&gt;0$）。代理本身也有測量誤差。若最終用途是選擇權交易，還要看扣除成本的避險與定價表現，而非只報樣本內擬合。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試會怎麼提出可落地的方案？</p></div>
-<div class="exans"><p>我會先定義要預測的是下一天，還是未來三個月整段的變異數。最簡單是歷史移動視窗標準差，假設近期資料有代表性；EWMA 讓近期報酬權重較高，可以較快反應波動變化；GARCH 利用大波動常接著大波動的群聚現象，預測條件變異數。若有高頻資料，可以用實現波動率與 HAR 類模型；也可加入選擇權 IV 的前瞻資訊。</p>
-<p>沒有一個方法在所有期間都最好。我會用滾動或擴張視窗做樣本外預測，確保每次只使用當時已知道的資料，再用一致期間與單位比較誤差。若要預測三個月，應累積各期預測變異數，不能把明天的 sigma 直接當成三個月的 sigma。</p><p><a href="interview.html#q11">讀例子與面試追問</a></p></div><aside class="course-bridge">深入方法：<a href="../regression/index.html#s29">ARCH</a> · <a href="../regression/index.html#s30">GARCH</a> · <a href="../regression/index.html#s28">預測驗證</a></aside><div class="note-footer">衍生性金融商品 · 56</div></article><article class="unit" id="s57"><div class="unit-label">衍生性金融商品 · 57</div><h2>57　面試 12｜小朋友也能懂的 B–S：這張票能用什麼做出來？</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你知道幾種估計方法、各自的假設，以及怎麼用樣本外比較來選。</p>
+<p><strong>結論：</strong>估計未來波動率有四類方法：歷史移動視窗標準差、EWMA（近期權重較大）、GARCH（捕捉波動群聚與均值回歸）、以及選擇權的隱含波動率；有高頻資料時還可以用實現波動率。沒有一個方法永遠最好，我會用滾動視窗做樣本外預測，用一致的期間與損失函數比較。</p>
+<ol>
+<li><strong>EWMA：</strong>$\sigma_t^2=\lambda\sigma_{t-1}^2+(1-\lambda)r_{t-1}^2$，RiskMetrics 常用 $\lambda=0.94$。</li>
+<li><strong>GARCH(1,1)：</strong>$h_{t+1}=\omega+\alpha\varepsilon_t^2+\beta h_t$，大衝擊之後波動上升，並逐漸回到長期平均 $\omega/(1-\alpha-\beta)$。</li>
+<li><strong>多期預測：</strong>三個月的變異數是各期預測變異數的總和，不能直接拿明天的 $\sigma$ 乘根號時間。</li>
+</ol>
+<p>應用：VaR 模型的回測失敗常常是因為波動估計反應太慢，改用 EWMA 或 GARCH 可以改善例外群聚。</p><p><a href="interview.html#q11">讀例子與面試追問</a></p></div><aside class="course-bridge">深入方法：<a href="../regression/index.html#s29">ARCH</a> · <a href="../regression/index.html#s30">GARCH</a> · <a href="../regression/index.html#s28">預測驗證</a></aside><div class="note-footer">衍生性金融商品 · 56</div></article><article class="unit" id="s57"><div class="unit-label">衍生性金融商品 · 57</div><h2>57　面試 12｜小朋友也能懂的 B–S：這張票能用什麼做出來？</h2><div class="origin">
 <p>面試補充；以自編單期二項例銜接第 17–19、26 節，再區分簡化例與連續時間 B–S。</p>
 </div>
 <p>想像有張「一年後可以花100元買一件玩具」的票。到時玩具值120元，票幫你省20元；只值80元，你不使用它，票的付款是零。問題不是今天這張票「聽起來值多少」，而是能不能用別的東西，做出同樣的兩種結果。</p>
@@ -1166,9 +1227,11 @@ e^{-rT}E^{\mathbb Q}(S_TI)=S_0\int_{-d_1}^{\infty}\phi(u)\,du=S_0N(d_1).
 <p><strong>B–S 是把這種「用股票和借存款做出選擇權」的想法放到連續變動的世界。</strong> 未來不只兩種結果，持有股票的比例也不能永遠一半；當股價、時間改變，就依 Delta 調整。若股價按模型連續變動，能連續交易又沒有成本，這個動態策略可複製到期付款，初始成本就是公式給的價格。</p>
 <p>波動越大，買權為何更有價值？買方保留有利方向的收益，最不利的到期付款只是零；在保持相容均值等比較條件下，這個凸形付款會受益於分散增加。它不是免費獎勵，因一開始需支付較高票價。買方「到期不使用」的權利，正是價值來源的一部分。</p>
 <div class="exbox"><span class="tag">題目</span><p>如果只准說三句話？</p></div>
-<div class="exans"><p>想像有一張票，讓你明天可以用 100 元買玩具；如果玩具只值 80 元，就不要用票，如果值 120 元，這張票就幫你省 20 元。問題是這張票今天該賣多少錢。</p>
-<p>假設玩具今天值 100，明天只可能值 80 或 120，先忽略利息。我可以買半個玩具、借 40 元，今天自己付 10 元。明天玩具值 120 時，半個賣 60、還 40，剩 20；值 80 時，半個賣 40、還 40，剩零。這個組合在兩種情況都和票一樣，所以票今天就該值 10 元。</p>
-<p>B–S 把這個想法延伸到價格不停變動的世界：不斷調整股票和借貸，做出選擇權的付款，再用做出它的成本定價。它的意義是把「這張權利值多少」變成「用什麼可交易的組合能做出同樣結果」。</p><p><a href="interview.html#q12">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 57</div></article><article class="unit" id="s58"><div class="unit-label">衍生性金融商品 · 58</div><h2>58　面試 13｜B–S 如何建立？假設如何一步步進入方程？</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你能把複製與無套利的核心思想講得簡單，證明你真的懂，而不是背公式。</p>
+<p><strong>結論：</strong>選擇權的價格不是猜它會不會漲，而是「用股票和借錢做出一模一樣的結果要花多少錢」。</p>
+<p>想像一張票，明天可以用 100 元買一個玩具。玩具今天 100 元，明天不是 120 就是 80。票在 120 時值 20、在 80 時值 0。我買半個玩具、借 40 元，自己只要付 10 元：明天 120 時，半個值 60、還 40，剩 20；明天 80 時，半個值 40、還 40，剩 0。這個組合和票完全一樣，所以票今天就值 10 元。</p>
+<p>B–S 就是把這個想法用在價格一直變動的世界：隨時調整持有多少股票、借多少錢，做出選擇權的付款，複製成本就是價格。</p>
+<p>重點是：整個過程不需要知道玩具上漲的真實機率，這就是為什麼 B–S 公式裡沒有預期報酬。</p><p><a href="interview.html#q12">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 57</div></article><article class="unit" id="s58"><div class="unit-label">衍生性金融商品 · 58</div><h2>58　面試 13｜B–S 如何建立？假設如何一步步進入方程？</h2><div class="origin">
 <p>面試補充，濃縮並串接第 23–30 節；本節為無股息、常數利率與波動、歐式付款的標準版本。</p>
 </div>
 <p>模型先描述可交易資產，而不是直接猜買權價格。銀行帳戶滿足 $dB_t=rB_tdt$；股票在真實測度下為幾何布朗運動：
@@ -1234,9 +1297,14 @@ mu 消失的原因是風險被股票部位抵消，連同其漂移貢獻一起�
 </table></div>
 <p>B–S 的重要性是把契約付款、可交易避險與價格敏感度放入同一個可計算框架。評價模型時應看它對目標用途是否足夠：簡單歐式的報價尺度與 Greeks 很有用，但不能因閉式公式漂亮就忽略尾部、流動性與動態避險誤差。完備性與假設才是唯一複製價格背後的條件。</p>
 <div class="exbox"><span class="tag">題目</span><p>如何一句話交代建模邏輯？</p></div>
-<div class="exans"><p>基本 B–S 假設股價遵循幾何布朗運動、波動率與無風險利率固定，市場可連續交易、可借貸與放空，沒有交易成本，並先考慮無股利歐式選擇權。幾何布朗運動讓股價維持正值，股價的隨機波動由同一個布朗運動驅動。</p>
-<p>接著用 Itô 公式寫出選擇權價格的變動，持有適量股票，把選擇權與股票的隨機項抵銷。既然剩下的自融資組合在瞬間沒有風險，無套利要求它賺無風險利率，因此得到 B–S 方程，再配合到期報酬求出價格。</p>
-<p>它的重要性是把定價與避險連在一起，提供 Delta、Vega 等風險語言；限制則是跳躍、隨機波動和離散交易會留下避險誤差。因此我會把它當成有明確假設的基準模型，再用市場資料檢查哪些假設需要放寬。</p><p><a href="interview.html#q13">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 58</div></article><article class="unit" id="s59"><div class="unit-label">衍生性金融商品 · 59</div><h2>59　延伸追問｜Random walk、布朗運動與股價模型</h2><div class="origin">
+<div class="exans"><p><strong>考官想確認：</strong>你說得出 B–S 的假設、推導的關鍵步驟（Itô、Delta 避險、無套利），並能客觀評價。</p>
+<p><strong>結論：</strong>B–S 假設股價服從幾何布朗運動、波動率與利率固定、可以連續交易且沒有交易成本、可以借貸與放空、無股利、歐式選擇權。推導是：用 Itô 公式寫出選擇權價格的變動，持有 $\Delta=\partial C/\partial S$ 股票把隨機項抵銷，剩下的組合沒有風險，無套利要求它賺無風險利率，就得到 B–S 偏微分方程，再配合到期條件解出公式。</p>
+<ol>
+<li><strong>貢獻：</strong>把定價和避險連在一起，產生 Delta、Gamma、Vega 等風險管理語言，是所有衍生品定價的基準。</li>
+<li><strong>限制：</strong>波動率會變（波動微笑）、價格會跳、只能離散避險、有交易成本，這些都留下避險誤差。</li>
+<li><strong>怎麼放寬：</strong>隨機波動模型（Heston）、跳躍擴散、局部波動模型。</li>
+</ol>
+<p>我的評價：它不是用來預測價格的，而是一個假設明確、可以檢驗哪裡不符現實的基準。</p><p><a href="interview.html#q13">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 58</div></article><article class="unit" id="s59"><div class="unit-label">衍生性金融商品 · 59</div><h2>59　延伸追問｜Random walk、布朗運動與股價模型</h2><div class="origin">
 <p>面試補充，銜接第 22–25 節。布朗運動公理核對：<a href="https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/3b97c6b0c282dd9dc024c4c7ffe3fba8_MIT18_S096F13_lecnote17.pdf">MIT Stochastic Processes II</a>。</p>
 </div>
 <p>隨機漫步（random walk）常定義為離散時間的獨立同分布增量累加：$X_n=X_0+\sum_{j=1}^n\xi_j$。最簡單的對稱漫步每次以相同機率走＋1或−1。若增量有均值 m，就有漂移；只有零均值且可積的增量等條件下，對自然資訊集才是鞅。「隨機」不等於「平均沒有方向」。</p>
@@ -1259,6 +1327,11 @@ S_t=S_0e^{(\mu-\sigma^2/2)t+\sigma W_t},\qquad
 所以正的初值保持正，價格呈對數常態；等間隔的對數報酬在常數參數模型下 iid 常態。$-\sigma^2/2$ 是對 log 使用 Itô 的曲率修正，讓 $E(S_t)=S_0e^{\mu t}$，不是任意下修預期報酬。</p>
 <p>布朗路徑連續卻幾乎必然處處不可微，二次變差為時間長度。這說明為何它不是一條只有斜率未知的平滑曲線，也說明 Itô 的二階項不能像一般微積分一樣丟掉。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試最後如何連回 B–S？</p></div>
-<div class="exans"><p>隨機漫步通常是在離散時間，把每一期的隨機增量累加起來，例如每次擲硬幣決定往前或往後走一步。布朗運動是在連續時間的隨機過程，從零出發、路徑連續，不重疊期間的增量獨立，長度為 h 的增量服從平均零、變異數 h 的常態分配。</p>
-<p>兩者的連結是，把隨機漫步的時間間隔縮短，同時把每一步的幅度按時間間隔平方根縮小，適當條件下會收斂到布朗運動。布朗運動水準的變異數隨時間增加，所以不是平穩過程；但固定長度的增量具有相同分配。</p>
-<p>B–S 使用的是幾何布朗運動來描述股價，不是直接把可能為負的布朗運動當成股價。它讓對數股價像帶漂移的布朗運動，股價因此保持正值。</p><p><a href="interview.html#q14">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 59</div></article></main><footer>衍生性金融商品 · 文字、公式與重繪圖整合筆記</footer></body></html>
+<div class="exans"><p><strong>考官想確認：</strong>你知道兩者是離散與連續的關係、布朗運動的定義，以及為什麼股價要用幾何布朗運動。</p>
+<p><strong>結論：</strong>隨機漫步是離散時間把隨機步伐加總；布朗運動是連續時間的隨機過程：從零出發、路徑連續、不重疊期間的增量獨立，且長度 $h$ 的增量服從 $N(0,h)$。把隨機漫步的時間間隔縮小、步伐按間隔的平方根縮小，會收斂到布朗運動。</p>
+<ol>
+<li><strong>為什麼是平方根：</strong>獨立增量的變異數相加要等於總時間，所以每步標準差是 $\sqrt h$。</li>
+<li><strong>都不平穩：</strong>兩者的變異數都隨時間增加，但固定長度的增量分配相同。</li>
+<li><strong>股價用幾何布朗運動：</strong>$S_t=S_0\exp[(\mu-\sigma^2/2)t+\sigma W_t]$，股價永遠為正、對數報酬為常態。</li>
+</ol>
+<p>應用：Lee–Carter 死亡率模型的時間因子常用帶漂移的隨機漫步，就是同一個概念。</p><p><a href="interview.html#q14">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 59</div></article></main><footer>衍生性金融商品 · 文字、公式與重繪圖整合筆記</footer></body></html>

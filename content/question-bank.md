@@ -22,6 +22,21 @@
 
 已整合的擬答直接採正確定義與成立條件。個別考古題若缺資料，採明列假設的教學例，不把別人的實習、交易或研究成果當作自己的經歷。
 
+## 台大財金丙組：口試前兩天先讀這條路
+
+丙組最常把「商品 → 統計衡量 → 避險與資本」串起來問。專區共 22 題：[台大財金丙組：風管×保險×統計](ntuc/interview.html)。
+
+| 已知考題或高頻題型 | 先讀 | 回答要抓住的重點 |
+|---|---|---|
+| 如何衡量風險趨避程度（114 年丙組） | [風險趨避與保險需求](ntuc/interview.html#q17)、[Arrow–Pratt 指標](risk/interview.html#q07)、[確定等值實驗](risk/interview.html#q05) | 理論用 $-u''/u'$，實際用確定等值或願付保費去測 |
+| 逆選擇怎麼解決（早年丙組） | [逆選擇與道德風險怎麼區分](ntuc/interview.html#q18)、[篩選與訊號](insurance/interview.html#q13) | 逆選擇在簽約前、道德風險在簽約後；自負額放在選單裡才是篩選 |
+| 地震險為什麼投保率低（早年丙組） | [住宅地震險與巨災分散](ntuc/interview.html#q21) | 綁在房貸與住宅火險；2026 年投保率約四成；巨災要分層承擔 |
+| 長壽風險、年金商品 | [長壽風險×GMxB×FIA](ntuc/interview.html#q01)、[保險經營版](insurance/interview.html#q12) | 個人與公司兩種長壽風險；台灣只准 GMDB；FIA 研議中 |
+| 保證商品與選擇權 | [GMxB 是賣出賣權](ntuc/interview.html#q02)、[GMMB 的 B–S 定價](ntuc/interview.html#q19)、[FIA 機制](ntuc/interview.html#q04) | 把條款寫成 payoff；利率低、波動高時保證變貴 |
+| 風管與統計的交集 | [大數法則與相關性](ntuc/interview.html#q10)、[GLM](ntuc/interview.html#q11)、[信賴度](ntuc/interview.html#q12)、[厚尾](ntuc/interview.html#q13)、[VaR 回測](ntuc/interview.html#q14)、[copula](ntuc/interview.html#q15) | 每個統計工具都對應一個保險決策 |
+
+只剩一小時：01 長壽風險 → 04 FIA → 17 風險趨避 → 18 逆選擇 → 10 大數法則 → 19 GMMB，再看 [VaR／ES](risk/interview.html#q03) 與 [IFRS 17／ICS](insurance/interview.html#q04)。
+
 ## 保險面試：先用一條主線回答
 
 保險公司的承諾與獲利 → 商品與資訊不對稱 → 會計如何記錄 → 資本能否承受損失 → 利率、匯率與避險 → 經營決策與時事。遇到公式追問，再接風險衡量、效用、投資組合及統計模型。
