@@ -9,16 +9,95 @@ FULL_COURSES={"regression","derivatives","risk","insurance"}
 
 ORDERS=json.loads((ROOT/'content/reading-order.json').read_text())
 
-def render(s):
+# ── 名詞小抄：content/glossary.md 的名詞在每題第一次出現時加上提示，題末列出這題用到的名詞 ──
+def load_glossary():
+    g={};order=[]
+    txt=(ROOT/'content/glossary.md').read_text(encoding='utf-8')
+    for blk in re.split(r'^## ',txt,flags=re.M)[1:]:
+        name,body=blk.split('\n',1);name=name.strip()
+        f={}
+        for line in body.strip().split('\n'):
+            if '：' in line:
+                k,v=line.split('：',1);f[k.strip()]=v.strip()
+        tid='t%03d'%len(order)
+        aliases=[a.strip() for a in f.get('別名','').split(', ') if a.strip()]
+        g[tid]=dict(name=name,what=f.get('是什麼',''),why=f.get('為什麼用',''),eg=f.get('例子',''),see=f.get('詳見',''),aliases=aliases)
+        order.append(tid)
+    pats=[]
+    for tid in order:
+        for a in g[tid]['aliases']:
+            if a.startswith('re:'):pats.append((len(a)-3,a[3:],tid));continue
+            core=re.escape(a)
+            if re.match(r'[A-Za-z0-9]',a):core=r'(?<![A-Za-z0-9])'+core
+            if re.search(r'[A-Za-z0-9]$',a):core=core+r'(?![A-Za-z0-9])'
+            pats.append((len(a),core,tid))
+    pats.sort(key=lambda x:-x[0])
+    rx=re.compile('|'.join(f'(?P<g{i}>{p})' for i,(_,p,_) in enumerate(pats)))
+    gid={f'g{i}':tid for i,(_,_,tid) in enumerate(pats)}
+    return g,order,rx,gid
+GLOSS,GORDER,GRX,GGID=load_glossary()
+
+def link_terms(htm,used):
+    """在 HTML 文字節點中，為每個名詞第一次出現加上 <span class="term">。不進入連結、標題與程式碼。"""
+    out=[];skip=0
+    for part in re.split(r'(<[^>]+>)',htm):
+        if part.startswith('<'):
+            m=re.match(r'</?\s*([a-zA-Z0-9]+)',part)
+            if m and m.group(1).lower() in ('a','code','h1','h2','h3','h4','summary','figure','svg'):
+                skip+= -1 if part.startswith('</') else (0 if part.endswith('/>') else 1)
+            out.append(part);continue
+        if skip>0 or not part.strip():out.append(part);continue
+        def rep(m):
+            tid=GGID[m.lastgroup]
+            if tid in used:return m.group(0)
+            used.append(tid);return f'<span class="term" tabindex="0" data-t="{tid}">{m.group(0)}</span>'
+        out.append(GRX.sub(rep,part))
+    return ''.join(out)
+
+FIGCOUNT=[0]
+def figure_html(name,caption=''):
+    svg=(ROOT/'shared/fig'/f'{name}.svg').read_text(encoding='utf-8')
+    FIGCOUNT[0]+=1;pre=f'f{FIGCOUNT[0]}-'
+    ids=set(re.findall(r'id="([^"]+)"',svg))
+    for i in sorted(ids,key=len,reverse=True):
+        svg=svg.replace(f'id="{i}"',f'id="{pre}{i}"').replace(f'url(#{i})',f'url(#{pre}{i})').replace(f'href="#{i}"',f'href="#{pre}{i}"')
+    cap=f'<figcaption>{html.escape(caption)}</figcaption>' if caption else ''
+    return f'<figure class="fig">{svg}{cap}</figure>'
+
+def render(s,used=None):
     tokens=[]
     def stash(m):
         raw=m.group(0)
         if raw.startswith('$$'): raw='\\['+raw[2:-2]+'\\]'
         tokens.append(html.escape(raw));return f'MATHTOKEN{len(tokens)-1}END'
+    figs=[]
+    def fig(m):
+        name,_,cap=m.group(1).partition('|');figs.append(figure_html(name.strip(),cap.strip()));return f'\n\nFIGTOKEN{len(figs)-1}END\n\n'
+    s=re.sub(r'\{\{fig:([^}]+)\}\}',fig,s)
     s=re.sub(r'\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\$[^$\n]+\$',stash,s)
     out=markdown.markdown(s,extensions=['tables','sane_lists'])
+    if used is not None:out=link_terms(out,used)
+    for i,f in enumerate(figs):out=out.replace(f'<p>FIGTOKEN{i}END</p>',f).replace(f'FIGTOKEN{i}END',f)
     for i,t in enumerate(tokens):out=out.replace(f'MATHTOKEN{i}END',t)
     return out
+
+def term_box(used,pre):
+    if not used:return ''
+    items=''
+    for tid in used:
+        e=GLOSS[tid];see=''
+        if e['see']:
+            c,_,q=e['see'].partition('#');see=f' <a class="term-see" href="{pre}{c}/interview.html#{q}">完整說明 →</a>'
+        eg=f'<span class="term-eg">例：{html.escape(e["eg"])}</span>' if e['eg'] else ''
+        items+=f'<div class="term-row"><dt>{html.escape(e["name"])}</dt><dd>{html.escape(e["what"])}<span class="term-why">為什麼用：{html.escape(e["why"])}</span>{eg}{see}</dd></div>'
+    return f'<details class="term-box"><summary>名詞小抄：這題用到的 {len(used)} 個名詞</summary><dl>{items}</dl></details>'
+
+def gloss_json(ids,pre):
+    d={}
+    for tid in ids:
+        e=GLOSS[tid];c,_,q=e['see'].partition('#')
+        d[tid]=dict(n=e['name'],w=e['what'],y=e['why'],e=e['eg'],s=(f'{pre}{c}/interview.html#{q}' if e['see'] else ''))
+    return '<script type="application/json" id="glossary-data">'+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script>'
 
 def nav(course,mode='interview',home=False):
     pre='' if home else '../'
@@ -46,25 +125,29 @@ def parse(course):
 def toolbar(qs,notes=False):
     return '<div class="study-toolbar"><label class="sr-label" for="question-select">'+('章節' if notes else '題目')+'</label><select id="question-select"><option value="all">'+('全部章節' if notes else '全部擬答')+'</option>'+''.join(f'<option value="{n}">{html.escape(t)}</option>' for n,t in qs)+'</select>'+('' if notes else '<button id="toggle-reasoning" aria-pressed="false">展開推理與例子</button><button id="toggle-spoken" aria-pressed="false">隱藏擬答</button>')+'</div>'
 
-allcards=[]
+allcards=[];allterms=set()
 for c,t in COURSES.items():
     (ROOT/c).mkdir(exist_ok=True)
-    intro,qs=parse(c);cards=[]
+    intro,qs=parse(c);cards=[];pageterms=set()
     for position,(num,title,answer,reason) in enumerate(qs,1):
-        card=f'<article class="answer-card" id="q{num}"><div class="card-heading"><span class="question-number">{t} · {position:02}</span><h2>{html.escape(title)}</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span>{render(answer)}</div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning">{render(reason)}</div></details></article>'
+        used=[]
+        ah=render(answer,used);rh=render(reason,used)
+        pageterms.update(used)
+        card=f'<article class="answer-card" id="q{num}"><div class="card-heading"><span class="question-number">{t} · {position:02}</span><h2>{html.escape(title)}</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span>{ah}</div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning">{rh}</div></details>TERMBOX</article>'
+        card=card.replace('TERMBOX',term_box(used,'../'));cardpdf=card;allterms.update(used)
         cards.append(card)
-        pdfcard=card.replace(f'id="q{num}"',f'id="{c}-q{num}"').replace('<details>','<details open>')
+        pdfcard=cardpdf.replace(f'id="q{num}"',f'id="{c}-q{num}"').replace('<details>','<details open>').replace('<details class="term-box">','<details class="term-box" open>')
         pdfcard=re.sub(r'href="([^":#]+\.html[^" ]*)"',lambda m:f'href="{c}/{m[1]}"',pdfcard)
         # Local question anchors in the combined artifact must be unique by course.
         pdfcard=re.sub(r'href="#q(\d+)"',lambda m:f'href="#{c}-q{m[1]}"',pdfcard)
         allcards.append(pdfcard)
     hero=f'<header class="study-hero"><div class="eyebrow">INTERVIEW PRACTICE · {len(qs):02d} ANSWERS</div><h1>{t}<br>面試時，可以這樣回答。</h1>{render(intro)}<div class="hero-actions"><a href="index.html">需要更多推理？讀筆記／展開詳解</a><a href="../pdf/跨課程_面試擬答與解析.pdf">下載跨課程擬答 PDF</a></div></header>'
-    page=shell(t+'面試速讀',hero+toolbar([(f'q{q[0]}',f'{i:02} '+q[1]) for i,q in enumerate(qs,1)])+'<main class="study-main">'+''.join(cards)+'</main>',c)
+    page=shell(t+'面試速讀',hero+toolbar([(f'q{q[0]}',f'{i:02} '+q[1]) for i,q in enumerate(qs,1)])+'<main class="study-main">'+''.join(cards)+'</main>'+gloss_json(sorted(pageterms),'../'),c)
     (ROOT/c/'interview.html').write_text(page)
     if c not in FULL_COURSES:
         expanded=''.join(cards).replace('<details>','<details open>')
         heading=f'<header class="study-hero"><div class="eyebrow">INTERVIEW EXPLANATIONS</div><h1>{t}：擬答與詳解</h1><p>依概念順序展開全部推理與例子。這裡是面試題詳解，可切回速讀練習口述。</p></header>'
-        (ROOT/c/'index.html').write_text(shell(t+'擬答詳解',heading+toolbar([(f'q{q[0]}',f'{i:02} '+q[1]) for i,q in enumerate(qs,1)],True)+'<main class="study-main">'+expanded+'</main>',c,'notes'))
+        (ROOT/c/'index.html').write_text(shell(t+'擬答詳解',heading+toolbar([(f'q{q[0]}',f'{i:02} '+q[1]) for i,q in enumerate(qs,1)],True)+'<main class="study-main">'+expanded+'</main>'+gloss_json(sorted(pageterms),'../'),c,'notes'))
 
 
 # Build the corrected 31-section IFRS notes in the same offline mathematical renderer.
@@ -105,7 +188,7 @@ desc.update({'ntuc': '長壽風險接 GMxB／FIA、理賠與死亡率的統計�
 body=hero+'<main class="study-main"><div class="home-grid">'+''.join(f'<section class="course-card"><div class="eyebrow">{counts[c]:02d} 個完整口述回答</div><h2>{t}</h2><p>{desc[c]}</p><a class="primary" href="{c}/interview.html">開始面試速讀 →</a><a href="{c}/index.html">筆記／詳解</a></section>' for c,t in COURSES.items())+'</div><section class="reading-path"><h2>如果面試就在眼前</h2><p>台大財金丙組先讀：<a href="ntuc/interview.html#q01">長壽風險與新型年金</a> → <a href="ntuc/interview.html#q04">FIA 機制</a> → <a href="ntuc/interview.html#q17">風險趨避與保險需求</a> → <a href="ntuc/interview.html#q10">大數法則與相關性</a> → <a href="ntuc/interview.html#q19">GMMB 的 B–S 定價</a>。</p><p>保險職缺先讀：<a href="insurance/interview.html#q02">公司如何運作</a> → <a href="insurance/interview.html#q04">IFRS 17 與 ICS</a> → <a href="insurance/interview.html#q01">升息影響</a> → <a href="insurance/interview.html#q08">ALM 與避險</a>。</p><p>再補工具：<a href="risk/interview.html#q03">VaR／CTE</a> → <a href="derivatives/interview.html#q02">無套利</a> → <a href="regression/interview.html#q10">波動率預測</a>。這些工具回答同一件事：怎麼看見風險、衡量風險，再決定怎麼處理。</p></section></main>'
 (ROOT/'index.html').write_text(shell('跨課程面試準備',body,home=True))
 # A self-contained print source, no network calls or dynamic fetching.
-printpage=shell('跨課程面試擬答與解析','<main class="study-main">'+''.join(allcards)+'</main>',home=True)
+printpage=shell('跨課程面試擬答與解析','<main class="study-main">'+''.join(allcards)+'</main>'+gloss_json(sorted(allterms),''),home=True)
 (ROOT/'print-interviews.html').write_text(printpage)
 print('Built',sum(counts.values()),'answers; IFRS full chapters:',len(titles))
 
