@@ -5,10 +5,17 @@
 <li><strong>年化的條件：</strong>變異數可加需要<span class="term" tabindex="0" data-t="t002">共變異數</span>為零；有<span class="term" tabindex="0" data-t="t227">自我相關</span>或波動群聚時，根號時間法則只是近似。</li>
 <li><strong>除以 $n-1$：</strong>估計平均用掉一個<span class="term" tabindex="0" data-t="t194">自由度</span>，這樣樣本變異數才<span class="term" tabindex="0" data-t="t198">不偏</span>。</li>
 </ol>
-<p>所以我會說清楚資料頻率、用哪種報酬，以及年化的假設。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p>含期末配息 $D_t$ 的簡單報酬為 $R_t=(P_t-P_{t-1}+D_t)/P_{t-1}$；對數總報酬為 $r_t=\ln(1+R_t)$，需 $1+R_t&gt;0$。多期總倍數是 $\prod_t(1+R_t)$，取對數後才成為 $\sum_t r_t$。漲 10% 再跌 10%，最後倍數是 $1.1\times0.9=0.99$，損失 1%，不是零。</p>
-<p>\[s=\sqrt{\frac{1}{n-1}\sum_{t=1}^n(R_t-\bar R)^2}.\]
-估計平均已用掉一個自由度，所以獨立同分配、有限變異數時，除 $n-1$ 使樣本變異數無偏；開根號後的標準差本身不因此保證無偏。</p>
-<p>年化來自 $\operatorname{Var}(\sum_t r_t)=\sum_t\operatorname{Var}(r_t)+2\sum_{s&lt;t}\operatorname{Cov}(r_s,r_t)$。若每日變異數同為 $\sigma_d^2$ 且共變為零，才得到 $\sigma_{252}=\sqrt{252}\sigma_d$。這是對可加的對數報酬最直接的推導；簡單報酬複利需額外處理。槓桿、放空和追加<span class="term" tabindex="0" data-t="t096">保證金</span>下，虧損可能超過最初投入。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>標準差</dt><dd>結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。<span class="term-why">為什麼用：最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。</span><span class="term-eg">例：報酬一半 +10%、一半 −10%，平均 0，標準差 10%。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>共變異數</dt><dd>兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。<span class="term-why">為什麼用：組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。</span></dd></div><div class="term-row"><dt>自我相關</dt><dd>同一個序列不同時間的值彼此相關，例如今天的誤差和昨天有關。<span class="term-why">為什麼用：時間序列常見，會讓傳統標準誤錯誤。</span></dd></div><div class="term-row"><dt>自由度</dt><dd>可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。<span class="term-why">為什麼用：決定 t、卡方分配的形狀。</span></dd></div><div class="term-row"><dt>不偏</dt><dd>重複抽樣很多次，估計值的平均剛好等於真值。<span class="term-why">為什麼用：表示沒有系統性高估或低估；但單次估計仍可能差很多。</span></dd></div><div class="term-row"><dt>保證金</dt><dd>交易期貨或衍生品時存放、用來擔保履約的錢或資產。<span class="term-why">為什麼用：市場大動時要追繳，避險部位也可能造成現金需求。</span></dd></div></dl></details></article><article class="answer-card" id="q01"><div class="card-heading"><span class="question-number">風險管理 · 02</span><h2>有學過哪些風險？用什麼指標？有實際算過嗎？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道風險有哪幾種、每一種要用什麼數字去量、為什麼用那個數字。被問「有沒有實際算過」時，能誠實又能當場示範。</p>
+<p>所以我會說清楚資料頻率、用哪種報酬，以及年化的假設。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>用例子看簡單報酬和對數報酬的差別：</strong></p>
+<ul>
+<li>股價 100 漲到 110，<strong>簡單報酬</strong>＝(110－100)/100＝10%。</li>
+<li>再從 110 跌回 99，簡單報酬＝(99－110)/110＝－10%。</li>
+<li>兩期簡單報酬相加是 0%，但實際上從 100 變成 99，虧了 1%。簡單報酬<strong>不能直接相加</strong>，要相乘：$1.1\times0.9=0.99$。</li>
+<li><strong>對數報酬</strong>是 ln(新價格／舊價格)：第一期 ln(1.1)≈9.53%，第二期 ln(0.9)≈－10.54%，相加約－1.01%，剛好就是 ln(0.99)。對數報酬<strong>可以直接相加</strong>，所以時間序列和連續時間模型喜歡用它。</li>
+</ul>
+<p><strong>什麼時候用哪個：</strong>多個資產組成投資組合時，組合報酬＝各資產簡單報酬的加權平均，用簡單報酬；同一個資產跨很多期，用對數報酬。</p>
+<p><strong>標準差怎麼算（例子）：</strong>報酬 2%、－1%、4%、－3%，平均 0.5%。各期離平均的差平方：2.25、2.25、12.25、12.25，加總 29，除以 $n-1=3$ 得 9.67，開根號約 3.1%。除以 $n-1$ 而不是 $n$，是因為已經用資料算了平均，少了一個自由變動的數字，這樣估出來的變異數才不會偏小。</p>
+<p><strong>年化為什麼乘 $\sqrt{252}$：</strong>一年約 252 個交易日。如果每天的報酬彼此獨立、波動一樣，一年的變異數＝每天變異數 × 252，所以標準差 × $\sqrt{252}$。例：每天波動 1%，年化約 $1\%\times15.9=15.9\%$。</p>
+<p><strong>這個換算什麼時候不準：</strong>如果今天漲、明天也容易漲（有自我相關），或波動忽大忽小（波動群聚），變異數就不能直接相加，根號時間只是近似。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 8 個名詞</summary><dl><div class="term-row"><dt>標準差</dt><dd>結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。<span class="term-why">為什麼用：最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。</span><span class="term-eg">例：報酬一半 +10%、一半 −10%，平均 0，標準差 10%。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>共變異數</dt><dd>兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。<span class="term-why">為什麼用：組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。</span></dd></div><div class="term-row"><dt>自我相關</dt><dd>同一個序列不同時間的值彼此相關，例如今天的誤差和昨天有關。<span class="term-why">為什麼用：時間序列常見，會讓傳統標準誤錯誤。</span></dd></div><div class="term-row"><dt>自由度</dt><dd>可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。<span class="term-why">為什麼用：決定 t、卡方分配的形狀。</span></dd></div><div class="term-row"><dt>不偏</dt><dd>重複抽樣很多次，估計值的平均剛好等於真值。<span class="term-why">為什麼用：表示沒有系統性高估或低估；但單次估計仍可能差很多。</span></dd></div></dl></details></article><article class="answer-card" id="q01"><div class="card-heading"><span class="question-number">風險管理 · 02</span><h2>有學過哪些風險？用什麼指標？有實際算過嗎？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道風險有哪幾種、每一種要用什麼數字去量、為什麼用那個數字。被問「有沒有實際算過」時，能誠實又能當場示範。</p>
 <p><strong>結論：</strong>我會先講最常用的三個風險指標：<span class="term" tabindex="0" data-t="t000">標準差</span>（波動多大）、<span class="term" tabindex="0" data-t="t008">VaR</span>（壞日子的損失門檻）、<span class="term" tabindex="0" data-t="t009">CTE</span>（真的出事時平均賠多少）。再依風險種類換工具：<span class="term" tabindex="0" data-t="t022">市場風險</span>用 VaR、CTE 和利率敏感度 <span class="term" tabindex="0" data-t="t164">DV01</span>；<span class="term" tabindex="0" data-t="t023">信用風險</span>用「<span class="term" tabindex="0" data-t="t030">違約機率</span> × 違約後損失比例 × 暴險金額」算<span class="term" tabindex="0" data-t="t028">預期損失</span>；<span class="term" tabindex="0" data-t="t024">流動性風險</span>看「該付的錢」和「拿得出來的現金」差多少；<span class="term" tabindex="0" data-t="t026">保險風險</span>看實際理賠和假設差多少。<span class="term" tabindex="0" data-t="t038">Sharpe 比率</span>也很常見，但它是評估「賺得值不值得」的績效指標，不是量風險大小的指標。</p>
 <ol>
 <li><strong>為什麼要分種類：</strong>每種風險的「壞事」不一樣。市場風險是價格跌、信用風險是對方不還錢、流動性風險是要付錢時沒現金、保險風險是理賠比預期多，所以要用不同的數字去量。</li>
@@ -74,8 +81,8 @@
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f27-figure_1">
-  <g id="f27-patch_1">
+ <g id="f28-figure_1">
+  <g id="f28-patch_1">
    <path d="M 0 221.856 
 L 469.136326 221.856 
 L 469.136326 0 
@@ -83,8 +90,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f27-axes_1">
-   <g id="f27-patch_2">
+  <g id="f28-axes_1">
+   <g id="f28-patch_2">
     <path d="M 19.475663 183.096 
 L 212.239299 183.096 
 L 212.239299 22.32 
@@ -92,9 +99,9 @@ L 19.475663 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f27-FillBetweenPolyCollection_1">
+   <g id="f28-FillBetweenPolyCollection_1">
     <defs>
-     <path id="f27-mc2972eff32" d="M 28.237647 -46.068 
+     <path id="f28-mc2972eff32" d="M 28.237647 -46.068 
 L 28.237647 -46.387732 
 L 28.588828 -46.403789 
 L 28.94001 -46.420582 
@@ -365,32 +372,32 @@ L 28.237647 -46.068
 z
 " style="stroke: #f2d6cc"/>
     </defs>
-    <g clip-path="url(#f27-paa66cfec3a)">
-     <use xlink:href="#f27-mc2972eff32" x="0" y="221.856" style="fill: #f2d6cc; stroke: #f2d6cc"/>
+    <g clip-path="url(#f28-paa66cfec3a)">
+     <use xlink:href="#f28-mc2972eff32" x="0" y="221.856" style="fill: #f2d6cc; stroke: #f2d6cc"/>
     </g>
    </g>
-   <g id="f27-matplotlib.axis_1">
-    <g id="f27-xtick_1">
-     <g id="f27-line2d_1">
+   <g id="f28-matplotlib.axis_1">
+    <g id="f28-xtick_1">
+     <g id="f28-line2d_1">
       <defs>
-       <path id="f27-mee042a0de4" d="M 0 0 
+       <path id="f28-mee042a0de4" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f27-mee042a0de4" x="115.857481" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f28-mee042a0de4" x="115.857481" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f27-text_1">
+     <g id="f28-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="115.857481" y="199.776" transform="rotate(-0 115.857481 199.776)">0</text>
      </g>
     </g>
-    <g id="f27-text_2">
+    <g id="f28-text_2">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="115.857481" y="214.776" transform="rotate(-0 115.857481 214.776)">報酬（往右賺越多）</text>
     </g>
    </g>
-   <g id="f27-matplotlib.axis_2"/>
-   <g id="f27-line2d_2">
+   <g id="f28-matplotlib.axis_2"/>
+   <g id="f28-line2d_2">
     <path d="M 28.237647 175.468268 
 L 33.856554 175.104064 
 L 38.070734 174.617611 
@@ -463,32 +470,32 @@ L 193.99541 174.667641
 L 198.20959 175.134844 
 L 203.477316 175.468268 
 L 203.477316 175.468268 
-" clip-path="url(#f27-paa66cfec3a)" style="fill: none; stroke: #173b3b; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f28-paa66cfec3a)" style="fill: none; stroke: #173b3b; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f27-line2d_3">
+   <g id="f28-line2d_3">
     <path d="M 74.679823 183.096 
 L 74.679823 22.32 
-" clip-path="url(#f27-paa66cfec3a)" style="fill: none; stroke: #b5543c; stroke-width: 1.4; stroke-linecap: square"/>
+" clip-path="url(#f28-paa66cfec3a)" style="fill: none; stroke: #b5543c; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
-   <g id="f27-patch_3">
+   <g id="f28-patch_3">
     <path d="M 19.475663 183.096 
 L 19.475663 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f27-patch_4">
+   <g id="f28-patch_4">
     <path d="M 19.475663 183.096 
 L 212.239299 183.096 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f27-text_3">
+   <g id="f28-text_3">
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #b5543c" x="70.924688" y="65.87466" transform="rotate(-0 70.924688 65.87466)">取 5% 分位數</text>
    </g>
-   <g id="f27-text_4">
+   <g id="f28-text_4">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="19.475663" y="16.32" transform="rotate(-0 19.475663 16.32)">用「報酬」畫：壞結果在左尾</text>
    </g>
   </g>
-  <g id="f27-axes_2">
-   <g id="f27-patch_5">
+  <g id="f28-axes_2">
+   <g id="f28-patch_5">
     <path d="M 250.792027 183.096 
 L 443.555663 183.096 
 L 443.555663 22.32 
@@ -496,9 +503,9 @@ L 250.792027 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f27-FillBetweenPolyCollection_2">
+   <g id="f28-FillBetweenPolyCollection_2">
     <defs>
-     <path id="f27-m27a000c226" d="M 388.437695 -46.068 
+     <path id="f28-m27a000c226" d="M 388.437695 -46.068 
 L 388.437695 -83.640999 
 L 388.788877 -82.778576 
 L 389.140058 -81.928891 
@@ -769,27 +776,27 @@ L 388.437695 -46.068
 z
 " style="stroke: #f2d6cc"/>
     </defs>
-    <g clip-path="url(#f27-p6777ea65d1)">
-     <use xlink:href="#f27-m27a000c226" x="0" y="221.856" style="fill: #f2d6cc; stroke: #f2d6cc"/>
+    <g clip-path="url(#f28-p6777ea65d1)">
+     <use xlink:href="#f28-m27a000c226" x="0" y="221.856" style="fill: #f2d6cc; stroke: #f2d6cc"/>
     </g>
    </g>
-   <g id="f27-matplotlib.axis_3">
-    <g id="f27-xtick_2">
-     <g id="f27-line2d_4">
+   <g id="f28-matplotlib.axis_3">
+    <g id="f28-xtick_2">
+     <g id="f28-line2d_4">
       <g>
-       <use xlink:href="#f27-mee042a0de4" x="347.173845" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f28-mee042a0de4" x="347.173845" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f27-text_5">
+     <g id="f28-text_5">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="347.173845" y="199.776" transform="rotate(-0 347.173845 199.776)">0</text>
      </g>
     </g>
-    <g id="f27-text_6">
+    <g id="f28-text_6">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="347.173845" y="214.776" transform="rotate(-0 347.173845 214.776)">損失（往右賠越多）</text>
     </g>
    </g>
-   <g id="f27-matplotlib.axis_4"/>
-   <g id="f27-line2d_5">
+   <g id="f28-matplotlib.axis_4"/>
+   <g id="f28-line2d_5">
     <path d="M 259.55401 175.468268 
 L 265.172917 175.104064 
 L 269.387098 174.617611 
@@ -862,36 +869,36 @@ L 425.311774 174.667641
 L 429.525954 175.134844 
 L 434.79368 175.468268 
 L 434.79368 175.468268 
-" clip-path="url(#f27-p6777ea65d1)" style="fill: none; stroke: #173b3b; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f28-p6777ea65d1)" style="fill: none; stroke: #173b3b; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f27-line2d_6">
+   <g id="f28-line2d_6">
     <path d="M 388.351503 183.096 
 L 388.351503 22.32 
-" clip-path="url(#f27-p6777ea65d1)" style="fill: none; stroke: #b5543c; stroke-width: 1.4; stroke-linecap: square"/>
+" clip-path="url(#f28-p6777ea65d1)" style="fill: none; stroke: #b5543c; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
-   <g id="f27-patch_6">
+   <g id="f28-patch_6">
     <path d="M 250.792027 183.096 
 L 250.792027 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f27-patch_7">
+   <g id="f28-patch_7">
     <path d="M 250.792027 183.096 
 L 443.555663 183.096 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f27-text_7">
+   <g id="f28-text_7">
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="392.106639" y="65.87466" transform="rotate(-0 392.106639 65.87466)">取 95% 分位數</text>
    </g>
-   <g id="f27-text_8">
+   <g id="f28-text_8">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="250.792027" y="16.32" transform="rotate(-0 250.792027 16.32)">用「損失＝－報酬」畫：壞結果在右尾</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f27-paa66cfec3a">
+  <clipPath id="f28-paa66cfec3a">
    <rect x="19.475663" y="22.32" width="192.763636" height="160.776"/>
   </clipPath>
-  <clipPath id="f27-p6777ea65d1">
+  <clipPath id="f28-p6777ea65d1">
    <rect x="250.792027" y="22.32" width="192.763636" height="160.776"/>
   </clipPath>
  </defs>
@@ -946,8 +953,8 @@ L 443.555663 183.096
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f28-figure_1">
-  <g id="f28-patch_1">
+ <g id="f29-figure_1">
+  <g id="f29-patch_1">
    <path d="M 0 227.472 
 L 478.421082 227.472 
 L 478.421082 0 
@@ -955,8 +962,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f28-axes_1">
-   <g id="f28-patch_2">
+  <g id="f29-axes_1">
+   <g id="f29-patch_2">
     <path d="M 20.76 188.712 
 L 433.68 188.712 
 L 433.68 5.76 
@@ -964,9 +971,9 @@ L 20.76 5.76
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f28-FillBetweenPolyCollection_1">
+   <g id="f29-FillBetweenPolyCollection_1">
     <defs>
-     <path id="f28-m2fd7bde2a3" d="M 39.529091 -47.076 
+     <path id="f29-m2fd7bde2a3" d="M 39.529091 -47.076 
 L 39.529091 -47.43983 
 L 40.155772 -47.456099 
 L 40.782453 -47.473033 
@@ -1793,13 +1800,13 @@ L 39.529091 -47.076
 z
 " style="stroke: #d6e9dc; stroke-opacity: 0.9"/>
     </defs>
-    <g clip-path="url(#f28-pa7d6c924b1)">
-     <use xlink:href="#f28-m2fd7bde2a3" x="0" y="227.472" style="fill: #d6e9dc; fill-opacity: 0.9; stroke: #d6e9dc; stroke-opacity: 0.9"/>
+    <g clip-path="url(#f29-pa7d6c924b1)">
+     <use xlink:href="#f29-m2fd7bde2a3" x="0" y="227.472" style="fill: #d6e9dc; fill-opacity: 0.9; stroke: #d6e9dc; stroke-opacity: 0.9"/>
     </g>
    </g>
-   <g id="f28-FillBetweenPolyCollection_2">
+   <g id="f29-FillBetweenPolyCollection_2">
     <defs>
-     <path id="f28-m89fda7253e" d="M 297.094913 -47.076 
+     <path id="f29-m89fda7253e" d="M 297.094913 -47.076 
 L 297.094913 -89.987777 
 L 297.721594 -89.109109 
 L 298.348274 -88.241978 
@@ -2182,46 +2189,46 @@ L 297.094913 -47.076
 z
 " style="stroke: #f2d6cc"/>
     </defs>
-    <g clip-path="url(#f28-pa7d6c924b1)">
-     <use xlink:href="#f28-m89fda7253e" x="0" y="227.472" style="fill: #f2d6cc; stroke: #f2d6cc"/>
+    <g clip-path="url(#f29-pa7d6c924b1)">
+     <use xlink:href="#f29-m89fda7253e" x="0" y="227.472" style="fill: #f2d6cc; stroke: #f2d6cc"/>
     </g>
    </g>
-   <g id="f28-matplotlib.axis_1">
-    <g id="f28-xtick_1">
-     <g id="f28-line2d_1">
+   <g id="f29-matplotlib.axis_1">
+    <g id="f29-xtick_1">
+     <g id="f29-line2d_1">
       <defs>
-       <path id="f28-m676d026e29" d="M 0 0 
+       <path id="f29-m676d026e29" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f28-m676d026e29" x="214.707273" y="188.712" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f29-m676d026e29" x="214.707273" y="188.712" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f28-text_1">
+     <g id="f29-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="214.707273" y="205.392" transform="rotate(-0 214.707273 205.392)">平均損失</text>
      </g>
     </g>
-    <g id="f28-xtick_2">
-     <g id="f28-line2d_2">
+    <g id="f29-xtick_2">
+     <g id="f29-line2d_2">
       <g>
-       <use xlink:href="#f28-m676d026e29" x="297.033692" y="188.712" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f29-m676d026e29" x="297.033692" y="188.712" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f28-text_2">
+     <g id="f29-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="297.033692" y="205.392" transform="rotate(-0 297.033692 205.392)">VaR</text>
      </g>
     </g>
-    <g id="f28-text_3">
+    <g id="f29-text_3">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="227.22" y="220.392" transform="rotate(-0 227.22 220.392)">損失（往右越嚴重）</text>
     </g>
    </g>
-   <g id="f28-matplotlib.axis_2">
-    <g id="f28-text_4">
+   <g id="f29-matplotlib.axis_2">
+    <g id="f29-text_4">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="97.236" transform="rotate(-90 15.44 97.236)">機率</text>
     </g>
    </g>
-   <g id="f28-line2d_3">
+   <g id="f29-line2d_3">
     <path d="M 39.529091 180.03217 
 L 50.182665 179.646786 
 L 58.329516 179.133525 
@@ -2313,29 +2320,29 @@ L 393.603761 180.116246
 L 408.644101 180.304651 
 L 414.910909 180.340205 
 L 414.910909 180.340205 
-" clip-path="url(#f28-pa7d6c924b1)" style="fill: none; stroke: #173b3b; stroke-width: 1.8; stroke-linecap: square"/>
+" clip-path="url(#f29-pa7d6c924b1)" style="fill: none; stroke: #173b3b; stroke-width: 1.8; stroke-linecap: square"/>
    </g>
-   <g id="f28-line2d_4">
+   <g id="f29-line2d_4">
     <path d="M 297.033692 188.712 
 L 297.033692 5.76 
-" clip-path="url(#f28-pa7d6c924b1)" style="fill: none; stroke: #b5543c; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f29-pa7d6c924b1)" style="fill: none; stroke: #b5543c; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f28-line2d_5">
+   <g id="f29-line2d_5">
     <path d="M 317.947924 188.712 
 L 317.947924 5.76 
-" clip-path="url(#f28-pa7d6c924b1)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #98652c; stroke-width: 1.6"/>
+" clip-path="url(#f29-pa7d6c924b1)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #98652c; stroke-width: 1.6"/>
    </g>
-   <g id="f28-patch_3">
+   <g id="f29-patch_3">
     <path d="M 20.76 188.712 
 L 20.76 5.76 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f28-patch_4">
+   <g id="f29-patch_4">
     <path d="M 20.76 188.712 
 L 433.68 188.712 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f28-patch_5">
+   <g id="f29-patch_5">
     <path d="M 218.784797 44.9498 
 Q 256.918238 50.005094 293.943342 54.913457 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
@@ -2344,11 +2351,11 @@ L 293.943342 54.913457
 L 289.292383 56.516134 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
    </g>
-   <g id="f28-text_5">
+   <g id="f29-text_5">
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(44.534182 31.815855)">95% VaR：門檻</text>
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(44.534182 42.815855)">「有 95% 的日子損失不超過這裡」</text>
    </g>
-   <g id="f28-patch_6">
+   <g id="f29-patch_6">
     <path d="M 385.59182 93.348569 
 Q 352.507869 123.688218 320.247924 153.272212 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -2357,20 +2364,20 @@ L 320.247924 153.272212
 L 322.00385 148.676918 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f28-text_6">
+   <g id="f29-text_6">
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(329.824364 77.675903)">95% CTE：最差 5% 那些日子</text>
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(329.824364 88.675903)">損失的平均，一定比 VaR 大</text>
    </g>
-   <g id="f28-text_7">
+   <g id="f29-text_7">
     <text style="font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #4b8770" x="199.692" y="130.366856" transform="rotate(-0 199.692 130.366856)">正常的 95%</text>
    </g>
-   <g id="f28-text_8">
+   <g id="f29-text_8">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="309.546419" y="175.393086" transform="rotate(-0 309.546419 175.393086)">最差的 5%</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f28-pa7d6c924b1">
+  <clipPath id="f29-pa7d6c924b1">
    <rect x="20.76" y="5.76" width="412.92" height="182.952"/>
   </clipPath>
  </defs>
@@ -2388,8 +2395,8 @@ L 322.00385 148.676918
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f29-figure_1">
-  <g id="f29-patch_1">
+ <g id="f30-figure_1">
+  <g id="f30-patch_1">
    <path d="M 0 221.856 
 L 476.750312 221.856 
 L 476.750312 0 
@@ -2397,8 +2404,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f29-axes_1">
-   <g id="f29-patch_2">
+  <g id="f30-axes_1">
+   <g id="f30-patch_2">
     <path d="M 46.910313 183.096 
 L 239.673949 183.096 
 L 239.673949 22.32 
@@ -2406,148 +2413,148 @@ L 46.910313 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f29-patch_3">
+   <g id="f30-patch_3">
     <path d="M 55.672296 183.096 
 L 117.854114 183.096 
 L 117.854114 29.976 
 L 55.672296 29.976 
 z
-" clip-path="url(#f29-p072656f150)" style="fill: #4b8770"/>
+" clip-path="url(#f30-p072656f150)" style="fill: #4b8770"/>
    </g>
-   <g id="f29-patch_4">
+   <g id="f30-patch_4">
     <path d="M 168.730147 183.096 
 L 230.911965 183.096 
 L 230.911965 176.716 
 L 168.730147 176.716 
 z
-" clip-path="url(#f29-p072656f150)" style="fill: #b5543c"/>
+" clip-path="url(#f30-p072656f150)" style="fill: #b5543c"/>
    </g>
-   <g id="f29-matplotlib.axis_1">
-    <g id="f29-xtick_1">
-     <g id="f29-line2d_1">
+   <g id="f30-matplotlib.axis_1">
+    <g id="f30-xtick_1">
+     <g id="f30-line2d_1">
       <defs>
-       <path id="f29-ma3981f479a" d="M 0 0 
+       <path id="f30-ma3981f479a" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f29-ma3981f479a" x="86.763205" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-ma3981f479a" x="86.763205" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_1">
+     <g id="f30-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="86.763205" y="199.776" transform="rotate(-0 86.763205 199.776)">0</text>
      </g>
     </g>
-    <g id="f29-xtick_2">
-     <g id="f29-line2d_2">
+    <g id="f30-xtick_2">
+     <g id="f30-line2d_2">
       <g>
-       <use xlink:href="#f29-ma3981f479a" x="199.821056" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-ma3981f479a" x="199.821056" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_2">
+     <g id="f30-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="199.821056" y="199.776" transform="rotate(-0 199.821056 199.776)">100</text>
      </g>
     </g>
-    <g id="f29-text_3">
+    <g id="f30-text_3">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="143.292131" y="214.776" transform="rotate(-0 143.292131 214.776)">損失金額</text>
     </g>
    </g>
-   <g id="f29-matplotlib.axis_2">
-    <g id="f29-ytick_1">
-     <g id="f29-line2d_3">
+   <g id="f30-matplotlib.axis_2">
+    <g id="f30-ytick_1">
+     <g id="f30-line2d_3">
       <defs>
-       <path id="f29-mc125476953" d="M 0 0 
+       <path id="f30-mc125476953" d="M 0 0 
 L -3.5 0 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f29-mc125476953" x="46.910313" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="46.910313" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_4">
+     <g id="f30-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="187.936" transform="rotate(-0 39.910313 187.936)">0</text>
      </g>
     </g>
-    <g id="f29-ytick_2">
-     <g id="f29-line2d_4">
+    <g id="f30-ytick_2">
+     <g id="f30-line2d_4">
       <g>
-       <use xlink:href="#f29-mc125476953" x="46.910313" y="151.196" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="46.910313" y="151.196" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_5">
+     <g id="f30-text_5">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="156.036" transform="rotate(-0 39.910313 156.036)">20</text>
      </g>
     </g>
-    <g id="f29-ytick_3">
-     <g id="f29-line2d_5">
+    <g id="f30-ytick_3">
+     <g id="f30-line2d_5">
       <g>
-       <use xlink:href="#f29-mc125476953" x="46.910313" y="119.296" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="46.910313" y="119.296" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_6">
+     <g id="f30-text_6">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="124.136" transform="rotate(-0 39.910313 124.136)">40</text>
      </g>
     </g>
-    <g id="f29-ytick_4">
-     <g id="f29-line2d_6">
+    <g id="f30-ytick_4">
+     <g id="f30-line2d_6">
       <g>
-       <use xlink:href="#f29-mc125476953" x="46.910313" y="87.396" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="46.910313" y="87.396" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_7">
+     <g id="f30-text_7">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="92.236" transform="rotate(-0 39.910313 92.236)">60</text>
      </g>
     </g>
-    <g id="f29-ytick_5">
-     <g id="f29-line2d_7">
+    <g id="f30-ytick_5">
+     <g id="f30-line2d_7">
       <g>
-       <use xlink:href="#f29-mc125476953" x="46.910313" y="55.496" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="46.910313" y="55.496" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_8">
+     <g id="f30-text_8">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="60.336" transform="rotate(-0 39.910313 60.336)">80</text>
      </g>
     </g>
-    <g id="f29-ytick_6">
-     <g id="f29-line2d_8">
+    <g id="f30-ytick_6">
+     <g id="f30-line2d_8">
       <g>
-       <use xlink:href="#f29-mc125476953" x="46.910313" y="23.596" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="46.910313" y="23.596" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_9">
+     <g id="f30-text_9">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="28.436" transform="rotate(-0 39.910313 28.436)">100</text>
      </g>
     </g>
-    <g id="f29-text_10">
+    <g id="f30-text_10">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="102.708" transform="rotate(-90 15.44 102.708)">機率 (%)</text>
     </g>
    </g>
-   <g id="f29-patch_5">
+   <g id="f30-patch_5">
     <path d="M 46.910313 183.096 
 L 46.910313 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f29-patch_6">
+   <g id="f30-patch_6">
     <path d="M 46.910313 183.096 
 L 239.673949 183.096 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f29-text_11">
+   <g id="f30-text_11">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="86.763205" y="27.5835" transform="rotate(-0 86.763205 27.5835)">96%</text>
    </g>
-   <g id="f29-text_12">
+   <g id="f30-text_12">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="199.821056" y="174.3235" transform="rotate(-0 199.821056 174.3235)">4%</text>
    </g>
-   <g id="f29-text_13">
+   <g id="f30-text_13">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(158.925744 101.321)">虧損機率 4% &lt; 5%</text>
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(165.895275 111.321)">→ 95% VaR = 0</text>
    </g>
-   <g id="f29-text_14">
+   <g id="f30-text_14">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="46.910313" y="16.32" transform="rotate(-0 46.910313 16.32)">只有一筆放款</text>
    </g>
   </g>
-  <g id="f29-axes_2">
-   <g id="f29-patch_7">
+  <g id="f30-axes_2">
+   <g id="f30-patch_7">
     <path d="M 278.226676 183.096 
 L 470.990312 183.096 
 L 470.990312 22.32 
@@ -2555,142 +2562,142 @@ L 278.226676 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f29-patch_8">
+   <g id="f30-patch_8">
     <path d="M 286.98866 183.096 
 L 324.785451 183.096 
 L 324.785451 36.1008 
 L 286.98866 36.1008 
 z
-" clip-path="url(#f29-pc3a71777cc)" style="fill: #4b8770"/>
+" clip-path="url(#f30-pc3a71777cc)" style="fill: #4b8770"/>
    </g>
-   <g id="f29-patch_9">
+   <g id="f30-patch_9">
     <path d="M 355.710099 183.096 
 L 393.50689 183.096 
 L 393.50689 170.8464 
 L 355.710099 170.8464 
 z
-" clip-path="url(#f29-pc3a71777cc)" style="fill: #b5543c"/>
+" clip-path="url(#f30-pc3a71777cc)" style="fill: #b5543c"/>
    </g>
-   <g id="f29-patch_10">
+   <g id="f30-patch_10">
     <path d="M 424.431538 183.096 
 L 462.228329 183.096 
 L 462.228329 182.8408 
 L 424.431538 182.8408 
 z
-" clip-path="url(#f29-pc3a71777cc)" style="fill: #b5543c"/>
+" clip-path="url(#f30-pc3a71777cc)" style="fill: #b5543c"/>
    </g>
-   <g id="f29-matplotlib.axis_3">
-    <g id="f29-xtick_3">
-     <g id="f29-line2d_9">
+   <g id="f30-matplotlib.axis_3">
+    <g id="f30-xtick_3">
+     <g id="f30-line2d_9">
       <g>
-       <use xlink:href="#f29-ma3981f479a" x="305.887055" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-ma3981f479a" x="305.887055" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_15">
+     <g id="f30-text_15">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="305.887055" y="199.776" transform="rotate(-0 305.887055 199.776)">0</text>
      </g>
     </g>
-    <g id="f29-xtick_4">
-     <g id="f29-line2d_10">
+    <g id="f30-xtick_4">
+     <g id="f30-line2d_10">
       <g>
-       <use xlink:href="#f29-ma3981f479a" x="374.608494" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-ma3981f479a" x="374.608494" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_16">
+     <g id="f30-text_16">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="374.608494" y="199.776" transform="rotate(-0 374.608494 199.776)">100</text>
      </g>
     </g>
-    <g id="f29-xtick_5">
-     <g id="f29-line2d_11">
+    <g id="f30-xtick_5">
+     <g id="f30-line2d_11">
       <g>
-       <use xlink:href="#f29-ma3981f479a" x="443.329933" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-ma3981f479a" x="443.329933" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_17">
+     <g id="f30-text_17">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="443.329933" y="199.776" transform="rotate(-0 443.329933 199.776)">200</text>
      </g>
     </g>
-    <g id="f29-text_18">
+    <g id="f30-text_18">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="374.608494" y="214.776" transform="rotate(-0 374.608494 214.776)">損失金額</text>
     </g>
    </g>
-   <g id="f29-matplotlib.axis_4">
-    <g id="f29-ytick_7">
-     <g id="f29-line2d_12">
+   <g id="f30-matplotlib.axis_4">
+    <g id="f30-ytick_7">
+     <g id="f30-line2d_12">
       <g>
-       <use xlink:href="#f29-mc125476953" x="278.226676" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="278.226676" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f29-ytick_8">
-     <g id="f29-line2d_13">
+    <g id="f30-ytick_8">
+     <g id="f30-line2d_13">
       <g>
-       <use xlink:href="#f29-mc125476953" x="278.226676" y="151.196" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="278.226676" y="151.196" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f29-ytick_9">
-     <g id="f29-line2d_14">
+    <g id="f30-ytick_9">
+     <g id="f30-line2d_14">
       <g>
-       <use xlink:href="#f29-mc125476953" x="278.226676" y="119.296" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="278.226676" y="119.296" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f29-ytick_10">
-     <g id="f29-line2d_15">
+    <g id="f30-ytick_10">
+     <g id="f30-line2d_15">
       <g>
-       <use xlink:href="#f29-mc125476953" x="278.226676" y="87.396" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="278.226676" y="87.396" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f29-ytick_11">
-     <g id="f29-line2d_16">
+    <g id="f30-ytick_11">
+     <g id="f30-line2d_16">
       <g>
-       <use xlink:href="#f29-mc125476953" x="278.226676" y="55.496" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="278.226676" y="55.496" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f29-ytick_12">
-     <g id="f29-line2d_17">
+    <g id="f30-ytick_12">
+     <g id="f30-line2d_17">
       <g>
-       <use xlink:href="#f29-mc125476953" x="278.226676" y="23.596" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f30-mc125476953" x="278.226676" y="23.596" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
    </g>
-   <g id="f29-patch_11">
+   <g id="f30-patch_11">
     <path d="M 278.226676 183.096 
 L 278.226676 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f29-patch_12">
+   <g id="f30-patch_12">
     <path d="M 278.226676 183.096 
 L 470.990312 183.096 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f29-text_19">
+   <g id="f30-text_19">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="305.887055" y="33.7083" transform="rotate(-0 305.887055 33.7083)">92.16%</text>
    </g>
-   <g id="f29-text_20">
+   <g id="f30-text_20">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="374.608494" y="168.4539" transform="rotate(-0 374.608494 168.4539)">7.68%</text>
    </g>
-   <g id="f29-text_21">
+   <g id="f30-text_21">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="443.329933" y="180.4483" transform="rotate(-0 443.329933 180.4483)">0.16%</text>
    </g>
-   <g id="f29-text_22">
+   <g id="f30-text_22">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(349.261914 101.321)">至少虧一筆 7.84% &gt; 5%</text>
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(362.621289 111.321)">→ 95% VaR = 100</text>
    </g>
-   <g id="f29-text_23">
+   <g id="f30-text_23">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="278.226676" y="16.32" transform="rotate(-0 278.226676 16.32)">兩筆獨立放款合起來</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f29-p072656f150">
+  <clipPath id="f30-p072656f150">
    <rect x="46.910313" y="22.32" width="192.763636" height="160.776"/>
   </clipPath>
-  <clipPath id="f29-pc3a71777cc">
+  <clipPath id="f30-pc3a71777cc">
    <rect x="278.226676" y="22.32" width="192.763636" height="160.776"/>
   </clipPath>
  </defs>
@@ -2715,8 +2722,8 @@ L 470.990312 183.096
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f30-figure_1">
-  <g id="f30-patch_1">
+ <g id="f31-figure_1">
+  <g id="f31-patch_1">
    <path d="M 0 216.312 
 L 470.645312 216.312 
 L 470.645312 0 
@@ -2724,8 +2731,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f30-axes_1">
-   <g id="f30-patch_2">
+  <g id="f31-axes_1">
+   <g id="f31-patch_2">
     <path d="M 40.805312 177.552 
 L 233.568949 177.552 
 L 233.568949 22.32 
@@ -2733,134 +2740,134 @@ L 40.805312 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f30-patch_3">
+   <g id="f31-patch_3">
     <path d="M 49.567296 177.552 
 L 111.749114 177.552 
 L 111.749114 29.712 
 L 49.567296 29.712 
 z
-" clip-path="url(#f30-p540fd92a99)" style="fill: #4b8770"/>
+" clip-path="url(#f31-p540fd92a99)" style="fill: #4b8770"/>
    </g>
-   <g id="f30-patch_4">
+   <g id="f31-patch_4">
     <path d="M 162.625147 177.552 
 L 224.806965 177.552 
 L 224.806965 169.770947 
 L 162.625147 169.770947 
 z
-" clip-path="url(#f30-p540fd92a99)" style="fill: #b5543c"/>
+" clip-path="url(#f31-p540fd92a99)" style="fill: #b5543c"/>
    </g>
-   <g id="f30-matplotlib.axis_1">
-    <g id="f30-xtick_1">
-     <g id="f30-line2d_1">
+   <g id="f31-matplotlib.axis_1">
+    <g id="f31-xtick_1">
+     <g id="f31-line2d_1">
       <defs>
-       <path id="f30-md295cc573f" d="M 0 0 
+       <path id="f31-md295cc573f" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f30-md295cc573f" x="80.658205" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-md295cc573f" x="80.658205" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_1">
+     <g id="f31-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="80.658205" y="194.232" transform="rotate(-0 80.658205 194.232)">0</text>
      </g>
     </g>
-    <g id="f30-xtick_2">
-     <g id="f30-line2d_2">
+    <g id="f31-xtick_2">
+     <g id="f31-line2d_2">
       <g>
-       <use xlink:href="#f30-md295cc573f" x="193.716056" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-md295cc573f" x="193.716056" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_2">
+     <g id="f31-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="193.716056" y="194.232" transform="rotate(-0 193.716056 194.232)">100</text>
      </g>
     </g>
-    <g id="f30-text_3">
+    <g id="f31-text_3">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="137.187131" y="209.232" transform="rotate(-0 137.187131 209.232)">損失</text>
     </g>
    </g>
-   <g id="f30-matplotlib.axis_2">
-    <g id="f30-ytick_1">
-     <g id="f30-line2d_3">
+   <g id="f31-matplotlib.axis_2">
+    <g id="f31-ytick_1">
+     <g id="f31-line2d_3">
       <defs>
-       <path id="f30-m3091427b03" d="M 0 0 
+       <path id="f31-m3091427b03" d="M 0 0 
 L -3.5 0 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f30-m3091427b03" x="40.805312" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="40.805312" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_4">
+     <g id="f31-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="182.392" transform="rotate(-0 33.805312 182.392)">0</text>
      </g>
     </g>
-    <g id="f30-ytick_2">
-     <g id="f30-line2d_4">
+    <g id="f31-ytick_2">
+     <g id="f31-line2d_4">
       <g>
-       <use xlink:href="#f30-m3091427b03" x="40.805312" y="146.427789" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="40.805312" y="146.427789" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_5">
+     <g id="f31-text_5">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="151.267789" transform="rotate(-0 33.805312 151.267789)">20</text>
      </g>
     </g>
-    <g id="f30-ytick_3">
-     <g id="f30-line2d_5">
+    <g id="f31-ytick_3">
+     <g id="f31-line2d_5">
       <g>
-       <use xlink:href="#f30-m3091427b03" x="40.805312" y="115.303579" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="40.805312" y="115.303579" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_6">
+     <g id="f31-text_6">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="120.143579" transform="rotate(-0 33.805312 120.143579)">40</text>
      </g>
     </g>
-    <g id="f30-ytick_4">
-     <g id="f30-line2d_6">
+    <g id="f31-ytick_4">
+     <g id="f31-line2d_6">
       <g>
-       <use xlink:href="#f30-m3091427b03" x="40.805312" y="84.179368" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="40.805312" y="84.179368" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_7">
+     <g id="f31-text_7">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="89.019368" transform="rotate(-0 33.805312 89.019368)">60</text>
      </g>
     </g>
-    <g id="f30-ytick_5">
-     <g id="f30-line2d_7">
+    <g id="f31-ytick_5">
+     <g id="f31-line2d_7">
       <g>
-       <use xlink:href="#f30-m3091427b03" x="40.805312" y="53.055158" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="40.805312" y="53.055158" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_8">
+     <g id="f31-text_8">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="57.895158" transform="rotate(-0 33.805312 57.895158)">80</text>
      </g>
     </g>
-    <g id="f30-text_9">
+    <g id="f31-text_9">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="99.936" transform="rotate(-90 15.44 99.936)">機率 (%)</text>
     </g>
    </g>
-   <g id="f30-patch_5">
+   <g id="f31-patch_5">
     <path d="M 40.805312 177.552 
 L 40.805312 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f30-patch_6">
+   <g id="f31-patch_6">
     <path d="M 40.805312 177.552 
 L 233.568949 177.552 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f30-text_10">
+   <g id="f31-text_10">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="80.658205" y="27.377684" transform="rotate(-0 80.658205 27.377684)">95%</text>
    </g>
-   <g id="f30-text_11">
+   <g id="f31-text_11">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="193.716056" y="167.436632" transform="rotate(-0 193.716056 167.436632)">5%</text>
    </g>
-   <g id="f30-text_12">
+   <g id="f31-text_12">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="40.805312" y="16.32" transform="rotate(-0 40.805312 16.32)">方案 A：最多賠 100</text>
    </g>
   </g>
-  <g id="f30-axes_2">
-   <g id="f30-patch_7">
+  <g id="f31-axes_2">
+   <g id="f31-patch_7">
     <path d="M 272.121676 177.552 
 L 464.885312 177.552 
 L 464.885312 22.32 
@@ -2868,136 +2875,136 @@ L 272.121676 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f30-patch_8">
+   <g id="f31-patch_8">
     <path d="M 280.88366 177.552 
 L 318.680451 177.552 
 L 318.680451 29.712 
 L 280.88366 29.712 
 z
-" clip-path="url(#f30-p6726b8abc0)" style="fill: #4b8770"/>
+" clip-path="url(#f31-p6726b8abc0)" style="fill: #4b8770"/>
    </g>
-   <g id="f30-patch_9">
+   <g id="f31-patch_9">
     <path d="M 349.605099 177.552 
 L 387.40189 177.552 
 L 387.40189 171.327158 
 L 349.605099 171.327158 
 z
-" clip-path="url(#f30-p6726b8abc0)" style="fill: #98652c"/>
+" clip-path="url(#f31-p6726b8abc0)" style="fill: #98652c"/>
    </g>
-   <g id="f30-patch_10">
+   <g id="f31-patch_10">
     <path d="M 418.326538 177.552 
 L 456.123329 177.552 
 L 456.123329 175.995789 
 L 418.326538 175.995789 
 z
-" clip-path="url(#f30-p6726b8abc0)" style="fill: #b5543c"/>
+" clip-path="url(#f31-p6726b8abc0)" style="fill: #b5543c"/>
    </g>
-   <g id="f30-matplotlib.axis_3">
-    <g id="f30-xtick_3">
-     <g id="f30-line2d_8">
+   <g id="f31-matplotlib.axis_3">
+    <g id="f31-xtick_3">
+     <g id="f31-line2d_8">
       <g>
-       <use xlink:href="#f30-md295cc573f" x="299.782055" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-md295cc573f" x="299.782055" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_13">
+     <g id="f31-text_13">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="299.782055" y="194.232" transform="rotate(-0 299.782055 194.232)">0</text>
      </g>
     </g>
-    <g id="f30-xtick_4">
-     <g id="f30-line2d_9">
+    <g id="f31-xtick_4">
+     <g id="f31-line2d_9">
       <g>
-       <use xlink:href="#f30-md295cc573f" x="368.503494" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-md295cc573f" x="368.503494" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_14">
+     <g id="f31-text_14">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="368.503494" y="194.232" transform="rotate(-0 368.503494 194.232)">50</text>
      </g>
     </g>
-    <g id="f30-xtick_5">
-     <g id="f30-line2d_10">
+    <g id="f31-xtick_5">
+     <g id="f31-line2d_10">
       <g>
-       <use xlink:href="#f30-md295cc573f" x="437.224933" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-md295cc573f" x="437.224933" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_15">
+     <g id="f31-text_15">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="437.224933" y="194.232" transform="rotate(-0 437.224933 194.232)">300</text>
      </g>
     </g>
-    <g id="f30-text_16">
+    <g id="f31-text_16">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="368.503494" y="209.232" transform="rotate(-0 368.503494 209.232)">損失</text>
     </g>
    </g>
-   <g id="f30-matplotlib.axis_4">
-    <g id="f30-ytick_6">
-     <g id="f30-line2d_11">
+   <g id="f31-matplotlib.axis_4">
+    <g id="f31-ytick_6">
+     <g id="f31-line2d_11">
       <g>
-       <use xlink:href="#f30-m3091427b03" x="272.121676" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="272.121676" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f30-ytick_7">
-     <g id="f30-line2d_12">
+    <g id="f31-ytick_7">
+     <g id="f31-line2d_12">
       <g>
-       <use xlink:href="#f30-m3091427b03" x="272.121676" y="146.427789" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="272.121676" y="146.427789" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f30-ytick_8">
-     <g id="f30-line2d_13">
+    <g id="f31-ytick_8">
+     <g id="f31-line2d_13">
       <g>
-       <use xlink:href="#f30-m3091427b03" x="272.121676" y="115.303579" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="272.121676" y="115.303579" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f30-ytick_9">
-     <g id="f30-line2d_14">
+    <g id="f31-ytick_9">
+     <g id="f31-line2d_14">
       <g>
-       <use xlink:href="#f30-m3091427b03" x="272.121676" y="84.179368" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="272.121676" y="84.179368" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f30-ytick_10">
-     <g id="f30-line2d_15">
+    <g id="f31-ytick_10">
+     <g id="f31-line2d_15">
       <g>
-       <use xlink:href="#f30-m3091427b03" x="272.121676" y="53.055158" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f31-m3091427b03" x="272.121676" y="53.055158" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
    </g>
-   <g id="f30-patch_11">
+   <g id="f31-patch_11">
     <path d="M 272.121676 177.552 
 L 272.121676 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f30-patch_12">
+   <g id="f31-patch_12">
     <path d="M 272.121676 177.552 
 L 464.885312 177.552 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f30-text_17">
+   <g id="f31-text_17">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="299.782055" y="27.377684" transform="rotate(-0 299.782055 27.377684)">95%</text>
    </g>
-   <g id="f30-text_18">
+   <g id="f31-text_18">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="368.503494" y="168.992842" transform="rotate(-0 368.503494 168.992842)">4%</text>
    </g>
-   <g id="f30-text_19">
+   <g id="f31-text_19">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="437.224933" y="173.661474" transform="rotate(-0 437.224933 173.661474)">1%</text>
    </g>
-   <g id="f30-text_20">
+   <g id="f31-text_20">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(381.597061 87.80112)">最差 5% 平均</text>
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(368.801006 97.30112)">=(4×50+1×300)/5</text>
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(375.174912 107.522526)">=100，和 A 一樣</text>
    </g>
-   <g id="f30-text_21">
+   <g id="f31-text_21">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="272.121676" y="16.32" transform="rotate(-0 272.121676 16.32)">方案 B：有 1% 會賠 300</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f30-p540fd92a99">
+  <clipPath id="f31-p540fd92a99">
    <rect x="40.805312" y="22.32" width="192.763636" height="155.232"/>
   </clipPath>
-  <clipPath id="f30-p6726b8abc0">
+  <clipPath id="f31-p6726b8abc0">
    <rect x="272.121676" y="22.32" width="192.763636" height="155.232"/>
   </clipPath>
  </defs>
@@ -3012,10 +3019,19 @@ L 464.885312 177.552
 <li><strong>同平均同變異數不同偏態：</strong>右偏的分配有小機率大獲利，偏好偏態（$u&#x27;&#x27;&#x27;&gt;0$）的人會比較喜歡。</li>
 <li><strong>保險：</strong>財富 $W$ 面對損失 $L$，最高願付保費 $p^*$ 滿足 $u(W-p^*)=E[u(W-L)]$，由 <span class="term" tabindex="0" data-t="t051">Jensen 不等式</span> $p^*\ge E[L]$。</li>
 </ol>
-<p>所以不能因為一個人買樂透，就說他對所有風險都是風險愛好者。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p>兩個損益各以一半機率出現：A 是 −10、10；B 是 0、20。兩者變異數同為 100，但 B 在相同狀態都多 10，所有遞增效用者都偏好 B。這先說明「同變異數」並沒有固定平均。</p>
-<p>再固定平均 0、變異數 100：C 有 80% 得 −5、20% 得 20；D 有 20% 得 −20、80% 得 5。C 三階中央動差為 1,500，D 為 −1,500，尾部形狀不同。若 $u^{(3)}&gt;0$，局部泰勒近似中較高三階動差有正貢獻；但一般情況還有四階以上與近似誤差，不能只靠偏態宣布所有風險趨避者都偏好 C。</p>
-<p>Jensen 不等式對凹函數給出 $E[u(W-L)]\le u(W-E[L])$。定義全額保險最高願付保費 $p^*$ 為 $u(W-p^*)=E[u(W-L)]$；由效用遞增可得 $p^*\ge E[L]$。超過<span class="term" tabindex="0" data-t="t028">預期損失</span>的部分是願為消除不確定性付出的<span class="term" tabindex="0" data-t="t049">風險貼水</span>，不是所有保費都叫風險貼水。例：有 1% 機率損失 100 萬，預期損失為 1 萬；實際願付上限還取決於財富和效用，不能只由 1% 決定。</p>
-<p>串聯：<a href="#q07">風險趨避指標推導</a>、<a href="#q04">同 CTE 比較</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>偏態</dt><dd>分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。<span class="term-why">為什麼用：右偏的損失，平均數會被少數大值拉高，用常態近似會失準。</span></dd></div><div class="term-row"><dt>尾部</dt><dd>分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。<span class="term-why">為什麼用：風險管理最在意的就是尾部，因為大災難都在那裡。</span></dd></div><div class="term-row"><dt>效用函數</dt><dd>把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。<span class="term-why">為什麼用：用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。</span> <a class="term-see" href="../risk/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>風險趨避</dt><dd>同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。<span class="term-why">為什麼用：這是人願意買保險、願意付風險貼水的原因。</span> <a class="term-see" href="../ntuc/interview.html#q17">完整說明 →</a></dd></div><div class="term-row"><dt>凹函數</dt><dd>圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。<span class="term-why">為什麼用：凹效用＝風險趨避。數學上二階導數小於零。</span></dd></div><div class="term-row"><dt>Jensen 不等式</dt><dd>對凹函數，「先平均再代入」大於等於「先代入再平均」：u(E[W]) ≥ E[u(W)]。<span class="term-why">為什麼用：這一行就是「風險趨避者偏好確定平均值」的數學證明。</span></dd></div><div class="term-row"><dt>預期損失</dt><dd>平均會損失多少。信用風險中 EL = PD × LGD × EAD。<span class="term-why">為什麼用：預期損失應該算進定價（利率或保費）；超過平均的部分才要用資本準備。</span><span class="term-eg">例：PD 2%、LGD 60%、EAD 100 萬，EL = 1.2 萬。</span></dd></div><div class="term-row"><dt>風險貼水</dt><dd>期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。<span class="term-why">為什麼用：風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。</span><span class="term-eg">例：平均 250、確定等值 225，風險貼水 = 25。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q10"><div class="card-heading"><span class="question-number">風險管理 · 07</span><h2>Beta、總風險和 CAPM 的關係是什麼？現實中有用嗎？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你分得清總風險與<span class="term" tabindex="0" data-t="t033">系統性風險</span>、<span class="term" tabindex="0" data-t="t036">beta</span> 怎麼算，<span class="term" tabindex="0" data-t="t037">CAPM</span> 說的是「只有系統性風險有報酬補償」，並知道它在實務上的用途與限制。</p>
+<p>所以不能因為一個人買樂透，就說他對所有風險都是風險愛好者。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>例子一：同變異數，但一個在每種情況都比較好。</strong>A 各一半機率 －10 或 ＋10；B 各一半 0 或 ＋20。兩者變異數都是 100，但 B 在每個情況都多 10 元，任何人都選 B。所以「變異數相同」不代表一樣好，平均也要看。</p>
+<p><strong>例子二：平均和變異數都相同，但形狀不同。</strong>
+- C：80% 機率輸 5 元、20% 機率贏 20 元（右偏，像樂透：常常小輸、偶爾大贏）。
+- D：80% 機率贏 5 元、20% 機率輸 20 元（左偏，像賣保險：常常小賺、偶爾大賠）。
+- 兩者平均都是 0、變異數都是 100。喜歡「有機會大贏」的人選 C，怕「偶爾大賠」的人也會避開 D。這就是偏態的影響。</p>
+<p><strong>為什麼同一個人會買保險又買樂透：</strong></p>
+<ol>
+<li><strong>保險：</strong>每年付 2,000 元，避開 1% 機率賠 100 萬的風險（平均損失 1 萬）。付的錢比平均損失多，但凹效用讓人願意花錢換掉大損失。</li>
+<li><strong>樂透：</strong>花 50 元，買一個極小機率中大獎的機會。可以用三種方式解釋：效用函數在不同財富區間形狀不同（Friedman–Savage）、人會高估極小機率（展望理論）、或單純是娛樂。</li>
+<li><strong>結論：</strong>不能因為一個人買樂透就說他是風險愛好者，風險態度會依金額與情境改變。</li>
+</ol>
+<p><strong>保險願付的上限：</strong>最高願付保費 $p^*$ 滿足「確定少 $p^*$ 元」和「承擔損失風險」一樣滿意。凹效用下 $p^*$ 一定大於平均損失，多出來的就是<span class="term" tabindex="0" data-t="t049">風險貼水</span>。</p>
+<p>串聯：<a href="#q07">風險趨避指標</a>、<a href="#q04">同 CTE 比較</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 8 個名詞</summary><dl><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>偏態</dt><dd>分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。<span class="term-why">為什麼用：右偏的損失，平均數會被少數大值拉高，用常態近似會失準。</span></dd></div><div class="term-row"><dt>尾部</dt><dd>分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。<span class="term-why">為什麼用：風險管理最在意的就是尾部，因為大災難都在那裡。</span></dd></div><div class="term-row"><dt>效用函數</dt><dd>把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。<span class="term-why">為什麼用：用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。</span> <a class="term-see" href="../risk/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>風險趨避</dt><dd>同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。<span class="term-why">為什麼用：這是人願意買保險、願意付風險貼水的原因。</span> <a class="term-see" href="../ntuc/interview.html#q17">完整說明 →</a></dd></div><div class="term-row"><dt>凹函數</dt><dd>圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。<span class="term-why">為什麼用：凹效用＝風險趨避。數學上二階導數小於零。</span></dd></div><div class="term-row"><dt>Jensen 不等式</dt><dd>對凹函數，「先平均再代入」大於等於「先代入再平均」：u(E[W]) ≥ E[u(W)]。<span class="term-why">為什麼用：這一行就是「風險趨避者偏好確定平均值」的數學證明。</span></dd></div><div class="term-row"><dt>風險貼水</dt><dd>期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。<span class="term-why">為什麼用：風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。</span><span class="term-eg">例：平均 250、確定等值 225，風險貼水 = 25。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q10"><div class="card-heading"><span class="question-number">風險管理 · 07</span><h2>Beta、總風險和 CAPM 的關係是什麼？現實中有用嗎？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你分得清總風險與<span class="term" tabindex="0" data-t="t033">系統性風險</span>、<span class="term" tabindex="0" data-t="t036">beta</span> 怎麼算，<span class="term" tabindex="0" data-t="t037">CAPM</span> 說的是「只有系統性風險有報酬補償」，並知道它在實務上的用途與限制。</p>
 <p><strong>結論：</strong>總風險＝系統性風險＋<span class="term" tabindex="0" data-t="t034">非系統性風險</span>。Beta 是資產對市場的敏感度，$\beta=\operatorname{Cov}(R_i,R_m)/\operatorname{Var}(R_m)$，只衡量系統性那一塊。CAPM 認為非系統性風險可以靠分散消除，所以市場只補償 beta：$E(R_i)=R_f+\beta_i[E(R_m)-R_f]$。</p>
 <ol>
 <li><strong><span class="term" tabindex="0" data-t="t001">變異數</span>分解：</strong>$\operatorname{Var}(R_i)=\beta_i^2\operatorname{Var}(R_m)+\operatorname{Var}(\varepsilon_i)$，相加的是變異數，不是<span class="term" tabindex="0" data-t="t000">標準差</span>。</li>
@@ -3036,13 +3052,46 @@ L 464.885312 177.552
 <li><strong>beta 題：</strong>各半時 $\beta_p=(2+\beta_2)/2$；要組合 beta 等於 1，另一個資產 beta 要是 0。</li>
 <li><strong>但 beta 低不等於風險低：</strong>beta 為零的資產仍可能有很大的<span class="term" tabindex="0" data-t="t034">個別風險</span>。</li>
 </ol>
-<p>所以分散的關鍵是相關係數，不是資產數量。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p>兩資產組合：
-\[E(R_p)=wE(R_1)+(1-w)E(R_2),\]
-\[\sigma_p^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\rho\sigma_1\sigma_2.\]
-例如各半、兩者波動率皆 20%，相關零時，組合波動為 $\sqrt{0.5^2(0.2)^2+0.5^2(0.2)^2}=14.14\%$；相關一時則仍為 20%。這就是共變項為何決定分散空間。</p>
-<p>若同一市場基準、各半投資，$\beta_p=(2+\beta_2)/2$。只要求 beta 低於 2，需 $\beta_2&lt;2$；要求 beta 恰為 1，需 $\beta_2=0$；要求市場曝險絕對值小於 2，則 $-6&lt;\beta_2&lt;2$。目標不同，答案就不同，而且以上都沒保證總風險更低：beta 零的資產仍可能有極大個別風險。</p>
-<p><span class="term" tabindex="0" data-t="t047">風險趨避</span>者不是一律買最低波動組合；要在可行的風險報酬交換中選偏好最佳者。在二次<span class="term" tabindex="0" data-t="t043">效用</span>或適當分配等條件下可用 $E(R_p)-\gamma\sigma_p^2/2$ 表示；不能把所有一般效用問題都當成精確均值變異模型。</p>
-<p><a href="https://www.nobelprize.org/uploads/2018/06/sharpe-lecture.pdf">Sharpe：資本資產定價的經濟內容</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 10 個名詞</summary><dl><div class="term-row"><dt>相關係數</dt><dd>把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。<span class="term-why">為什麼用：直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。</span></dd></div><div class="term-row"><dt>效率前緣</dt><dd>所有投資組合中，同樣風險下預期報酬最高的那一條線。<span class="term-why">為什麼用：理性投資人只會選線上的組合。</span></dd></div><div class="term-row"><dt>Beta</dt><dd>資產對市場的敏感度。beta = 1.5 表示市場漲 1%，這個資產平均漲 1.5%。<span class="term-why">為什麼用：衡量系統性風險，CAPM 用它算要求報酬。</span> <a class="term-see" href="../risk/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>共變異數</dt><dd>兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。<span class="term-why">為什麼用：組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。</span></dd></div><div class="term-row"><dt>系統性風險</dt><dd>整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。<span class="term-why">為什麼用：CAPM 說只有系統性風險會被市場補償報酬。</span> <a class="term-see" href="../risk/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>波動率</dt><dd>報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。<span class="term-why">為什麼用：選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。</span><span class="term-eg">例：年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。</span></dd></div><div class="term-row"><dt>非系統性風險</dt><dd>個別公司或個別保戶自己的風險，持有夠多不同資產就能互相抵銷。<span class="term-why">為什麼用：保險能運作，就是因為個別保戶的風險可以分散。</span></dd></div><div class="term-row"><dt>風險趨避</dt><dd>同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。<span class="term-why">為什麼用：這是人願意買保險、願意付風險貼水的原因。</span> <a class="term-see" href="../ntuc/interview.html#q17">完整說明 →</a></dd></div><div class="term-row"><dt>效用函數</dt><dd>把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。<span class="term-why">為什麼用：用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。</span> <a class="term-see" href="../risk/interview.html#q06">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q12"><div class="card-heading"><span class="question-number">風險管理 · 09</span><h2>Sharpe、Sortino、Jensen alpha 衡量什麼？怎麼判斷經理人能力？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道三個績效指標的分母不同、適用情境不同，以及 <span class="term" tabindex="0" data-t="t041">alpha</span> 不等於能力。</p>
+<p>所以分散的關鍵是相關係數，不是資產數量。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>用例子看相關係數怎麼決定分散效果：</strong>兩支股票各投一半，波動都是 20%。</p>
+<table>
+<thead>
+<tr>
+<th>兩者的相關係數</th>
+<th>組合的波動</th>
+<th>白話</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1（完全同步）</td>
+<td>20%</td>
+<td>一起漲一起跌，完全沒分散</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>約 17.3%</td>
+<td>部分抵銷</td>
+</tr>
+<tr>
+<td>0（無關）</td>
+<td>約 14.1%</td>
+<td>大幅抵銷</td>
+</tr>
+<tr>
+<td>－1（完全反向）</td>
+<td>0%</td>
+<td>一個漲另一個剛好跌</td>
+</tr>
+</tbody>
+</table>
+<p>公式是 $\sigma_p^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\rho\sigma_1\sigma_2$。前兩項是各自的波動，第三項是「兩者一起動」的部分；相關係數越低，第三項越小，組合越穩。</p>
+<p><strong>效率前緣：</strong>把所有可能的組合畫在「波動（橫軸）× 預期報酬（縱軸）」上，最左上方那條邊就是效率前緣：同樣風險下報酬最高。</p>
+<p><strong>beta＝2 的追問：</strong>「一個資產 beta 是 2，另一個要多少才能分散？」要先問目標。</p>
+<ul>
+<li>若目標是組合 beta 等於 1、各投一半：$(2+\beta_2)/2=1$，所以 $\beta_2=0$。</li>
+<li>若只要求組合 beta 低於 2：另一個的 beta 低於 2 就行。</li>
+<li>但 beta 低不代表總風險低：beta 為零的資產可能自己波動很大，只是不跟大盤動。</li>
+</ul></div></details><details class="term-box"><summary>名詞小抄：這題用到的 8 個名詞</summary><dl><div class="term-row"><dt>相關係數</dt><dd>把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。<span class="term-why">為什麼用：直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。</span></dd></div><div class="term-row"><dt>效率前緣</dt><dd>所有投資組合中，同樣風險下預期報酬最高的那一條線。<span class="term-why">為什麼用：理性投資人只會選線上的組合。</span></dd></div><div class="term-row"><dt>Beta</dt><dd>資產對市場的敏感度。beta = 1.5 表示市場漲 1%，這個資產平均漲 1.5%。<span class="term-why">為什麼用：衡量系統性風險，CAPM 用它算要求報酬。</span> <a class="term-see" href="../risk/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>共變異數</dt><dd>兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。<span class="term-why">為什麼用：組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。</span></dd></div><div class="term-row"><dt>系統性風險</dt><dd>整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。<span class="term-why">為什麼用：CAPM 說只有系統性風險會被市場補償報酬。</span> <a class="term-see" href="../risk/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>波動率</dt><dd>報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。<span class="term-why">為什麼用：選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。</span><span class="term-eg">例：年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。</span></dd></div><div class="term-row"><dt>非系統性風險</dt><dd>個別公司或個別保戶自己的風險，持有夠多不同資產就能互相抵銷。<span class="term-why">為什麼用：保險能運作，就是因為個別保戶的風險可以分散。</span></dd></div></dl></details></article><article class="answer-card" id="q12"><div class="card-heading"><span class="question-number">風險管理 · 09</span><h2>Sharpe、Sortino、Jensen alpha 衡量什麼？怎麼判斷經理人能力？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道三個績效指標的分母不同、適用情境不同，以及 <span class="term" tabindex="0" data-t="t041">alpha</span> 不等於能力。</p>
 <p><strong>結論：</strong><span class="term" tabindex="0" data-t="t038">Sharpe 比率</span>＝超額報酬 ÷ 總波動，適合評估投資人的全部資產；<span class="term" tabindex="0" data-t="t039">Sortino 比率</span>把分母換成低於目標報酬的下方風險，適合報酬不對稱的策略；Jensen's alpha＝實際報酬減 <span class="term" tabindex="0" data-t="t037">CAPM</span> 要求報酬，衡量扣掉<span class="term" tabindex="0" data-t="t022">市場風險</span>補償後的超額表現。判斷經理人能力，要看多期、扣費後、統計上顯著且<span class="term" tabindex="0" data-t="t207">樣本外</span>仍存在的 alpha。</p>
 <ol>
 <li><strong>熊市例：</strong>無風險 2%、市場 −10%、<span class="term" tabindex="0" data-t="t036">beta</span> 0.5，CAPM 基準為 −4%。基金 −3% 的 alpha 是 +1%，−6% 則是 −2%。</li>
@@ -3064,371 +3113,6 @@ Sortino 分母是相對目標的下方偏差，通常包含所有期數中零貢
 </ol>
 <p>一句話：理論上用 Arrow–Pratt 係數，實際上用確定等值或「願意付多少保費消除風險」去推估它。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>用圖看確定等值與風險貼水。</strong></p>
 <figure class="fig"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 458.65 271.752" xmlns="http://www.w3.org/2000/svg" version="1.1">
- 
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="f31-figure_1">
-  <g id="f31-patch_1">
-   <path d="M 0 271.752 
-L 458.65 271.752 
-L 458.65 0 
-L 0 0 
-z
-" style="fill: #ffffff"/>
-  </g>
-  <g id="f31-axes_1">
-   <g id="f31-patch_2">
-    <path d="M 39.97 232.992 
-L 452.89 232.992 
-L 452.89 22.32 
-L 39.97 22.32 
-z
-" style="fill: #ffffff"/>
-   </g>
-   <g id="f31-matplotlib.axis_1">
-    <g id="f31-xtick_1">
-     <g id="f31-line2d_1">
-      <defs>
-       <path id="f31-m387600431e" d="M 0 0 
-L 0 3.5 
-" style="stroke: #173b3b; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#f31-m387600431e" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_1">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="98.252967" y="249.672" transform="rotate(-0 98.252967 249.672)">100</text>
-     </g>
-    </g>
-    <g id="f31-xtick_2">
-     <g id="f31-line2d_2">
-      <g>
-       <use xlink:href="#f31-m387600431e" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_2">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="221.733828" y="249.672" transform="rotate(-0 221.733828 249.672)">225</text>
-     </g>
-    </g>
-    <g id="f31-xtick_3">
-     <g id="f31-line2d_3">
-      <g>
-       <use xlink:href="#f31-m387600431e" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_3">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="249.672" transform="rotate(-0 246.43 249.672)">250</text>
-     </g>
-    </g>
-    <g id="f31-xtick_4">
-     <g id="f31-line2d_4">
-      <g>
-       <use xlink:href="#f31-m387600431e" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_4">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="394.607033" y="249.672" transform="rotate(-0 394.607033 249.672)">400</text>
-     </g>
-    </g>
-    <g id="f31-text_5">
-     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="264.672" transform="rotate(-0 246.43 264.672)">財富（賭局：各一半機率拿到 100 或 400，平均 250）</text>
-    </g>
-   </g>
-   <g id="f31-matplotlib.axis_2">
-    <g id="f31-ytick_1">
-     <g id="f31-line2d_5">
-      <defs>
-       <path id="f31-m28809a4f5e" d="M 0 0 
-L -3.5 0 
-" style="stroke: #173b3b; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#f31-m28809a4f5e" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_6">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="237.832" transform="rotate(-0 32.97 237.832)">8</text>
-     </g>
-    </g>
-    <g id="f31-ytick_2">
-     <g id="f31-line2d_6">
-      <g>
-       <use xlink:href="#f31-m28809a4f5e" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_7">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="205.420923" transform="rotate(-0 32.97 205.420923)">10</text>
-     </g>
-    </g>
-    <g id="f31-ytick_3">
-     <g id="f31-line2d_7">
-      <g>
-       <use xlink:href="#f31-m28809a4f5e" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_8">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="173.009846" transform="rotate(-0 32.97 173.009846)">12</text>
-     </g>
-    </g>
-    <g id="f31-ytick_4">
-     <g id="f31-line2d_8">
-      <g>
-       <use xlink:href="#f31-m28809a4f5e" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_9">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="140.598769" transform="rotate(-0 32.97 140.598769)">14</text>
-     </g>
-    </g>
-    <g id="f31-ytick_5">
-     <g id="f31-line2d_9">
-      <g>
-       <use xlink:href="#f31-m28809a4f5e" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_10">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="108.187692" transform="rotate(-0 32.97 108.187692)">16</text>
-     </g>
-    </g>
-    <g id="f31-ytick_6">
-     <g id="f31-line2d_10">
-      <g>
-       <use xlink:href="#f31-m28809a4f5e" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_11">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="75.776615" transform="rotate(-0 32.97 75.776615)">18</text>
-     </g>
-    </g>
-    <g id="f31-ytick_7">
-     <g id="f31-line2d_11">
-      <g>
-       <use xlink:href="#f31-m28809a4f5e" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="f31-text_12">
-      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="43.365538" transform="rotate(-0 32.97 43.365538)">20</text>
-     </g>
-    </g>
-    <g id="f31-text_13">
-     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="127.656" transform="rotate(-90 15.44 127.656)">效用（滿意度）</text>
-    </g>
-   </g>
-   <g id="f31-line2d_12">
-    <path d="M 58.739091 237.108747 
-L 65.016379 230.628777 
-L 71.293667 224.452345 
-L 78.826412 217.386899 
-L 86.359158 210.649552 
-L 93.891903 204.198442 
-L 102.680106 196.98938 
-L 111.46831 190.081239 
-L 120.256513 183.439213 
-L 130.300173 176.137755 
-L 140.343834 169.111578 
-L 151.642952 161.500294 
-L 162.942071 154.166715 
-L 174.241189 147.082496 
-L 186.795765 139.474741 
-L 199.350341 132.117928 
-L 213.160374 124.287558 
-L 226.970407 116.706381 
-L 242.035898 108.694 
-L 257.101389 100.926808 
-L 273.422338 92.7645 
-L 289.743287 84.841918 
-L 307.319693 76.55517 
-L 326.151557 67.934974 
-L 344.98342 59.559858 
-L 365.070742 50.874289 
-L 385.158063 42.424224 
-L 406.500842 33.683782 
-L 429.099079 24.67549 
-L 434.120909 22.706065 
-L 434.120909 22.706065 
-" clip-path="url(#f31-pf1d616b678)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
-   </g>
-   <g id="f31-line2d_13">
-    <path d="M 98.252967 200.580923 
-L 394.607033 38.525538 
-" clip-path="url(#f31-pf1d616b678)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
-   </g>
-   <g id="f31-line2d_14">
-    <path d="M 221.733828 232.992 
-L 221.733828 119.553231 
-" clip-path="url(#f31-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
-   </g>
-   <g id="f31-line2d_15">
-    <path d="M 246.43 232.992 
-L 246.43 119.553231 
-" clip-path="url(#f31-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
-   </g>
-   <g id="f31-patch_3">
-    <path d="M 39.97 232.992 
-L 39.97 22.32 
-" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="f31-patch_4">
-    <path d="M 39.97 232.992 
-L 452.89 232.992 
-" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="f31-patch_5">
-    <path d="M 315.61289 137.852712 
-Q 281.986306 128.958186 249.440585 120.349557 
-" style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
-    <path d="M 252.628386 123.158101 
-L 249.440585 120.349557 
-L 253.600101 119.484442 
-" style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
-   </g>
-   <g id="f31-text_14">
-    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="295.822344" y="148.7232" transform="rotate(-0 295.822344 148.7232)">A 賭局的期望效用 = 15</text>
-   </g>
-   <g id="f31-patch_6">
-    <path d="M 200.594487 65.682568 
-Q 222.763892 85.378548 244.097477 104.331961 
-" style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
-    <path d="M 242.518603 100.387705 
-L 244.097477 104.331961 
-L 239.994747 103.228506 
-" style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
-   </g>
-   <g id="f31-text_15">
-    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #4b8770" x="108.131435" y="61.213292" transform="rotate(-0 108.131435 61.213292)">B 確定拿 250 的效用 = 15.81（比 A 高）</text>
-   </g>
-   <g id="f31-patch_7">
-    <path d="M 198.774455 113.481489 
-Q 209.288626 116.262024 218.72192 118.756714 
-" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
-    <path d="M 215.53398 115.948327 
-L 218.72192 118.756714 
-L 214.562447 119.622034 
-" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
-   </g>
-   <g id="f31-text_16">
-    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 100.329908)">C 確定等值 225：確定拿 225</text>
-    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 109.829908)">和參加賭局一樣滿意</text>
-   </g>
-   <g id="f31-patch_8">
-    <path d="M 243.31324 216.786462 
-Q 234.081383 216.786462 224.849525 216.786462 
-" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
-    <path d="M 238.91324 214.586462 
-L 243.31324 216.786462 
-L 238.91324 218.986462 
-" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
-    <path d="M 229.249525 218.986462 
-L 224.849525 216.786462 
-L 229.249525 214.586462 
-" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
-   </g>
-   <g id="f31-text_17">
-    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #98652c" x="258.284163" y="220.027569" transform="rotate(-0 258.284163 220.027569)">風險貼水＝250−225＝25</text>
-   </g>
-   <g id="f31-text_18">
-    <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="39.97" y="16.32" transform="rotate(-0 39.97 16.32)">效用 u(w)=√w：凹函數，越往右越平</text>
-   </g>
-   <g id="f31-PathCollection_1">
-    <defs>
-     <path id="f31-mb69cbd439f" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #173b3b"/>
-    </defs>
-    <g clip-path="url(#f31-pf1d616b678)">
-     <use xlink:href="#f31-mb69cbd439f" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
-     <use xlink:href="#f31-mb69cbd439f" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
-    </g>
-   </g>
-   <g id="f31-PathCollection_2">
-    <defs>
-     <path id="f31-m7a0b3e3efd" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #b5543c"/>
-    </defs>
-    <g clip-path="url(#f31-pf1d616b678)">
-     <use xlink:href="#f31-m7a0b3e3efd" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
-    </g>
-   </g>
-   <g id="f31-PathCollection_3">
-    <defs>
-     <path id="f31-m386a7f77c6" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #4b8770"/>
-    </defs>
-    <g clip-path="url(#f31-pf1d616b678)">
-     <use xlink:href="#f31-m386a7f77c6" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
-    </g>
-   </g>
-   <g id="f31-PathCollection_4">
-    <defs>
-     <path id="f31-m1fead54a8c" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #98652c"/>
-    </defs>
-    <g clip-path="url(#f31-pf1d616b678)">
-     <use xlink:href="#f31-m1fead54a8c" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
-    </g>
-   </g>
-  </g>
- </g>
- <defs>
-  <clipPath id="f31-pf1d616b678">
-   <rect x="39.97" y="22.32" width="412.92" height="210.672"/>
-  </clipPath>
- </defs>
-</svg>
-<figcaption>效用函數是凹的。賭局的期望效用（紅點）落在兩端連線的中點；確定拿 250 的效用（綠點）比它高，所以風險趨避。找到效用和賭局一樣的確定金額 225（金點），就是確定等值；250 和 225 的差 25 就是風險貼水。</figcaption></figure>
-<p><strong>一步一步算：</strong></p>
-<ol>
-<li><strong>把結果換成滿意度：</strong>假設效用 $u(w)=\sqrt w$。拿 100 的滿意度是 10，拿 400 是 20。</li>
-<li><strong>算賭局的平均滿意度（<span class="term" tabindex="0" data-t="t044">期望效用</span>）：</strong>各一半機率，所以 $(10+20)/2=15$。</li>
-<li><strong>找確定等值：</strong>哪個確定金額的滿意度也是 15？$\sqrt{CE}=15$，所以 $CE=225$。</li>
-<li><strong>算風險貼水：</strong>賭局平均金額 250，減掉 225，等於 25。這個人願意少拿 25 萬，換掉風險。</li>
-</ol>
-<p><strong>為什麼不能只看「選了哪一個」？</strong>只問「選賭局還是選確定 250」，只知道他是不是趨避，不知道有多趨避；找出切換點（確定等值）才能量化程度。</p>
-<p><strong>50% 樂透題的答法：</strong>兩個各 50% 機率的方案，先算平均和變異數。平均相同時，風險趨避者選比較不分散的那個；平均不同時，要比期望效用，不能只看變異數。例：A 各半拿 400、600，B 各半拿 300、700，平均都是 500，B 比 A 分散，<span class="term" tabindex="0" data-t="t046">凹效用</span>的人選 A。</p>
-<p>串聯：<a href="#q06">效用的形狀</a> → <a href="#q07">為什麼用 −u''/u'</a> → <a href="../ntuc/interview.html#q17">丙組專區：風險趨避與保險需求</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 8 個名詞</summary><dl><div class="term-row"><dt>風險趨避</dt><dd>同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。<span class="term-why">為什麼用：這是人願意買保險、願意付風險貼水的原因。</span> <a class="term-see" href="../ntuc/interview.html#q17">完整說明 →</a></dd></div><div class="term-row"><dt>確定等值</dt><dd>一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。<span class="term-why">為什麼用：用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。</span><span class="term-eg">例：各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>風險貼水</dt><dd>期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。<span class="term-why">為什麼用：風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。</span><span class="term-eg">例：平均 250、確定等值 225，風險貼水 = 25。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>Arrow–Pratt 係數</dt><dd>衡量風險趨避強弱的公式，絕對風險趨避 = −u&#x27;&#x27;/u&#x27;（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。<span class="term-why">為什麼用：除以 u&#x27; 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。</span> <a class="term-see" href="../risk/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>效用函數</dt><dd>把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。<span class="term-why">為什麼用：用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。</span> <a class="term-see" href="../risk/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>期望效用</dt><dd>先把每個結果換成效用，再按機率平均。<span class="term-why">為什麼用：風險趨避的人比較的是期望效用，所以會願意付錢買保險。</span><span class="term-eg">例：各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。</span></dd></div><div class="term-row"><dt>凹函數</dt><dd>圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。<span class="term-why">為什麼用：凹效用＝風險趨避。數學上二階導數小於零。</span></dd></div></dl></details></article><article class="answer-card" id="q06"><div class="card-heading"><span class="question-number">風險管理 · 11</span><h2>效用函數在風險趨避時有什麼特性？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道<span class="term" tabindex="0" data-t="t047">風險趨避</span>對應「凹的<span class="term" tabindex="0" data-t="t043">效用函數</span>」，能用圖或 <span class="term" tabindex="0" data-t="t051">Jensen 不等式</span>解釋，並推到「為什麼人願意付比期望損失更高的保費」。</p>
-<p><strong>結論：</strong>效用函數把錢換成滿意度。錢越多越滿意，所以斜率（<span class="term" tabindex="0" data-t="t045">一階導數</span>）大於零；但每多一塊錢增加的滿意度越來越少，所以函數往下彎（凹，二階導數小於零），這就是風險趨避。<span class="term" tabindex="0" data-t="t046">凹函數</span>讓「確定拿到平均值」的滿意度，高於「參加賭局的平均滿意度」。</p>
-<ol>
-<li><strong>直覺：</strong>財富從 100 掉到 90 的痛苦，大於從 100 升到 110 的快樂，所以一半賺 10、一半賠 10 的公<span class="term" tabindex="0" data-t="t075">平賭</span>局會讓人不開心。</li>
-<li><strong>接到保險：</strong>同樣道理，人願意付比期望損失更高的保費，換掉大損失，多付的部分就是<span class="term" tabindex="0" data-t="t049">風險貼水</span>，這是保險市場存在的理由。</li>
-<li><strong>例子：</strong>財富各半是 100 或 400、效用 $\sqrt w$，<span class="term" tabindex="0" data-t="t044">期望效用</span> 15，<span class="term" tabindex="0" data-t="t048">確定等值</span> 225，平均 250，風險貼水 25。</li>
-</ol></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><figure class="fig"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 458.65 271.752" xmlns="http://www.w3.org/2000/svg" version="1.1">
  
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
@@ -3777,31 +3461,22 @@ z
   </clipPath>
  </defs>
 </svg>
-<figcaption>凹函數兩端連線（虛線）一定在曲線下方：賭局的平均滿意度（連線中點）比確定拿平均值的滿意度（曲線上）低。</figcaption></figure>
-<p><strong>Jensen 不等式的白話：</strong>對凹函數，「先平均再代入」比「先代入再平均」大，寫成 $u(E[W])\ge E[u(W)]$。左邊是「確定拿到平均財富」的滿意度，右邊是「參加賭局」的平均滿意度。兩者的差距就是風險讓人不開心的程度。</p>
-<p><strong>風險趨避不代表不投資：</strong>只要預期報酬夠高、補償得了風險，風險趨避的人仍會持有股票。</p>
-<p><strong>教授在確認什麼：</strong>你是否理解「先把結果換成效用再平均」，而不是只記得二階導數的負號。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>風險趨避</dt><dd>同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。<span class="term-why">為什麼用：這是人願意買保險、願意付風險貼水的原因。</span> <a class="term-see" href="../ntuc/interview.html#q17">完整說明 →</a></dd></div><div class="term-row"><dt>效用函數</dt><dd>把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。<span class="term-why">為什麼用：用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。</span> <a class="term-see" href="../risk/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>Jensen 不等式</dt><dd>對凹函數，「先平均再代入」大於等於「先代入再平均」：u(E[W]) ≥ E[u(W)]。<span class="term-why">為什麼用：這一行就是「風險趨避者偏好確定平均值」的數學證明。</span></dd></div><div class="term-row"><dt>邊際效用</dt><dd>多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。<span class="term-why">為什麼用：邊際效用遞減（越來越小）就是風險趨避的來源。</span></dd></div><div class="term-row"><dt>凹函數</dt><dd>圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。<span class="term-why">為什麼用：凹效用＝風險趨避。數學上二階導數小於零。</span></dd></div><div class="term-row"><dt>Martingale</dt><dd>在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。<span class="term-why">為什麼用：在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。</span> <a class="term-see" href="../derivatives/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>風險貼水</dt><dd>期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。<span class="term-why">為什麼用：風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。</span><span class="term-eg">例：平均 250、確定等值 225，風險貼水 = 25。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>期望效用</dt><dd>先把每個結果換成效用，再按機率平均。<span class="term-why">為什麼用：風險趨避的人比較的是期望效用，所以會願意付錢買保險。</span><span class="term-eg">例：各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。</span></dd></div><div class="term-row"><dt>確定等值</dt><dd>一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。<span class="term-why">為什麼用：用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。</span><span class="term-eg">例：各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q07"><div class="card-heading"><span class="question-number">風險管理 · 12</span><h2>風險趨避指標是什麼？為什麼這樣定義？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能寫出 <span class="term" tabindex="0" data-t="t050">Arrow–Pratt</span> 係數，並說清楚「為什麼要除以<span class="term" tabindex="0" data-t="t045">一階導數</span>」以及它代表多少錢。</p>
-<p><strong>結論：</strong>絕對風險趨避 $A(w)=-u&#x27;&#x27;(w)/u&#x27;(w)$，衡量對「固定金額」風險的態度；相對風險趨避 $R(w)=w\times A(w)$，衡量對「財富固定比例」風險的態度。除以一階導數，是因為<span class="term" tabindex="0" data-t="t043">效用函數</span>乘上任何正數，人的選擇完全不變，但二階導數會跟著放大，只有比值不受影響，才能在不同人之間比較。</p>
+<figcaption>效用函數是凹的。賭局的期望效用（紅點）落在兩端連線的中點；確定拿 250 的效用（綠點）比它高，所以風險趨避。找到效用和賭局一樣的確定金額 225（金點），就是確定等值；250 和 225 的差 25 就是風險貼水。</figcaption></figure>
+<p><strong>一步一步算：</strong></p>
 <ol>
-<li><strong>它代表多少錢：</strong>對平均為零的小風險，願意付來消除風險的錢（<span class="term" tabindex="0" data-t="t049">風險貼水</span>）大約是 $\frac12\times A(w)\times$ <span class="term" tabindex="0" data-t="t001">變異數</span>。係數越大，願意付越多。</li>
-<li><strong>常見例子：</strong>$u=\ln w$ 時 $A=1/w$：越有錢，對固定一萬元的賭局越不在乎；$R=1$：對「財富的 10%」這種比例風險，態度不隨財富改變。</li>
-<li><strong>為什麼通常假設 $A(w)$ 隨財富遞減：</strong>有錢人比較不在意一萬元的輸贏，這符合觀察。</li>
-</ol></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>白話拆解 $-u&#x27;&#x27;/u&#x27;$：</strong></p>
-<ul>
-<li>$u&#x27;$ 是效用曲線的斜率：多一塊錢多多少滿意度。</li>
-<li>$u&#x27;&#x27;$ 是斜率變化的速度：曲線彎得有多厲害。<span class="term" tabindex="0" data-t="t046">凹函數</span> $u&#x27;&#x27;&lt;0$，所以前面加負號讓係數變正的。</li>
-<li>除以 $u&#x27;$：把「彎曲程度」換成「相對於斜率的彎曲程度」，消掉效用單位。就像比較兩條路的陡峭，要看坡度百分比，不是看高度差的絕對數字。</li>
-</ul>
-<p><strong>為什麼風險貼水 ≈ ½ × A × 變異數？</strong>風險貼水 $\pi$ 的定義是「確定少拿 $\pi$」和「參加賭局」一樣滿意：$u(w-\pi)=E[u(w+\varepsilon)]$，其中 $\varepsilon$ 是平均為零的小風險。兩邊都用泰勒展開近似：左邊約 $u(w)-u&#x27;(w)\pi$，右邊約 $u(w)+\frac12u&#x27;&#x27;(w)\operatorname{Var}(\varepsilon)$（一次項因平均為零消失）。兩邊相等，移項得到</p>
-<p>\[\pi\approx\frac12\left(-\frac{u&#x27;&#x27;(w)}{u&#x27;(w)}\right)\operatorname{Var}(\varepsilon).\]</p>
-<p>這說明：風險貼水＝「人有多討厭風險」×「風險有多大」。</p>
-<p><strong>數字例：</strong>財富 100 萬、$u=\ln w$，$A=1/100$。面對一個<span class="term" tabindex="0" data-t="t000">標準差</span> 10 萬（變異數 100）的小風險，風險貼水約 $\frac12\times\frac1{100}\times100=0.5$ 萬。</p>
-<p>資料：<a href="https://msuweb.montclair.edu/~lebelp/PrattRiskSmalllargeEC1964.pdf">Pratt（1964）原論文</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 7 個名詞</summary><dl><div class="term-row"><dt>Arrow–Pratt 係數</dt><dd>衡量風險趨避強弱的公式，絕對風險趨避 = −u&#x27;&#x27;/u&#x27;（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。<span class="term-why">為什麼用：除以 u&#x27; 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。</span> <a class="term-see" href="../risk/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>邊際效用</dt><dd>多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。<span class="term-why">為什麼用：邊際效用遞減（越來越小）就是風險趨避的來源。</span></dd></div><div class="term-row"><dt>效用函數</dt><dd>把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。<span class="term-why">為什麼用：用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。</span> <a class="term-see" href="../risk/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>風險貼水</dt><dd>期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。<span class="term-why">為什麼用：風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。</span><span class="term-eg">例：平均 250、確定等值 225，風險貼水 = 25。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>凹函數</dt><dd>圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。<span class="term-why">為什麼用：凹效用＝風險趨避。數學上二階導數小於零。</span></dd></div><div class="term-row"><dt>標準差</dt><dd>結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。<span class="term-why">為什麼用：最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。</span><span class="term-eg">例：報酬一半 +10%、一半 −10%，平均 0，標準差 10%。</span></dd></div></dl></details></article><article class="answer-card" id="q08"><div class="card-heading"><span class="question-number">風險管理 · 13</span><h2>Risk aversion 和一、二階微分有什麼關係？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道一階與二階導數各代表什麼，以及為什麼比較強弱要用比值，而不是二階導數本身。</p>
-<p><strong>結論：</strong><span class="term" tabindex="0" data-t="t045">一階導數</span>是邊際效用，大於零代表越多越好；二階導數是邊際效用的變化，小於零代表邊際效用遞減，也就是<span class="term" tabindex="0" data-t="t047">風險趨避</span>，等於零是風險中立，大於零是風險愛好。但要比較兩個人誰比較趨避，要比較 $-u&#x27;&#x27;/u&#x27;$，因為二階導數的大小會隨<span class="term" tabindex="0" data-t="t043">效用</span>的單位任意改變。</p>
+<li><strong>把結果換成滿意度：</strong>假設效用 $u(w)=\sqrt w$。拿 100 的滿意度是 10，拿 400 是 20。</li>
+<li><strong>算賭局的平均滿意度（<span class="term" tabindex="0" data-t="t044">期望效用</span>）：</strong>各一半機率，所以 $(10+20)/2=15$。</li>
+<li><strong>找確定等值：</strong>哪個確定金額的滿意度也是 15？$\sqrt{CE}=15$，所以 $CE=225$。</li>
+<li><strong>算風險貼水：</strong>賭局平均金額 250，減掉 225，等於 25。這個人願意少拿 25 萬，換掉風險。</li>
+</ol>
+<p><strong>為什麼不能只看「選了哪一個」？</strong>只問「選賭局還是選確定 250」，只知道他是不是趨避，不知道有多趨避；找出切換點（確定等值）才能量化程度。</p>
+<p><strong>50% 樂透題的答法：</strong>兩個各 50% 機率的方案，先算平均和變異數。平均相同時，風險趨避者選比較不分散的那個；平均不同時，要比期望效用，不能只看變異數。例：A 各半拿 400、600，B 各半拿 300、700，平均都是 500，B 比 A 分散，<span class="term" tabindex="0" data-t="t046">凹效用</span>的人選 A。</p>
+<p>串聯：<a href="#q06">效用的形狀</a> → <a href="#q07">為什麼用 −u''/u'</a> → <a href="../ntuc/interview.html#q17">丙組專區：風險趨避與保險需求</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 8 個名詞</summary><dl><div class="term-row"><dt>風險趨避</dt><dd>同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。<span class="term-why">為什麼用：這是人願意買保險、願意付風險貼水的原因。</span> <a class="term-see" href="../ntuc/interview.html#q17">完整說明 →</a></dd></div><div class="term-row"><dt>確定等值</dt><dd>一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。<span class="term-why">為什麼用：用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。</span><span class="term-eg">例：各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>風險貼水</dt><dd>期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。<span class="term-why">為什麼用：風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。</span><span class="term-eg">例：平均 250、確定等值 225，風險貼水 = 25。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>Arrow–Pratt 係數</dt><dd>衡量風險趨避強弱的公式，絕對風險趨避 = −u&#x27;&#x27;/u&#x27;（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。<span class="term-why">為什麼用：除以 u&#x27; 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。</span> <a class="term-see" href="../risk/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>效用函數</dt><dd>把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。<span class="term-why">為什麼用：用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。</span> <a class="term-see" href="../risk/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>期望效用</dt><dd>先把每個結果換成效用，再按機率平均。<span class="term-why">為什麼用：風險趨避的人比較的是期望效用，所以會願意付錢買保險。</span><span class="term-eg">例：各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。</span></dd></div><div class="term-row"><dt>凹函數</dt><dd>圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。<span class="term-why">為什麼用：凹效用＝風險趨避。數學上二階導數小於零。</span></dd></div></dl></details></article><article class="answer-card" id="q06"><div class="card-heading"><span class="question-number">風險管理 · 11</span><h2>效用函數在風險趨避時有什麼特性？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道<span class="term" tabindex="0" data-t="t047">風險趨避</span>對應「凹的<span class="term" tabindex="0" data-t="t043">效用函數</span>」，能用圖或 <span class="term" tabindex="0" data-t="t051">Jensen 不等式</span>解釋，並推到「為什麼人願意付比期望損失更高的保費」。</p>
+<p><strong>結論：</strong>效用函數把錢換成滿意度。錢越多越滿意，所以斜率（<span class="term" tabindex="0" data-t="t045">一階導數</span>）大於零；但每多一塊錢增加的滿意度越來越少，所以函數往下彎（凹，二階導數小於零），這就是風險趨避。<span class="term" tabindex="0" data-t="t046">凹函數</span>讓「確定拿到平均值」的滿意度，高於「參加賭局的平均滿意度」。</p>
 <ol>
-<li><strong>局部與全域：</strong>某一點 $u&#x27;&#x27;&lt;0$ 只說明那附近的小風險態度；要說一個人對所有可能財富都風險趨避，需要整段區間都是凹的。</li>
-<li><strong>三階導數：</strong>$u&#x27;&#x27;&#x27;&gt;0$ 代表審慎（prudence），和預防性儲蓄有關，不是風險趨避的另一個定義。</li>
-<li><strong>一句話：</strong>一階說錢多好不好，二階說怎麼看不確定性，比值才能拿來比較強弱。</li>
+<li><strong>直覺：</strong>財富從 100 掉到 90 的痛苦，大於從 100 升到 110 的快樂，所以一半賺 10、一半賠 10 的公<span class="term" tabindex="0" data-t="t075">平賭</span>局會讓人不開心。</li>
+<li><strong>接到保險：</strong>同樣道理，人願意付比期望損失更高的保費，換掉大損失，多付的部分就是<span class="term" tabindex="0" data-t="t049">風險貼水</span>，這是保險市場存在的理由。</li>
+<li><strong>例子：</strong>財富各半是 100 或 400、效用 $\sqrt w$，<span class="term" tabindex="0" data-t="t044">期望效用</span> 15，<span class="term" tabindex="0" data-t="t048">確定等值</span> 225，平均 250，風險貼水 25。</li>
 </ol></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><figure class="fig"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 458.65 271.752" xmlns="http://www.w3.org/2000/svg" version="1.1">
  
  <defs>
@@ -4151,6 +3826,759 @@ z
   </clipPath>
  </defs>
 </svg>
+<figcaption>凹函數兩端連線（虛線）一定在曲線下方：賭局的平均滿意度（連線中點）比確定拿平均值的滿意度（曲線上）低。</figcaption></figure>
+<p><strong>Jensen 不等式的白話：</strong>對凹函數，「先平均再代入」比「先代入再平均」大，寫成 $u(E[W])\ge E[u(W)]$。左邊是「確定拿到平均財富」的滿意度，右邊是「參加賭局」的平均滿意度。兩者的差距就是風險讓人不開心的程度。</p>
+<p><strong>風險趨避不代表不投資：</strong>只要預期報酬夠高、補償得了風險，風險趨避的人仍會持有股票。</p>
+<p><strong>教授在確認什麼：</strong>你是否理解「先把結果換成效用再平均」，而不是只記得二階導數的負號。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>風險趨避</dt><dd>同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。<span class="term-why">為什麼用：這是人願意買保險、願意付風險貼水的原因。</span> <a class="term-see" href="../ntuc/interview.html#q17">完整說明 →</a></dd></div><div class="term-row"><dt>效用函數</dt><dd>把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。<span class="term-why">為什麼用：用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。</span> <a class="term-see" href="../risk/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>Jensen 不等式</dt><dd>對凹函數，「先平均再代入」大於等於「先代入再平均」：u(E[W]) ≥ E[u(W)]。<span class="term-why">為什麼用：這一行就是「風險趨避者偏好確定平均值」的數學證明。</span></dd></div><div class="term-row"><dt>邊際效用</dt><dd>多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。<span class="term-why">為什麼用：邊際效用遞減（越來越小）就是風險趨避的來源。</span></dd></div><div class="term-row"><dt>凹函數</dt><dd>圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。<span class="term-why">為什麼用：凹效用＝風險趨避。數學上二階導數小於零。</span></dd></div><div class="term-row"><dt>Martingale</dt><dd>在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。<span class="term-why">為什麼用：在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。</span> <a class="term-see" href="../derivatives/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>風險貼水</dt><dd>期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。<span class="term-why">為什麼用：風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。</span><span class="term-eg">例：平均 250、確定等值 225，風險貼水 = 25。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>期望效用</dt><dd>先把每個結果換成效用，再按機率平均。<span class="term-why">為什麼用：風險趨避的人比較的是期望效用，所以會願意付錢買保險。</span><span class="term-eg">例：各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。</span></dd></div><div class="term-row"><dt>確定等值</dt><dd>一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。<span class="term-why">為什麼用：用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。</span><span class="term-eg">例：各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q07"><div class="card-heading"><span class="question-number">風險管理 · 12</span><h2>風險趨避指標是什麼？為什麼這樣定義？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能說清楚「怎麼用一個數字表示一個人有多怕風險」，以及這個數字和「願意花多少錢把風險換掉」的關係。這題 114 年丙組考過。</p>
+<p><strong>結論：</strong>有兩種講法，而且是同一件事的兩面。用錢講，是「<span class="term" tabindex="0" data-t="t049">風險貼水</span>」：願意少拿多少確定的錢來換掉賭局。用<span class="term" tabindex="0" data-t="t043">效用</span>曲線講，是 <span class="term" tabindex="0" data-t="t050">Arrow–Pratt</span> 係數：曲線越彎，越怕風險。兩者的連結是：風險貼水 ≈ ½ × 怕風險的程度 × 風險大小（<span class="term" tabindex="0" data-t="t001">變異數</span>）。</p>
+<ol>
+<li><strong>用錢衡量：</strong>財富 100 萬，有一個賭局一半機率輸 50 萬、一半贏 50 萬，平均不賺不賠。如果你覺得「確定拿 86.6 萬」和「參加賭局」一樣好，86.6 萬就是<span class="term" tabindex="0" data-t="t048">確定等值</span>，差的 13.4 萬就是你願意付來消除風險的錢（風險貼水）。付越多，越怕風險。</li>
+<li><strong>用曲線衡量：</strong>效用曲線越彎，代表錢越多時「多一塊錢的快樂」降得越快，輸 50 萬的痛大於贏 50 萬的樂。絕對風險趨避係數 $A(w)=-u&#x27;&#x27;(w)/u&#x27;(w)$ 就是在量「彎得多厲害」。</li>
+<li><strong>兩種版本：</strong>絕對風險趨避看「固定金額」的賭局（例如輸贏 50 萬）；相對風險趨避 $R(w)=w\times A(w)$ 看「固定比例」的賭局（例如輸贏一半財富）。</li>
+<li><strong>實務上怎麼量：</strong>問卷或一系列彩券選擇（看你在哪一題開始改選確定金額）、觀察保險買多少與<span class="term" tabindex="0" data-t="t153">自負額</span>選多高、或從資產配置中股票的比例反推。</li>
+</ol></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><figure class="fig"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 458.65 271.752" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f34-figure_1">
+  <g id="f34-patch_1">
+   <path d="M 0 271.752 
+L 458.65 271.752 
+L 458.65 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f34-axes_1">
+   <g id="f34-patch_2">
+    <path d="M 39.97 232.992 
+L 452.89 232.992 
+L 452.89 22.32 
+L 39.97 22.32 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f34-matplotlib.axis_1">
+    <g id="f34-xtick_1">
+     <g id="f34-line2d_1">
+      <defs>
+       <path id="f34-m387600431e" d="M 0 0 
+L 0 3.5 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f34-m387600431e" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_1">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="98.252967" y="249.672" transform="rotate(-0 98.252967 249.672)">100</text>
+     </g>
+    </g>
+    <g id="f34-xtick_2">
+     <g id="f34-line2d_2">
+      <g>
+       <use xlink:href="#f34-m387600431e" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_2">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="221.733828" y="249.672" transform="rotate(-0 221.733828 249.672)">225</text>
+     </g>
+    </g>
+    <g id="f34-xtick_3">
+     <g id="f34-line2d_3">
+      <g>
+       <use xlink:href="#f34-m387600431e" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_3">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="249.672" transform="rotate(-0 246.43 249.672)">250</text>
+     </g>
+    </g>
+    <g id="f34-xtick_4">
+     <g id="f34-line2d_4">
+      <g>
+       <use xlink:href="#f34-m387600431e" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_4">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="394.607033" y="249.672" transform="rotate(-0 394.607033 249.672)">400</text>
+     </g>
+    </g>
+    <g id="f34-text_5">
+     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="264.672" transform="rotate(-0 246.43 264.672)">財富（賭局：各一半機率拿到 100 或 400，平均 250）</text>
+    </g>
+   </g>
+   <g id="f34-matplotlib.axis_2">
+    <g id="f34-ytick_1">
+     <g id="f34-line2d_5">
+      <defs>
+       <path id="f34-m28809a4f5e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_6">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="237.832" transform="rotate(-0 32.97 237.832)">8</text>
+     </g>
+    </g>
+    <g id="f34-ytick_2">
+     <g id="f34-line2d_6">
+      <g>
+       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_7">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="205.420923" transform="rotate(-0 32.97 205.420923)">10</text>
+     </g>
+    </g>
+    <g id="f34-ytick_3">
+     <g id="f34-line2d_7">
+      <g>
+       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_8">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="173.009846" transform="rotate(-0 32.97 173.009846)">12</text>
+     </g>
+    </g>
+    <g id="f34-ytick_4">
+     <g id="f34-line2d_8">
+      <g>
+       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_9">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="140.598769" transform="rotate(-0 32.97 140.598769)">14</text>
+     </g>
+    </g>
+    <g id="f34-ytick_5">
+     <g id="f34-line2d_9">
+      <g>
+       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_10">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="108.187692" transform="rotate(-0 32.97 108.187692)">16</text>
+     </g>
+    </g>
+    <g id="f34-ytick_6">
+     <g id="f34-line2d_10">
+      <g>
+       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_11">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="75.776615" transform="rotate(-0 32.97 75.776615)">18</text>
+     </g>
+    </g>
+    <g id="f34-ytick_7">
+     <g id="f34-line2d_11">
+      <g>
+       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f34-text_12">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="43.365538" transform="rotate(-0 32.97 43.365538)">20</text>
+     </g>
+    </g>
+    <g id="f34-text_13">
+     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="127.656" transform="rotate(-90 15.44 127.656)">效用（滿意度）</text>
+    </g>
+   </g>
+   <g id="f34-line2d_12">
+    <path d="M 58.739091 237.108747 
+L 65.016379 230.628777 
+L 71.293667 224.452345 
+L 78.826412 217.386899 
+L 86.359158 210.649552 
+L 93.891903 204.198442 
+L 102.680106 196.98938 
+L 111.46831 190.081239 
+L 120.256513 183.439213 
+L 130.300173 176.137755 
+L 140.343834 169.111578 
+L 151.642952 161.500294 
+L 162.942071 154.166715 
+L 174.241189 147.082496 
+L 186.795765 139.474741 
+L 199.350341 132.117928 
+L 213.160374 124.287558 
+L 226.970407 116.706381 
+L 242.035898 108.694 
+L 257.101389 100.926808 
+L 273.422338 92.7645 
+L 289.743287 84.841918 
+L 307.319693 76.55517 
+L 326.151557 67.934974 
+L 344.98342 59.559858 
+L 365.070742 50.874289 
+L 385.158063 42.424224 
+L 406.500842 33.683782 
+L 429.099079 24.67549 
+L 434.120909 22.706065 
+L 434.120909 22.706065 
+" clip-path="url(#f34-pf1d616b678)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="f34-line2d_13">
+    <path d="M 98.252967 200.580923 
+L 394.607033 38.525538 
+" clip-path="url(#f34-pf1d616b678)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
+   </g>
+   <g id="f34-line2d_14">
+    <path d="M 221.733828 232.992 
+L 221.733828 119.553231 
+" clip-path="url(#f34-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
+   </g>
+   <g id="f34-line2d_15">
+    <path d="M 246.43 232.992 
+L 246.43 119.553231 
+" clip-path="url(#f34-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
+   </g>
+   <g id="f34-patch_3">
+    <path d="M 39.97 232.992 
+L 39.97 22.32 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f34-patch_4">
+    <path d="M 39.97 232.992 
+L 452.89 232.992 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f34-patch_5">
+    <path d="M 315.61289 137.852712 
+Q 281.986306 128.958186 249.440585 120.349557 
+" style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
+    <path d="M 252.628386 123.158101 
+L 249.440585 120.349557 
+L 253.600101 119.484442 
+" style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
+   </g>
+   <g id="f34-text_14">
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="295.822344" y="148.7232" transform="rotate(-0 295.822344 148.7232)">A 賭局的期望效用 = 15</text>
+   </g>
+   <g id="f34-patch_6">
+    <path d="M 200.594487 65.682568 
+Q 222.763892 85.378548 244.097477 104.331961 
+" style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
+    <path d="M 242.518603 100.387705 
+L 244.097477 104.331961 
+L 239.994747 103.228506 
+" style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
+   </g>
+   <g id="f34-text_15">
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #4b8770" x="108.131435" y="61.213292" transform="rotate(-0 108.131435 61.213292)">B 確定拿 250 的效用 = 15.81（比 A 高）</text>
+   </g>
+   <g id="f34-patch_7">
+    <path d="M 198.774455 113.481489 
+Q 209.288626 116.262024 218.72192 118.756714 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+    <path d="M 215.53398 115.948327 
+L 218.72192 118.756714 
+L 214.562447 119.622034 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+   </g>
+   <g id="f34-text_16">
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 100.329908)">C 確定等值 225：確定拿 225</text>
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 109.829908)">和參加賭局一樣滿意</text>
+   </g>
+   <g id="f34-patch_8">
+    <path d="M 243.31324 216.786462 
+Q 234.081383 216.786462 224.849525 216.786462 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+    <path d="M 238.91324 214.586462 
+L 243.31324 216.786462 
+L 238.91324 218.986462 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+    <path d="M 229.249525 218.986462 
+L 224.849525 216.786462 
+L 229.249525 214.586462 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+   </g>
+   <g id="f34-text_17">
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #98652c" x="258.284163" y="220.027569" transform="rotate(-0 258.284163 220.027569)">風險貼水＝250−225＝25</text>
+   </g>
+   <g id="f34-text_18">
+    <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="39.97" y="16.32" transform="rotate(-0 39.97 16.32)">效用 u(w)=√w：凹函數，越往右越平</text>
+   </g>
+   <g id="f34-PathCollection_1">
+    <defs>
+     <path id="f34-mb69cbd439f" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #173b3b"/>
+    </defs>
+    <g clip-path="url(#f34-pf1d616b678)">
+     <use xlink:href="#f34-mb69cbd439f" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
+     <use xlink:href="#f34-mb69cbd439f" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
+    </g>
+   </g>
+   <g id="f34-PathCollection_2">
+    <defs>
+     <path id="f34-m7a0b3e3efd" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #b5543c"/>
+    </defs>
+    <g clip-path="url(#f34-pf1d616b678)">
+     <use xlink:href="#f34-m7a0b3e3efd" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
+    </g>
+   </g>
+   <g id="f34-PathCollection_3">
+    <defs>
+     <path id="f34-m386a7f77c6" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #4b8770"/>
+    </defs>
+    <g clip-path="url(#f34-pf1d616b678)">
+     <use xlink:href="#f34-m386a7f77c6" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
+    </g>
+   </g>
+   <g id="f34-PathCollection_4">
+    <defs>
+     <path id="f34-m1fead54a8c" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #98652c"/>
+    </defs>
+    <g clip-path="url(#f34-pf1d616b678)">
+     <use xlink:href="#f34-m1fead54a8c" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f34-pf1d616b678">
+   <rect x="39.97" y="22.32" width="412.92" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>曲線越彎，賭局的平均滿意度（紅點）掉得越低，對應的確定等值（金點）離平均越遠，風險貼水越大。</figcaption></figure>
+<p><strong>例子一：兩個人比較誰比較怕風險。</strong>同樣財富 100 萬、面對同一個「輸贏各 50 萬」的賭局：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>甲（$u=\ln w$）</th>
+<th>乙（$u=\sqrt w$）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>確定等值</td>
+<td>約 86.6 萬</td>
+<td>約 93.3 萬</td>
+</tr>
+<tr>
+<td>願意付的風險貼水</td>
+<td>約 13.4 萬</td>
+<td>約 6.7 萬</td>
+</tr>
+<tr>
+<td>係數 $A$（財富 100 萬時）</td>
+<td>1/100</td>
+<td>1/200</td>
+</tr>
+</tbody>
+</table>
+<p>甲的係數是乙的兩倍，願意付的錢也差不多是兩倍。所以「係數大小」可以直接換成「願意付多少錢」來理解。</p>
+<p><strong>例子二：越有錢越不怕固定金額的風險。</strong>甲（$\ln w$）面對同樣「輸贏 50 萬」：</p>
+<ul>
+<li>財富 100 萬時，願意付約 13.4 萬。</li>
+<li>財富 1,000 萬時，只願意付約 1.25 萬。</li>
+</ul>
+<p>這就是「絕對風險趨避隨財富遞減」，符合觀察：有錢人比較不在乎固定一筆錢的輸贏。但如果賭局跟著財富放大（財富 1,000 萬、輸贏 500 萬），甲願意付約 134 萬，剛好是財富 100 萬時的 10 倍：對「比例」的風險態度不變，這就是相對風險趨避等於 1 的意思。</p>
+<p><strong>為什麼要除以<span class="term" tabindex="0" data-t="t045">一階導數</span> $u&#x27;$：</strong>如果把甲的效用改成 $2\ln w+5$，甲做的每個選擇都一模一樣（只是換了單位，像把公尺換成公分），但二階導數 $u&#x27;&#x27;$ 會變成兩倍。只看 $u&#x27;&#x27;$ 會誤以為甲變得更怕風險；除以 $u&#x27;$ 之後，兩倍和兩倍抵銷，係數不變。所以 $-u&#x27;&#x27;/u&#x27;$ 量的是「彎曲程度相對於斜率」，不受效用單位影響，才能拿來比較不同人。前面加負號，是因為<span class="term" tabindex="0" data-t="t046">凹函數</span>的 $u&#x27;&#x27;$ 是負的，加負號讓係數變正數。</p>
+<p><strong>為什麼風險貼水 ≈ ½ × A × 變異數：</strong>風險不大時，效用曲線在附近幾乎是一段拋物線，用它近似就得到這個式子。驗算：甲財富 100 萬、輸贏 10 萬（變異數 100），公式給 ½ × 1/100 × 100＝0.5 萬，實際算也是 0.5 萬；輸贏 50 萬時公式給 12.5 萬，實際 13.4 萬，風險越大近似越不準。</p>
+<p><strong>追問：這和保險有什麼關係？</strong>最高願付保費＝平均損失＋風險貼水。越怕風險（$A$ 越大）的人，願意付比平均損失多越多的保費，保險市場才存在；<span class="term" tabindex="0" data-t="t053">Mossin</span> 定理則說明<span class="term" tabindex="0" data-t="t178">附加保費</span>大於零時，最適的保障會少於全額。</p>
+<p>串聯：<a href="../ntuc/interview.html#q17">Mossin 與風險趨避衡量</a>、<a href="#q08">一二階導數與風險趨避</a>、<a href="#q13">同時買保險又買樂透</a>。</p>
+<p>資料：<a href="https://msuweb.montclair.edu/~lebelp/PrattRiskSmalllargeEC1964.pdf">Pratt（1964）原論文</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 10 個名詞</summary><dl><div class="term-row"><dt>風險貼水</dt><dd>期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。<span class="term-why">為什麼用：風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。</span><span class="term-eg">例：平均 250、確定等值 225，風險貼水 = 25。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>效用函數</dt><dd>把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。<span class="term-why">為什麼用：用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。</span> <a class="term-see" href="../risk/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>Arrow–Pratt 係數</dt><dd>衡量風險趨避強弱的公式，絕對風險趨避 = −u&#x27;&#x27;/u&#x27;（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。<span class="term-why">為什麼用：除以 u&#x27; 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。</span> <a class="term-see" href="../risk/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>確定等值</dt><dd>一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。<span class="term-why">為什麼用：用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。</span><span class="term-eg">例：各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。</span> <a class="term-see" href="../risk/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>自負額</dt><dd>損失中先由保戶自己負擔的固定金額，超過的部分才由保險賠。<span class="term-why">為什麼用：保留保戶的防損誘因（對付道德風險），也能做成選單篩選風險類型。</span></dd></div><div class="term-row"><dt>邊際效用</dt><dd>多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。<span class="term-why">為什麼用：邊際效用遞減（越來越小）就是風險趨避的來源。</span></dd></div><div class="term-row"><dt>凹函數</dt><dd>圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。<span class="term-why">為什麼用：凹效用＝風險趨避。數學上二階導數小於零。</span></dd></div><div class="term-row"><dt>Mossin 定理</dt><dd>保費如果比期望損失貴（有附加費用），風險趨避者最適的選擇是「部分保險」，不會買全額。<span class="term-why">為什麼用：解釋為什麼現實中人會選自負額、共保。</span> <a class="term-see" href="../ntuc/interview.html#q17">完整說明 →</a></dd></div><div class="term-row"><dt>安全附加</dt><dd>在純保費之外多收的部分，用來支付費用、利潤，以及「實際理賠高於平均」的風險。<span class="term-why">為什麼用：靠中央極限定理可以算出要附加多少，保戶越多，每人需要的附加越少。</span> <a class="term-see" href="../ntuc/interview.html#q10">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q08"><div class="card-heading"><span class="question-number">風險管理 · 13</span><h2>Risk aversion 和一、二階微分有什麼關係？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道一階與二階導數各代表什麼，以及為什麼比較強弱要用比值，而不是二階導數本身。</p>
+<p><strong>結論：</strong><span class="term" tabindex="0" data-t="t045">一階導數</span>是邊際效用，大於零代表越多越好；二階導數是邊際效用的變化，小於零代表邊際效用遞減，也就是<span class="term" tabindex="0" data-t="t047">風險趨避</span>，等於零是風險中立，大於零是風險愛好。但要比較兩個人誰比較趨避，要比較 $-u&#x27;&#x27;/u&#x27;$，因為二階導數的大小會隨<span class="term" tabindex="0" data-t="t043">效用</span>的單位任意改變。</p>
+<ol>
+<li><strong>局部與全域：</strong>某一點 $u&#x27;&#x27;&lt;0$ 只說明那附近的小風險態度；要說一個人對所有可能財富都風險趨避，需要整段區間都是凹的。</li>
+<li><strong>三階導數：</strong>$u&#x27;&#x27;&#x27;&gt;0$ 代表審慎（prudence），和預防性儲蓄有關，不是風險趨避的另一個定義。</li>
+<li><strong>一句話：</strong>一階說錢多好不好，二階說怎麼看不確定性，比值才能拿來比較強弱。</li>
+</ol></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><figure class="fig"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 458.65 271.752" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f35-figure_1">
+  <g id="f35-patch_1">
+   <path d="M 0 271.752 
+L 458.65 271.752 
+L 458.65 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f35-axes_1">
+   <g id="f35-patch_2">
+    <path d="M 39.97 232.992 
+L 452.89 232.992 
+L 452.89 22.32 
+L 39.97 22.32 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f35-matplotlib.axis_1">
+    <g id="f35-xtick_1">
+     <g id="f35-line2d_1">
+      <defs>
+       <path id="f35-m387600431e" d="M 0 0 
+L 0 3.5 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f35-m387600431e" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_1">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="98.252967" y="249.672" transform="rotate(-0 98.252967 249.672)">100</text>
+     </g>
+    </g>
+    <g id="f35-xtick_2">
+     <g id="f35-line2d_2">
+      <g>
+       <use xlink:href="#f35-m387600431e" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_2">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="221.733828" y="249.672" transform="rotate(-0 221.733828 249.672)">225</text>
+     </g>
+    </g>
+    <g id="f35-xtick_3">
+     <g id="f35-line2d_3">
+      <g>
+       <use xlink:href="#f35-m387600431e" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_3">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="249.672" transform="rotate(-0 246.43 249.672)">250</text>
+     </g>
+    </g>
+    <g id="f35-xtick_4">
+     <g id="f35-line2d_4">
+      <g>
+       <use xlink:href="#f35-m387600431e" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_4">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="394.607033" y="249.672" transform="rotate(-0 394.607033 249.672)">400</text>
+     </g>
+    </g>
+    <g id="f35-text_5">
+     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="264.672" transform="rotate(-0 246.43 264.672)">財富（賭局：各一半機率拿到 100 或 400，平均 250）</text>
+    </g>
+   </g>
+   <g id="f35-matplotlib.axis_2">
+    <g id="f35-ytick_1">
+     <g id="f35-line2d_5">
+      <defs>
+       <path id="f35-m28809a4f5e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_6">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="237.832" transform="rotate(-0 32.97 237.832)">8</text>
+     </g>
+    </g>
+    <g id="f35-ytick_2">
+     <g id="f35-line2d_6">
+      <g>
+       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_7">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="205.420923" transform="rotate(-0 32.97 205.420923)">10</text>
+     </g>
+    </g>
+    <g id="f35-ytick_3">
+     <g id="f35-line2d_7">
+      <g>
+       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_8">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="173.009846" transform="rotate(-0 32.97 173.009846)">12</text>
+     </g>
+    </g>
+    <g id="f35-ytick_4">
+     <g id="f35-line2d_8">
+      <g>
+       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_9">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="140.598769" transform="rotate(-0 32.97 140.598769)">14</text>
+     </g>
+    </g>
+    <g id="f35-ytick_5">
+     <g id="f35-line2d_9">
+      <g>
+       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_10">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="108.187692" transform="rotate(-0 32.97 108.187692)">16</text>
+     </g>
+    </g>
+    <g id="f35-ytick_6">
+     <g id="f35-line2d_10">
+      <g>
+       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_11">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="75.776615" transform="rotate(-0 32.97 75.776615)">18</text>
+     </g>
+    </g>
+    <g id="f35-ytick_7">
+     <g id="f35-line2d_11">
+      <g>
+       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f35-text_12">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="43.365538" transform="rotate(-0 32.97 43.365538)">20</text>
+     </g>
+    </g>
+    <g id="f35-text_13">
+     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="127.656" transform="rotate(-90 15.44 127.656)">效用（滿意度）</text>
+    </g>
+   </g>
+   <g id="f35-line2d_12">
+    <path d="M 58.739091 237.108747 
+L 65.016379 230.628777 
+L 71.293667 224.452345 
+L 78.826412 217.386899 
+L 86.359158 210.649552 
+L 93.891903 204.198442 
+L 102.680106 196.98938 
+L 111.46831 190.081239 
+L 120.256513 183.439213 
+L 130.300173 176.137755 
+L 140.343834 169.111578 
+L 151.642952 161.500294 
+L 162.942071 154.166715 
+L 174.241189 147.082496 
+L 186.795765 139.474741 
+L 199.350341 132.117928 
+L 213.160374 124.287558 
+L 226.970407 116.706381 
+L 242.035898 108.694 
+L 257.101389 100.926808 
+L 273.422338 92.7645 
+L 289.743287 84.841918 
+L 307.319693 76.55517 
+L 326.151557 67.934974 
+L 344.98342 59.559858 
+L 365.070742 50.874289 
+L 385.158063 42.424224 
+L 406.500842 33.683782 
+L 429.099079 24.67549 
+L 434.120909 22.706065 
+L 434.120909 22.706065 
+" clip-path="url(#f35-pf1d616b678)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="f35-line2d_13">
+    <path d="M 98.252967 200.580923 
+L 394.607033 38.525538 
+" clip-path="url(#f35-pf1d616b678)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
+   </g>
+   <g id="f35-line2d_14">
+    <path d="M 221.733828 232.992 
+L 221.733828 119.553231 
+" clip-path="url(#f35-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
+   </g>
+   <g id="f35-line2d_15">
+    <path d="M 246.43 232.992 
+L 246.43 119.553231 
+" clip-path="url(#f35-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
+   </g>
+   <g id="f35-patch_3">
+    <path d="M 39.97 232.992 
+L 39.97 22.32 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f35-patch_4">
+    <path d="M 39.97 232.992 
+L 452.89 232.992 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f35-patch_5">
+    <path d="M 315.61289 137.852712 
+Q 281.986306 128.958186 249.440585 120.349557 
+" style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
+    <path d="M 252.628386 123.158101 
+L 249.440585 120.349557 
+L 253.600101 119.484442 
+" style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
+   </g>
+   <g id="f35-text_14">
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="295.822344" y="148.7232" transform="rotate(-0 295.822344 148.7232)">A 賭局的期望效用 = 15</text>
+   </g>
+   <g id="f35-patch_6">
+    <path d="M 200.594487 65.682568 
+Q 222.763892 85.378548 244.097477 104.331961 
+" style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
+    <path d="M 242.518603 100.387705 
+L 244.097477 104.331961 
+L 239.994747 103.228506 
+" style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
+   </g>
+   <g id="f35-text_15">
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #4b8770" x="108.131435" y="61.213292" transform="rotate(-0 108.131435 61.213292)">B 確定拿 250 的效用 = 15.81（比 A 高）</text>
+   </g>
+   <g id="f35-patch_7">
+    <path d="M 198.774455 113.481489 
+Q 209.288626 116.262024 218.72192 118.756714 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+    <path d="M 215.53398 115.948327 
+L 218.72192 118.756714 
+L 214.562447 119.622034 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+   </g>
+   <g id="f35-text_16">
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 100.329908)">C 確定等值 225：確定拿 225</text>
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 109.829908)">和參加賭局一樣滿意</text>
+   </g>
+   <g id="f35-patch_8">
+    <path d="M 243.31324 216.786462 
+Q 234.081383 216.786462 224.849525 216.786462 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+    <path d="M 238.91324 214.586462 
+L 243.31324 216.786462 
+L 238.91324 218.986462 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+    <path d="M 229.249525 218.986462 
+L 224.849525 216.786462 
+L 229.249525 214.586462 
+" style="fill: none; stroke: #98652c; stroke-linecap: round"/>
+   </g>
+   <g id="f35-text_17">
+    <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #98652c" x="258.284163" y="220.027569" transform="rotate(-0 258.284163 220.027569)">風險貼水＝250−225＝25</text>
+   </g>
+   <g id="f35-text_18">
+    <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="39.97" y="16.32" transform="rotate(-0 39.97 16.32)">效用 u(w)=√w：凹函數，越往右越平</text>
+   </g>
+   <g id="f35-PathCollection_1">
+    <defs>
+     <path id="f35-mb69cbd439f" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #173b3b"/>
+    </defs>
+    <g clip-path="url(#f35-pf1d616b678)">
+     <use xlink:href="#f35-mb69cbd439f" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
+     <use xlink:href="#f35-mb69cbd439f" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
+    </g>
+   </g>
+   <g id="f35-PathCollection_2">
+    <defs>
+     <path id="f35-m7a0b3e3efd" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #b5543c"/>
+    </defs>
+    <g clip-path="url(#f35-pf1d616b678)">
+     <use xlink:href="#f35-m7a0b3e3efd" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
+    </g>
+   </g>
+   <g id="f35-PathCollection_3">
+    <defs>
+     <path id="f35-m386a7f77c6" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #4b8770"/>
+    </defs>
+    <g clip-path="url(#f35-pf1d616b678)">
+     <use xlink:href="#f35-m386a7f77c6" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
+    </g>
+   </g>
+   <g id="f35-PathCollection_4">
+    <defs>
+     <path id="f35-m1fead54a8c" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #98652c"/>
+    </defs>
+    <g clip-path="url(#f35-pf1d616b678)">
+     <use xlink:href="#f35-m1fead54a8c" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f35-pf1d616b678">
+   <rect x="39.97" y="22.32" width="412.92" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>
 <figcaption>一階導數是曲線的斜率（大於零：錢越多越好）；二階導數是彎曲方向（小於零：越往右越平，也就是風險趨避）。</figcaption></figure>
 <p>注意局部與全域：某一點 $u&#x27;&#x27;(w)&lt;0$ 說明那附近的小風險態度；要對所有可能財富結果稱為風險趨避，必須在整個相關區間凹。一般弱風險趨避用 $u&#x27;&#x27;\leq0$，嚴格凹加上非退化賭局會給出嚴格偏好。</p>
 <p>三階導數 $u&#x27;&#x27;&#x27;$ 涉及審慎性與預防性儲蓄，不等於「風險趨避的另一個定義」。也不能只由 $u&#x27;&#x27;&#x27;&gt;0$ 推出<span class="term" tabindex="0" data-t="t050">絕對風險趨避</span>隨財富下降；後者要檢查 $A&#x27;(w)$。即：一階說錢多好不好，二階說怎麼看不確定性，比值才用來比較強弱。</p>
@@ -4162,4 +4590,4 @@ z
 <li><strong>管理流程：</strong>投資前做信用分析與評等限制，持有中監控降評與利差變化，違約時處理擔保與回收；會計上依 IFRS 9 提列預期信用損失。</li>
 </ol>
 <p>保戶不繳續期保費不是信用風險，而是<span class="term" tabindex="0" data-t="t105">解約</span>與失效風險，要放在<span class="term" tabindex="0" data-t="t026">保險風險</span>和現金流裡分析。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p>假設 EAD 固定為 1 億、年度 PD 1%、違約時預期 LGD 60%，則 $EL=10^8\times0.01\times0.6=60$ 萬。更一般是 $E[\mathbf1_{\{\mathrm{default}\}}\,LGD\,EAD]$，不能在相關性存在時任意拆成三個無條件平均數。景氣差時 PD 上升、回收率下降，損失可能一起放大。</p>
-<p>IFRS 9 的預期信用損失另涉及十二個月或<span class="term" tabindex="0" data-t="t163">存續期間</span>、前瞻情境與折現，不等於所有資產都直接乘一次固定係數。投資前分析現金流和償債能力，持有中監控信用惡化和限額，違約時處理回收；再以壓力測試及資本補充平均損失以外的風險。<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/">IFRS 9 官方概要</a></p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 11 個名詞</summary><dl><div class="term-row"><dt>信用風險</dt><dd>借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。<span class="term-why">為什麼用：保險公司持有大量公司債，信用風險直接影響資產價值。</span> <a class="term-see" href="../risk/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>再保險</dt><dd>保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。<span class="term-why">為什麼用：限制大損失、穩定盈餘、增加承保能量、降低資本需求。</span> <a class="term-see" href="../insurance/interview.html#q15">完整說明 →</a></dd></div><div class="term-row"><dt>PD</dt><dd>Probability of Default，一定期間內對方違約的機率。<span class="term-why">為什麼用：信用風險三要素之一，通常從信用評等或模型估計。</span></dd></div><div class="term-row"><dt>LGD</dt><dd>Loss Given Default，違約後扣掉可以收回的部分，實際損失的比例。回收率 40% 時 LGD = 60%。<span class="term-why">為什麼用：同樣違約，有擔保品的貸款損失比較小。</span></dd></div><div class="term-row"><dt>EAD</dt><dd>Exposure at Default，違約發生當下，對方還欠你多少錢。<span class="term-why">為什麼用：暴險越大，違約時損失越多。</span></dd></div><div class="term-row"><dt>預期損失</dt><dd>平均會損失多少。信用風險中 EL = PD × LGD × EAD。<span class="term-why">為什麼用：預期損失應該算進定價（利率或保費）；超過平均的部分才要用資本準備。</span><span class="term-eg">例：PD 2%、LGD 60%、EAD 100 萬，EL = 1.2 萬。</span></dd></div><div class="term-row"><dt>非預期損失</dt><dd>實際損失超過平均（預期損失）的那一部分，平常不會發生、壞年才會出現。<span class="term-why">為什麼用：資本就是用來承接非預期損失的。</span></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div><div class="term-row"><dt>解約權</dt><dd>保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。<span class="term-why">為什麼用：升息時解約增加，公司可能被迫賣跌價的債券付錢。</span></dd></div><div class="term-row"><dt>保險風險</dt><dd>死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。<span class="term-why">為什麼用：這是保險公司本業承擔的風險，用 A/E 比率追蹤。</span></dd></div><div class="term-row"><dt>Duration</dt><dd>兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。<span class="term-why">為什麼用：衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。</span> <a class="term-see" href="../insurance/interview.html#q07">完整說明 →</a></dd></div></dl></details></article></main><script type="application/json" id="glossary-data">{"t000": {"n": "標準差", "w": "結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。", "y": "最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。", "e": "報酬一半 +10%、一半 −10%，平均 0，標準差 10%。", "s": ""}, "t001": {"n": "變異數", "w": "標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。", "y": "變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。", "e": "", "s": ""}, "t002": {"n": "共變異數", "w": "兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。", "y": "組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。", "e": "", "s": ""}, "t003": {"n": "相關係數", "w": "把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。", "y": "直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。", "e": "", "s": ""}, "t004": {"n": "波動率", "w": "報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。", "y": "選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。", "e": "年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。", "s": ""}, "t005": {"n": "分位數", "w": "把所有可能的結果由小排到大，第 95% 位置的那個值就是 95% 分位數。", "y": "VaR 就是損失分配的分位數，所以要先懂分位數才懂 VaR。", "e": "100 個情境排好，第 95 小的損失就是 95% 分位數。", "s": ""}, "t006": {"n": "損失分配", "w": "把「未來可能損失多少」和「各自的機率」畫成一張圖，橫軸是損失金額，縱軸是機率。", "y": "VaR、CTE、標準差都是從這張圖上讀出來的不同數字。", "e": "", "s": ""}, "t007": {"n": "信賴水準", "w": "VaR、CTE 設定的「有多保守」，例如 95%、99%、99.5%。越高代表看越罕見的壞情境。", "y": "保險監理常用一年 99.5%，意思是兩百年一遇的壞年。", "e": "", "s": ""}, "t008": {"n": "VaR", "w": "在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。", "y": "一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。", "e": "缺點是只說門檻、不說超過門檻後會賠多少。", "s": "../risk/interview.html#q03"}, "t009": {"n": "CTE", "w": "最差那一段情境的「平均損失」。95% CTE 就是最差 5% 的情境平均賠多少。ES（Expected Shortfall）、TVaR 是同一個概念的其他名字。", "y": "VaR 只告訴你門檻，CTE 告訴你「真的出事時平均多慘」，而且分散投資時一定不會變大（滿足次可加性）。", "e": "最差 5% 的損失是 10、20、30、40、50，CTE = 30。", "s": "../risk/interview.html#q03"}, "t010": {"n": "尾部", "w": "分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。", "y": "風險管理最在意的就是尾部，因為大災難都在那裡。", "e": "", "s": ""}, "t011": {"n": "厚尾", "w": "極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。", "y": "用常態假設會低估 99.5% 這種高分位數，資本就算少了。", "e": "", "s": "../ntuc/interview.html#q13"}, "t012": {"n": "偏態", "w": "分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。", "y": "右偏的損失，平均數會被少數大值拉高，用常態近似會失準。", "e": "", "s": ""}, "t014": {"n": "次可加性", "w": "兩個部位合起來的風險，不應該大於各自風險的加總，也就是「分散不會增加風險」。", "y": "好的風險指標要獎勵分散。VaR 有時違反這點，CTE 一定滿足，所以 CTE 被稱為一致性風險量測。", "e": "", "s": "../risk/interview.html#q03"}, "t016": {"n": "壓力測試", "w": "直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。", "y": "歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。", "e": "", "s": ""}, "t017": {"n": "情境分析", "w": "設定幾種可能的未來（基本、樂觀、悲觀），各自計算結果。", "y": "比單一數字更能看出結果對假設多敏感。", "e": "", "s": ""}, "t018": {"n": "回測", "w": "拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。", "y": "檢查模型是不是在低估風險。", "e": "", "s": "../ntuc/interview.html#q14"}, "t019": {"n": "歷史模擬法", "w": "直接把過去每一天的市場變動，套到今天的部位上，得到一堆「如果重演」的損益，再排序找 VaR。", "y": "不用假設分配，簡單直觀。缺點是過去沒發生的災難就看不到。", "e": "", "s": ""}, "t020": {"n": "參數法", "w": "假設損失服從某種分配（通常是常態），只要估平均和標準差就能算 VaR，例如 VaR ≈ 平均 + 2.33 × 標準差（99%）。", "y": "最快；但如果真實分配厚尾，會低估。", "e": "", "s": ""}, "t021": {"n": "蒙地卡羅", "w": "用電腦隨機產生成千上萬條「可能的未來」，每條都算結果，再看結果的分配或平均。", "y": "商品太複雜、公式算不出來時（例如保證商品、路徑相依），只能用模擬。", "e": "誤差大約與模擬次數的平方根成反比，要誤差減半需要四倍次數。", "s": ""}, "t022": {"n": "市場風險", "w": "利率、匯率、股價、信用利差等市場價格變動造成的損失。", "y": "保險公司資產大多是債券與股票，壽險負債又對利率敏感，是最大的風險來源之一。", "e": "", "s": ""}, "t023": {"n": "信用風險", "w": "借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。", "y": "保險公司持有大量公司債，信用風險直接影響資產價值。", "e": "", "s": "../risk/interview.html#q14"}, "t024": {"n": "流動性風險", "w": "需要付錢時，手上沒有足夠現金，只好賤賣資產或借不到錢。", "y": "大量解約、巨災理賠時最容易出現，公司可能「有資產但沒現金」。", "e": "", "s": ""}, "t025": {"n": "作業風險", "w": "人員、系統、流程出錯或外部事件（駭客、詐欺）造成的損失。", "y": "資料少、難量化，常用事件損失紀錄與情境分析估計。", "e": "", "s": ""}, "t026": {"n": "保險風險", "w": "死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。", "y": "這是保險公司本業承擔的風險，用 A/E 比率追蹤。", "e": "", "s": ""}, "t027": {"n": "A/E 比率", "w": "實際發生數（Actual）除以依假設預期的數（Expected）。例如實際死亡 90 人、生命表預期 100 人，A/E = 90%。", "y": "一眼看出經驗比假設好還是壞；長期偏離就要調整定價或準備金。", "e": "", "s": ""}, "t028": {"n": "預期損失", "w": "平均會損失多少。信用風險中 EL = PD × LGD × EAD。", "y": "預期損失應該算進定價（利率或保費）；超過平均的部分才要用資本準備。", "e": "PD 2%、LGD 60%、EAD 100 萬，EL = 1.2 萬。", "s": ""}, "t029": {"n": "非預期損失", "w": "實際損失超過平均（預期損失）的那一部分，平常不會發生、壞年才會出現。", "y": "資本就是用來承接非預期損失的。", "e": "", "s": ""}, "t030": {"n": "PD", "w": "Probability of Default，一定期間內對方違約的機率。", "y": "信用風險三要素之一，通常從信用評等或模型估計。", "e": "", "s": ""}, "t031": {"n": "LGD", "w": "Loss Given Default，違約後扣掉可以收回的部分，實際損失的比例。回收率 40% 時 LGD = 60%。", "y": "同樣違約，有擔保品的貸款損失比較小。", "e": "", "s": ""}, "t032": {"n": "EAD", "w": "Exposure at Default，違約發生當下，對方還欠你多少錢。", "y": "暴險越大，違約時損失越多。", "e": "", "s": ""}, "t033": {"n": "系統性風險", "w": "整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。", "y": "CAPM 說只有系統性風險會被市場補償報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t034": {"n": "非系統性風險", "w": "個別公司或個別保戶自己的風險，持有夠多不同資產就能互相抵銷。", "y": "保險能運作，就是因為個別保戶的風險可以分散。", "e": "", "s": ""}, "t035": {"n": "分散", "w": "持有多種不完全同步的資產或保單，讓個別的好壞互相抵銷。", "y": "在不降低平均報酬的情況下降低風險。相關係數越低，分散效果越大。", "e": "", "s": ""}, "t036": {"n": "Beta", "w": "資產對市場的敏感度。beta = 1.5 表示市場漲 1%，這個資產平均漲 1.5%。", "y": "衡量系統性風險，CAPM 用它算要求報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t037": {"n": "CAPM", "w": "要求報酬 = 無風險利率 + beta × 市場風險溢酬。只有市場風險有補償。", "y": "算資金成本、評估績效的基準。", "e": "無風險 2%、市場預期 8%、beta 1.5 → 要求報酬 11%。", "s": ""}, "t038": {"n": "Sharpe 比率", "w": "超額報酬除以標準差，也就是「每承擔一單位總波動，多賺多少」。", "y": "最常用的「風險調整後績效」。注意它是評估績效的指標，不是衡量風險大小的指標。", "e": "報酬 8%、無風險 2%、標準差 12%，Sharpe = 0.5。", "s": "../risk/interview.html#q12"}, "t039": {"n": "Sortino 比率", "w": "和 Sharpe 一樣，但分母只算「低於目標報酬」的下方波動。", "y": "投資人通常只討厭下跌，不討厭上漲。", "e": "", "s": ""}, "t041": {"n": "Jensen alpha", "w": "實際報酬減掉 CAPM 認為該拿的報酬。正的代表表現超過該承擔風險應得的。", "y": "判斷經理人有沒有超額能力；但可能只是運氣或漏掉其他風險。", "e": "", "s": ""}, "t042": {"n": "效率前緣", "w": "所有投資組合中，同樣風險下預期報酬最高的那一條線。", "y": "理性投資人只會選線上的組合。", "e": "", "s": ""}, "t043": {"n": "效用函數", "w": "把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。", "y": "用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。", "e": "", "s": "../risk/interview.html#q06"}, "t044": {"n": "期望效用", "w": "先把每個結果換成效用，再按機率平均。", "y": "風險趨避的人比較的是期望效用，所以會願意付錢買保險。", "e": "各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。", "s": ""}, "t045": {"n": "邊際效用", "w": "多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。", "y": "邊際效用遞減（越來越小）就是風險趨避的來源。", "e": "", "s": ""}, "t046": {"n": "凹函數", "w": "圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。", "y": "凹效用＝風險趨避。數學上二階導數小於零。", "e": "", "s": ""}, "t047": {"n": "風險趨避", "w": "同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。", "y": "這是人願意買保險、願意付風險貼水的原因。", "e": "", "s": "../ntuc/interview.html#q17"}, "t048": {"n": "確定等值", "w": "一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。", "y": "用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。", "e": "各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。", "s": "../risk/interview.html#q05"}, "t049": {"n": "風險貼水", "w": "期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。", "y": "風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。", "e": "平均 250、確定等值 225，風險貼水 = 25。", "s": "../risk/interview.html#q05"}, "t050": {"n": "Arrow–Pratt 係數", "w": "衡量風險趨避強弱的公式，絕對風險趨避 = −u''/u'（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。", "y": "除以 u' 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。", "e": "", "s": "../risk/interview.html#q07"}, "t051": {"n": "Jensen 不等式", "w": "對凹函數，「先平均再代入」大於等於「先代入再平均」：u(E[W]) ≥ E[u(W)]。", "y": "這一行就是「風險趨避者偏好確定平均值」的數學證明。", "e": "", "s": ""}, "t052": {"n": "均值保持擴散", "w": "平均不變，但把結果往兩邊拉得更散。", "y": "所有風險趨避者都會討厭均值保持擴散，可以不靠特定效用函數比較風險。", "e": "", "s": ""}, "t054": {"n": "選擇權", "w": "一種「權利但不是義務」的契約：在約定日期，可以用約定價格買（買權）或賣（賣權）某個資產。買方先付權利金。", "y": "保險的很多保證（保本、最低給付）本質上就是選擇權，要用選擇權的方法定價。", "e": "", "s": ""}, "t060": {"n": "價內與價外", "w": "價內是「現在履約就有錢賺」（買權 S>K），價外是「現在履約沒價值」（買權 S<K）。", "y": "價外選擇權便宜、像保險；深度價內的選擇權很像直接持有標的。", "e": "", "s": ""}, "t075": {"n": "Martingale", "w": "在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。", "y": "在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。", "e": "", "s": "../derivatives/interview.html#q03"}, "t096": {"n": "保證金", "w": "交易期貨或衍生品時存放、用來擔保履約的錢或資產。", "y": "市場大動時要追繳，避險部位也可能造成現金需求。", "e": "", "s": ""}, "t105": {"n": "解約權", "w": "保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。", "y": "升息時解約增加，公司可能被迫賣跌價的債券付錢。", "e": "", "s": ""}, "t142": {"n": "再保險", "w": "保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。", "y": "限制大損失、穩定盈餘、增加承保能量、降低資本需求。", "e": "", "s": "../insurance/interview.html#q15"}, "t151": {"n": "篩選", "w": "資訊少的一方（保險公司）設計不同方案，讓對方用選擇透露自己的風險類型。", "y": "例如高自負額低保費 vs 低自負額高保費，低風險的人會選前者。", "e": "", "s": ""}, "t163": {"n": "Duration", "w": "兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。", "y": "衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。", "e": "", "s": "../insurance/interview.html#q07"}, "t164": {"n": "DV01", "w": "利率變動 1 個基點（0.01%）時，價值變動多少「錢」。DV01 = 價值 × 修正 duration × 0.0001。", "y": "duration 是百分比，DV01 是金額，資產和負債的 DV01 相減就是公司真正的利率暴險。", "e": "1 億元、duration 8 的債券，DV01 = 8 萬元。", "s": "../insurance/interview.html#q08"}, "t184": {"n": "樣本", "w": "實際觀察到的一部分資料。", "y": "用樣本算出的數字（估計量）來推估母體。", "e": "", "s": ""}, "t187": {"n": "標準誤", "w": "估計量的標準差。樣本平均的標準誤是 σ/√n。", "y": "告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。", "e": "個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。", "s": ""}, "t194": {"n": "自由度", "w": "可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。", "y": "決定 t、卡方分配的形狀。", "e": "", "s": ""}, "t198": {"n": "不偏", "w": "重複抽樣很多次，估計值的平均剛好等於真值。", "y": "表示沒有系統性高估或低估；但單次估計仍可能差很多。", "e": "", "s": ""}, "t207": {"n": "樣本外", "w": "模型用一段資料估計（樣本內），再拿沒用過的資料檢驗（樣本外）。", "y": "避免模型只是記住了樣本的雜訊（過度配適）。", "e": "", "s": ""}, "t210": {"n": "貝氏", "w": "先有一個看法（先驗），看到資料後更新成新的看法（後驗）。", "y": "資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。", "e": "", "s": ""}, "t218": {"n": "因果推論", "w": "分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。", "y": "例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。", "e": "", "s": "../ntuc/interview.html#q09"}, "t227": {"n": "自我相關", "w": "同一個序列不同時間的值彼此相關，例如今天的誤差和昨天有關。", "y": "時間序列常見，會讓傳統標準誤錯誤。", "e": "", "s": ""}, "t245": {"n": "獨立與不相關", "w": "獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。", "y": "保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。", "e": "", "s": ""}}</script><footer class="study-footer">參考擬答與教學試算。實際經歷請依自己完成的課程或專案回答。制度與時事查核日：2026/11/04。</footer></body></html>
+<p>IFRS 9 的預期信用損失另涉及十二個月或<span class="term" tabindex="0" data-t="t163">存續期間</span>、前瞻情境與折現，不等於所有資產都直接乘一次固定係數。投資前分析現金流和償債能力，持有中監控信用惡化和限額，違約時處理回收；再以壓力測試及資本補充平均損失以外的風險。<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/">IFRS 9 官方概要</a></p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 11 個名詞</summary><dl><div class="term-row"><dt>信用風險</dt><dd>借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。<span class="term-why">為什麼用：保險公司持有大量公司債，信用風險直接影響資產價值。</span> <a class="term-see" href="../risk/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>再保險</dt><dd>保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。<span class="term-why">為什麼用：限制大損失、穩定盈餘、增加承保能量、降低資本需求。</span> <a class="term-see" href="../insurance/interview.html#q15">完整說明 →</a></dd></div><div class="term-row"><dt>PD</dt><dd>Probability of Default，一定期間內對方違約的機率。<span class="term-why">為什麼用：信用風險三要素之一，通常從信用評等或模型估計。</span></dd></div><div class="term-row"><dt>LGD</dt><dd>Loss Given Default，違約後扣掉可以收回的部分，實際損失的比例。回收率 40% 時 LGD = 60%。<span class="term-why">為什麼用：同樣違約，有擔保品的貸款損失比較小。</span></dd></div><div class="term-row"><dt>EAD</dt><dd>Exposure at Default，違約發生當下，對方還欠你多少錢。<span class="term-why">為什麼用：暴險越大，違約時損失越多。</span></dd></div><div class="term-row"><dt>預期損失</dt><dd>平均會損失多少。信用風險中 EL = PD × LGD × EAD。<span class="term-why">為什麼用：預期損失應該算進定價（利率或保費）；超過平均的部分才要用資本準備。</span><span class="term-eg">例：PD 2%、LGD 60%、EAD 100 萬，EL = 1.2 萬。</span></dd></div><div class="term-row"><dt>非預期損失</dt><dd>實際損失超過平均（預期損失）的那一部分，平常不會發生、壞年才會出現。<span class="term-why">為什麼用：資本就是用來承接非預期損失的。</span></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div><div class="term-row"><dt>解約權</dt><dd>保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。<span class="term-why">為什麼用：升息時解約增加，公司可能被迫賣跌價的債券付錢。</span></dd></div><div class="term-row"><dt>保險風險</dt><dd>死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。<span class="term-why">為什麼用：這是保險公司本業承擔的風險，用 A/E 比率追蹤。</span></dd></div><div class="term-row"><dt>Duration</dt><dd>兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。<span class="term-why">為什麼用：衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。</span> <a class="term-see" href="../insurance/interview.html#q07">完整說明 →</a></dd></div></dl></details></article></main><script type="application/json" id="glossary-data">{"t000": {"n": "標準差", "w": "結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。", "y": "最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。", "e": "報酬一半 +10%、一半 −10%，平均 0，標準差 10%。", "s": ""}, "t001": {"n": "變異數", "w": "標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。", "y": "變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。", "e": "", "s": ""}, "t002": {"n": "共變異數", "w": "兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。", "y": "組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。", "e": "", "s": ""}, "t003": {"n": "相關係數", "w": "把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。", "y": "直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。", "e": "", "s": ""}, "t004": {"n": "波動率", "w": "報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。", "y": "選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。", "e": "年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。", "s": ""}, "t005": {"n": "分位數", "w": "把所有可能的結果由小排到大，第 95% 位置的那個值就是 95% 分位數。", "y": "VaR 就是損失分配的分位數，所以要先懂分位數才懂 VaR。", "e": "100 個情境排好，第 95 小的損失就是 95% 分位數。", "s": ""}, "t006": {"n": "損失分配", "w": "把「未來可能損失多少」和「各自的機率」畫成一張圖，橫軸是損失金額，縱軸是機率。", "y": "VaR、CTE、標準差都是從這張圖上讀出來的不同數字。", "e": "", "s": ""}, "t007": {"n": "信賴水準", "w": "VaR、CTE 設定的「有多保守」，例如 95%、99%、99.5%。越高代表看越罕見的壞情境。", "y": "保險監理常用一年 99.5%，意思是兩百年一遇的壞年。", "e": "", "s": ""}, "t008": {"n": "VaR", "w": "在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。", "y": "一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。", "e": "缺點是只說門檻、不說超過門檻後會賠多少。", "s": "../risk/interview.html#q03"}, "t009": {"n": "CTE", "w": "最差那一段情境的「平均損失」。95% CTE 就是最差 5% 的情境平均賠多少。ES（Expected Shortfall）、TVaR 是同一個概念的其他名字。", "y": "VaR 只告訴你門檻，CTE 告訴你「真的出事時平均多慘」，而且分散投資時一定不會變大（滿足次可加性）。", "e": "最差 5% 的損失是 10、20、30、40、50，CTE = 30。", "s": "../risk/interview.html#q03"}, "t010": {"n": "尾部", "w": "分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。", "y": "風險管理最在意的就是尾部，因為大災難都在那裡。", "e": "", "s": ""}, "t011": {"n": "厚尾", "w": "極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。", "y": "用常態假設會低估 99.5% 這種高分位數，資本就算少了。", "e": "", "s": "../ntuc/interview.html#q13"}, "t012": {"n": "偏態", "w": "分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。", "y": "右偏的損失，平均數會被少數大值拉高，用常態近似會失準。", "e": "", "s": ""}, "t014": {"n": "次可加性", "w": "兩個部位合起來的風險，不應該大於各自風險的加總，也就是「分散不會增加風險」。", "y": "好的風險指標要獎勵分散。VaR 有時違反這點，CTE 一定滿足，所以 CTE 被稱為一致性風險量測。", "e": "", "s": "../risk/interview.html#q03"}, "t016": {"n": "壓力測試", "w": "直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。", "y": "歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。", "e": "", "s": ""}, "t017": {"n": "情境分析", "w": "設定幾種可能的未來（基本、樂觀、悲觀），各自計算結果。", "y": "比單一數字更能看出結果對假設多敏感。", "e": "", "s": ""}, "t018": {"n": "回測", "w": "拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。", "y": "檢查模型是不是在低估風險。", "e": "", "s": "../ntuc/interview.html#q14"}, "t019": {"n": "歷史模擬法", "w": "直接把過去每一天的市場變動，套到今天的部位上，得到一堆「如果重演」的損益，再排序找 VaR。", "y": "不用假設分配，簡單直觀。缺點是過去沒發生的災難就看不到。", "e": "", "s": ""}, "t020": {"n": "參數法", "w": "假設損失服從某種分配（通常是常態），只要估平均和標準差就能算 VaR，例如 VaR ≈ 平均 + 2.33 × 標準差（99%）。", "y": "最快；但如果真實分配厚尾，會低估。", "e": "", "s": ""}, "t021": {"n": "蒙地卡羅", "w": "用電腦隨機產生成千上萬條「可能的未來」，每條都算結果，再看結果的分配或平均。", "y": "商品太複雜、公式算不出來時（例如保證商品、路徑相依），只能用模擬。", "e": "誤差大約與模擬次數的平方根成反比，要誤差減半需要四倍次數。", "s": ""}, "t022": {"n": "市場風險", "w": "利率、匯率、股價、信用利差等市場價格變動造成的損失。", "y": "保險公司資產大多是債券與股票，壽險負債又對利率敏感，是最大的風險來源之一。", "e": "", "s": ""}, "t023": {"n": "信用風險", "w": "借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。", "y": "保險公司持有大量公司債，信用風險直接影響資產價值。", "e": "", "s": "../risk/interview.html#q14"}, "t024": {"n": "流動性風險", "w": "需要付錢時，手上沒有足夠現金，只好賤賣資產或借不到錢。", "y": "大量解約、巨災理賠時最容易出現，公司可能「有資產但沒現金」。", "e": "", "s": ""}, "t025": {"n": "作業風險", "w": "人員、系統、流程出錯或外部事件（駭客、詐欺）造成的損失。", "y": "資料少、難量化，常用事件損失紀錄與情境分析估計。", "e": "", "s": ""}, "t026": {"n": "保險風險", "w": "死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。", "y": "這是保險公司本業承擔的風險，用 A/E 比率追蹤。", "e": "", "s": ""}, "t027": {"n": "A/E 比率", "w": "實際發生數（Actual）除以依假設預期的數（Expected）。例如實際死亡 90 人、生命表預期 100 人，A/E = 90%。", "y": "一眼看出經驗比假設好還是壞；長期偏離就要調整定價或準備金。", "e": "", "s": ""}, "t028": {"n": "預期損失", "w": "平均會損失多少。信用風險中 EL = PD × LGD × EAD。", "y": "預期損失應該算進定價（利率或保費）；超過平均的部分才要用資本準備。", "e": "PD 2%、LGD 60%、EAD 100 萬，EL = 1.2 萬。", "s": ""}, "t029": {"n": "非預期損失", "w": "實際損失超過平均（預期損失）的那一部分，平常不會發生、壞年才會出現。", "y": "資本就是用來承接非預期損失的。", "e": "", "s": ""}, "t030": {"n": "PD", "w": "Probability of Default，一定期間內對方違約的機率。", "y": "信用風險三要素之一，通常從信用評等或模型估計。", "e": "", "s": ""}, "t031": {"n": "LGD", "w": "Loss Given Default，違約後扣掉可以收回的部分，實際損失的比例。回收率 40% 時 LGD = 60%。", "y": "同樣違約，有擔保品的貸款損失比較小。", "e": "", "s": ""}, "t032": {"n": "EAD", "w": "Exposure at Default，違約發生當下，對方還欠你多少錢。", "y": "暴險越大，違約時損失越多。", "e": "", "s": ""}, "t033": {"n": "系統性風險", "w": "整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。", "y": "CAPM 說只有系統性風險會被市場補償報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t034": {"n": "非系統性風險", "w": "個別公司或個別保戶自己的風險，持有夠多不同資產就能互相抵銷。", "y": "保險能運作，就是因為個別保戶的風險可以分散。", "e": "", "s": ""}, "t035": {"n": "分散", "w": "持有多種不完全同步的資產或保單，讓個別的好壞互相抵銷。", "y": "在不降低平均報酬的情況下降低風險。相關係數越低，分散效果越大。", "e": "", "s": ""}, "t036": {"n": "Beta", "w": "資產對市場的敏感度。beta = 1.5 表示市場漲 1%，這個資產平均漲 1.5%。", "y": "衡量系統性風險，CAPM 用它算要求報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t037": {"n": "CAPM", "w": "要求報酬 = 無風險利率 + beta × 市場風險溢酬。只有市場風險有補償。", "y": "算資金成本、評估績效的基準。", "e": "無風險 2%、市場預期 8%、beta 1.5 → 要求報酬 11%。", "s": ""}, "t038": {"n": "Sharpe 比率", "w": "超額報酬除以標準差，也就是「每承擔一單位總波動，多賺多少」。", "y": "最常用的「風險調整後績效」。注意它是評估績效的指標，不是衡量風險大小的指標。", "e": "報酬 8%、無風險 2%、標準差 12%，Sharpe = 0.5。", "s": "../risk/interview.html#q12"}, "t039": {"n": "Sortino 比率", "w": "和 Sharpe 一樣，但分母只算「低於目標報酬」的下方波動。", "y": "投資人通常只討厭下跌，不討厭上漲。", "e": "", "s": ""}, "t041": {"n": "Jensen alpha", "w": "實際報酬減掉 CAPM 認為該拿的報酬。正的代表表現超過該承擔風險應得的。", "y": "判斷經理人有沒有超額能力；但可能只是運氣或漏掉其他風險。", "e": "", "s": ""}, "t042": {"n": "效率前緣", "w": "所有投資組合中，同樣風險下預期報酬最高的那一條線。", "y": "理性投資人只會選線上的組合。", "e": "", "s": ""}, "t043": {"n": "效用函數", "w": "把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。", "y": "用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。", "e": "", "s": "../risk/interview.html#q06"}, "t044": {"n": "期望效用", "w": "先把每個結果換成效用，再按機率平均。", "y": "風險趨避的人比較的是期望效用，所以會願意付錢買保險。", "e": "各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。", "s": ""}, "t045": {"n": "邊際效用", "w": "多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。", "y": "邊際效用遞減（越來越小）就是風險趨避的來源。", "e": "", "s": ""}, "t046": {"n": "凹函數", "w": "圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。", "y": "凹效用＝風險趨避。數學上二階導數小於零。", "e": "", "s": ""}, "t047": {"n": "風險趨避", "w": "同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。", "y": "這是人願意買保險、願意付風險貼水的原因。", "e": "", "s": "../ntuc/interview.html#q17"}, "t048": {"n": "確定等值", "w": "一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。", "y": "用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。", "e": "各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。", "s": "../risk/interview.html#q05"}, "t049": {"n": "風險貼水", "w": "期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。", "y": "風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。", "e": "平均 250、確定等值 225，風險貼水 = 25。", "s": "../risk/interview.html#q05"}, "t050": {"n": "Arrow–Pratt 係數", "w": "衡量風險趨避強弱的公式，絕對風險趨避 = −u''/u'（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。", "y": "除以 u' 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。", "e": "", "s": "../risk/interview.html#q07"}, "t051": {"n": "Jensen 不等式", "w": "對凹函數，「先平均再代入」大於等於「先代入再平均」：u(E[W]) ≥ E[u(W)]。", "y": "這一行就是「風險趨避者偏好確定平均值」的數學證明。", "e": "", "s": ""}, "t052": {"n": "均值保持擴散", "w": "平均不變，但把結果往兩邊拉得更散。", "y": "所有風險趨避者都會討厭均值保持擴散，可以不靠特定效用函數比較風險。", "e": "", "s": ""}, "t053": {"n": "Mossin 定理", "w": "保費如果比期望損失貴（有附加費用），風險趨避者最適的選擇是「部分保險」，不會買全額。", "y": "解釋為什麼現實中人會選自負額、共保。", "e": "", "s": "../ntuc/interview.html#q17"}, "t054": {"n": "選擇權", "w": "一種「權利但不是義務」的契約：在約定日期，可以用約定價格買（買權）或賣（賣權）某個資產。買方先付權利金。", "y": "保險的很多保證（保本、最低給付）本質上就是選擇權，要用選擇權的方法定價。", "e": "", "s": ""}, "t060": {"n": "價內與價外", "w": "價內是「現在履約就有錢賺」（買權 S>K），價外是「現在履約沒價值」（買權 S<K）。", "y": "價外選擇權便宜、像保險；深度價內的選擇權很像直接持有標的。", "e": "", "s": ""}, "t075": {"n": "Martingale", "w": "在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。", "y": "在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。", "e": "", "s": "../derivatives/interview.html#q03"}, "t105": {"n": "解約權", "w": "保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。", "y": "升息時解約增加，公司可能被迫賣跌價的債券付錢。", "e": "", "s": ""}, "t142": {"n": "再保險", "w": "保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。", "y": "限制大損失、穩定盈餘、增加承保能量、降低資本需求。", "e": "", "s": "../insurance/interview.html#q15"}, "t151": {"n": "篩選", "w": "資訊少的一方（保險公司）設計不同方案，讓對方用選擇透露自己的風險類型。", "y": "例如高自負額低保費 vs 低自負額高保費，低風險的人會選前者。", "e": "", "s": ""}, "t153": {"n": "自負額", "w": "損失中先由保戶自己負擔的固定金額，超過的部分才由保險賠。", "y": "保留保戶的防損誘因（對付道德風險），也能做成選單篩選風險類型。", "e": "", "s": ""}, "t163": {"n": "Duration", "w": "兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。", "y": "衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。", "e": "", "s": "../insurance/interview.html#q07"}, "t164": {"n": "DV01", "w": "利率變動 1 個基點（0.01%）時，價值變動多少「錢」。DV01 = 價值 × 修正 duration × 0.0001。", "y": "duration 是百分比，DV01 是金額，資產和負債的 DV01 相減就是公司真正的利率暴險。", "e": "1 億元、duration 8 的債券，DV01 = 8 萬元。", "s": "../insurance/interview.html#q08"}, "t178": {"n": "安全附加", "w": "在純保費之外多收的部分，用來支付費用、利潤，以及「實際理賠高於平均」的風險。", "y": "靠中央極限定理可以算出要附加多少，保戶越多，每人需要的附加越少。", "e": "", "s": "../ntuc/interview.html#q10"}, "t184": {"n": "樣本", "w": "實際觀察到的一部分資料。", "y": "用樣本算出的數字（估計量）來推估母體。", "e": "", "s": ""}, "t187": {"n": "標準誤", "w": "估計量的標準差。樣本平均的標準誤是 σ/√n。", "y": "告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。", "e": "個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。", "s": ""}, "t194": {"n": "自由度", "w": "可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。", "y": "決定 t、卡方分配的形狀。", "e": "", "s": ""}, "t198": {"n": "不偏", "w": "重複抽樣很多次，估計值的平均剛好等於真值。", "y": "表示沒有系統性高估或低估；但單次估計仍可能差很多。", "e": "", "s": ""}, "t207": {"n": "樣本外", "w": "模型用一段資料估計（樣本內），再拿沒用過的資料檢驗（樣本外）。", "y": "避免模型只是記住了樣本的雜訊（過度配適）。", "e": "", "s": ""}, "t210": {"n": "貝氏", "w": "先有一個看法（先驗），看到資料後更新成新的看法（後驗）。", "y": "資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。", "e": "", "s": ""}, "t218": {"n": "因果推論", "w": "分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。", "y": "例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。", "e": "", "s": "../ntuc/interview.html#q09"}, "t227": {"n": "自我相關", "w": "同一個序列不同時間的值彼此相關，例如今天的誤差和昨天有關。", "y": "時間序列常見，會讓傳統標準誤錯誤。", "e": "", "s": ""}, "t245": {"n": "獨立與不相關", "w": "獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。", "y": "保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。", "e": "", "s": ""}}</script><footer class="study-footer">參考擬答與教學試算。實際經歷請依自己完成的課程或專案回答。制度與時事查核日：2026/11/04。</footer></body></html>

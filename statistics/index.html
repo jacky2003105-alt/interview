@@ -5,10 +5,42 @@
 <li><strong>標準差 vs 標準誤：</strong>個別保戶理賠的標準差 100 元，抽 100 人時，平均數的標準誤是 10 元。人與人差很多，但平均很穩。</li>
 <li><strong>前提是獨立：</strong>同一場颱風影響的保戶彼此相關，不能當成 100 個獨立樣本，標準誤會被低估。</li>
 </ol>
-<p>這就是保險能定價的統計基礎：個別理賠不可預測，大量保戶的平均卻可以估得很準。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p>設損失 $X_i$ 獨立同分配，平均 $\mu$、有限<span class="term" tabindex="0" data-t="t001">變異數</span> $\sigma^2$。樣本平均是 $\bar X=\frac1n\sum_iX_i$。期望的線性性給出 $E(\bar X)=\mu$；獨立讓<span class="term" tabindex="0" data-t="t002">共變異數</span>為零，因此：</p>
-<p>\[\operatorname{Var}(\bar X)=\frac{1}{n^2}\sum_i\sigma^2=\frac{\sigma^2}{n}.\]</p>
-<p><strong>標準差（standard deviation）</strong>描述個別客戶差異；<strong>標準誤（standard error）</strong>是估計量的標準差，此處為 $\sigma/\sqrt n$。例如個別損失標準差 100 元，抽 100 人時平均數標準誤是 10 元。即：人與人仍然差很多，但多人平均的結果比較穩。</p>
-<p>若資料彼此相關，變異數還有 $2\sum_{i&lt;j}\operatorname{Cov}(X_i,X_j)$ 除以 $n^2$。同一場颱風影響的保戶，不能直接當成互不相關的 100 個人。抽樣偏誤也不會靠增加同類樣本自動消失。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>母體</dt><dd>想了解的全體，例如全部保戶。<span class="term-why">為什麼用：通常看不到全體，只能用樣本推估。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>估計量</dt><dd>用樣本算母體參數的規則，例如「樣本平均」是估計母體平均的估計量。<span class="term-why">為什麼用：換一批樣本結果就不同，所以估計量本身是隨機的、有分配。</span></dd></div><div class="term-row"><dt>標準差</dt><dd>結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。<span class="term-why">為什麼用：最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。</span><span class="term-eg">例：報酬一半 +10%、一半 −10%，平均 0，標準差 10%。</span></dd></div><div class="term-row"><dt>標準誤</dt><dd>估計量的標準差。樣本平均的標準誤是 σ/√n。<span class="term-why">為什麼用：告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。</span><span class="term-eg">例：個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。</span></dd></div><div class="term-row"><dt>抽樣分配</dt><dd>估計量在「重複抽很多次樣本」時會出現的所有值的分配。<span class="term-why">為什麼用：知道估計量會差多少，才能做信賴區間與檢定。</span></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>共變異數</dt><dd>兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。<span class="term-why">為什麼用：組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。</span></dd></div></dl></details></article><article class="answer-card" id="q02"><div class="card-heading"><span class="question-number">統計學 · 02</span><h2>大數法則與中央極限定理，分別解決什麼問題？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道兩個定理各自解決什麼問題、成立條件，並能接到保險的<span class="term" tabindex="0" data-t="t179">風險彙集</span>。</p>
+<p>這就是保險能定價的統計基礎：個別理賠不可預測，大量保戶的平均卻可以估得很準。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>用例子看「平均數也有分配」：</strong></p>
+<ol>
+<li>全台灣的車險保戶就是<strong>母體</strong>，他們的平均理賠（例如 5,000 元）是<strong>參數</strong>，我們不知道確切值。</li>
+<li>抽 100 位保戶當<strong>樣本</strong>，算平均是 4,800 元。這個「抽樣後取平均」的規則就是<strong>估計量</strong>。</li>
+<li>再抽另外 100 位，平均可能變 5,300 元；再抽一次，4,950 元。每次抽到的人不同，平均就不同。</li>
+<li>把「抽很多次、每次的平均」畫成分配，就是平均數的<strong>抽樣分配</strong>。它的標準差叫<strong>標準誤</strong>，告訴我「這次算出的平均，大概會離真值多遠」。</li>
+</ol>
+<p><strong>標準差和標準誤差在哪：</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>標準差</th>
+<th>標準誤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述什麼</td>
+<td>個別保戶之間差多少</td>
+<td>估計出來的平均會差多少</td>
+</tr>
+<tr>
+<td>例子</td>
+<td>個人理賠標準差 10,000 元</td>
+<td>抽 100 人時，平均數的標準誤＝10,000/√100＝1,000 元</td>
+</tr>
+<tr>
+<td>樣本變多</td>
+<td>不會變</td>
+<td>會變小</td>
+</tr>
+</tbody>
+</table>
+<p><strong>為什麼除以 √n：</strong>每個人的理賠獨立時，n 個人的總和<span class="term" tabindex="0" data-t="t001">變異數</span>是 n 倍，平均要再除以 n，變異數變成原本的 1/n，標準差就是 1/√n。</p>
+<p><strong>前提是獨立：</strong>同一場颱風影響的保戶會一起出險，不能當成 100 個獨立樣本，這時標準誤會被低估。抽樣方式有偏差（例如只抽到台北的保戶）也不會因為樣本變多而消失。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 8 個名詞</summary><dl><div class="term-row"><dt>母體</dt><dd>想了解的全體，例如全部保戶。<span class="term-why">為什麼用：通常看不到全體，只能用樣本推估。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>估計量</dt><dd>用樣本算母體參數的規則，例如「樣本平均」是估計母體平均的估計量。<span class="term-why">為什麼用：換一批樣本結果就不同，所以估計量本身是隨機的、有分配。</span></dd></div><div class="term-row"><dt>標準差</dt><dd>結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。<span class="term-why">為什麼用：最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。</span><span class="term-eg">例：報酬一半 +10%、一半 −10%，平均 0，標準差 10%。</span></dd></div><div class="term-row"><dt>標準誤</dt><dd>估計量的標準差。樣本平均的標準誤是 σ/√n。<span class="term-why">為什麼用：告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。</span><span class="term-eg">例：個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。</span></dd></div><div class="term-row"><dt>抽樣分配</dt><dd>估計量在「重複抽很多次樣本」時會出現的所有值的分配。<span class="term-why">為什麼用：知道估計量會差多少，才能做信賴區間與檢定。</span></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div></dl></details></article><article class="answer-card" id="q02"><div class="card-heading"><span class="question-number">統計學 · 02</span><h2>大數法則與中央極限定理，分別解決什麼問題？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道兩個定理各自解決什麼問題、成立條件，並能接到保險的<span class="term" tabindex="0" data-t="t179">風險彙集</span>。</p>
 <p><strong>結論：</strong><span class="term" tabindex="0" data-t="t180">大數法則</span>說，在<span class="term" tabindex="0" data-t="t245">獨立</span>同分配、平均存在時，<span class="term" tabindex="0" data-t="t184">樣本</span>平均會收斂到<span class="term" tabindex="0" data-t="t183">母體</span>平均，所以可以用平均估期望值，這是保險用期望損失定<span class="term" tabindex="0" data-t="t177">純保費</span>的依據。<span class="term" tabindex="0" data-t="t181">中央極限定理</span>更進一步說，平均值的誤差乘上 $\sqrt n$ 後會近似常態，所以可以算<span class="term" tabindex="0" data-t="t187">標準誤</span>、<span class="term" tabindex="0" data-t="t188">信賴區間</span>與檢定，保險公司也據此算<span class="term" tabindex="0" data-t="t178">安全附加</span>與資本。</p>
 <ol>
 <li><strong>差別：</strong>大數法則說「誤差會變小」，中央極限定理說「變小中的誤差長什麼樣」。</li>
@@ -20,8 +52,8 @@
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f13-figure_1">
-  <g id="f13-patch_1">
+ <g id="f14-figure_1">
+  <g id="f14-patch_1">
    <path d="M 0 182.16 
 L 549.36 182.16 
 L 549.36 0 
@@ -29,8 +61,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f13-axes_1">
-   <g id="f13-patch_2">
+  <g id="f14-axes_1">
+   <g id="f14-patch_2">
     <path d="M 5.76 143.4 
 L 177.12 143.4 
 L 177.12 20.56 
@@ -38,403 +70,403 @@ L 5.76 20.56
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f13-patch_3">
+   <g id="f14-patch_3">
     <path d="M 13.549091 143.4 
 L 17.443636 143.4 
 L 17.443636 26.409524 
 L 13.549091 26.409524 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_4">
+   <g id="f14-patch_4">
     <path d="M 17.443636 143.4 
 L 21.338182 143.4 
 L 21.338182 52.771756 
 L 17.443636 52.771756 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_5">
+   <g id="f14-patch_5">
     <path d="M 21.338182 143.4 
 L 25.232727 143.4 
 L 25.232727 74.331467 
 L 21.338182 74.331467 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_6">
+   <g id="f14-patch_6">
     <path d="M 25.232727 143.4 
 L 29.127273 143.4 
 L 29.127273 88.919774 
 L 25.232727 88.919774 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_7">
+   <g id="f14-patch_7">
     <path d="M 29.127273 143.4 
 L 33.021818 143.4 
 L 33.021818 102.03634 
 L 29.127273 102.03634 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_8">
+   <g id="f14-patch_8">
     <path d="M 33.021818 143.4 
 L 36.916364 143.4 
 L 36.916364 109.679064 
 L 33.021818 109.679064 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_9">
+   <g id="f14-patch_9">
     <path d="M 36.916364 143.4 
 L 40.810909 143.4 
 L 40.810909 118.044748 
 L 36.916364 118.044748 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_10">
+   <g id="f14-patch_10">
     <path d="M 40.810909 143.4 
 L 44.705455 143.4 
 L 44.705455 123.802611 
 L 40.810909 123.802611 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_11">
+   <g id="f14-patch_11">
     <path d="M 44.705455 143.4 
 L 48.6 143.4 
 L 48.6 127.339952 
 L 44.705455 127.339952 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_12">
+   <g id="f14-patch_12">
     <path d="M 48.6 143.4 
 L 52.494545 143.4 
 L 52.494545 131.083854 
 L 48.6 131.083854 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_13">
+   <g id="f14-patch_13">
     <path d="M 52.494545 143.4 
 L 56.389091 143.4 
 L 56.389091 134.853576 
 L 52.494545 134.853576 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_14">
+   <g id="f14-patch_14">
     <path d="M 56.389091 143.4 
 L 60.283636 143.4 
 L 60.283636 137.203197 
 L 56.389091 137.203197 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_15">
+   <g id="f14-patch_15">
     <path d="M 60.283636 143.4 
 L 64.178182 143.4 
 L 64.178182 138.390918 
 L 60.283636 138.390918 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_16">
+   <g id="f14-patch_16">
     <path d="M 64.178182 143.4 
 L 68.072727 143.4 
 L 68.072727 139.294618 
 L 64.178182 139.294618 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_17">
+   <g id="f14-patch_17">
     <path d="M 68.072727 143.4 
 L 71.967273 143.4 
 L 71.967273 140.714719 
 L 68.072727 140.714719 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_18">
+   <g id="f14-patch_18">
     <path d="M 71.967273 143.4 
 L 75.861818 143.4 
 L 75.861818 140.998739 
 L 71.967273 140.998739 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_19">
+   <g id="f14-patch_19">
     <path d="M 75.861818 143.4 
 L 79.756364 143.4 
 L 79.756364 141.670059 
 L 75.861818 141.670059 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_20">
+   <g id="f14-patch_20">
     <path d="M 79.756364 143.4 
 L 83.650909 143.4 
 L 83.650909 142.134819 
 L 79.756364 142.134819 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_21">
+   <g id="f14-patch_21">
     <path d="M 83.650909 143.4 
 L 87.545455 143.4 
 L 87.545455 142.108999 
 L 83.650909 142.108999 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_22">
+   <g id="f14-patch_22">
     <path d="M 87.545455 143.4 
 L 91.44 143.4 
 L 91.44 142.54794 
 L 87.545455 142.54794 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_23">
+   <g id="f14-patch_23">
     <path d="M 91.44 143.4 
 L 95.334545 143.4 
 L 95.334545 142.78032 
 L 91.44 142.78032 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_24">
+   <g id="f14-patch_24">
     <path d="M 95.334545 143.4 
 L 99.229091 143.4 
 L 99.229091 142.72868 
 L 95.334545 142.72868 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_25">
+   <g id="f14-patch_25">
     <path d="M 99.229091 143.4 
 L 103.123636 143.4 
 L 103.123636 143.09016 
 L 99.229091 143.09016 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_26">
+   <g id="f14-patch_26">
     <path d="M 103.123636 143.4 
 L 107.018182 143.4 
 L 107.018182 143.21926 
 L 103.123636 143.21926 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_27">
+   <g id="f14-patch_27">
     <path d="M 107.018182 143.4 
 L 110.912727 143.4 
 L 110.912727 143.21926 
 L 107.018182 143.21926 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_28">
+   <g id="f14-patch_28">
     <path d="M 110.912727 143.4 
 L 114.807273 143.4 
 L 114.807273 143.2709 
 L 110.912727 143.2709 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_29">
+   <g id="f14-patch_29">
     <path d="M 114.807273 143.4 
 L 118.701818 143.4 
 L 118.701818 143.1418 
 L 114.807273 143.1418 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_30">
+   <g id="f14-patch_30">
     <path d="M 118.701818 143.4 
 L 122.596364 143.4 
 L 122.596364 143.32254 
 L 118.701818 143.32254 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_31">
+   <g id="f14-patch_31">
     <path d="M 122.596364 143.4 
 L 126.490909 143.4 
 L 126.490909 143.37418 
 L 122.596364 143.37418 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_32">
+   <g id="f14-patch_32">
     <path d="M 126.490909 143.4 
 L 130.385455 143.4 
 L 130.385455 143.34836 
 L 126.490909 143.34836 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_33">
+   <g id="f14-patch_33">
     <path d="M 130.385455 143.4 
 L 134.28 143.4 
 L 134.28 143.34836 
 L 130.385455 143.34836 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_34">
+   <g id="f14-patch_34">
     <path d="M 134.28 143.4 
 L 138.174545 143.4 
 L 138.174545 143.34836 
 L 134.28 143.34836 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_35">
+   <g id="f14-patch_35">
     <path d="M 138.174545 143.4 
 L 142.069091 143.4 
 L 142.069091 143.37418 
 L 138.174545 143.37418 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_36">
+   <g id="f14-patch_36">
     <path d="M 142.069091 143.4 
 L 145.963636 143.4 
 L 145.963636 143.4 
 L 142.069091 143.4 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_37">
+   <g id="f14-patch_37">
     <path d="M 145.963636 143.4 
 L 149.858182 143.4 
 L 149.858182 143.37418 
 L 145.963636 143.37418 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_38">
+   <g id="f14-patch_38">
     <path d="M 149.858182 143.4 
 L 153.752727 143.4 
 L 153.752727 143.4 
 L 149.858182 143.4 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_39">
+   <g id="f14-patch_39">
     <path d="M 153.752727 143.4 
 L 157.647273 143.4 
 L 157.647273 143.37418 
 L 153.752727 143.37418 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_40">
+   <g id="f14-patch_40">
     <path d="M 157.647273 143.4 
 L 161.541818 143.4 
 L 161.541818 143.4 
 L 157.647273 143.4 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_41">
+   <g id="f14-patch_41">
     <path d="M 161.541818 143.4 
 L 165.436364 143.4 
 L 165.436364 143.4 
 L 161.541818 143.4 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_42">
+   <g id="f14-patch_42">
     <path d="M 165.436364 143.4 
 L 169.330909 143.4 
 L 169.330909 143.34836 
 L 165.436364 143.34836 
 z
-" clip-path="url(#f13-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pe870e81be2)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-matplotlib.axis_1">
-    <g id="f13-xtick_1">
-     <g id="f13-line2d_1">
+   <g id="f14-matplotlib.axis_1">
+    <g id="f14-xtick_1">
+     <g id="f14-line2d_1">
       <defs>
-       <path id="f13-m3cef12c1ea" d="M 0 0 
+       <path id="f14-m3cef12c1ea" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="13.548841" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="13.548841" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_1">
+     <g id="f14-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="13.548841" y="160.08" transform="rotate(-0 13.548841 160.08)">0.0</text>
      </g>
     </g>
-    <g id="f13-xtick_2">
-     <g id="f13-line2d_2">
+    <g id="f14-xtick_2">
+     <g id="f14-line2d_2">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="51.187206" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="51.187206" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_2">
+     <g id="f14-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="51.187206" y="160.08" transform="rotate(-0 51.187206 160.08)">2.5</text>
      </g>
     </g>
-    <g id="f13-xtick_3">
-     <g id="f13-line2d_3">
+    <g id="f14-xtick_3">
+     <g id="f14-line2d_3">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="88.825571" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="88.825571" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_3">
+     <g id="f14-text_3">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="88.825571" y="160.08" transform="rotate(-0 88.825571 160.08)">5.0</text>
      </g>
     </g>
-    <g id="f13-xtick_4">
-     <g id="f13-line2d_4">
+    <g id="f14-xtick_4">
+     <g id="f14-line2d_4">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="126.463936" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="126.463936" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_4">
+     <g id="f14-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="126.463936" y="160.08" transform="rotate(-0 126.463936 160.08)">7.5</text>
      </g>
     </g>
-    <g id="f13-xtick_5">
-     <g id="f13-line2d_5">
+    <g id="f14-xtick_5">
+     <g id="f14-line2d_5">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="164.102301" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="164.102301" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_5">
+     <g id="f14-text_5">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="164.102301" y="160.08" transform="rotate(-0 164.102301 160.08)">10.0</text>
      </g>
     </g>
-    <g id="f13-text_6">
+    <g id="f14-text_6">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="91.44" y="175.08" transform="rotate(-0 91.44 175.08)">平均理賠</text>
     </g>
    </g>
-   <g id="f13-matplotlib.axis_2"/>
-   <g id="f13-patch_43">
+   <g id="f14-matplotlib.axis_2"/>
+   <g id="f14-patch_43">
     <path d="M 5.76 143.4 
 L 5.76 20.56 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f13-patch_44">
+   <g id="f14-patch_44">
     <path d="M 5.76 143.4 
 L 177.12 143.4 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f13-text_7">
+   <g id="f14-text_7">
     <text style="font-weight: 700; font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="5.76" y="14.56" transform="rotate(-0 5.76 14.56)">一張保單的理賠：極度右偏</text>
    </g>
   </g>
-  <g id="f13-axes_2">
-   <g id="f13-patch_45">
+  <g id="f14-axes_2">
+   <g id="f14-patch_45">
     <path d="M 189 143.4 
 L 360.36 143.4 
 L 360.36 20.56 
@@ -442,388 +474,388 @@ L 189 20.56
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f13-patch_46">
+   <g id="f14-patch_46">
     <path d="M 196.789091 143.4 
 L 200.683636 143.4 
 L 200.683636 143.265605 
 L 196.789091 143.265605 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_47">
+   <g id="f14-patch_47">
     <path d="M 200.683636 143.4 
 L 204.578182 143.4 
 L 204.578182 142.929619 
 L 200.683636 142.929619 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_48">
+   <g id="f14-patch_48">
     <path d="M 204.578182 143.4 
 L 208.472727 143.4 
 L 208.472727 141.854462 
 L 204.578182 141.854462 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_49">
+   <g id="f14-patch_49">
     <path d="M 208.472727 143.4 
 L 212.367273 143.4 
 L 212.367273 139.368163 
 L 208.472727 139.368163 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_50">
+   <g id="f14-patch_50">
     <path d="M 212.367273 143.4 
 L 216.261818 143.4 
 L 216.261818 135.403523 
 L 212.367273 135.403523 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_51">
+   <g id="f14-patch_51">
     <path d="M 216.261818 143.4 
 L 220.156364 143.4 
 L 220.156364 129.355767 
 L 216.261818 129.355767 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_52">
+   <g id="f14-patch_52">
     <path d="M 220.156364 143.4 
 L 224.050909 143.4 
 L 224.050909 117.730636 
 L 220.156364 117.730636 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_53">
+   <g id="f14-patch_53">
     <path d="M 224.050909 143.4 
 L 227.945455 143.4 
 L 227.945455 102.54405 
 L 224.050909 102.54405 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_54">
+   <g id="f14-patch_54">
     <path d="M 227.945455 143.4 
 L 231.84 143.4 
 L 231.84 90.314143 
 L 227.945455 90.314143 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_55">
+   <g id="f14-patch_55">
     <path d="M 231.84 143.4 
 L 235.734545 143.4 
 L 235.734545 66.86229 
 L 231.84 66.86229 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_56">
+   <g id="f14-patch_56">
     <path d="M 235.734545 143.4 
 L 239.629091 143.4 
 L 239.629091 54.565187 
 L 235.734545 54.565187 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_57">
+   <g id="f14-patch_57">
     <path d="M 239.629091 143.4 
 L 243.523636 143.4 
 L 243.523636 36.287525 
 L 239.629091 36.287525 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_58">
+   <g id="f14-patch_58">
     <path d="M 243.523636 143.4 
 L 247.418182 143.4 
 L 247.418182 31.382123 
 L 243.523636 31.382123 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_59">
+   <g id="f14-patch_59">
     <path d="M 247.418182 143.4 
 L 251.312727 143.4 
 L 251.312727 26.409524 
 L 247.418182 26.409524 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_60">
+   <g id="f14-patch_60">
     <path d="M 251.312727 143.4 
 L 255.207273 143.4 
 L 255.207273 34.741987 
 L 251.312727 34.741987 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_61">
+   <g id="f14-patch_61">
     <path d="M 255.207273 143.4 
 L 259.101818 143.4 
 L 259.101818 34.607593 
 L 255.207273 34.607593 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_62">
+   <g id="f14-patch_62">
     <path d="M 259.101818 143.4 
 L 262.996364 143.4 
 L 262.996364 43.746424 
 L 259.101818 43.746424 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_63">
+   <g id="f14-patch_63">
     <path d="M 262.996364 143.4 
 L 266.890909 143.4 
 L 266.890909 58.19384 
 L 262.996364 58.19384 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_64">
+   <g id="f14-patch_64">
     <path d="M 266.890909 143.4 
 L 270.785455 143.4 
 L 270.785455 68.676617 
 L 266.890909 68.676617 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_65">
+   <g id="f14-patch_65">
     <path d="M 270.785455 143.4 
 L 274.68 143.4 
 L 274.68 84.803966 
 L 270.785455 84.803966 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_66">
+   <g id="f14-patch_66">
     <path d="M 274.68 143.4 
 L 278.574545 143.4 
 L 278.574545 100.124947 
 L 274.68 100.124947 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_67">
+   <g id="f14-patch_67">
     <path d="M 278.574545 143.4 
 L 282.469091 143.4 
 L 282.469091 108.188622 
 L 278.574545 108.188622 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_68">
+   <g id="f14-patch_68">
     <path d="M 282.469091 143.4 
 L 286.363636 143.4 
 L 286.363636 117.999426 
 L 282.469091 117.999426 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_69">
+   <g id="f14-patch_69">
     <path d="M 286.363636 143.4 
 L 290.258182 143.4 
 L 290.258182 126.264692 
 L 286.363636 126.264692 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_70">
+   <g id="f14-patch_70">
     <path d="M 290.258182 143.4 
 L 294.152727 143.4 
 L 294.152727 131.035699 
 L 290.258182 131.035699 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_71">
+   <g id="f14-patch_71">
     <path d="M 294.152727 143.4 
 L 298.047273 143.4 
 L 298.047273 134.933142 
 L 294.152727 134.933142 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_72">
+   <g id="f14-patch_72">
     <path d="M 298.047273 143.4 
 L 301.941818 143.4 
 L 301.941818 138.158612 
 L 298.047273 138.158612 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_73">
+   <g id="f14-patch_73">
     <path d="M 301.941818 143.4 
 L 305.836364 143.4 
 L 305.836364 139.502557 
 L 301.941818 139.502557 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_74">
+   <g id="f14-patch_74">
     <path d="M 305.836364 143.4 
 L 309.730909 143.4 
 L 309.730909 140.779306 
 L 305.836364 140.779306 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_75">
+   <g id="f14-patch_75">
     <path d="M 309.730909 143.4 
 L 313.625455 143.4 
 L 313.625455 141.585673 
 L 309.730909 141.585673 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_76">
+   <g id="f14-patch_76">
     <path d="M 313.625455 143.4 
 L 317.52 143.4 
 L 317.52 142.324843 
 L 313.625455 142.324843 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_77">
+   <g id="f14-patch_77">
     <path d="M 317.52 143.4 
 L 321.414545 143.4 
 L 321.414545 142.459238 
 L 317.52 142.459238 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_78">
+   <g id="f14-patch_78">
     <path d="M 321.414545 143.4 
 L 325.309091 143.4 
 L 325.309091 142.929619 
 L 321.414545 142.929619 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_79">
+   <g id="f14-patch_79">
     <path d="M 325.309091 143.4 
 L 329.203636 143.4 
 L 329.203636 142.929619 
 L 325.309091 142.929619 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_80">
+   <g id="f14-patch_80">
     <path d="M 329.203636 143.4 
 L 333.098182 143.4 
 L 333.098182 143.265605 
 L 329.203636 143.265605 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_81">
+   <g id="f14-patch_81">
     <path d="M 333.098182 143.4 
 L 336.992727 143.4 
 L 336.992727 143.265605 
 L 333.098182 143.265605 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_82">
+   <g id="f14-patch_82">
     <path d="M 336.992727 143.4 
 L 340.887273 143.4 
 L 340.887273 143.198408 
 L 336.992727 143.198408 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_83">
+   <g id="f14-patch_83">
     <path d="M 340.887273 143.4 
 L 344.781818 143.4 
 L 344.781818 143.332803 
 L 340.887273 143.332803 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_84">
+   <g id="f14-patch_84">
     <path d="M 344.781818 143.4 
 L 348.676364 143.4 
 L 348.676364 143.4 
 L 344.781818 143.4 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_85">
+   <g id="f14-patch_85">
     <path d="M 348.676364 143.4 
 L 352.570909 143.4 
 L 352.570909 143.332803 
 L 348.676364 143.332803 
 z
-" clip-path="url(#f13-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pb3345dbba6)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-matplotlib.axis_3">
-    <g id="f13-xtick_6">
-     <g id="f13-line2d_6">
+   <g id="f14-matplotlib.axis_3">
+    <g id="f14-xtick_6">
+     <g id="f14-line2d_6">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="203.672314" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="203.672314" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_8">
+     <g id="f14-text_8">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="203.672314" y="160.08" transform="rotate(-0 203.672314 160.08)">0.5</text>
      </g>
     </g>
-    <g id="f13-xtick_7">
-     <g id="f13-line2d_7">
+    <g id="f14-xtick_7">
+     <g id="f14-line2d_7">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="252.991803" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="252.991803" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_9">
+     <g id="f14-text_9">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="252.991803" y="160.08" transform="rotate(-0 252.991803 160.08)">1.0</text>
      </g>
     </g>
-    <g id="f13-xtick_8">
-     <g id="f13-line2d_8">
+    <g id="f14-xtick_8">
+     <g id="f14-line2d_8">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="302.311292" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="302.311292" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_10">
+     <g id="f14-text_10">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="302.311292" y="160.08" transform="rotate(-0 302.311292 160.08)">1.5</text>
      </g>
     </g>
-    <g id="f13-xtick_9">
-     <g id="f13-line2d_9">
+    <g id="f14-xtick_9">
+     <g id="f14-line2d_9">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="351.630781" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="351.630781" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_11">
+     <g id="f14-text_11">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="351.630781" y="160.08" transform="rotate(-0 351.630781 160.08)">2.0</text>
      </g>
     </g>
-    <g id="f13-text_12">
+    <g id="f14-text_12">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="274.68" y="175.08" transform="rotate(-0 274.68 175.08)">平均理賠</text>
     </g>
    </g>
-   <g id="f13-matplotlib.axis_4"/>
-   <g id="f13-patch_86">
+   <g id="f14-matplotlib.axis_4"/>
+   <g id="f14-patch_86">
     <path d="M 189 143.4 
 L 189 20.56 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f13-patch_87">
+   <g id="f14-patch_87">
     <path d="M 189 143.4 
 L 360.36 143.4 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f13-text_13">
+   <g id="f14-text_13">
     <text style="font-weight: 700; font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="189" y="14.56" transform="rotate(-0 189 14.56)">30 張平均</text>
    </g>
   </g>
-  <g id="f13-axes_3">
-   <g id="f13-patch_88">
+  <g id="f14-axes_3">
+   <g id="f14-patch_88">
     <path d="M 372.24 143.4 
 L 543.6 143.4 
 L 543.6 20.56 
@@ -831,385 +863,385 @@ L 372.24 20.56
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f13-patch_89">
+   <g id="f14-patch_89">
     <path d="M 389.014702 143.4 
 L 392.51336 143.4 
 L 392.51336 143.249336 
 L 389.014702 143.249336 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_90">
+   <g id="f14-patch_90">
     <path d="M 392.51336 143.4 
 L 396.012017 143.4 
 L 396.012017 143.174004 
 L 392.51336 143.174004 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_91">
+   <g id="f14-patch_91">
     <path d="M 396.012017 143.4 
 L 399.510674 143.4 
 L 399.510674 143.098672 
 L 396.012017 143.098672 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_92">
+   <g id="f14-patch_92">
     <path d="M 399.510674 143.4 
 L 403.009331 143.4 
 L 403.009331 142.797345 
 L 399.510674 142.797345 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_93">
+   <g id="f14-patch_93">
     <path d="M 403.009331 143.4 
 L 406.507988 143.4 
 L 406.507988 142.646681 
 L 403.009331 142.646681 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_94">
+   <g id="f14-patch_94">
     <path d="M 406.507988 143.4 
 L 410.006645 143.4 
 L 410.006645 140.688051 
 L 406.507988 140.688051 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_95">
+   <g id="f14-patch_95">
     <path d="M 410.006645 143.4 
 L 413.505302 143.4 
 L 413.505302 139.256744 
 L 410.006645 139.256744 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_96">
+   <g id="f14-patch_96">
     <path d="M 413.505302 143.4 
 L 417.00396 143.4 
 L 417.00396 137.298114 
 L 413.505302 137.298114 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_97">
+   <g id="f14-patch_97">
     <path d="M 417.00396 143.4 
 L 420.502617 143.4 
 L 420.502617 133.456186 
 L 417.00396 133.456186 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_98">
+   <g id="f14-patch_98">
     <path d="M 420.502617 143.4 
 L 424.001274 143.4 
 L 424.001274 127.429632 
 L 420.502617 127.429632 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_99">
+   <g id="f14-patch_99">
     <path d="M 424.001274 143.4 
 L 427.499931 143.4 
 L 427.499931 120.499095 
 L 424.001274 120.499095 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_100">
+   <g id="f14-patch_100">
     <path d="M 427.499931 143.4 
 L 430.998588 143.4 
 L 430.998588 112.363248 
 L 427.499931 112.363248 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_101">
+   <g id="f14-patch_101">
     <path d="M 430.998588 143.4 
 L 434.497245 143.4 
 L 434.497245 95.564229 
 L 430.998588 95.564229 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_102">
+   <g id="f14-patch_102">
     <path d="M 434.497245 143.4 
 L 437.995902 143.4 
 L 437.995902 87.353049 
 L 434.497245 87.353049 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_103">
+   <g id="f14-patch_103">
     <path d="M 437.995902 143.4 
 L 441.494559 143.4 
 L 441.494559 73.868635 
 L 437.995902 73.868635 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_104">
+   <g id="f14-patch_104">
     <path d="M 441.494559 143.4 
 L 444.993217 143.4 
 L 444.993217 54.056339 
 L 441.494559 54.056339 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_105">
+   <g id="f14-patch_105">
     <path d="M 444.993217 143.4 
 L 448.491874 143.4 
 L 448.491874 41.9279 
 L 444.993217 41.9279 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_106">
+   <g id="f14-patch_106">
     <path d="M 448.491874 143.4 
 L 451.990531 143.4 
 L 451.990531 36.202674 
 L 448.491874 36.202674 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_107">
+   <g id="f14-patch_107">
     <path d="M 451.990531 143.4 
 L 455.489188 143.4 
 L 455.489188 28.443486 
 L 451.990531 28.443486 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_108">
+   <g id="f14-patch_108">
     <path d="M 455.489188 143.4 
 L 458.987845 143.4 
 L 458.987845 26.484856 
 L 455.489188 26.484856 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_109">
+   <g id="f14-patch_109">
     <path d="M 458.987845 143.4 
 L 462.486502 143.4 
 L 462.486502 26.409524 
 L 458.987845 26.409524 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_110">
+   <g id="f14-patch_110">
     <path d="M 462.486502 143.4 
 L 465.985159 143.4 
 L 465.985159 36.05201 
 L 462.486502 36.05201 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_111">
+   <g id="f14-patch_111">
     <path d="M 465.985159 143.4 
 L 469.483817 143.4 
 L 469.483817 49.76242 
 L 465.985159 49.76242 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_112">
+   <g id="f14-patch_112">
     <path d="M 469.483817 143.4 
 L 472.982474 143.4 
 L 472.982474 60.158225 
 L 469.483817 60.158225 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_113">
+   <g id="f14-patch_113">
     <path d="M 472.982474 143.4 
 L 476.481131 143.4 
 L 476.481131 70.704694 
 L 472.982474 70.704694 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_114">
+   <g id="f14-patch_114">
     <path d="M 476.481131 143.4 
 L 479.979788 143.4 
 L 479.979788 82.833134 
 L 476.481131 82.833134 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_115">
+   <g id="f14-patch_115">
     <path d="M 479.979788 143.4 
 L 483.478445 143.4 
 L 483.478445 92.174292 
 L 479.979788 92.174292 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_116">
+   <g id="f14-patch_116">
     <path d="M 483.478445 143.4 
 L 486.977102 143.4 
 L 486.977102 104.302732 
 L 483.478445 104.302732 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_117">
+   <g id="f14-patch_117">
     <path d="M 486.977102 143.4 
 L 490.475759 143.4 
 L 490.475759 114.999865 
 L 486.977102 114.999865 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_118">
+   <g id="f14-patch_118">
     <path d="M 490.475759 143.4 
 L 493.974417 143.4 
 L 493.974417 125.621666 
 L 490.475759 125.621666 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_119">
+   <g id="f14-patch_119">
     <path d="M 493.974417 143.4 
 L 497.473074 143.4 
 L 497.473074 130.970233 
 L 493.974417 130.970233 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_120">
+   <g id="f14-patch_120">
     <path d="M 497.473074 143.4 
 L 500.971731 143.4 
 L 500.971731 133.456186 
 L 497.473074 133.456186 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_121">
+   <g id="f14-patch_121">
     <path d="M 500.971731 143.4 
 L 504.470388 143.4 
 L 504.470388 138.202097 
 L 500.971731 138.202097 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_122">
+   <g id="f14-patch_122">
     <path d="M 504.470388 143.4 
 L 507.969045 143.4 
 L 507.969045 139.784068 
 L 504.470388 139.784068 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_123">
+   <g id="f14-patch_123">
     <path d="M 507.969045 143.4 
 L 511.467702 143.4 
 L 511.467702 140.989378 
 L 507.969045 140.989378 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_124">
+   <g id="f14-patch_124">
     <path d="M 511.467702 143.4 
 L 514.966359 143.4 
 L 514.966359 141.81803 
 L 511.467702 141.81803 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_125">
+   <g id="f14-patch_125">
     <path d="M 514.966359 143.4 
 L 518.465016 143.4 
 L 518.465016 142.119357 
 L 514.966359 142.119357 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_126">
+   <g id="f14-patch_126">
     <path d="M 518.465016 143.4 
 L 521.963674 143.4 
 L 521.963674 142.797345 
 L 518.465016 142.797345 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_127">
+   <g id="f14-patch_127">
     <path d="M 521.963674 143.4 
 L 525.462331 143.4 
 L 525.462331 143.098672 
 L 521.963674 143.098672 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-patch_128">
+   <g id="f14-patch_128">
     <path d="M 525.462331 143.4 
 L 528.960988 143.4 
 L 528.960988 143.249336 
 L 525.462331 143.249336 
 z
-" clip-path="url(#f13-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
+" clip-path="url(#f14-pf70d85fbc0)" style="fill: #d6e9dc; stroke: #4b8770; stroke-width: 0.3; stroke-linejoin: miter"/>
    </g>
-   <g id="f13-matplotlib.axis_5">
-    <g id="f13-xtick_10">
-     <g id="f13-line2d_10">
+   <g id="f14-matplotlib.axis_5">
+    <g id="f14-xtick_10">
+     <g id="f14-line2d_10">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="400.8" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="400.8" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_14">
+     <g id="f14-text_14">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="400.8" y="160.08" transform="rotate(-0 400.8 160.08)">0.9</text>
      </g>
     </g>
-    <g id="f13-xtick_11">
-     <g id="f13-line2d_11">
+    <g id="f14-xtick_11">
+     <g id="f14-line2d_11">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="457.92" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="457.92" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_15">
+     <g id="f14-text_15">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="457.92" y="160.08" transform="rotate(-0 457.92 160.08)">1.0</text>
      </g>
     </g>
-    <g id="f13-xtick_12">
-     <g id="f13-line2d_12">
+    <g id="f14-xtick_12">
+     <g id="f14-line2d_12">
       <g>
-       <use xlink:href="#f13-m3cef12c1ea" x="515.04" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f14-m3cef12c1ea" x="515.04" y="143.4" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f13-text_16">
+     <g id="f14-text_16">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="515.04" y="160.08" transform="rotate(-0 515.04 160.08)">1.1</text>
      </g>
     </g>
-    <g id="f13-text_17">
+    <g id="f14-text_17">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="457.92" y="175.08" transform="rotate(-0 457.92 175.08)">平均理賠</text>
     </g>
    </g>
-   <g id="f13-matplotlib.axis_6"/>
-   <g id="f13-patch_129">
+   <g id="f14-matplotlib.axis_6"/>
+   <g id="f14-patch_129">
     <path d="M 372.24 143.4 
 L 372.24 20.56 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f13-patch_130">
+   <g id="f14-patch_130">
     <path d="M 372.24 143.4 
 L 543.6 143.4 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f13-text_18">
+   <g id="f14-text_18">
     <text style="font-weight: 700; font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="372.24" y="14.56" transform="rotate(-0 372.24 14.56)">1,000 張平均：接近常態</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f13-pe870e81be2">
+  <clipPath id="f14-pe870e81be2">
    <rect x="5.76" y="20.56" width="171.36" height="122.84"/>
   </clipPath>
-  <clipPath id="f13-pb3345dbba6">
+  <clipPath id="f14-pb3345dbba6">
    <rect x="189" y="20.56" width="171.36" height="122.84"/>
   </clipPath>
-  <clipPath id="f13-pf70d85fbc0">
+  <clipPath id="f14-pf70d85fbc0">
    <rect x="372.24" y="20.56" width="171.36" height="122.84"/>
   </clipPath>
  </defs>
@@ -1232,8 +1264,8 @@ L 543.6 143.4
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f14-figure_1">
-  <g id="f14-patch_1">
+ <g id="f15-figure_1">
+  <g id="f15-patch_1">
    <path d="M 0 227.4 
 L 435.6 227.4 
 L 435.6 -0 
@@ -1241,8 +1273,8 @@ L 0 -0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f14-axes_1">
-   <g id="f14-patch_2">
+  <g id="f15-axes_1">
+   <g id="f15-patch_2">
     <path d="M 5.76 188.64 
 L 219.941818 188.64 
 L 219.941818 22.32 
@@ -1250,68 +1282,68 @@ L 5.76 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f14-matplotlib.axis_1">
-    <g id="f14-xtick_1">
-     <g id="f14-line2d_1">
+   <g id="f15-matplotlib.axis_1">
+    <g id="f15-xtick_1">
+     <g id="f15-line2d_1">
       <defs>
-       <path id="f14-mad2cf150c7" d="M 0 0 
+       <path id="f15-mad2cf150c7" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f14-mad2cf150c7" x="31.721433" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f15-mad2cf150c7" x="31.721433" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f14-text_1">
+     <g id="f15-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="31.721433" y="205.32" transform="rotate(-0 31.721433 205.32)">-5.0</text>
      </g>
     </g>
-    <g id="f14-xtick_2">
-     <g id="f14-line2d_2">
+    <g id="f15-xtick_2">
+     <g id="f15-line2d_2">
       <g>
-       <use xlink:href="#f14-mad2cf150c7" x="72.286171" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f15-mad2cf150c7" x="72.286171" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f14-text_2">
+     <g id="f15-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="72.286171" y="205.32" transform="rotate(-0 72.286171 205.32)">-2.5</text>
      </g>
     </g>
-    <g id="f14-xtick_3">
-     <g id="f14-line2d_3">
+    <g id="f15-xtick_3">
+     <g id="f15-line2d_3">
       <g>
-       <use xlink:href="#f14-mad2cf150c7" x="112.850909" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f15-mad2cf150c7" x="112.850909" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f14-text_3">
+     <g id="f15-text_3">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="112.850909" y="205.32" transform="rotate(-0 112.850909 205.32)">0.0</text>
      </g>
     </g>
-    <g id="f14-xtick_4">
-     <g id="f14-line2d_4">
+    <g id="f15-xtick_4">
+     <g id="f15-line2d_4">
       <g>
-       <use xlink:href="#f14-mad2cf150c7" x="153.415647" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f15-mad2cf150c7" x="153.415647" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f14-text_4">
+     <g id="f15-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="153.415647" y="205.32" transform="rotate(-0 153.415647 205.32)">2.5</text>
      </g>
     </g>
-    <g id="f14-xtick_5">
-     <g id="f14-line2d_5">
+    <g id="f15-xtick_5">
+     <g id="f15-line2d_5">
       <g>
-       <use xlink:href="#f14-mad2cf150c7" x="193.980386" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f15-mad2cf150c7" x="193.980386" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f14-text_5">
+     <g id="f15-text_5">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="193.980386" y="205.32" transform="rotate(-0 193.980386 205.32)">5.0</text>
      </g>
     </g>
-    <g id="f14-text_6">
+    <g id="f15-text_6">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="112.850909" y="220.32" transform="rotate(-0 112.850909 220.32)">損失（標準化）</text>
     </g>
    </g>
-   <g id="f14-matplotlib.axis_2"/>
-   <g id="f14-line2d_6">
+   <g id="f15-matplotlib.axis_2"/>
+   <g id="f15-line2d_6">
     <path d="M 15.495537 181.08 
 L 52.293187 180.972531 
 L 57.654434 180.730752 
@@ -1376,9 +1408,9 @@ L 174.870789 181.003536
 L 185.105897 181.074379 
 L 210.206281 181.08 
 L 210.206281 181.08 
-" clip-path="url(#f14-p1928a4fe97)" style="fill: none; stroke: #3d6f96; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f15-p1928a4fe97)" style="fill: none; stroke: #3d6f96; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f14-line2d_7">
+   <g id="f15-line2d_7">
     <path d="M 15.495537 180.983907 
 L 36.940525 180.773272 
 L 47.906712 180.459463 
@@ -1450,44 +1482,44 @@ L 187.299135 180.744735
 L 201.920717 180.933859 
 L 210.206281 180.983907 
 L 210.206281 180.983907 
-" clip-path="url(#f14-p1928a4fe97)" style="fill: none; stroke: #b5543c; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f15-p1928a4fe97)" style="fill: none; stroke: #b5543c; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f14-patch_3">
+   <g id="f15-patch_3">
     <path d="M 5.76 188.64 
 L 5.76 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f14-patch_4">
+   <g id="f15-patch_4">
     <path d="M 5.76 188.64 
 L 219.941818 188.64 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f14-text_7">
+   <g id="f15-text_7">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="5.76" y="16.32" transform="rotate(-0 5.76 16.32)">整體看起來差不多</text>
    </g>
-   <g id="f14-legend_1">
-    <g id="f14-line2d_8">
+   <g id="f15-legend_1">
+    <g id="f15-line2d_8">
      <path d="M 107.153537 35.19 
 L 116.153537 35.19 
 L 125.153537 35.19 
 " style="fill: none; stroke: #3d6f96; stroke-width: 1.6; stroke-linecap: square"/>
     </g>
-    <g id="f14-text_8">
+    <g id="f15-text_8">
      <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="132.353537" y="38.34" transform="rotate(-0 132.353537 38.34)">常態</text>
     </g>
-    <g id="f14-line2d_9">
+    <g id="f15-line2d_9">
      <path d="M 107.153537 48.69 
 L 116.153537 48.69 
 L 125.153537 48.69 
 " style="fill: none; stroke: #b5543c; stroke-width: 1.6; stroke-linecap: square"/>
     </g>
-    <g id="f14-text_9">
+    <g id="f15-text_9">
      <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="132.353537" y="51.84" transform="rotate(-0 132.353537 51.84)">厚尾 t(4)，同變異數</text>
     </g>
    </g>
   </g>
-  <g id="f14-axes_2">
-   <g id="f14-patch_5">
+  <g id="f15-axes_2">
+   <g id="f15-patch_5">
     <path d="M 258.494545 188.64 
 L 429.84 188.64 
 L 429.84 22.32 
@@ -1495,53 +1527,53 @@ L 258.494545 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f14-matplotlib.axis_3">
-    <g id="f14-xtick_6">
-     <g id="f14-line2d_10">
+   <g id="f15-matplotlib.axis_3">
+    <g id="f15-xtick_6">
+     <g id="f15-line2d_10">
       <g>
-       <use xlink:href="#f14-mad2cf150c7" x="266.282975" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f15-mad2cf150c7" x="266.282975" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f14-text_10">
+     <g id="f15-text_10">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="266.282975" y="205.32" transform="rotate(-0 266.282975 205.32)">2</text>
      </g>
     </g>
-    <g id="f14-xtick_7">
-     <g id="f14-line2d_11">
+    <g id="f15-xtick_7">
+     <g id="f15-line2d_11">
       <g>
-       <use xlink:href="#f14-mad2cf150c7" x="310.788288" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f15-mad2cf150c7" x="310.788288" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f14-text_11">
+     <g id="f15-text_11">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="310.788288" y="205.32" transform="rotate(-0 310.788288 205.32)">3</text>
      </g>
     </g>
-    <g id="f14-xtick_8">
-     <g id="f14-line2d_12">
+    <g id="f15-xtick_8">
+     <g id="f15-line2d_12">
       <g>
-       <use xlink:href="#f14-mad2cf150c7" x="355.293601" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f15-mad2cf150c7" x="355.293601" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f14-text_12">
+     <g id="f15-text_12">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="355.293601" y="205.32" transform="rotate(-0 355.293601 205.32)">4</text>
      </g>
     </g>
-    <g id="f14-xtick_9">
-     <g id="f14-line2d_13">
+    <g id="f15-xtick_9">
+     <g id="f15-line2d_13">
       <g>
-       <use xlink:href="#f14-mad2cf150c7" x="399.798914" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f15-mad2cf150c7" x="399.798914" y="188.64" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f14-text_13">
+     <g id="f15-text_13">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="399.798914" y="205.32" transform="rotate(-0 399.798914 205.32)">5</text>
      </g>
     </g>
-    <g id="f14-text_14">
+    <g id="f15-text_14">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="344.167273" y="220.32" transform="rotate(-0 344.167273 220.32)">2 個標準差以上</text>
     </g>
    </g>
-   <g id="f14-matplotlib.axis_4"/>
-   <g id="f14-line2d_14">
+   <g id="f15-matplotlib.axis_4"/>
+   <g id="f15-line2d_14">
     <path d="M 266.282975 29.88 
 L 268.887801 46.812569 
 L 271.492627 62.256636 
@@ -1578,9 +1610,9 @@ L 370.996981 180.99444
 L 393.919449 181.072312 
 L 422.05157 181.08 
 L 422.05157 181.08 
-" clip-path="url(#f14-pa25392f188)" style="fill: none; stroke: #3d6f96; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f15-pa25392f188)" style="fill: none; stroke: #3d6f96; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f14-line2d_15">
+   <g id="f15-line2d_15">
     <path d="M 266.282975 85.806239 
 L 268.887801 94.619437 
 L 271.492627 102.5401 
@@ -1615,56 +1647,86 @@ L 400.171032 178.879487
 L 415.279023 179.458207 
 L 422.05157 179.657879 
 L 422.05157 179.657879 
-" clip-path="url(#f14-pa25392f188)" style="fill: none; stroke: #b5543c; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f15-pa25392f188)" style="fill: none; stroke: #b5543c; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f14-line2d_16">
+   <g id="f15-line2d_16">
     <path d="M 291.910439 188.64 
 L 291.910439 22.32 
-" clip-path="url(#f14-pa25392f188)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #3d6f96; stroke-width: 1.2"/>
+" clip-path="url(#f15-pa25392f188)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #3d6f96; stroke-width: 1.2"/>
    </g>
-   <g id="f14-line2d_17">
+   <g id="f15-line2d_17">
     <path d="M 322.163254 188.64 
 L 322.163254 22.32 
-" clip-path="url(#f14-pa25392f188)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #b5543c; stroke-width: 1.2"/>
+" clip-path="url(#f15-pa25392f188)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #b5543c; stroke-width: 1.2"/>
    </g>
-   <g id="f14-patch_6">
+   <g id="f15-patch_6">
     <path d="M 258.494545 188.64 
 L 258.494545 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f14-patch_7">
+   <g id="f15-patch_7">
     <path d="M 258.494545 188.64 
 L 429.84 188.64 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f14-text_15">
+   <g id="f15-text_15">
     <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #3d6f96" transform="translate(242.558295 88.06608)">常態 99.5%</text>
     <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #3d6f96" transform="translate(250.846732 97.06608)">分位 2.58</text>
    </g>
-   <g id="f14-text_16">
+   <g id="f15-text_16">
     <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(325.723679 87.382642)">t(4) 99.5%</text>
     <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(325.723679 97.06608)">分位 3.26</text>
    </g>
-   <g id="f14-text_17">
+   <g id="f15-text_17">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="258.494545" y="16.32" transform="rotate(-0 258.494545 16.32)">放大右尾：極端值多很多</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f14-p1928a4fe97">
+  <clipPath id="f15-p1928a4fe97">
    <rect x="5.76" y="22.32" width="214.181818" height="166.32"/>
   </clipPath>
-  <clipPath id="f14-pa25392f188">
+  <clipPath id="f15-pa25392f188">
    <rect x="258.494545" y="22.32" width="171.345455" height="166.32"/>
   </clipPath>
  </defs>
 </svg>
 <figcaption>t 分配（紅）和常態（藍）中間很像，但尾巴比較厚：極端值出現的機率比較高。</figcaption></figure>
-<p>假設 $X_i$ 為獨立常態，定義樣本變異數 $s^2=\frac{\sum(X_i-\bar X)^2}{n-1}$。扣掉平均後的偏差和必為零，所以只有 $n-1$ 個可自由變動的方向，這是自由度的來源。</p>
-<p>\[Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1),\qquad U=\frac{(n-1)s^2}{\sigma^2}\sim\chi^2_{n-1}.\]</p>
-<p>常態假設還保證 $Z$ 與 $U$ 獨立。把未知的 $\sigma$ 換成 $s$，得到 $T=Z/\sqrt{U/(n-1)}\sim t_{n-1}$。偶爾估到很小的 $s$，分母變小，便出現較大的比值，因此<span class="term" tabindex="0" data-t="t010">尾部</span>更厚。兩個獨立卡方各除自由度，其比值服從 F。</p>
-<p>比較獨立兩組平均、未知且不假定等變異時，可用 Welch t，<span class="term" tabindex="0" data-t="t187">標準誤</span>為 $\sqrt{s_1^2/n_1+s_2^2/n_2}$，自由度用近似公式。同一人前後測應分析「差值」的單一樣本 t，因為兩次測量相關。非正態小樣本不會只因為標準差未知，就自動得到精確 t。</p>
-<p>參考：<a href="https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST：平均數信賴區間</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 13 個名詞</summary><dl><div class="term-row"><dt>t 分配</dt><dd>形狀像常態但尾巴比較厚的分配。自由度越小尾巴越厚，自由度大時接近常態。<span class="term-why">為什麼用：母體標準差未知時檢定平均數；也用來描述厚尾的報酬或損失。</span> <a class="term-see" href="../statistics/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>母體</dt><dd>想了解的全體，例如全部保戶。<span class="term-why">為什麼用：通常看不到全體，只能用樣本推估。</span></dd></div><div class="term-row"><dt>標準差</dt><dd>結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。<span class="term-why">為什麼用：最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。</span><span class="term-eg">例：報酬一半 +10%、一半 −10%，平均 0，標準差 10%。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>卡方分配</dt><dd>常態變數平方加總的分配，只有正值、右偏。<span class="term-why">為什麼用：檢定變異數、適合度，以及 VaR 回測的 Kupiec 檢定。</span></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>自由度</dt><dd>可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。<span class="term-why">為什麼用：決定 t、卡方分配的形狀。</span></dd></div><div class="term-row"><dt>VaR</dt><dd>在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。<span class="term-why">為什麼用：一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。</span><span class="term-eg">例：缺點是只說門檻、不說超過門檻後會賠多少。</span> <a class="term-see" href="../risk/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>回測</dt><dd>拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。<span class="term-why">為什麼用：檢查模型是不是在低估風險。</span> <a class="term-see" href="../ntuc/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>厚尾</dt><dd>極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。<span class="term-why">為什麼用：用常態假設會低估 99.5% 這種高分位數，資本就算少了。</span> <a class="term-see" href="../ntuc/interview.html#q13">完整說明 →</a></dd></div><div class="term-row"><dt>尾部</dt><dd>分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。<span class="term-why">為什麼用：風險管理最在意的就是尾部，因為大災難都在那裡。</span></dd></div><div class="term-row"><dt>標準誤</dt><dd>估計量的標準差。樣本平均的標準誤是 σ/√n。<span class="term-why">為什麼用：告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。</span><span class="term-eg">例：個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。</span></dd></div></dl></details></article><article class="answer-card" id="q04"><div class="card-heading"><span class="question-number">統計學 · 04</span><h2>p 值、信賴區間、顯著水準與檢定力怎麼說清楚？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能正確定義 <span class="term" tabindex="0" data-t="t189">p 值</span>，不說成「<span class="term" tabindex="0" data-t="t190">虛無假設</span>為真的機率」，並分清統計顯著與實際重要。</p>
+<p><strong>用一個情境記四個分配：</strong>檢查一家保險公司今年的平均理賠是否和去年（5,000 元）不同。</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>用什麼</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知道母體標準差（很少見）</td>
+<td>Z</td>
+<td>標準化後就是標準常態</td>
+</tr>
+<tr>
+<td>不知道母體標準差，用樣本標準差代替</td>
+<td>t</td>
+<td>多了一層「估標準差」的誤差，尾巴比較厚</td>
+</tr>
+<tr>
+<td>想檢定理賠的「波動」是否改變</td>
+<td>卡方</td>
+<td>樣本變異數的分配</td>
+</tr>
+<tr>
+<td>比較兩家公司的波動，或檢定回歸整體是否有用</td>
+<td>F</td>
+<td>兩個變異數的比值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>t 分配為什麼尾巴厚：</strong>t 值＝(樣本平均－5,000) ÷ (樣本標準差 / √n)。分母的「樣本標準差」本身也是估出來的，偶爾會估得特別小，分母一小，t 值就特別大，所以極端值比常態多。樣本越大，樣本標準差越準，t 分配就越接近常態。例：自由度 5 時，雙尾 5% 的臨界值是 2.57；自由度 30 時是 2.04；常態是 1.96。</p>
+<p><strong>自由度為什麼是 n－1：</strong>算樣本標準差之前先用資料算了平均，各資料離平均的差加起來一定是 0，所以只有 n－1 個差是可以自由變動的。</p>
+<p><strong>其他常用情境：</strong>兩組獨立樣本比較平均用 Welch t；同一群人前後比較，先算每個人的差，再對差做 t 檢定（配對 t）；VaR 回測的 <span class="term" tabindex="0" data-t="t214">Kupiec 檢定</span>用卡方。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 12 個名詞</summary><dl><div class="term-row"><dt>t 分配</dt><dd>形狀像常態但尾巴比較厚的分配。自由度越小尾巴越厚，自由度大時接近常態。<span class="term-why">為什麼用：母體標準差未知時檢定平均數；也用來描述厚尾的報酬或損失。</span> <a class="term-see" href="../statistics/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>母體</dt><dd>想了解的全體，例如全部保戶。<span class="term-why">為什麼用：通常看不到全體，只能用樣本推估。</span></dd></div><div class="term-row"><dt>標準差</dt><dd>結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。<span class="term-why">為什麼用：最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。</span><span class="term-eg">例：報酬一半 +10%、一半 −10%，平均 0，標準差 10%。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>卡方分配</dt><dd>常態變數平方加總的分配，只有正值、右偏。<span class="term-why">為什麼用：檢定變異數、適合度，以及 VaR 回測的 Kupiec 檢定。</span></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>自由度</dt><dd>可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。<span class="term-why">為什麼用：決定 t、卡方分配的形狀。</span></dd></div><div class="term-row"><dt>VaR</dt><dd>在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。<span class="term-why">為什麼用：一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。</span><span class="term-eg">例：缺點是只說門檻、不說超過門檻後會賠多少。</span> <a class="term-see" href="../risk/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>回測</dt><dd>拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。<span class="term-why">為什麼用：檢查模型是不是在低估風險。</span> <a class="term-see" href="../ntuc/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>厚尾</dt><dd>極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。<span class="term-why">為什麼用：用常態假設會低估 99.5% 這種高分位數，資本就算少了。</span> <a class="term-see" href="../ntuc/interview.html#q13">完整說明 →</a></dd></div><div class="term-row"><dt>Kupiec 檢定</dt><dd>檢定「實際例外次數的比例」是不是和 VaR 宣稱的機率一致，用概似比統計量對照卡方分配。<span class="term-why">為什麼用：VaR 回測的標準方法。</span> <a class="term-see" href="../ntuc/interview.html#q14">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q04"><div class="card-heading"><span class="question-number">統計學 · 04</span><h2>p 值、信賴區間、顯著水準與檢定力怎麼說清楚？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能正確定義 <span class="term" tabindex="0" data-t="t189">p 值</span>，不說成「<span class="term" tabindex="0" data-t="t190">虛無假設</span>為真的機率」，並分清統計顯著與實際重要。</p>
 <p><strong>結論：</strong>p 值是在虛無假設成立時，得到至少和目前一樣極端結果的機率；它越小，表示資料越不像純粹的抽樣誤差。<span class="term" tabindex="0" data-t="t191">顯著水準</span>是事先決定能容忍的<span class="term" tabindex="0" data-t="t193">第一型錯誤</span>率；<span class="term" tabindex="0" data-t="t192">檢定力</span>是在對立假設為真時能正確拒絕的機率；<span class="term" tabindex="0" data-t="t188">信賴區間</span>是重複抽樣下有一定比例會涵蓋真值的區間。</p>
 <ol>
 <li><strong>兩種錯誤：</strong>第一型錯誤是把真的虛無假設拒絕，第二型是沒拒絕假的虛無假設。<span class="term" tabindex="0" data-t="t184">樣本</span>固定時，降低顯著水準會降低檢定力。</li>
@@ -1681,30 +1743,77 @@ L 429.84 188.64
 <li><strong><span class="term" tabindex="0" data-t="t211">收縮</span>估計：</strong><span class="term" tabindex="0" data-t="t182">信賴度</span>理論、ridge 回歸、<span class="term" tabindex="0" data-t="t210">貝氏</span>估計都是用一點偏誤換大幅降低變異數。</li>
 <li><strong>BLUE 的範圍：</strong>Gauss–<span class="term" tabindex="0" data-t="t160">Markov</span> 說 <span class="term" tabindex="0" data-t="t202">OLS</span> 是線性不偏估計量中變異數最小的，不是所有估計量中最好的。</li>
 </ol>
-<p>保險應用：小團體定價用信賴度加權，就是在小樣本下降低 MSE 的做法。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>保險應用：</strong><a href="../ntuc/interview.html#q12">信賴度理論與貝氏更新</a>。</p>
-<p>將誤差拆成 $\hat\theta-\theta=(\hat\theta-E\hat\theta)+(E\hat\theta-\theta)$，平方取期望，交叉項因中心化為零，得到：</p>
-<p>\[E[(\hat\theta-\theta)^2]=\operatorname{Var}(\hat\theta)+[\operatorname{Bias}(\hat\theta)]^2.\]</p>
-<p>只用第一筆觀察 $X_1$ 估平均，即使樣本集已增加到一萬筆，仍不偏，但變異數一直是 $\sigma^2$，不一致。反過來，樣本平均乘 $\frac{n-1}{n}$ 通常有限樣本有偏，卻在適當條件下一致。即：平均位置對，不代表每次都準；樣本多時會準，也不代表小樣本沒有偏。</p>
-<p>一致不自動保證期望收斂，要另有控制<span class="term" tabindex="0" data-t="t010">尾部</span>等條件。Gauss–Markov 的 BLUE 是「線性不偏估計量中變異數最小」，不是所有估計方法都輸給 OLS。收縮與 ridge 以偏誤交換變異數，應用<span class="term" tabindex="0" data-t="t207">樣本外</span>誤差評價；<span class="term" tabindex="0" data-t="t218">因果</span>估計則要先處理識別問題。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 13 個名詞</summary><dl><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>不偏</dt><dd>重複抽樣很多次，估計值的平均剛好等於真值。<span class="term-why">為什麼用：表示沒有系統性高估或低估；但單次估計仍可能差很多。</span></dd></div><div class="term-row"><dt>估計量</dt><dd>用樣本算母體參數的規則，例如「樣本平均」是估計母體平均的估計量。<span class="term-why">為什麼用：換一批樣本結果就不同，所以估計量本身是隨機的、有分配。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>均方誤差</dt><dd>估計誤差平方的平均，等於變異數＋偏誤的平方。<span class="term-why">為什麼用：同時考慮準不準（偏誤）和穩不穩（變異），有時略有偏但很穩的估計量更好。</span></dd></div><div class="term-row"><dt>收縮估計</dt><dd>把估計值往整體平均「拉回」一點，用一點偏誤換大幅降低變異。<span class="term-why">為什麼用：小樣本時讓均方誤差變小。</span></dd></div><div class="term-row"><dt>信賴度理論</dt><dd>資料少時，費率＝Z × 自己的經驗＋(1−Z) × 整體經驗。資料越多，Z 越接近 1，越相信自己的經驗。<span class="term-why">為什麼用：小團體的經驗波動太大，直接用會定錯價。</span> <a class="term-see" href="../ntuc/interview.html#q12">完整說明 →</a></dd></div><div class="term-row"><dt>貝氏</dt><dd>先有一個看法（先驗），看到資料後更新成新的看法（後驗）。<span class="term-why">為什麼用：資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。</span></dd></div><div class="term-row"><dt>多狀態模型</dt><dd>把人分成幾個狀態（健康、失能、死亡），估每年從一個狀態轉到另一個的機率，用矩陣連乘預測未來。<span class="term-why">為什麼用：長照、失能險的定價工具。</span></dd></div><div class="term-row"><dt>OLS</dt><dd>選回歸係數讓「實際值和預測值差距的平方和」最小。<span class="term-why">為什麼用：最基本的回歸方法；誤差常態時和最大概似一樣。</span></dd></div><div class="term-row"><dt>尾部</dt><dd>分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。<span class="term-why">為什麼用：風險管理最在意的就是尾部，因為大災難都在那裡。</span></dd></div><div class="term-row"><dt>樣本外</dt><dd>模型用一段資料估計（樣本內），再拿沒用過的資料檢驗（樣本外）。<span class="term-why">為什麼用：避免模型只是記住了樣本的雜訊（過度配適）。</span></dd></div><div class="term-row"><dt>因果推論</dt><dd>分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。<span class="term-why">為什麼用：例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。</span> <a class="term-see" href="../ntuc/interview.html#q09">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q06"><div class="card-heading"><span class="question-number">統計學 · 06</span><h2>OLS、最大概似與動差法有什麼關係？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道三種估計方法的邏輯，以及在什麼條件下它們給出相同答案。</p>
+<p>保險應用：小團體定價用信賴度加權，就是在小樣本下降低 MSE 的做法。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>用打靶來想：</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>不偏</th>
+<th>有偏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>變異小</strong></td>
+<td>子彈集中在靶心（最好）</td>
+<td>子彈集中，但偏離靶心一點</td>
+</tr>
+<tr>
+<td><strong>變異大</strong></td>
+<td>平均在靶心，但很散</td>
+<td>又偏又散（最差）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>不偏：</strong>很多次的平均剛好在靶心。</li>
+<li><strong>一致：</strong>樣本越多，子彈越集中到靶心。</li>
+<li><strong>均方誤差（MSE）：</strong>子彈離靶心距離的平方平均＝變異數＋偏誤的平方。有時「略有偏但很集中」的 MSE 比「不偏但很散」還小，例如小團體保費用信賴度加權。</li>
+</ul>
+<p><strong>兩個反例：</strong></p>
+<ol>
+<li>只用第一筆資料估平均：不偏（平均而言對），但樣本再多都只看一筆，永遠不會更準，所以不一致。</li>
+<li>變異數除以 n（而不是 n－1）：小樣本會偏小一點（有偏），但樣本多時差異消失，所以一致。</li>
+</ol>
+<p><strong>BLUE 的意思：</strong>Gauss–Markov 定理說，OLS 是「線性、不偏」的估計量中變異數最小的；不代表它比所有估計方法都好，例如 ridge 回歸用一點偏誤換更小的 MSE。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 10 個名詞</summary><dl><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>不偏</dt><dd>重複抽樣很多次，估計值的平均剛好等於真值。<span class="term-why">為什麼用：表示沒有系統性高估或低估；但單次估計仍可能差很多。</span></dd></div><div class="term-row"><dt>估計量</dt><dd>用樣本算母體參數的規則，例如「樣本平均」是估計母體平均的估計量。<span class="term-why">為什麼用：換一批樣本結果就不同，所以估計量本身是隨機的、有分配。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>均方誤差</dt><dd>估計誤差平方的平均，等於變異數＋偏誤的平方。<span class="term-why">為什麼用：同時考慮準不準（偏誤）和穩不穩（變異），有時略有偏但很穩的估計量更好。</span></dd></div><div class="term-row"><dt>收縮估計</dt><dd>把估計值往整體平均「拉回」一點，用一點偏誤換大幅降低變異。<span class="term-why">為什麼用：小樣本時讓均方誤差變小。</span></dd></div><div class="term-row"><dt>信賴度理論</dt><dd>資料少時，費率＝Z × 自己的經驗＋(1−Z) × 整體經驗。資料越多，Z 越接近 1，越相信自己的經驗。<span class="term-why">為什麼用：小團體的經驗波動太大，直接用會定錯價。</span> <a class="term-see" href="../ntuc/interview.html#q12">完整說明 →</a></dd></div><div class="term-row"><dt>貝氏</dt><dd>先有一個看法（先驗），看到資料後更新成新的看法（後驗）。<span class="term-why">為什麼用：資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。</span></dd></div><div class="term-row"><dt>多狀態模型</dt><dd>把人分成幾個狀態（健康、失能、死亡），估每年從一個狀態轉到另一個的機率，用矩陣連乘預測未來。<span class="term-why">為什麼用：長照、失能險的定價工具。</span></dd></div><div class="term-row"><dt>OLS</dt><dd>選回歸係數讓「實際值和預測值差距的平方和」最小。<span class="term-why">為什麼用：最基本的回歸方法；誤差常態時和最大概似一樣。</span></dd></div></dl></details></article><article class="answer-card" id="q06"><div class="card-heading"><span class="question-number">統計學 · 06</span><h2>OLS、最大概似與動差法有什麼關係？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道三種估計方法的邏輯，以及在什麼條件下它們給出相同答案。</p>
 <p><strong>結論：</strong><span class="term" tabindex="0" data-t="t202">OLS</span> 選係數讓殘差平方和最小；<span class="term" tabindex="0" data-t="t201">最大概似</span>法先假設資料的分配，選讓觀察資料出現機率最大的參數；動差法讓理論動差等於<span class="term" tabindex="0" data-t="t184">樣本</span>動差。在誤差為同變異常態的線性回歸下，最大概似的係數和 OLS 完全相同；OLS 的一階條件 $X^\top(y-X\hat\beta)=0$ 也正是一組動差條件。</p>
 <ol>
 <li><strong>為什麼 MLE 等於 OLS：</strong>常態對數概似中和係數有關的只有 $-\frac{1}{2\sigma^2}\sum(y_i-x_i^\top\beta)^2$，最大化它就是最小化平方和。</li>
 <li><strong>分配不同結果就不同：</strong>誤差若是拉普拉斯分配，MLE 變成最小絕對偏差。</li>
 <li><strong>MLE 的好處：</strong>大樣本下一致、漸近常態、漸近有效，可以用<span class="term" tabindex="0" data-t="t214">概似比</span>做檢定。</li>
 </ol>
-<p>保險應用：死亡率 $\hat\mu=D/E$ 是 <span class="term" tabindex="0" data-t="t204">Poisson</span> 下的 MLE，<span class="term" tabindex="0" data-t="t203">GLM</span> 費率模型也是用最大概似估計。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>保險應用：</strong><a href="../ntuc/interview.html#q16">死亡率的最大概似估計</a>、<a href="../ntuc/interview.html#q11">GLM 定價</a>。</p>
-<p>若 $y_i=x_i^\top\beta+u_i$ 且給定 X 後誤差<span class="term" tabindex="0" data-t="t245">獨立</span> $N(0,\sigma^2)$，對數概似為：</p>
-<p>\[\ell=-\frac n2\log(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum_i(y_i-x_i^\top\beta)^2.\]</p>
-<p>固定 $\sigma^2$ 時，前項不受係數影響，後項只有平方和且帶負號，故最大概似與 OLS 的係數相同。OLS 一階條件為 $X^\top(y-X\hat\beta)=0$，也可看成樣本殘差與解釋變數的動差為零。若假設拉普拉斯誤差，最大概似對應絕對偏差最小，而非平方和。</p>
-<p>含 $X^2$ 的迴歸仍可對係數線性，因此可用 OLS。「圖形彎曲」與「參數非線性」要分開。給定模型可識別與適當條件，最大概似有大樣本性質，但錯誤的分配設定仍可能影響推論。</p>
-<p>接續：<a href="../regression/interview.html#q03">回歸假設與因果</a>、<a href="../regression/interview.html#q04">誤差的三種問題</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 7 個名詞</summary><dl><div class="term-row"><dt>OLS</dt><dd>選回歸係數讓「實際值和預測值差距的平方和」最小。<span class="term-why">為什麼用：最基本的回歸方法；誤差常態時和最大概似一樣。</span></dd></div><div class="term-row"><dt>最大概似估計</dt><dd>選一組參數，讓「觀察到目前這些資料」的機率最大。<span class="term-why">為什麼用：最通用的估計方法，大樣本下性質很好；GLM、死亡率估計都用它。</span><span class="term-eg">例：Poisson 下死亡率的 MLE = 死亡數 ÷ 曝險人年。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>Kupiec 檢定</dt><dd>檢定「實際例外次數的比例」是不是和 VaR 宣稱的機率一致，用概似比統計量對照卡方分配。<span class="term-why">為什麼用：VaR 回測的標準方法。</span> <a class="term-see" href="../ntuc/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>Poisson 分配</dt><dd>描述「一段期間發生幾次」的分配，平均等於變異數。<span class="term-why">為什麼用：理賠次數、死亡人數的標準模型。</span></dd></div><div class="term-row"><dt>GLM</dt><dd>回歸的推廣：結果可以是次數（Poisson）、金額（Gamma）、是否（Logistic），透過連結函數連到解釋變數。<span class="term-why">為什麼用：保險定價的標準工具，係數取指數就是費率相對數。</span> <a class="term-see" href="../ntuc/interview.html#q11">完整說明 →</a></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div></dl></details></article><article class="answer-card" id="q07"><div class="card-heading"><span class="question-number">統計學 · 07</span><h2>獨立、不相關、條件期望與 martingale 有什麼關係？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能用反例分清<span class="term" tabindex="0" data-t="t245">獨立</span>與不相關，知道<span class="term" tabindex="0" data-t="t244">條件期望</span>與全期望法則，並能連到 <span class="term" tabindex="0" data-t="t075">martingale</span> 與波動群聚。</p>
+<p>保險應用：死亡率 $\hat\mu=D/E$ 是 <span class="term" tabindex="0" data-t="t204">Poisson</span> 下的 MLE，<span class="term" tabindex="0" data-t="t203">GLM</span> 費率模型也是用最大概似估計。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>三種方法用一句話分辨：</strong></p>
+<ul>
+<li><strong>OLS：</strong>畫一條線，讓所有點到線的垂直距離平方加起來最小。</li>
+<li><strong>最大概似（MLE）：</strong>先假設資料怎麼產生（例如常態分配），再找參數，讓「看到目前這些資料」的機率最大。</li>
+<li><strong>動差法：</strong>讓模型的平均、<span class="term" tabindex="0" data-t="t001">變異數</span>等，等於樣本的平均、變異數。</li>
+</ul>
+<p><strong>例子：估計一枚硬幣正面的機率。</strong>擲 10 次出現 7 次正面。</p>
+<ul>
+<li>MLE：哪個機率讓「10 次出現 7 次」最有可能？算出來是 0.7。</li>
+<li>動差法：樣本平均是 0.7，令理論平均＝0.7，也是 0.7。</li>
+</ul>
+<p><strong>為什麼在常態假設下 MLE 等於 OLS：</strong>常態分配的機率和「距離平方」有關，距離越大機率越小。要讓所有資料出現的機率最大，就要讓距離平方總和最小，剛好就是 OLS。</p>
+<p><strong>保險的例子：</strong>死亡率的 MLE 是「死亡人數 ÷ <span class="term" tabindex="0" data-t="t205">曝險人年</span>」；GLM 定價也是用 MLE 估計係數。</p>
+<p><strong>分配假設錯了會怎樣：</strong>例如誤差其實是<span class="term" tabindex="0" data-t="t011">厚尾</span>，常態 MLE 會被極端值拉走；這時可以改用其他分配或穩健方法。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>OLS</dt><dd>選回歸係數讓「實際值和預測值差距的平方和」最小。<span class="term-why">為什麼用：最基本的回歸方法；誤差常態時和最大概似一樣。</span></dd></div><div class="term-row"><dt>最大概似估計</dt><dd>選一組參數，讓「觀察到目前這些資料」的機率最大。<span class="term-why">為什麼用：最通用的估計方法，大樣本下性質很好；GLM、死亡率估計都用它。</span><span class="term-eg">例：Poisson 下死亡率的 MLE = 死亡數 ÷ 曝險人年。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>Kupiec 檢定</dt><dd>檢定「實際例外次數的比例」是不是和 VaR 宣稱的機率一致，用概似比統計量對照卡方分配。<span class="term-why">為什麼用：VaR 回測的標準方法。</span> <a class="term-see" href="../ntuc/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>Poisson 分配</dt><dd>描述「一段期間發生幾次」的分配，平均等於變異數。<span class="term-why">為什麼用：理賠次數、死亡人數的標準模型。</span></dd></div><div class="term-row"><dt>GLM</dt><dd>回歸的推廣：結果可以是次數（Poisson）、金額（Gamma）、是否（Logistic），透過連結函數連到解釋變數。<span class="term-why">為什麼用：保險定價的標準工具，係數取指數就是費率相對數。</span> <a class="term-see" href="../ntuc/interview.html#q11">完整說明 →</a></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>Offset</dt><dd>曝險量（有效保單年數、人年）。在 GLM 中以 log(曝險) 放進模型、係數固定為 1，讓模型比的是「每單位曝險的次數」。<span class="term-why">為什麼用：保了半年和保一年的人理賠機會不同，要先換成同樣的單位。</span></dd></div><div class="term-row"><dt>厚尾</dt><dd>極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。<span class="term-why">為什麼用：用常態假設會低估 99.5% 這種高分位數，資本就算少了。</span> <a class="term-see" href="../ntuc/interview.html#q13">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q07"><div class="card-heading"><span class="question-number">統計學 · 07</span><h2>獨立、不相關、條件期望與 martingale 有什麼關係？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能用反例分清<span class="term" tabindex="0" data-t="t245">獨立</span>與不相關，知道<span class="term" tabindex="0" data-t="t244">條件期望</span>與全期望法則，並能連到 <span class="term" tabindex="0" data-t="t075">martingale</span> 與波動群聚。</p>
 <p><strong>結論：</strong>獨立是知道一個變數完全不改變另一個的分配；不相關只是線性共變為零。獨立（且動差存在）推得出不相關，反之不行。條件期望 $E(Y\mid X)$ 是知道 $X$ 後對 $Y$ 的最佳預測；martingale 是條件期望等於現在值的過程，不要求增量獨立。</p>
 <ol>
 <li><strong>反例：</strong>$X$ 等機率為 −1、0、1，$Y=X^2$，<span class="term" tabindex="0" data-t="t002">共變異數</span>為零，但 $Y$ 完全由 $X$ 決定。</li>
 <li><strong>全期望與全變異：</strong>$E[E(Y\mid X)]=E(Y)$；$\operatorname{Var}(Y)=E[\operatorname{Var}(Y\mid X)]+\operatorname{Var}(E[Y\mid X])$，也就是組內變異加組間變異。</li>
 <li><strong>金融意義：</strong>報酬可能不相關（方向猜不到），但平方報酬相關（波動猜得到），這就是 <span class="term" tabindex="0" data-t="t238">GARCH</span> 的基礎。</li>
 </ol>
-<p>保險應用：全變異數拆解正是 <span class="term" tabindex="0" data-t="t182">Bühlmann</span> 信賴度的 EPV 與 VHM；<span class="term" tabindex="0" data-t="t217">尾部相依</span>也提醒我們「<span class="term" tabindex="0" data-t="t003">相關係數</span>低」不代表危機時不會一起崩。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p>令 X 在 −1、0、1 各以三分之一機率出現，Y=X²。對稱性給 $E(X)=E(XY)=0$，所以共變異數為零；但知道 X 就完全知道 Y，明顯不獨立。</p>
-<p>全期望法則是 $E[E(Y\mid X)]=E(Y)$。先依 X 分組算組內平均，再按各組機率加權，就回到總平均。總<span class="term" tabindex="0" data-t="t001">變異數</span>也可拆成 $E[\operatorname{Var}(Y\mid X)]+\operatorname{Var}(E[Y\mid X])$，也就是組內差異加組間平均差異。</p>
-<p>若 $M_t=M_{t-1}+\epsilon_t$ 且 $E(\epsilon_t\mid\mathcal F_{t-1})=0$，則 M 是適當可積條件下的 martingale。誤差大小可依過去波動改變，因此可有波動叢聚；水準往往不<span class="term" tabindex="0" data-t="t231">平穩</span>。即：平均猜不到，不代表風險大小也猜不到。</p>
-<p>接續：<a href="../derivatives/interview.html#q03">martingale 與測度</a>、<a href="../regression/interview.html#q10">GARCH</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 10 個名詞</summary><dl><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>條件期望</dt><dd>知道某些資訊後的平均預測 E(Y|X)。全期望法則：先分組平均再加權，等於總平均；全變異數＝組內變異的平均＋組間平均的變異。<span class="term-why">為什麼用：信賴度理論、回歸、martingale 都建立在條件期望上。</span></dd></div><div class="term-row"><dt>Martingale</dt><dd>在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。<span class="term-why">為什麼用：在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。</span> <a class="term-see" href="../derivatives/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>共變異數</dt><dd>兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。<span class="term-why">為什麼用：組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。</span></dd></div><div class="term-row"><dt>GARCH</dt><dd>預測「波動大小」的模型：最近衝擊越大、上一期波動越大，下一期波動預測就越大。<span class="term-why">為什麼用：金融資料有「大波動之後常接大波動」的群聚現象，VaR 和避險都需要好的波動預測。</span> <a class="term-see" href="../regression/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>信賴度理論</dt><dd>資料少時，費率＝Z × 自己的經驗＋(1−Z) × 整體經驗。資料越多，Z 越接近 1，越相信自己的經驗。<span class="term-why">為什麼用：小團體的經驗波動太大，直接用會定錯價。</span> <a class="term-see" href="../ntuc/interview.html#q12">完整說明 →</a></dd></div><div class="term-row"><dt>尾部相依</dt><dd>一個風險出現極端值時，另一個也出現極端值的機率。<span class="term-why">為什麼用：常態假設的尾部相依是零，會低估危機時同時大損失的機率。</span></dd></div><div class="term-row"><dt>相關係數</dt><dd>把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。<span class="term-why">為什麼用：直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>平穩</dt><dd>資料的平均、變異數、相關結構不隨時間改變。<span class="term-why">為什麼用：要用過去估計未來，規律就不能一直變；不平穩的資料直接回歸可能得到假關係。</span> <a class="term-see" href="../regression/interview.html#q06">完整說明 →</a></dd></div></dl></details></article></main><script type="application/json" id="glossary-data">{"t000": {"n": "標準差", "w": "結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。", "y": "最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。", "e": "報酬一半 +10%、一半 −10%，平均 0，標準差 10%。", "s": ""}, "t001": {"n": "變異數", "w": "標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。", "y": "變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。", "e": "", "s": ""}, "t002": {"n": "共變異數", "w": "兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。", "y": "組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。", "e": "", "s": ""}, "t003": {"n": "相關係數", "w": "把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。", "y": "直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。", "e": "", "s": ""}, "t008": {"n": "VaR", "w": "在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。", "y": "一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。", "e": "缺點是只說門檻、不說超過門檻後會賠多少。", "s": "../risk/interview.html#q03"}, "t010": {"n": "尾部", "w": "分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。", "y": "風險管理最在意的就是尾部，因為大災難都在那裡。", "e": "", "s": ""}, "t011": {"n": "厚尾", "w": "極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。", "y": "用常態假設會低估 99.5% 這種高分位數，資本就算少了。", "e": "", "s": "../ntuc/interview.html#q13"}, "t012": {"n": "偏態", "w": "分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。", "y": "右偏的損失，平均數會被少數大值拉高，用常態近似會失準。", "e": "", "s": ""}, "t018": {"n": "回測", "w": "拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。", "y": "檢查模型是不是在低估風險。", "e": "", "s": "../ntuc/interview.html#q14"}, "t026": {"n": "保險風險", "w": "死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。", "y": "這是保險公司本業承擔的風險，用 A/E 比率追蹤。", "e": "", "s": ""}, "t075": {"n": "Martingale", "w": "在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。", "y": "在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。", "e": "", "s": "../derivatives/interview.html#q03"}, "t160": {"n": "多狀態模型", "w": "把人分成幾個狀態（健康、失能、死亡），估每年從一個狀態轉到另一個的機率，用矩陣連乘預測未來。", "y": "長照、失能險的定價工具。", "e": "", "s": ""}, "t177": {"n": "純保費", "w": "只用來付期望理賠的保費，等於理賠機率 × 理賠金額。", "y": "保費的基礎，再加上附加費用才是實際保費。", "e": "", "s": ""}, "t178": {"n": "安全附加", "w": "在純保費之外多收的部分，用來支付費用、利潤，以及「實際理賠高於平均」的風險。", "y": "靠中央極限定理可以算出要附加多少，保戶越多，每人需要的附加越少。", "e": "", "s": "../ntuc/interview.html#q10"}, "t179": {"n": "風險彙集", "w": "把很多人的風險放在一起，讓個別的好壞互相抵銷，平均變得可預測。", "y": "保險能運作的根本原因。", "e": "", "s": ""}, "t180": {"n": "大數法則", "w": "樣本越多，樣本平均越接近真正的平均。", "y": "保戶夠多時，每人平均理賠會接近期望值，所以公司可以用期望損失定價。前提是風險彼此獨立。", "e": "", "s": "../statistics/interview.html#q02"}, "t181": {"n": "中央極限定理", "w": "不管原本分配長怎樣（只要有變異數），很多個獨立值的平均會接近常態分配，而且波動按 1/√n 縮小。", "y": "讓我們能算標準誤、信賴區間，也能算保險公司需要多少安全附加與資本。", "e": "", "s": "../statistics/interview.html#q02"}, "t182": {"n": "信賴度理論", "w": "資料少時，費率＝Z × 自己的經驗＋(1−Z) × 整體經驗。資料越多，Z 越接近 1，越相信自己的經驗。", "y": "小團體的經驗波動太大，直接用會定錯價。", "e": "", "s": "../ntuc/interview.html#q12"}, "t183": {"n": "母體", "w": "想了解的全體，例如全部保戶。", "y": "通常看不到全體，只能用樣本推估。", "e": "", "s": ""}, "t184": {"n": "樣本", "w": "實際觀察到的一部分資料。", "y": "用樣本算出的數字（估計量）來推估母體。", "e": "", "s": ""}, "t185": {"n": "估計量", "w": "用樣本算母體參數的規則，例如「樣本平均」是估計母體平均的估計量。", "y": "換一批樣本結果就不同，所以估計量本身是隨機的、有分配。", "e": "", "s": ""}, "t186": {"n": "抽樣分配", "w": "估計量在「重複抽很多次樣本」時會出現的所有值的分配。", "y": "知道估計量會差多少，才能做信賴區間與檢定。", "e": "", "s": ""}, "t187": {"n": "標準誤", "w": "估計量的標準差。樣本平均的標準誤是 σ/√n。", "y": "告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。", "e": "個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。", "s": ""}, "t188": {"n": "信賴區間", "w": "估計值加減約 2 個標準誤的範圍。95% 信賴區間是指：重複抽樣很多次，約 95% 的區間會包住真值。", "y": "比只報一個數字更能表達不確定性。", "e": "", "s": ""}, "t189": {"n": "p 值", "w": "假設「其實沒有效果」（虛無假設）成立時，看到至少和目前一樣極端結果的機率。", "y": "p 值很小代表資料不太像只是運氣。它不是「虛無假設為真的機率」。", "e": "", "s": "../statistics/interview.html#q04"}, "t190": {"n": "虛無假設", "w": "檢定時先假設「沒有效果、沒有差異」的那個說法。", "y": "檢定是看資料有沒有強烈到可以推翻它。", "e": "", "s": ""}, "t191": {"n": "顯著水準", "w": "事先決定可以容忍「誤判有效果」的機率，常用 5%。", "y": "p 值小於顯著水準就拒絕虛無假設。", "e": "", "s": ""}, "t192": {"n": "檢定力", "w": "真的有效果時，檢定能抓到它的機率。", "y": "樣本太少時檢定力低，有問題的模型也可能通過（例如 VaR 回測）。", "e": "", "s": ""}, "t193": {"n": "第一型與第二型錯誤", "w": "第一型是「其實沒效果卻說有」，第二型是「其實有效果卻說沒有」。", "y": "兩者互相取捨；風險管理中第二型錯誤常常更危險（沒發現模型低估風險）。", "e": "", "s": ""}, "t194": {"n": "自由度", "w": "可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。", "y": "決定 t、卡方分配的形狀。", "e": "", "s": ""}, "t195": {"n": "t 分配", "w": "形狀像常態但尾巴比較厚的分配。自由度越小尾巴越厚，自由度大時接近常態。", "y": "母體標準差未知時檢定平均數；也用來描述厚尾的報酬或損失。", "e": "", "s": "../statistics/interview.html#q03"}, "t196": {"n": "卡方分配", "w": "常態變數平方加總的分配，只有正值、右偏。", "y": "檢定變異數、適合度，以及 VaR 回測的 Kupiec 檢定。", "e": "", "s": ""}, "t198": {"n": "不偏", "w": "重複抽樣很多次，估計值的平均剛好等於真值。", "y": "表示沒有系統性高估或低估；但單次估計仍可能差很多。", "e": "", "s": ""}, "t200": {"n": "均方誤差", "w": "估計誤差平方的平均，等於變異數＋偏誤的平方。", "y": "同時考慮準不準（偏誤）和穩不穩（變異），有時略有偏但很穩的估計量更好。", "e": "", "s": ""}, "t201": {"n": "最大概似估計", "w": "選一組參數，讓「觀察到目前這些資料」的機率最大。", "y": "最通用的估計方法，大樣本下性質很好；GLM、死亡率估計都用它。", "e": "Poisson 下死亡率的 MLE = 死亡數 ÷ 曝險人年。", "s": ""}, "t202": {"n": "OLS", "w": "選回歸係數讓「實際值和預測值差距的平方和」最小。", "y": "最基本的回歸方法；誤差常態時和最大概似一樣。", "e": "", "s": ""}, "t203": {"n": "GLM", "w": "回歸的推廣：結果可以是次數（Poisson）、金額（Gamma）、是否（Logistic），透過連結函數連到解釋變數。", "y": "保險定價的標準工具，係數取指數就是費率相對數。", "e": "", "s": "../ntuc/interview.html#q11"}, "t204": {"n": "Poisson 分配", "w": "描述「一段期間發生幾次」的分配，平均等於變異數。", "y": "理賠次數、死亡人數的標準模型。", "e": "", "s": ""}, "t207": {"n": "樣本外", "w": "模型用一段資料估計（樣本內），再拿沒用過的資料檢驗（樣本外）。", "y": "避免模型只是記住了樣本的雜訊（過度配適）。", "e": "", "s": ""}, "t210": {"n": "貝氏", "w": "先有一個看法（先驗），看到資料後更新成新的看法（後驗）。", "y": "資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。", "e": "", "s": ""}, "t211": {"n": "收縮估計", "w": "把估計值往整體平均「拉回」一點，用一點偏誤換大幅降低變異。", "y": "小樣本時讓均方誤差變小。", "e": "", "s": ""}, "t214": {"n": "Kupiec 檢定", "w": "檢定「實際例外次數的比例」是不是和 VaR 宣稱的機率一致，用概似比統計量對照卡方分配。", "y": "VaR 回測的標準方法。", "e": "", "s": "../ntuc/interview.html#q14"}, "t217": {"n": "尾部相依", "w": "一個風險出現極端值時，另一個也出現極端值的機率。", "y": "常態假設的尾部相依是零，會低估危機時同時大損失的機率。", "e": "", "s": ""}, "t218": {"n": "因果推論", "w": "分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。", "y": "例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。", "e": "", "s": "../ntuc/interview.html#q09"}, "t231": {"n": "平穩", "w": "資料的平均、變異數、相關結構不隨時間改變。", "y": "要用過去估計未來，規律就不能一直變；不平穩的資料直接回歸可能得到假關係。", "e": "", "s": "../regression/interview.html#q06"}, "t238": {"n": "GARCH", "w": "預測「波動大小」的模型：最近衝擊越大、上一期波動越大，下一期波動預測就越大。", "y": "金融資料有「大波動之後常接大波動」的群聚現象，VaR 和避險都需要好的波動預測。", "e": "", "s": "../regression/interview.html#q10"}, "t244": {"n": "條件期望", "w": "知道某些資訊後的平均預測 E(Y|X)。全期望法則：先分組平均再加權，等於總平均；全變異數＝組內變異的平均＋組間平均的變異。", "y": "信賴度理論、回歸、martingale 都建立在條件期望上。", "e": "", "s": ""}, "t245": {"n": "獨立與不相關", "w": "獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。", "y": "保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。", "e": "", "s": ""}}</script><footer class="study-footer">參考擬答與教學試算。實際經歷請依自己完成的課程或專案回答。制度與時事查核日：2026/11/04。</footer></body></html>
+<p>保險應用：全變異數拆解正是 <span class="term" tabindex="0" data-t="t182">Bühlmann</span> 信賴度的 EPV 與 VHM；<span class="term" tabindex="0" data-t="t217">尾部相依</span>也提醒我們「<span class="term" tabindex="0" data-t="t003">相關係數</span>低」不代表危機時不會一起崩。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>例子一：不相關但不獨立。</strong>X 是 －1、0、1，各三分之一機率；Y＝X²。</p>
+<ul>
+<li>計算相關：X 和 Y 的共變異數是 0（正負互相抵銷），所以「不相關」。</li>
+<li>但知道 X 就完全知道 Y，所以「不獨立」。</li>
+<li>結論：相關係數只抓「直線關係」，抓不到彎曲的關係。</li>
+</ul>
+<p><strong>例子二：全期望法則。</strong>一家保險公司的保戶 60% 是年輕人（平均理賠 3,000 元）、40% 是年長者（平均 8,000 元）。</p>
+<ul>
+<li>整體平均＝0.6 × 3,000＋0.4 × 8,000＝5,000 元。</li>
+<li>這就是「先分組算平均，再按比例加權」，等於總平均。</li>
+</ul>
+<p><strong>例子三：總<span class="term" tabindex="0" data-t="t001">變異數</span>拆解。</strong>總波動＝「各組內部的波動平均」＋「各組平均之間的差異」。這正是信賴度理論的兩個成分：團體內的雜訊、團體間的真實差異。</p>
+<p><strong>martingale 的例子：</strong>公平賭局，每局平均不賺不賠，但如果輸了就加碼，下一局的波動變大。所以「平均猜不到」不代表「風險大小猜不到」，這就是 GARCH 的想法。</p>
+<p><strong>保險的提醒：</strong>相關係數接近零，不代表危機時不會一起出事（例如平常無關的兩種資產，在金融危機時一起暴跌），所以要用 <span class="term" tabindex="0" data-t="t216">copula</span> 看尾部相依。</p>
+<p>串聯：<a href="../derivatives/interview.html#q03">martingale</a>、<a href="../regression/interview.html#q10">GARCH</a>、<a href="../ntuc/interview.html#q15">copula</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 10 個名詞</summary><dl><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>條件期望</dt><dd>知道某些資訊後的平均預測 E(Y|X)。全期望法則：先分組平均再加權，等於總平均；全變異數＝組內變異的平均＋組間平均的變異。<span class="term-why">為什麼用：信賴度理論、回歸、martingale 都建立在條件期望上。</span></dd></div><div class="term-row"><dt>Martingale</dt><dd>在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。<span class="term-why">為什麼用：在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。</span> <a class="term-see" href="../derivatives/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>共變異數</dt><dd>兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。<span class="term-why">為什麼用：組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。</span></dd></div><div class="term-row"><dt>GARCH</dt><dd>預測「波動大小」的模型：最近衝擊越大、上一期波動越大，下一期波動預測就越大。<span class="term-why">為什麼用：金融資料有「大波動之後常接大波動」的群聚現象，VaR 和避險都需要好的波動預測。</span> <a class="term-see" href="../regression/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>信賴度理論</dt><dd>資料少時，費率＝Z × 自己的經驗＋(1−Z) × 整體經驗。資料越多，Z 越接近 1，越相信自己的經驗。<span class="term-why">為什麼用：小團體的經驗波動太大，直接用會定錯價。</span> <a class="term-see" href="../ntuc/interview.html#q12">完整說明 →</a></dd></div><div class="term-row"><dt>尾部相依</dt><dd>一個風險出現極端值時，另一個也出現極端值的機率。<span class="term-why">為什麼用：常態假設的尾部相依是零，會低估危機時同時大損失的機率。</span></dd></div><div class="term-row"><dt>相關係數</dt><dd>把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。<span class="term-why">為什麼用：直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>Copula</dt><dd>把「每個風險自己的分配」和「風險之間怎麼一起動」分開描述的工具。<span class="term-why">為什麼用：可以描述「平常不太相關、極端時一起崩」的尾部相依，相關係數做不到。</span> <a class="term-see" href="../ntuc/interview.html#q15">完整說明 →</a></dd></div></dl></details></article></main><script type="application/json" id="glossary-data">{"t000": {"n": "標準差", "w": "結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。", "y": "最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。", "e": "報酬一半 +10%、一半 −10%，平均 0，標準差 10%。", "s": ""}, "t001": {"n": "變異數", "w": "標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。", "y": "變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。", "e": "", "s": ""}, "t002": {"n": "共變異數", "w": "兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。", "y": "組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。", "e": "", "s": ""}, "t003": {"n": "相關係數", "w": "把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。", "y": "直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。", "e": "", "s": ""}, "t008": {"n": "VaR", "w": "在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。", "y": "一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。", "e": "缺點是只說門檻、不說超過門檻後會賠多少。", "s": "../risk/interview.html#q03"}, "t011": {"n": "厚尾", "w": "極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。", "y": "用常態假設會低估 99.5% 這種高分位數，資本就算少了。", "e": "", "s": "../ntuc/interview.html#q13"}, "t012": {"n": "偏態", "w": "分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。", "y": "右偏的損失，平均數會被少數大值拉高，用常態近似會失準。", "e": "", "s": ""}, "t018": {"n": "回測", "w": "拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。", "y": "檢查模型是不是在低估風險。", "e": "", "s": "../ntuc/interview.html#q14"}, "t026": {"n": "保險風險", "w": "死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。", "y": "這是保險公司本業承擔的風險，用 A/E 比率追蹤。", "e": "", "s": ""}, "t075": {"n": "Martingale", "w": "在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。", "y": "在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。", "e": "", "s": "../derivatives/interview.html#q03"}, "t160": {"n": "多狀態模型", "w": "把人分成幾個狀態（健康、失能、死亡），估每年從一個狀態轉到另一個的機率，用矩陣連乘預測未來。", "y": "長照、失能險的定價工具。", "e": "", "s": ""}, "t177": {"n": "純保費", "w": "只用來付期望理賠的保費，等於理賠機率 × 理賠金額。", "y": "保費的基礎，再加上附加費用才是實際保費。", "e": "", "s": ""}, "t178": {"n": "安全附加", "w": "在純保費之外多收的部分，用來支付費用、利潤，以及「實際理賠高於平均」的風險。", "y": "靠中央極限定理可以算出要附加多少，保戶越多，每人需要的附加越少。", "e": "", "s": "../ntuc/interview.html#q10"}, "t179": {"n": "風險彙集", "w": "把很多人的風險放在一起，讓個別的好壞互相抵銷，平均變得可預測。", "y": "保險能運作的根本原因。", "e": "", "s": ""}, "t180": {"n": "大數法則", "w": "樣本越多，樣本平均越接近真正的平均。", "y": "保戶夠多時，每人平均理賠會接近期望值，所以公司可以用期望損失定價。前提是風險彼此獨立。", "e": "", "s": "../statistics/interview.html#q02"}, "t181": {"n": "中央極限定理", "w": "不管原本分配長怎樣（只要有變異數），很多個獨立值的平均會接近常態分配，而且波動按 1/√n 縮小。", "y": "讓我們能算標準誤、信賴區間，也能算保險公司需要多少安全附加與資本。", "e": "", "s": "../statistics/interview.html#q02"}, "t182": {"n": "信賴度理論", "w": "資料少時，費率＝Z × 自己的經驗＋(1−Z) × 整體經驗。資料越多，Z 越接近 1，越相信自己的經驗。", "y": "小團體的經驗波動太大，直接用會定錯價。", "e": "", "s": "../ntuc/interview.html#q12"}, "t183": {"n": "母體", "w": "想了解的全體，例如全部保戶。", "y": "通常看不到全體，只能用樣本推估。", "e": "", "s": ""}, "t184": {"n": "樣本", "w": "實際觀察到的一部分資料。", "y": "用樣本算出的數字（估計量）來推估母體。", "e": "", "s": ""}, "t185": {"n": "估計量", "w": "用樣本算母體參數的規則，例如「樣本平均」是估計母體平均的估計量。", "y": "換一批樣本結果就不同，所以估計量本身是隨機的、有分配。", "e": "", "s": ""}, "t186": {"n": "抽樣分配", "w": "估計量在「重複抽很多次樣本」時會出現的所有值的分配。", "y": "知道估計量會差多少，才能做信賴區間與檢定。", "e": "", "s": ""}, "t187": {"n": "標準誤", "w": "估計量的標準差。樣本平均的標準誤是 σ/√n。", "y": "告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。", "e": "個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。", "s": ""}, "t188": {"n": "信賴區間", "w": "估計值加減約 2 個標準誤的範圍。95% 信賴區間是指：重複抽樣很多次，約 95% 的區間會包住真值。", "y": "比只報一個數字更能表達不確定性。", "e": "", "s": ""}, "t189": {"n": "p 值", "w": "假設「其實沒有效果」（虛無假設）成立時，看到至少和目前一樣極端結果的機率。", "y": "p 值很小代表資料不太像只是運氣。它不是「虛無假設為真的機率」。", "e": "", "s": "../statistics/interview.html#q04"}, "t190": {"n": "虛無假設", "w": "檢定時先假設「沒有效果、沒有差異」的那個說法。", "y": "檢定是看資料有沒有強烈到可以推翻它。", "e": "", "s": ""}, "t191": {"n": "顯著水準", "w": "事先決定可以容忍「誤判有效果」的機率，常用 5%。", "y": "p 值小於顯著水準就拒絕虛無假設。", "e": "", "s": ""}, "t192": {"n": "檢定力", "w": "真的有效果時，檢定能抓到它的機率。", "y": "樣本太少時檢定力低，有問題的模型也可能通過（例如 VaR 回測）。", "e": "", "s": ""}, "t193": {"n": "第一型與第二型錯誤", "w": "第一型是「其實沒效果卻說有」，第二型是「其實有效果卻說沒有」。", "y": "兩者互相取捨；風險管理中第二型錯誤常常更危險（沒發現模型低估風險）。", "e": "", "s": ""}, "t194": {"n": "自由度", "w": "可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。", "y": "決定 t、卡方分配的形狀。", "e": "", "s": ""}, "t195": {"n": "t 分配", "w": "形狀像常態但尾巴比較厚的分配。自由度越小尾巴越厚，自由度大時接近常態。", "y": "母體標準差未知時檢定平均數；也用來描述厚尾的報酬或損失。", "e": "", "s": "../statistics/interview.html#q03"}, "t196": {"n": "卡方分配", "w": "常態變數平方加總的分配，只有正值、右偏。", "y": "檢定變異數、適合度，以及 VaR 回測的 Kupiec 檢定。", "e": "", "s": ""}, "t198": {"n": "不偏", "w": "重複抽樣很多次，估計值的平均剛好等於真值。", "y": "表示沒有系統性高估或低估；但單次估計仍可能差很多。", "e": "", "s": ""}, "t200": {"n": "均方誤差", "w": "估計誤差平方的平均，等於變異數＋偏誤的平方。", "y": "同時考慮準不準（偏誤）和穩不穩（變異），有時略有偏但很穩的估計量更好。", "e": "", "s": ""}, "t201": {"n": "最大概似估計", "w": "選一組參數，讓「觀察到目前這些資料」的機率最大。", "y": "最通用的估計方法，大樣本下性質很好；GLM、死亡率估計都用它。", "e": "Poisson 下死亡率的 MLE = 死亡數 ÷ 曝險人年。", "s": ""}, "t202": {"n": "OLS", "w": "選回歸係數讓「實際值和預測值差距的平方和」最小。", "y": "最基本的回歸方法；誤差常態時和最大概似一樣。", "e": "", "s": ""}, "t203": {"n": "GLM", "w": "回歸的推廣：結果可以是次數（Poisson）、金額（Gamma）、是否（Logistic），透過連結函數連到解釋變數。", "y": "保險定價的標準工具，係數取指數就是費率相對數。", "e": "", "s": "../ntuc/interview.html#q11"}, "t204": {"n": "Poisson 分配", "w": "描述「一段期間發生幾次」的分配，平均等於變異數。", "y": "理賠次數、死亡人數的標準模型。", "e": "", "s": ""}, "t205": {"n": "Offset", "w": "曝險量（有效保單年數、人年）。在 GLM 中以 log(曝險) 放進模型、係數固定為 1，讓模型比的是「每單位曝險的次數」。", "y": "保了半年和保一年的人理賠機會不同，要先換成同樣的單位。", "e": "", "s": ""}, "t207": {"n": "樣本外", "w": "模型用一段資料估計（樣本內），再拿沒用過的資料檢驗（樣本外）。", "y": "避免模型只是記住了樣本的雜訊（過度配適）。", "e": "", "s": ""}, "t210": {"n": "貝氏", "w": "先有一個看法（先驗），看到資料後更新成新的看法（後驗）。", "y": "資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。", "e": "", "s": ""}, "t211": {"n": "收縮估計", "w": "把估計值往整體平均「拉回」一點，用一點偏誤換大幅降低變異。", "y": "小樣本時讓均方誤差變小。", "e": "", "s": ""}, "t214": {"n": "Kupiec 檢定", "w": "檢定「實際例外次數的比例」是不是和 VaR 宣稱的機率一致，用概似比統計量對照卡方分配。", "y": "VaR 回測的標準方法。", "e": "", "s": "../ntuc/interview.html#q14"}, "t216": {"n": "Copula", "w": "把「每個風險自己的分配」和「風險之間怎麼一起動」分開描述的工具。", "y": "可以描述「平常不太相關、極端時一起崩」的尾部相依，相關係數做不到。", "e": "", "s": "../ntuc/interview.html#q15"}, "t217": {"n": "尾部相依", "w": "一個風險出現極端值時，另一個也出現極端值的機率。", "y": "常態假設的尾部相依是零，會低估危機時同時大損失的機率。", "e": "", "s": ""}, "t238": {"n": "GARCH", "w": "預測「波動大小」的模型：最近衝擊越大、上一期波動越大，下一期波動預測就越大。", "y": "金融資料有「大波動之後常接大波動」的群聚現象，VaR 和避險都需要好的波動預測。", "e": "", "s": "../regression/interview.html#q10"}, "t244": {"n": "條件期望", "w": "知道某些資訊後的平均預測 E(Y|X)。全期望法則：先分組平均再加權，等於總平均；全變異數＝組內變異的平均＋組間平均的變異。", "y": "信賴度理論、回歸、martingale 都建立在條件期望上。", "e": "", "s": ""}, "t245": {"n": "獨立與不相關", "w": "獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。", "y": "保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。", "e": "", "s": ""}}</script><footer class="study-footer">參考擬答與教學試算。實際經歷請依自己完成的課程或專案回答。制度與時事查核日：2026/11/04。</footer></body></html>
