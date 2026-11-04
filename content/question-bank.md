@@ -1,8 +1,28 @@
-# 台大財金專業關｜題庫分類與準備順序
+# 財金面試｜跨課程題庫與準備順序
 
-這份導覽依提供的考古題去除重複問法，按理解順序整理。原文件主要是民國 100–112 年的面試回憶，題目可練習，當年的「現在、去年、最近」不能當成 2026 年現況。以下連結提供可直接口述的答案與追問；同一核心題的不同問法列在同一列。
+這份導覽依提供的考古題去除重複問法，按理解順序整理。先前題庫包含民國 100–112 年的面試回憶；本頁也整合四份新增 PDF 的學科問法，題目可練習，當年的「現在、去年、最近」不能當成 2026 年現況。以下連結提供可直接口述的答案與追問；同一核心題的不同問法列在同一列。
 
-## 先用一條主線回答
+
+## 一般財金面試：先讀這條路
+
+[統計：抽樣與推論](statistics/interview.html) → [回歸：外生性與模型](regression/interview.html#q14) → [投資：風險與定價](investments/interview.html) → [財管：現金流與估值](corporate/interview.html) → [國際金融：利率與匯率](international/interview.html) → [衍生性：複製與避險](derivatives/interview.html#q16) → [貨幣政策](money/interview.html) → [近期時事](current/interview.html)。
+
+只剩一小時，可先各練一題：中央極限定理、內生性、CAPM、NPV、拋補利率平價、Put–Call parity、Fed 如何影響市場。每題先講擬答，再自己重做一個數字例。
+
+個體經濟、總體經濟、貨幣銀行學與程式設計已依修課情況列入。賽局與銀行經營題是相鄰延伸，不視為已修獨立課程。
+
+## 四份附件各歸到哪裡
+
+| 附件 | 題型與處理方向 | 閱讀入口 |
+|---|---|---|
+| 面試問題整理.pdf（23 頁） | 統計、迴歸識別、公司理財、定價避險、經濟及程式題，按概念拆科並合併重複問法 | 下方逐科題目表 |
+| 課程問題.pdf（8 頁） | 貨銀、投資、財管、國際金融、衍生商品；將定理、機制與例子串起來 | 貨幣 → 投資 → 財管 → 國金 → 衍生 |
+| 推甄擬答.pdf（13 頁） | 保險與風險、分散與 CAPM、統計及個人動機 | 保險、風管、統計；個人經歷只採作答結構 |
+| 時事整理.pdf（13 頁） | 關稅、房貸、產業與貨幣政策等問題保留分析價值，現況以近期官方資料更新 | [近期時事與追問](current/interview.html) |
+
+已整合的擬答直接採正確定義與成立條件。個別考古題若缺資料，採明列假設的教學例，不把別人的實習、交易或研究成果當作自己的經歷。
+
+## 保險面試：先用一條主線回答
 
 保險公司的承諾與獲利 → 商品與資訊不對稱 → 會計如何記錄 → 資本能否承受損失 → 利率、匯率與避險 → 經營決策與時事。遇到公式追問，再接風險衡量、效用、投資組合及統計模型。
 
@@ -75,3 +95,194 @@
 修課老師、沒有修保險為何報考、成績、實習、考試進度與研究方向，屬個人背景題，不歸成學科定理。用自己的事實填「經驗 → 做了什麼 → 學到什麼 → 如何連到研究所」，不要把考古題分享者的經歷背成自己的經歷。教授姓名、當年抽題方式與個人感受也不當成今年固定制度。
 
 每題先說定義與目的，再講原因，給一個例子，最後交代成立條件。例如：「DV01 是每基點的金額敏感度，用來決定避險規模；因為利率改變折現價格，所以從價格導數得到；1 億、duration 8 約是每基點 8 萬；但大幅或非平行變動需要更多情境。」
+
+## 跨課程完整題目索引
+
+依概念順序練習，每題均有口述擬答與可展開的推理。
+
+### 統計學
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [母體、樣本、參數與估計量差在哪？為什麼平均數也有分配？](statistics/interview.html#q01) |
+| 02 | [大數法則與中央極限定理，分別解決什麼問題？](statistics/interview.html#q02) |
+| 03 | [什麼時候用 Z、t、卡方與 F？t 分配為什麼尾巴比較厚？](statistics/interview.html#q03) |
+| 04 | [p 值、信賴區間、顯著水準與檢定力怎麼說清楚？](statistics/interview.html#q04) |
+| 05 | [不偏、一致、有效與均方誤差，哪個比較重要？](statistics/interview.html#q05) |
+| 06 | [OLS、最大概似與動差法有什麼關係？](statistics/interview.html#q06) |
+| 07 | [獨立、不相關、條件期望與 martingale 有什麼關係？](statistics/interview.html#q07) |
+
+### 回歸與時間數列
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [回歸在做什麼？係數可以解釋成因果嗎？](regression/interview.html#q01) |
+| 02 | [OLS 是什麼？為什麼最小化平方誤差？](regression/interview.html#q02) |
+| 03 | [回歸假設各自是為了什麼？一定要常態嗎？](regression/interview.html#q03) |
+| 04 | [誤差平均為零就夠了嗎？殘差與 X 不相關代表外生嗎？](regression/interview.html#q14) |
+| 05 | [遺漏變數、加入無關變數與共線性會發生什麼？](regression/interview.html#q15) |
+| 06 | [異質變異、自相關與內生性，應該分別用什麼方法？](regression/interview.html#q16) |
+| 07 | [工具變數與 2SLS 為什麼能處理內生性？](regression/interview.html#q17) |
+| 08 | [Chow test 在檢驗什麼？為什麼要比較受限與不受限模型？](regression/interview.html#q18) |
+| 09 | [p 值、信賴區間、R² 能告訴我什麼？](regression/interview.html#q05) |
+| 10 | [平穩性是什麼？為什麼時間數列要管它？](regression/interview.html#q06) |
+| 11 | [Autocorrelation、ACF、PACF 是什麼？](regression/interview.html#q07) |
+| 12 | [AR、MA、ARMA、ARIMA 分別適用什麼？](regression/interview.html#q08) |
+| 13 | [趨勢、單根、差分、共整合如何連起來？](regression/interview.html#q09) |
+| 14 | [白噪音沒有自我相關，為什麼還可以用 GARCH？](regression/interview.html#q10) |
+| 15 | [時間數列和一般回歸相同與不同在哪？怎樣驗證預測？](regression/interview.html#q11) |
+| 16 | [Logistic、VAR、Granger 檢定怎麼選？](regression/interview.html#q12) |
+| 17 | [PCA 如何萃取殖利率曲線風險？和回歸有何不同？](regression/interview.html#q13) |
+| 18 | [異質變異、自我相關、內生性差在哪？怎麼修？](regression/interview.html#q04) |
+
+### 投資學
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [CAPM 的 beta 與標準差差在哪？為什麼分散能降低風險？](investments/interview.html#q01) |
+| 02 | [Sharpe、Treynor、Jensen alpha 與 M² 適合比較誰？](investments/interview.html#q02) |
+| 03 | [有效市場是什麼？如何用事件研究檢驗？](investments/interview.html#q03) |
+| 04 | [Fama–French、動能與 APT，比 CAPM 多了什麼？](investments/interview.html#q04) |
+| 05 | [票面利率、殖利率、即期利率與遠期利率差在哪？](investments/interview.html#q05) |
+| 06 | [行為財務與 ESG 能怎麼回答，才不是背名詞？](investments/interview.html#q06) |
+| 07 | [比特幣、高頻交易與長期投資，風險管理有何共同點？](investments/interview.html#q07) |
+
+### 財務管理
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [NPV 與 IRR 是什麼？兩者衝突時如何決策？](corporate/interview.html#q01) |
+| 02 | [為什麼估值用現金流，不直接用會計淨利？WACC 怎麼配？](corporate/interview.html#q02) |
+| 03 | [DCF、股利折現、本益比與股價淨值比各適合什麼？](corporate/interview.html#q03) |
+| 04 | [MM 定理在說什麼？既然有稅盾，為什麼不全部借錢？](corporate/interview.html#q04) |
+| 05 | [代理問題、股利與庫藏股，如何影響價值？](corporate/interview.html#q05) |
+| 06 | [併購怎麼判斷值得？現金收購和換股差在哪？](corporate/interview.html#q06) |
+| 07 | [企業生命週期、退出與財報科目，如何連到融資決策？](corporate/interview.html#q07) |
+
+### 國際金融
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [新臺幣升值，匯率數字應該上升還是下降？](international/interview.html#q01) |
+| 02 | [拋補利率平價怎麼推？遠期匯率是不是預測？](international/interview.html#q02) |
+| 03 | [未拋補平價、套利交易與購買力平價有什麼不同？](international/interview.html#q03) |
+| 04 | [三角套利怎麼判斷？出口商又該如何避險？](international/interview.html#q04) |
+| 05 | [為什麼資本自由流動、固定匯率與獨立貨幣政策不能全要？](international/interview.html#q05) |
+
+### 衍生性金融商品
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [什麼是套利？什麼時候可使用無套利定價？](derivatives/interview.html#q02) |
+| 02 | [保護性賣權、備兌買權和價差策略，損益到底差在哪？](derivatives/interview.html#q15) |
+| 03 | [Put–Call parity 是什麼？何時成立？](derivatives/interview.html#q01) |
+| 04 | [二項樹為什麼不用真實上漲機率？](derivatives/interview.html#q16) |
+| 05 | [用小朋友能懂的方式介紹 B–S？](derivatives/interview.html#q12) |
+| 06 | [B–S 模型是哪五個變數？](derivatives/interview.html#q05) |
+| 07 | [哪些假設建構出 B–S？如何評價這個模型？](derivatives/interview.html#q13) |
+| 08 | [為什麼 B–S 是兩項相減？N(d1)、N(d2) 代表什麼？](derivatives/interview.html#q09) |
+| 09 | [美式選擇權何時提前履約？期限越長一定越貴嗎？](derivatives/interview.html#q17) |
+| 10 | [隱含波動率是什麼？怎麼計算？](derivatives/interview.html#q06) |
+| 11 | [IV 能直接解出來嗎？不能時怎麼解？](derivatives/interview.html#q07) |
+| 12 | [B–S 價格為什麼與市場不同？](derivatives/interview.html#q10) |
+| 13 | [IV 能預測三個月後的波動率嗎？](derivatives/interview.html#q08) |
+| 14 | [如何估計未來 sigma？](derivatives/interview.html#q11) |
+| 15 | [Monte Carlo 與 Greeks 怎麼接到實際避險？](derivatives/interview.html#q18) |
+| 16 | [期貨、遠期與持有成本定價，為什麼期貨價不是預測？](derivatives/interview.html#q19) |
+| 17 | [期貨要賣幾口才能避險？為什麼不是一比一？](derivatives/interview.html#q20) |
+| 18 | [FRA、利率交換、換匯與 CDS，各自在交換什麼？](derivatives/interview.html#q21) |
+| 19 | [股權為什麼像買權？波動微笑與 put/call ratio 又代表什麼？](derivatives/interview.html#q22) |
+| 20 | [Random walk 與布朗運動有什麼差別？](derivatives/interview.html#q14) |
+| 21 | [Martingale 是什麼？與獨立、零相關有什麼關係？](derivatives/interview.html#q03) |
+| 22 | [Stationary、weak stationary、strong stationary 是什麼？](derivatives/interview.html#q04) |
+
+### 風險管理
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [簡單報酬、對數報酬、標準差與年化怎麼算？](risk/interview.html#q09) |
+| 02 | [有學過哪些風險？用什麼指標？有實際算過嗎？](risk/interview.html#q01) |
+| 03 | [風險如何衡量？](risk/interview.html#q02) |
+| 04 | [標準差、VaR、CTE 各看什麼？優缺點？](risk/interview.html#q03) |
+| 05 | [兩個方案的 CTE 相同，怎麼比較風險？](risk/interview.html#q04) |
+| 06 | [相同變異數如何比較？為什麼有人買樂透，也願意付保險費？](risk/interview.html#q13) |
+| 07 | [Beta、總風險和 CAPM 的關係是什麼？現實中有用嗎？](risk/interview.html#q10) |
+| 08 | [分散投資、效率前緣，以及 beta＝2 的追問怎麼回答？](risk/interview.html#q11) |
+| 09 | [Sharpe、Sortino、Jensen alpha 衡量什麼？怎麼判斷經理人能力？](risk/interview.html#q12) |
+| 10 | [如何比較不同人的風險趨避？50% 樂透實驗怎麼回答？](risk/interview.html#q05) |
+| 11 | [效用函數在風險趨避時有什麼特性？](risk/interview.html#q06) |
+| 12 | [風險趨避指標是什麼？為什麼這樣定義？](risk/interview.html#q07) |
+| 13 | [Risk aversion 和一、二階微分有什麼關係？](risk/interview.html#q08) |
+| 14 | [保險公司怎麼分析信用風險？PD、LGD、EAD 是什麼？](risk/interview.html#q14) |
+
+### IFRS 17／保險經營
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [保險公司欠什麼、賺什麼、投資什麼？有哪些風險？道德風險是什麼？](insurance/interview.html#q02) |
+| 02 | [產壽險如何估準備金、配置資產？保費誰比較高？](insurance/interview.html#q17) |
+| 03 | [逆選擇、道德風險、篩選與訊號如何分辨？](insurance/interview.html#q13) |
+| 04 | [道德危險、輕忽風險、宣告利率與利潤測試怎麼區分？](insurance/interview.html#q22) |
+| 05 | [核保、外溢保單與新風險定價如何兼顧資訊和公平？](insurance/interview.html#q14) |
+| 06 | [長壽風險是什麼？應推出年金、壽險還是長照險？](insurance/interview.html#q12) |
+| 07 | [投資型保單是什麼？](insurance/interview.html#q03) |
+| 08 | [保單包含什麼選擇權？為什麼低利率也可能解約？](insurance/interview.html#q18) |
+| 09 | [IFRS 17 與 ICS 各在解決什麼？以前升息為什麼也會出問題？](insurance/interview.html#q04) |
+| 10 | [RBC 怎麼算？哪一種係數比較高？](insurance/interview.html#q06) |
+| 11 | [為什麼 duration 不匹配？買二、三十年公債不就好了？](insurance/interview.html#q07) |
+| 12 | [資產與負債 duration 不匹配會怎樣？怎麼處理？](insurance/interview.html#q08) |
+| 13 | [美國升息對保險業有什麼影響？](insurance/interview.html#q01) |
+| 14 | [台灣壽險為什麼投資海外？有什麼風險、怎麼解決？](insurance/interview.html#q09) |
+| 15 | [買十年美國公債怎麼避險？短期選擇權、各國公債分散夠嗎？](insurance/interview.html#q10) |
+| 16 | [CFO 要你給一個匯率風險數字，你怎麼做？](insurance/interview.html#q19) |
+| 17 | [再保險為什麼有用？比例、溢額和超額賠款差在哪？](insurance/interview.html#q15) |
+| 18 | [巨災債券如何運作？和共保、地震險、營業中斷險有何關係？](insurance/interview.html#q16) |
+| 19 | [如果讓你經營一家保險公司，你會怎麼管理？](insurance/interview.html#q11) |
+| 20 | [2026 年接軌後碰到什麼問題？怎麼調整？目前資本標準？](insurance/interview.html#q05) |
+| 21 | [最近台灣保險業有哪些值得談的時事？](insurance/interview.html#q20) |
+| 22 | [年金改革、長照籌資與保險科技，面試怎麼提出有根據的看法？](insurance/interview.html#q21) |
+
+### 個體經濟
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [價格彈性怎麼算？每次加油固定花一千元，彈性是零嗎？](micro/interview.html#q01) |
+| 02 | [所得效果、替代效果、劣等財與季芬財怎麼串起來？](micro/interview.html#q02) |
+| 03 | [完全競爭廠商何時生產、停業或退出？壟斷有供給線嗎？](micro/interview.html#q03) |
+| 04 | [稅負由誰承擔？關稅、配額與補貼差在哪？](micro/interview.html#q04) |
+| 05 | [延伸題：納許均衡與混合策略，實際在解什麼？](micro/interview.html#q05) |
+
+### 總體經濟
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [GDP、名目實質、存量流量和失業率，如何避免混淆？](macro/interview.html#q01) |
+| 02 | [IS–LM 怎麼來？財政擴張為什麼可能排擠投資？](macro/interview.html#q02) |
+| 03 | [AD–AS、通膨、菲利普曲線與 Okun 法則怎麼連？](macro/interview.html#q03) |
+
+### 貨幣銀行學
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [央行如何影響利率？升降息與 QE 有什麼不同？](money/interview.html#q01) |
+| 02 | [貨幣乘數怎麼推？銀行是不是有準備金就能無限放款？](money/interview.html#q02) |
+| 03 | [延伸題：銀行擠兌、資本與流動性，分別處理什麼？](money/interview.html#q03) |
+
+### 程式設計與金融實作
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [Python 的 list、tuple、dict、set 怎麼選？](programming/interview.html#q01) |
+| 02 | [物件導向、函數與錯誤處理，面試要講到什麼程度？](programming/interview.html#q02) |
+| 03 | [用 Python 做預測或回測，怎麼避免看起來很準卻不能用？](programming/interview.html#q03) |
+| 04 | [區塊鏈如何串接？挖礦為什麼能降低竄改風險？](programming/interview.html#q04) |
+
+### 近期財經時事
+
+| 順序 | 題目與擬答 |
+|---|---|
+| 01 | [近期 Fed 決議，如何影響債券、股票、匯率與壽險？](current/interview.html#q01) |
+| 02 | [台灣央行利率與房貸措施，為什麼可以不同方向調整？](current/interview.html#q02) |
+| 03 | [IMF 最新展望如何連到地緣風險、通膨與台灣出口？](current/interview.html#q03) |
+| 04 | [AI 投資熱潮，怎麼判斷基本面成長與估值風險？](current/interview.html#q04) |
+| 05 | [金融業併購、永續與數位金融時事，如何回答得有邏輯？](current/interview.html#q05) |

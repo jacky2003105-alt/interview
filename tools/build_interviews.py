@@ -4,7 +4,8 @@ from pathlib import Path
 import re,html,json
 import markdown
 ROOT=Path(__file__).resolve().parents[1]
-COURSES={'regression':'回歸與時間數列','derivatives':'衍生性金融商品','risk':'風險管理','insurance':'IFRS 17／保險經營'}
+COURSES={'statistics': '統計學', 'regression': '回歸與時間數列', 'investments': '投資學', 'corporate': '財務管理', 'international': '國際金融', 'derivatives': '衍生性金融商品', 'risk': '風險管理', 'insurance': 'IFRS 17／保險經營', 'micro': '個體經濟', 'macro': '總體經濟', 'money': '貨幣銀行學', 'programming': '程式設計與金融實作', 'current': '近期財經時事'}
+FULL_COURSES={"regression","derivatives","risk","insurance"}
 
 ORDERS=json.loads((ROOT/'content/reading-order.json').read_text())
 
@@ -22,7 +23,7 @@ def render(s):
 def nav(course,mode='interview',home=False):
     pre='' if home else '../'
     options=('<option value="index.html" selected>選擇想讀的課程</option>' if home else '')+''.join(f'<option value="{pre}{c}/{"index" if mode=="notes" else "interview"}.html"'+(' selected' if c==course else '')+f'>{t}</option>' for c,t in COURSES.items())
-    links='' if home else '<div class="mode-links">'+''.join(f'<a href="{f}.html"'+(' aria-current="page"' if m==mode else '')+f'>{label}</a>' for m,f,label in [('interview','interview','面試速讀'),('notes','index','完整筆記')])+'</div>'
+    links='' if home else '<div class="mode-links">'+''.join(f'<a href="{f}.html"'+(' aria-current="page"' if m==mode else '')+f'>{label}</a>' for m,f,label in [('interview','interview','面試速讀'),('notes','index','完整筆記' if course in FULL_COURSES else '展開詳解')])+'</div>'
     return f'<nav class="site-nav" aria-label="課程與閱讀模式"><a class="brand" href="{pre}index.html">面試學習筆記</a><a href="{pre}question-bank.html">題庫導覽</a><label for="course-select">課程<select id="course-select">{options}</select></label>{links}</nav>'
 
 def shell(title,body,course=None,mode='interview',home=False):
@@ -57,9 +58,14 @@ for c,t in COURSES.items():
         # Local question anchors in the combined artifact must be unique by course.
         pdfcard=re.sub(r'href="#q(\d+)"',lambda m:f'href="#{c}-q{m[1]}"',pdfcard)
         allcards.append(pdfcard)
-    hero=f'<header class="study-hero"><div class="eyebrow">INTERVIEW PRACTICE · {len(qs):02d} ANSWERS</div><h1>{t}<br>面試時，可以這樣回答。</h1>{render(intro)}<div class="hero-actions"><a href="index.html">需要完整推導？讀完整筆記</a><a href="../pdf/四門課_面試擬答與解析.pdf">下載四門課擬答 PDF</a></div></header>'
+    hero=f'<header class="study-hero"><div class="eyebrow">INTERVIEW PRACTICE · {len(qs):02d} ANSWERS</div><h1>{t}<br>面試時，可以這樣回答。</h1>{render(intro)}<div class="hero-actions"><a href="index.html">需要更多推理？讀筆記／展開詳解</a><a href="../pdf/跨課程_面試擬答與解析.pdf">下載跨課程擬答 PDF</a></div></header>'
     page=shell(t+'面試速讀',hero+toolbar([(f'q{q[0]}',f'{i:02} '+q[1]) for i,q in enumerate(qs,1)])+'<main class="study-main">'+''.join(cards)+'</main>',c)
     (ROOT/c/'interview.html').write_text(page)
+    if c not in FULL_COURSES:
+        expanded=''.join(cards).replace('<details>','<details open>')
+        heading=f'<header class="study-hero"><div class="eyebrow">INTERVIEW EXPLANATIONS</div><h1>{t}：擬答與詳解</h1><p>依概念順序展開全部推理與例子。這裡是面試題詳解，可切回速讀練習口述。</p></header>'
+        (ROOT/c/'index.html').write_text(shell(t+'擬答詳解',heading+toolbar([(f'q{q[0]}',f'{i:02} '+q[1]) for i,q in enumerate(qs,1)],True)+'<main class="study-main">'+expanded+'</main>',c,'notes'))
+
 
 # Build the corrected 31-section IFRS notes in the same offline mathematical renderer.
 s=(ROOT/'content'/'insurance-notes.md').read_text();blocks=re.split(r'^## ',s,flags=re.M)[1:];cards=[];titles=[]
@@ -85,6 +91,7 @@ for c in ['regression','derivatives','risk']:
     if c=='derivatives':
         # Keep the full-course answers in sync with the new direct oral answers.
         for num,title,answer,reason in parse(c)[1]:
+            if int(num)>14:continue
             sid=f's{45+int(num):02}'
             pat=r'(<article class="unit" id="'+sid+r'">[\s\S]*?<div class="exans">)[\s\S]*?(</div>)'
             page,n=re.subn(pat,lambda m:m[1]+render(answer)+f'<p><a href="interview.html#q{num}">讀例子與面試追問</a></p>'+m[2],page,count=1)
@@ -92,12 +99,13 @@ for c in ['regression','derivatives','risk']:
     path.write_text(page)
 
 counts={c:len(parse(c)[1]) for c in COURSES}
-hero='<header class="study-hero"><div class="eyebrow">INTERVIEW FIELDNOTES · '+str(sum(counts.values()))+' ANSWERS</div><h1>把理解，說成答案。</h1><p>先讀能直接說出口的擬答，再按需要展開定義、原因、例子和追問。四門課共用一套閱讀方式，隨時用上方下拉選單切換。</p><div class="hero-actions"><a href="pdf/四門課_面試擬答與解析.pdf">下載四門課擬答與解析 PDF</a></div></header>'
+hero='<header class="study-hero"><div class="eyebrow">INTERVIEW FIELDNOTES · '+str(sum(counts.values()))+' ANSWERS</div><h1>把理解，說成答案。</h1><p>先讀能直接說出口的擬答，再按需要展開定義、原因、例子和追問。各科共用一套閱讀方式，隨時用上方下拉選單切換。</p><div class="hero-actions"><a href="pdf/跨課程_面試擬答與解析.pdf">下載跨課程擬答與解析 PDF</a></div></header>'
 desc={'regression':'從回歸假設到平穩性、ACF、GARCH：每個假設究竟在保護什麼結論？','derivatives':'從平價與套利到 B–S、IV：把契約付款、複製與風險預測連起來。','risk':'從 VaR、CTE 到效用與風險趨避：風險有多大，和人願意承擔多少。','insurance':'從保費、負債到 CSM、TW-ICS：利率、匯率與長期承諾怎麼管理。'}
-body=hero+'<main class="study-main"><div class="home-grid">'+''.join(f'<section class="course-card"><div class="eyebrow">{counts[c]:02d} 個完整口述回答</div><h2>{t}</h2><p>{desc[c]}</p><a class="primary" href="{c}/interview.html">開始面試速讀 →</a><a href="{c}/index.html">完整筆記</a></section>' for c,t in COURSES.items())+'</div><section class="reading-path"><h2>如果面試就在眼前</h2><p>保險職缺先讀：<a href="insurance/interview.html#q02">公司如何運作</a> → <a href="insurance/interview.html#q04">IFRS 17 與 ICS</a> → <a href="insurance/interview.html#q01">升息影響</a> → <a href="insurance/interview.html#q08">ALM 與避險</a>。</p><p>再補工具：<a href="risk/interview.html#q03">VaR／CTE</a> → <a href="derivatives/interview.html#q02">無套利</a> → <a href="regression/interview.html#q10">波動率預測</a>。這些工具回答同一件事：怎麼看見風險、衡量風險，再決定怎麼處理。</p></section></main>'
-(ROOT/'index.html').write_text(shell('四門課面試準備',body,home=True))
+desc.update({'statistics': '從抽樣誤差到信賴區間：統計量為什麼有分配、檢定究竟在判斷什麼？', 'international': '從報價方向到利率平價：換匯、套利與企業避險如何連起來？', 'corporate': '從增量現金流到估值與併購：一項決策究竟增加多少價值？', 'investments': '從分散風險到因子與效率市場：報酬來自風險、能力，還是運氣？', 'micro': '從彈性、選擇到廠商與政策：先講作用機制，再判斷受益者。', 'macro': '從 GDP 到 IS–LM 與通膨：分清需求、供給和預期。', 'money': '央行操作、信用創造與銀行風險：資金價格和金融穩定如何相連？', 'programming': '資料結構、金融模擬與樣本外驗證：把概念變成可檢查的流程。', 'current': '截至 2026/11/04 的近期官方事件：事實、預測與個人分析分開練習。'})
+body=hero+'<main class="study-main"><div class="home-grid">'+''.join(f'<section class="course-card"><div class="eyebrow">{counts[c]:02d} 個完整口述回答</div><h2>{t}</h2><p>{desc[c]}</p><a class="primary" href="{c}/interview.html">開始面試速讀 →</a><a href="{c}/index.html">筆記／詳解</a></section>' for c,t in COURSES.items())+'</div><section class="reading-path"><h2>如果面試就在眼前</h2><p>保險職缺先讀：<a href="insurance/interview.html#q02">公司如何運作</a> → <a href="insurance/interview.html#q04">IFRS 17 與 ICS</a> → <a href="insurance/interview.html#q01">升息影響</a> → <a href="insurance/interview.html#q08">ALM 與避險</a>。</p><p>再補工具：<a href="risk/interview.html#q03">VaR／CTE</a> → <a href="derivatives/interview.html#q02">無套利</a> → <a href="regression/interview.html#q10">波動率預測</a>。這些工具回答同一件事：怎麼看見風險、衡量風險，再決定怎麼處理。</p></section></main>'
+(ROOT/'index.html').write_text(shell('跨課程面試準備',body,home=True))
 # A self-contained print source, no network calls or dynamic fetching.
-printpage=shell('四門課面試擬答與解析','<main class="study-main">'+''.join(allcards)+'</main>',home=True)
+printpage=shell('跨課程面試擬答與解析','<main class="study-main">'+''.join(allcards)+'</main>',home=True)
 (ROOT/'print-interviews.html').write_text(printpage)
 print('Built',sum(counts.values()),'answers; IFRS full chapters:',len(titles))
 
