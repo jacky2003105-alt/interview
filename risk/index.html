@@ -1,0 +1,1107 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>風險管理｜整合筆記</title><meta name="description" content="從風險偏好、預防性儲蓄、隨機優越到風險指數的整合筆記，含逐步推導、作業參考解答與電子文獻。"><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script><!-- INTERVIEW ASSETS START --><link rel="stylesheet" href="../shared/interview.css"><script defer src="../shared/interview.js"></script><!-- INTERVIEW ASSETS END --></head><body><!-- INTERVIEW NAV START --><nav class="site-nav" aria-label="課程與閱讀模式"><a class="brand" href="../index.html">面試學習筆記</a><label for="course-select">課程<select id="course-select"><option value="../regression/index.html">回歸與時間數列</option><option value="../derivatives/index.html">衍生性金融商品</option><option value="../risk/index.html" selected>風險管理</option><option value="../insurance/index.html">IFRS 17／保險經營</option></select></label><div class="mode-links"><a href="interview.html">面試速讀</a><a href="index.html" aria-current="page">完整筆記</a></div></nav><aside class="entry-callout">趕時間準備面試：<a href="interview.html">直接讀完整口述擬答</a>，需要時再展開推理與例子。</aside><!-- INTERVIEW NAV END --><header><div class="eyebrow">RISK MANAGEMENT · COURSE NOTES</div><h1>風險管理</h1><div class="hero-links"><a href="pdf/risk-management.pdf" download>下載整合 PDF ↗</a><a href="#references">電子文獻 ↗</a></div></header><nav aria-label="筆記導覽"><label for="jump">閱讀位置</label><select id="jump"><option value="top">整合筆記・從頭閱讀</option><option value="s01">01｜報酬的三種定義，以及它們各自的用處</option><option value="s02">02｜三個風險指標，回答的是三個不同的問題</option><option value="s03">03｜期望效用與 Jensen 不等式</option><option value="s04">04｜風險趨避的度量：為什麼是 −u″/u′</option><option value="s05">05｜常見的效用函數，以及 DARA 的真正條件</option><option value="s06">06｜預防性儲蓄：收入變得不確定，為什麼會多存</option><option value="s07">07｜風險配置：把壞事放在哪一個狀態</option><option value="s08">08｜比較兩個人：凹轉換</option><option value="s09">09｜★ 保險作業：越怕風險，為什麼買得越多</option><option value="s10">10｜★ 投資作業：越怕風險，為什麼持有的風險資產越少</option><option value="s11">11｜已知效用與未知效用，是兩種不同的問題</option><option value="s12">12｜一階隨機優越：把未知的效用函數消掉</option><option value="s13">13｜分位數與 VaR：看得見門檻，也看得見它的盲點</option><option value="s14">14｜二階隨機優越：把「跌多深」也算進來</option><option value="s15">15｜SSD 與變異數：必要不等於充分</option><option value="s16">16｜條件尾端平均：換一個角度切尾端</option><option value="s17">17｜高階隨機優越：繼續積分下去會發生什麼</option><option value="s18">18｜風險配置定理，以及「幾乎」優越</option><option value="s19">19｜Aumann–Serrano：用「誰會接受」來定義風險有多大</option><option value="s20">20｜常態下的閉式解，與 SSD 一致性</option><option value="s21">21｜Foster–Hart：換一個問法，問要有多少家底</option><option value="s22">22｜★ 分散與避險：兩個不等式與一個最適比率</option><option value="s23">23｜選擇權：從複製出發，而不是從公式出發</option><option value="s24">24｜★ 折現時間作業與課程提示</option><option value="s25">25｜中英術語對照與符號索引</option><option value="references">26｜電子文獻與書目校正</option><option value="ref1">閱讀清單｜風險偏好：理論</option><option value="ref2">閱讀清單｜風險偏好：估計</option><option value="ref3">閱讀清單｜風險衡量：傳統與延伸</option><option value="ref4">閱讀清單｜風險指數</option><option value="ref5">閱讀清單｜報酬與風險估計</option><option value="ref6">閱讀清單｜風險指數的應用</option><option value="ref7">閱讀清單｜績效比較</option><option value="ref8">閱讀清單｜投資組合效率與選擇權界限</option></select><button id="answers" aria-pressed="false">隱藏參考解答</button><button id="top" aria-label="回到頁首">↑</button></nav><main><article id="s01" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>01｜報酬的三種定義，以及它們各自的用處</h2><h3>為什麼同一件事要有三個定義</h3>
+<p class="plain">「這檔股票賺了多少」聽起來只有一個答案，實際上有三種寫法，而且它們的用處不同。先把符號固定下來：期初價格 $P_{t-1}$、期末價格 $P_t$，暫時忽略股利。</p>
+<div class="math">\[G_t=\frac{P_t}{P_{t-1}},\qquad R_t=G_t-1,\qquad r_t=\ln G_t=\ln(1+R_t).\]</div>
+<p class="plain"><strong>毛報酬</strong>（gross return）$G_t$ 是「期末剩下原本的幾倍」，包含本金在內。<strong>淨報酬率</strong>（net return）$R_t$ 只算新增的那一部分。<strong>對數報酬率</strong>（log return，又稱連續複利報酬）$r_t$ 是毛報酬取自然對數。</p>
+<p class="plain">三者的取值範圍不同，這是後面會用到的性質。價格為正時 $G_t&gt;0$；$R_t$ 的下限是 $-1$（也就是賠掉全部本金，$-100\%$），上方沒有限制；$r_t$ 則可以是任何實數，價格趨近零時 $r_t\to-\infty$。</p>
+<p class="plain">這個範圍差異有實際後果。後面幾節的風險指標要求「有可能虧損」，指的是淨報酬或損益有負值的機率為正。毛報酬永遠是正數，不能直接拿去套那些定義。筆記上另外提醒卡方分配與 F 分配也只取非負值：套公式之前先確認變數的取值範圍。</p>
+<p class="plain">如果要把股利算進來，單期持有報酬的分子要改成 $P_t+D_t$，其中 $D_t$ 是期間收到的股利。兩組數字能不能直接比，先看它們有沒有含股利、有沒有含本金。</p>
+<h3>為什麼對數報酬可以相加</h3>
+<p class="plain">跨多期時，毛報酬是相乘的：</p>
+<div class="math">\[\frac{P_T}{P_0}=\frac{P_1}{P_0}\cdot\frac{P_2}{P_1}\cdots\frac{P_T}{P_{T-1}}=\prod_{t=1}^{T}(1+R_t),\]</div>
+<p class="plain">因為中間的價格上下抵銷掉了。對數把乘法變成加法，所以兩邊取對數：</p>
+<div class="math">\[\ln\frac{P_T}{P_0}=\sum_{t=1}^{T}\ln(1+R_t)=\sum_{t=1}^{T}r_t.\]</div>
+<p class="plain">這就是對數報酬在統計上好用的原因：多期報酬是單期報酬的<strong>和</strong>，而和的分配比積的分配好處理得多——期望值、變異數（variance）都有現成的加法公式，中央極限定理也是對和講的。</p>
+<h3>無風險利率與超額報酬</h3>
+<p class="plain"><strong>超額報酬</strong>（excess return）是同一段期間內，資產的淨報酬減去無風險資產的淨報酬。重點是「同一段期間」。</p>
+<p class="from-notes"><span class="tag">筆記</span>以郵局三個月定存當無風險利率。要注意牌告的數字通常是年率，不能直接拿來減三個月的報酬。若有效年率（effective annual rate）為 $i_a$，三個月的有效利率是</p>
+<div class="math">\[(1+i_a)^{1/4}-1,\]</div>
+<p class="plain">因為一年四期複利後要回到 $1+i_a$：$\big[(1+i_a)^{1/4}\big]^4=1+i_a$。若銀行採單利報價，就依契約天數與計息基礎（例如 365 天或 360 天）換算，不能套上面這條。</p>
+<h3>為什麼年化波動常常是週波動乘上 $\sqrt{52}$</h3>
+<p class="plain">這是實務上最常見的換算，但它需要前提，而前提常被忽略。</p>
+<p class="plain">從對數報酬可加這件事出發。一年的對數報酬是 52 週對數報酬的和，所以要算年報酬的變異數，就是算和的變異數。一般情況下，</p>
+<div class="math">\[\operatorname{Var}\!\left(\sum_{t=1}^{52}r_t\right)=\sum_{t=1}^{52}\operatorname{Var}(r_t)+2\sum_{s&lt;t}\operatorname{Cov}(r_s,r_t).\]</div>
+<p class="plain">第二項是所有成對的<strong>共變異數</strong>（covariance），衡量不同週的報酬是否連動。如果各週報酬同分配、變異數 $\sigma_w^2$ 有限，而且彼此不相關（共變異數全為零），第二項整個消失：</p>
+<div class="math">\[\operatorname{Var}\!\left(\sum_{t=1}^{52}r_t\right)=52\sigma_w^2\quad\Longrightarrow\quad \sigma_a=\sqrt{52}\,\sigma_w.\]</div>
+<p class="plain">平方根是這樣來的：<strong>變異數相加，標準差（standard deviation）才開根號。</strong></p>
+<p class="plain">前提不成立時就會偏掉。報酬有正的序列相關（上漲後傾向繼續上漲）時，共變異數為正，實際年波動會大於 $\sqrt{52}\,\sigma_w$；有均值回歸時則相反。另外，這條規則是對<strong>對數報酬</strong>成立的；淨報酬因為跨期相乘而不是相加，平方根法則只是近似。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳用 100 元買進一張股票，一週後漲到 102 元。</p><p>（a）毛報酬、淨報酬率、對數報酬率各是多少？</p><p>（b）第二週又跌回 100 元。把兩週的對數報酬相加，再和直接算 $\ln(P_2/P_0)$ 比對。</p><p>（c）若每週對數報酬的標準差是 1.5%、各週不相關，年化標準差是多少？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）$G_1=\frac{102}{100}=1.02$；$R_1=G_1-1=2\%$；$r_1=\ln 1.02=0.01980=1.980\%$。</p><p>對數報酬比淨報酬小一點，因為 $\ln(1+R)&lt;R$。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）第二週 $r_2=\ln\frac{100}{102}=-0.01980$，所以 $r_1+r_2=0$；</p><p>直接算 $\ln\frac{P_2}{P_0}=\ln 1=0$，兩者相同。</p><p>若改用淨報酬：先 $+2\%$ 再 $-1.961\%$，相加是 $+0.039\%$，不等於零——淨報酬不能直接相加。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）各週不相關使所有共變異數項消失，變異數相加之後才開根號：</p><p>$\sigma_a=\sqrt{52}\times1.5\%=7.2111\times1.5\%=10.82\%$。</p></div></article><article id="s02" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>02｜三個風險指標，回答的是三個不同的問題</h2><h3>先分清楚「風險」與「怕風險」</h3>
+<p class="plain">這兩件事常被混在一起，但它們是不同層次的東西。<strong>風險衡量</strong>描述的是投資結果的分配長什麼樣子，是客觀的；<strong>風險偏好</strong>描述的是某個決策者怎麼評價這個分配，是主觀的。</p>
+<p class="from-notes"><span class="tag">筆記</span>用溫度打比方：同一個房間的溫度計讀數對所有人都一樣，但怕冷的人和怕熱的人會做不同的事。同一個分配可以給所有人相同的風險指標，不同的人仍然可以做不同的選擇。</p>
+<p class="plain">本節講的全部是第一件事，<a class="xref" href="#s03">第 03 節</a>開始才處理第二件事。</p>
+<h3>期望值與變異數</h3>
+<p class="plain">設結果 $x_i$ 以機率 $p_i$ 發生，且 $\sum_i p_i=1$、$p_i\ge0$。<strong>期望值</strong>（expectation）是依機率加權的平均：</p>
+<div class="math">\[\mu=E[X]=\sum_{i=1}^n p_ix_i.\]</div>
+<p class="plain"><strong>變異數</strong>（variance）衡量結果離平均有多遠：</p>
+<div class="math">\[\sigma^2=\operatorname{Var}(X)=\sum_{i=1}^n p_i(x_i-\mu)^2,\]</div>
+<p class="plain"><strong>標準差</strong>（standard deviation）$\sigma$ 是它的平方根。</p>
+<p class="plain">為什麼要平方？因為如果直接用 $\sum p_i(x_i-\mu)$，高於平均與低於平均的偏離會互相抵銷，答案恆等於零，量不到任何東西。平方讓兩邊的偏離都變成正的貢獻。副作用是變異數的單位是「結果的單位平方」，所以開根號回到原單位，才有標準差。</p>
+<p class="plain">這個作法有一個常被忽略的後果：變異數同時把「比平均好」與「比平均差」算進來。把加總拆成兩邊就看得很清楚：</p>
+<div class="math">\[\sigma^2=\sum_{x_i&lt;\mu}p_i(x_i-\mu)^2+\sum_{x_i\ge\mu}p_i(x_i-\mu)^2.\]</div>
+<p class="plain">所以標準差衡量的是<strong>波動</strong>，它並不把「賺很多」單獨當成好事。一個報酬特別高的機會，和一個虧損特別大的機會，對標準差的貢獻方向相同。<a class="xref" href="#s19">第 19 節</a>的風險指標就是為了處理這個缺點而設計的。</p>
+<p class="plain">另外提醒一件事：報酬率寫成小數（$0.05$）或百分點（$5$）會讓變異數差 $10{,}000$ 倍，比較不同來源的數字之前要先確認尺度。</p>
+<h3>三個指標並排</h3>
+<p class="plain">令 $X\sim N(\mu,\sigma^2)$、$\mu&gt;0$，三個量可以並排比較：</p>
+<div class="table-wrap"><table><tr><th>指標</th><th>公式</th><th>它回答的問題</th></tr><tr><td>標準差</td><td>$\sigma$</td><td>結果距離平均值有多分散</td></tr><tr><td>常態下的損失門檻</td><td>$z_{1-\alpha}\sigma-\mu$</td><td>在指定的機率水準下，損失大概到哪裡</td></tr><tr><td>Aumann–Serrano 風險指標</td><td>$\dfrac{\sigma^2}{2\mu}$</td><td>要多能承受風險的人，才剛好肯接受它</td></tr></table></div>
+<p class="plain">$z_{1-\alpha}$ 是標準常態分配的<strong>分位數</strong>（quantile），意思是「標準常態落在它以下的機率恰為 $1-\alpha$ 的那個點」。常被記成 $1.96$ 的那個數字對應的是單側 $2.5\%$，不是單側 $5\%$；單側 $5\%$ 約為 $1.645$。第二列會在<a class="xref" href="#s13">第 13 節</a>展開，第三列在第 <a class="xref" href="#s19">19</a>、<a class="xref" href="#s20">20</a> 節推導，而且 $\frac{\sigma^2}{2\mu}$ 只有在常態分配下才是該指數的精確值。</p>
+<h3>每個結果都多給一筆錢，三個指標各自怎麼變</h3>
+<p class="plain">這是一個很好的測試，因為三個指標的答案完全不同。設 $c&gt;0$，把 $X$ 換成 $X+c$。</p>
+<p class="plain"><strong>標準差不變。</strong> 平均跟著平移成 $\mu+c$，所以每個結果到平均的距離 $(x_i+c)-(\mu+c)=x_i-\mu$ 一點都沒變：</p>
+<div class="math">\[\operatorname{Var}(X+c)=\sum_i p_i\big[(x_i+c)-(\mu+c)\big]^2=\sum_i p_i(x_i-\mu)^2=\operatorname{Var}(X).\]</div>
+<p class="plain"><strong>損失門檻下降 $c$。</strong> 常態平移後仍是常態，$X+c\sim N(\mu+c,\sigma^2)$，所以門檻變成 $z_{1-\alpha}\sigma-(\mu+c)$，整整少了 $c$。</p>
+<p class="plain"><strong>風險指標下降。</strong> $\frac{\sigma^2}{2(\mu+c)}&lt;\frac{\sigma^2}{2\mu}$，因為分母變大而分子不變。</p>
+<p class="plain">三個答案不一致，不是誰算錯，而是它們本來就在問不同的問題。保證多拿一筆錢確實不會讓結果變得比較不分散，但它確實改善了承擔這筆風險的條件。選指標之前要先確定自己問的是哪一個問題。</p>
+<h3>附帶一則：存續期間</h3>
+<p class="plain">筆記上另記了一句「存續期間（duration）最長是存續年限」。對現金流全為非負的固定收益債券，<strong>麥考利存續期間</strong>（Macaulay duration）是以各期現值為權重的收款時間加權平均：</p>
+<div class="math">\[D=\frac{\sum_t t\cdot \frac{CF_t}{(1+y)^t}}{\sum_t \frac{CF_t}{(1+y)^t}}.\]</div>
+<p class="plain">既然是對各個收款時點取加權平均，而權重非負且加總為一，結果一定落在最早與最晚付款時點之間，所以不會超過到期年限。零息債券只有一筆現金流，加權平均就等於到期年限。若債券含選擇權、有負的現金流，或用的是別種存續期間定義，上面的論證就不適用，要重新確認條件。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳手上的投資 $X$ 各半機率賺 2 萬或賠 1 萬（以下金額單位都是萬元）。</p><p>（a）算 $\mu$、$\sigma^2$、$\sigma$。</p><p>（b）若每個結果都多給 0.5，三個風險指標各怎麼變？</p><p>（c）常態式的風險指標 $\frac{\sigma^2}{2\mu}$ 在平移前後各是多少？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）$\mu=\tfrac12(2)+\tfrac12(-1)=0.5$。</p><p>$\sigma^2=\tfrac12(2-0.5)^2+\tfrac12(-1-0.5)^2=\tfrac12(2.25)+\tfrac12(2.25)=2.25$，所以 $\sigma=1.5$。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）標準差不變（每個結果與平均一起平移，距離沒變）；損失門檻整整下降 0.5；風險指標下降。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）平移前 $\frac{2.25}{2(0.5)}=2.25$；平移後平均變成 1，$\frac{2.25}{2(1)}=1.125$，剛好減半。</p><p>同一個改變，三個指標一個沒反應、一個減 0.5、一個減半——這正說明它們回答的是不同問題。</p></div></article><article id="s03" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>03｜期望效用與 Jensen 不等式</h2><h3>為什麼不能直接比期望值</h3>
+<p class="from-notes"><span class="tag">筆記</span>確定拿 50 元，或各半機率拿 100 元與 0 元。兩者的期望值都是 50 元，但多數人會選確定的那一個。</p>
+<p class="plain">如果決策就是比期望值，這兩個方案應該<strong>無差異</strong>（indifferent，兩個方案評價相同），顯然不符合實際。</p>
+<p class="plain">期望效用（expected utility）理論的作法是：不要直接對金額加權，先把每個金額換算成「對這個人的價值」，再加權。<strong>效用函數</strong>（utility function）$u(w)$ 就是這個換算表，而<strong>期望效用</strong>（expected utility）是換算後再依機率加權的結果。上面兩個方案分別是</p>
+<div class="math">\[u(50),\qquad \tfrac12u(100)+\tfrac12u(0).\]</div>
+<p class="plain">效用函數的兩個常用假設各有明確的意思。$u&#x27;(w)&gt;0$ 表示財富越多越好。$u&#x27;&#x27;(w)&lt;0$ 表示<strong>邊際效用遞減</strong>：第一萬元帶來的價值，比第一元帶來的少。注意這說的是邊際效用的<strong>斜率</strong>為負，不是邊際效用本身為負——$u&#x27;$ 仍然是正的。</p>
+<h3>凹函數為什麼一定偏好確定的平均值</h3>
+<p class="plain">$u&#x27;&#x27;&lt;0$ 的幾何意義是函數<strong>凹</strong>（concave），也就是任何兩點之間的連線（弦）都落在曲線下方。</p>
+<p class="plain">這正好對上我們要比較的兩個量。隨機方案的期望效用 $\frac12u(100)+\frac12u(0)$ 是兩個端點效用的加權平均，落在<strong>弦</strong>上；確定拿平均金額的效用 $u(50)$ 落在<strong>曲線</strong>上。弦在下、曲線在上，所以確定的那個比較好。</p>
+<p class="plain">一般的陳述就是 <strong>Jensen 不等式</strong>（Jensen&#x27;s inequality）：對凹函數 $u$ 與任何隨機變數 $X$，</p>
+<div class="math">\[E[u(X)]\le u(E[X]).\]</div>
+<h3>用切線證明它</h3>
+<p class="plain">弦與曲線的說法只處理兩個結果的情況。一般情況用切線比較乾淨，而且只需要凹函數的一個性質：<strong>凹函數的任一條切線都落在整條曲線上方。</strong></p>
+<p class="plain">令平均財富 $m=E[X]$，在 $m$ 這一點作切線。切線上方性質說，對每一個可能的結果 $x$ 都有</p>
+<div class="math">\[u(x)\le u(m)+u&#x27;(m)(x-m).\]</div>
+<p class="plain">右邊在做的事是：假裝每一元都一直維持它在平均財富處的邊際價值 $u&#x27;(m)$。對凹函數來說這會高估——往上偏離時每一元其實沒那麼值錢，往下偏離時每一元其實更值錢，兩邊都讓直線高於曲線。</p>
+<p class="plain">兩邊取期望。$u(m)$ 與 $u&#x27;(m)$ 是固定的數，可以移到期望符號外面：</p>
+<div class="math">\[E[u(X)]\le u(m)+u&#x27;(m)\big(E[X]-m\big)=u(m),\]</div>
+<p class="plain">因為 $E[X]-m=0$。一階項整個消失，剩下的就是曲率造成的損失。</p>
+<p class="plain">這個證明只需要期望值存在，不要求分配是常態，也不要求結果只有兩種。如果 $u$ 嚴格凹而且 $X$ 不是常數，至少有一部分結果會嚴格落在切線下方，取期望後不等式就是嚴格的。</p>
+<p class="plain">在期望效用的架構裡，這個結果就是「凹效用對應風險趨避」的來源。反過來，線性效用（$u&#x27;&#x27;=0$）讓兩案<strong>無差異</strong>（indifferent，也就是兩個方案的期望效用相等），稱為風險中立；凸效用（$u&#x27;&#x27;&gt;0$）則偏好同樣平均值下的風險。</p>
+<h3>把差距換算成錢</h3>
+<p class="plain">Jensen 不等式告訴我們「確定的比較好」，但沒說好多少。要量化，先定義<strong>確定等值</strong>（certainty equivalent）$CE$：讓這個人覺得與賭局無差異的那筆確定金額，</p>
+<div class="math">\[u(CE)=E[u(X)].\]</div>
+<p class="plain">因為 $u$ 嚴格遞增，它有唯一的反函數，所以 $CE=u^{-1}\big(E[u(X)]\big)$ 存在而且唯一。</p>
+<p class="plain">把 Jensen 不等式 $E[u(X)]\le u(E[X])$ 的兩邊同時套上遞增函數 $u^{-1}$（遞增函數不改變大小關係）：</p>
+<div class="math">\[CE=u^{-1}\big(E[u(X)]\big)\le u^{-1}\big(u(E[X])\big)=E[X].\]</div>
+<p class="plain">確定等值不超過期望值，兩者的差</p>
+<div class="math">\[P_2=E[X]-CE\ \ge\ 0\]</div>
+<p class="plain">就是<strong>風險溢酬</strong>（risk premium）：為了把賭局換成確定的錢，他願意少拿的金額。</p>
+<figure><img src="assets/diagrams/jensen.svg" alt="凹效用曲線在兩端點的弦上方；圖上標出確定等值與風險溢酬"><figcaption>依原稿概念以向量圖重繪；示意圖，非實證資料。</figcaption></figure>
+<p class="plain">圖上用 $u(w)=\sqrt w$、各半機率拿 0 或 100 元。平均是 50 元，曲線上的 $u(50)\approx7.07$ 高於弦上的 $E[u(X)]=5$；把 5 這個高度水平拉回曲線，落點是 $CE=25$，所以 $P_2=50-25=25$ 元。四個量在同一張圖上各自的位置值得記住。</p>
+<p class="plain">這個量目前只有定義，還沒有公式。<a class="xref" href="#s04">下一節</a>要回答的正是：當風險很小時，$P_2$ 怎麼由 $u$ 的導數算出來？</p>
+<h3>兩個容易弄錯的地方</h3>
+<p class="plain">寫這個例子時容易把高報酬那一項誤寫成 $u(50)$，依賭局設定應為 $u(100)$。</p>
+<p class="plain">另外，上面所有結論都建立在「先換算成效用再加權」這個架構上。它本身是一組關於偏好的假設（完備性、遞移性、連續性與獨立性），不是推導出來的事實。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳的財富是 100 萬，效用函數是 $u(w)=\ln w$，面對上一題的 $X$。</p><p>（a）算 $E[u(100+X)]$。（b）算確定等值 $CE$。（c）算風險溢酬 $P_2$。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）兩個結果的期末財富是 102 與 99：</p><div class="math">\[E[u(100+X)]=\tfrac12\ln 102+\tfrac12\ln 99=\tfrac12(4.6249728)+\tfrac12(4.5951199)=4.6100463.\]</div></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）$u$ 是 $\ln$，反函數是 $\exp$，所以 $CE=e^{4.6100463}=100.4888$ 萬。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）期望財富是 $100+\mu=100.5$，所以</p><div class="math">\[P_2=E[w+X]-CE=100.5-100.4888=0.0112\ \text{萬}\approx 112\ \text{元}.\]</div><p>正的，符合 Jensen 不等式。對照一下：$u(100.5)=\ln 100.5=4.6101577$ 確實高於 $E[u]=4.6100463$，</p><p>差距 $0.0001114$ 是「曲率造成的效用損失」；除以 $u&#x27;(100.5)=1/100.5$ 換算成錢，正好是 112 元。</p></div></article><article id="s04" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>04｜風險趨避的度量：為什麼是 −u″/u′</h2><h3>先看一個會讓直覺出錯的例子</h3>
+<p class="plain"><a class="xref" href="#s03">上一節</a>得到「凹效用對應風險趨避」。凹的意思是 $u&#x27;&#x27;&lt;0$，所以很自然會想：$u&#x27;&#x27;$ 越負，是不是就越怕風險？</p>
+<p class="plain">這個想法是錯的。Pratt（1964）第 4 節舉的反例是 $u(w)=-e^{-w}$，它的導數是</p>
+<div class="math">\[u&#x27;(w)=e^{-w},\qquad u&#x27;&#x27;(w)=-e^{-w}.\]</div>
+<p class="plain">財富 $w$ 越大，$u&#x27;&#x27;(w)$ 越接近零，曲線畫出來越來越像一條水平直線，看起來越來越「不凹」。但這個人的行為完全沒有改變。把財富整個平移 $k$：</p>
+<div class="math">\[u(k+w)=-e^{-k}e^{-w}=e^{-k}\,u(w),\]</div>
+<p class="plain">效用只差一個正的倍數。而期望效用的排序對「同乘一個正數」是不變的：比較 $E[u(\cdot)]$ 誰大誰小時，兩邊同乘 $e^{-k}$ 不影響結果。所以不論他現在有多少錢，面對同一個賭局的取捨一模一樣。$u&#x27;&#x27;$ 從 $-1$ 掉到接近 $0$，行為卻一動也沒動。</p>
+<p class="plain">同樣的毛病還有一個更簡單的版本，筆記上稱為效用的<strong>正線性轉換</strong>（positive affine transformation）。$u$ 與 $v=a+bu$（$b&gt;0$）描述完全相同的偏好，因為 $E[v(X)]=a+b\,E[u(X)]$ 與 $E[u(X)]$ 的排序一致——加一個常數與乘一個正數都不改變誰大誰小。換句話說，期望效用函數只被偏好決定到一個正線性轉換為止，$u$ 的「分數」本身沒有絕對意義。但 $v&#x27;&#x27;=bu&#x27;&#x27;$：只要換一個效用的計分單位，$u&#x27;&#x27;$ 就整個被乘上 $b$。</p>
+<p class="plain">所以 $u&#x27;&#x27;$ 的大小沒有意義，只有它的正負號有意義（負號代表不願意接受公平賭局）。要比較「怕的程度」，必須找一個不受這兩種變動影響的量。</p>
+<h3>用「願意付多少錢」把怕的程度定義出來</h3>
+<p class="plain">與其猜哪個公式好，不如先把我們真正想量的東西定義清楚：<strong>為了擺脫一個風險，這個人願意放棄多少錢。</strong></p>
+<p class="plain">設財富為確定的 $w$，面對隨機擾動 $\tilde Z$。<strong><button type="button" class="term" data-term="premium" aria-label="風險溢酬：顯示說明">風險溢酬</button></strong>（risk premium）$P_2$ 定義為使下式成立的金額（Pratt 1964 式 (1)）：</p>
+<div class="math">\[u\big(w+E[\tilde Z]-P_2\big)=E\big[u(w+\tilde Z)\big].\]</div>
+<p class="plain">左邊是把賭局換成一筆確定的錢：先拿到賭局的平均值 $E[\tilde Z]$，再扣掉 $P_2$。右邊是真的去賭的期望效用。兩邊相等，表示他對「去賭」與「拿平均值再少拿 $P_2$」無差異。$P_2$ 越大，代表他越願意為了避開這個風險而付錢，也就越怕風險。</p>
+<p class="plain">這個定義有兩個好處。第一，$P_2$ 的單位是錢，與效用的計分單位無關：把 $u$ 換成 $a+bu$，上式左右兩邊同時變換，解出來的 $P_2$ 完全相同。第二，它是對整個賭局定義的，不必先假設風險很小。</p>
+<p class="plain">平均值可以先併進財富裡。令 $\varepsilon=\tilde Z-E[\tilde Z]$，則 $E[\varepsilon]=0$，上式變成</p>
+<div class="math">\[u(w&#x27;-P_2)=E[u(w&#x27;+\varepsilon)],\qquad w&#x27;=w+E[\tilde Z].\]</div>
+<p class="plain">所以討論 $P_2$ 時，只要處理平均為零的擾動就夠（Pratt 式 (2)）。以下令 $E[\varepsilon]=0$、$\operatorname{Var}(\varepsilon)=\sigma^2$，並把 $w&#x27;$ 仍寫成 $w$。</p>
+<h3>把 π 算出來</h3>
+<p class="plain">現在要把 $P_2$ 用 $u$ 的導數表示，兩邊都在 $w$ 附近做泰勒展開。</p>
+<p class="plain">泰勒展開在這裡能用，是因為我們打算只處理很小的風險。把風險寫成 $\varepsilon=tZ$，其中 $E[Z]=0$、$E[Z^2]=\sigma_Z^2$ 固定，$t&gt;0$ 控制風險的大小，然後看 $t\to0$ 時會發生什麼事。</p>
+<p class="plain">右邊先不取期望，逐項展開到二階：</p>
+<div class="math">\[u(w+tZ)=u(w)+tZ\,u&#x27;(w)+\tfrac12t^2Z^2\,u&#x27;&#x27;(w)+\text{餘項}.\]</div>
+<p class="plain">再取期望。期望是線性的，可以逐項處理：$E[tZ]=t\,E[Z]=0$ 讓一階項整個消失，$E[t^2Z^2]=t^2\sigma_Z^2$：</p>
+<div class="math">\[E[u(w+tZ)]=u(w)+\tfrac12t^2\sigma_Z^2\,u&#x27;&#x27;(w)+o(t^2).\]</div>
+<p class="plain">記號 $o(t^2)$ 指「除以 $t^2$ 之後會趨近零」的部分。餘項要能這樣丟掉，需要 $u$ 的三階導數連續有界，且 $E|Z|^3$ 有限。Pratt 的原文假設寫成「$\tilde Z$ 的三階絕對中央動差（third absolute central moment，即 $E|Z-E Z|^3$）比 $\sigma^2$ 低階」，意思就是當風險縮小時，三階的那一項要比 $\sigma^2$ 更快趨近零，才可以丟掉。</p>
+<p class="plain"><strong>一階項消失是整段推導的轉折點。</strong> 公平賭局平均不賺不賠，所以一次效果剛好抵銷，效用的損失要到二次項才出現。既然損失從 $t^2$ 開始，與它等值的確定損失 $P_2$ 也必然是 $t^2$ 的量級。</p>
+<p class="plain">左邊只展開到一階：</p>
+<div class="math">\[u(w-P_2)=u(w)-P_2\,u&#x27;(w)+O(P_2^2).\]</div>
+<p class="plain">這裡最常被問的是：為什麼右邊展到二階、左邊只展到一階，不是不對稱嗎？答案就在上一段。$P_2$ 本身是 $t^2$ 的量級，所以 $P_2^2$ 是 $t^4$ 的量級；我們只保留到 $t^2$，$t^4$ 的東西本來就該丟。兩邊不是用同樣的「階數」對齊，而是用同樣的<strong>精度</strong>對齊。</p>
+<p class="plain">把兩邊設相等，消去共同的 $u(w)$：</p>
+<div class="math">\[-P_2\,u&#x27;(w)=\tfrac12t^2\sigma_Z^2\,u&#x27;&#x27;(w)+o(t^2).\]</div>
+<p class="plain">除以 $u&#x27;(w)$（它是正的，所以方向不變），並把 $t^2\sigma_Z^2$ 寫回 $\sigma^2$：</p>
+<div class="math">\[P_2\approx\frac12\left(-\frac{u&#x27;&#x27;(w)}{u&#x27;(w)}\right)\sigma^2.\]</div>
+<h3>這個結果為什麼就是答案</h3>
+<p class="plain">右邊剛好拆成兩個互不相干的部分：$\sigma^2$ 只跟風險有關，不涉及這個人是誰；括號裡的量只跟這個人有關，不涉及是什麼風險。所以把括號裡的東西取名為</p>
+<div class="math">\[A(w)=-\frac{u&#x27;&#x27;(w)}{u&#x27;(w)}\]</div>
+<p class="plain">是被推導逼出來的，不是硬湊的。這就是 Pratt 式 (6) 的 $r(x)$，中文稱<strong>絕對風險趨避係數</strong>（absolute risk aversion）。Pratt 自己的讀法是：$r(x)$ 等於無窮小風險下，每單位變異數的風險溢酬的兩倍（把 $P_2\approx\frac12 r\sigma^2$ 反解成 $r\approx 2P_2/\sigma^2$ 就是這句話）。</p>
+<p class="plain">回頭檢查開頭的反例。對 $u(w)=-e^{-cw}$（$c&gt;0$）：</p>
+<div class="math">\[u&#x27;(w)=ce^{-cw},\qquad u&#x27;&#x27;(w)=-c^2e^{-cw},\qquad A(w)=\frac{c^2e^{-cw}}{ce^{-cw}}=c.\]</div>
+<p class="plain">指數項上下抵銷，$A$ 恆等於 $c$，與財富無關，正好對應「這個人的行為不隨財富改變」。這類效用因此稱為 <strong>CARA</strong>（constant absolute risk aversion）。$u&#x27;&#x27;=-c^2e^{-cw}$ 確實隨 $w$ 趨近零，可見問題出在 $u&#x27;&#x27;$ 這個指標，不出在這個人身上。</p>
+<p class="plain">另一個等價寫法也值得記住。由對數微分，</p>
+<div class="math">\[A(w)=-\frac{u&#x27;&#x27;(w)}{u&#x27;(w)}=-\frac{d}{dw}\ln u&#x27;(w).\]</div>
+<p class="plain">$A(w)$ 就是<strong>邊際效用下降的百分比速度</strong>。邊際效用掉得越快，同樣一元的得與失越不對稱，這個人越不想承擔波動。取對數之所以能消掉比例因子，是因為 $\ln(bu&#x27;)=\ln b+\ln u&#x27;$，常數微分之後就不見了。</p>
+<h3>風險如果是財富的比例</h3>
+<p class="plain">前面的 $\varepsilon$ 是固定金額的擾動。但很多風險是按比例發生的：投資報酬、通膨、匯率都是乘在財富上。這時該問的是「願意放棄財富的百分之幾」。</p>
+<p class="plain">設 $E[u(w(1+\varepsilon))]=u(w(1-\theta))$，其中 $E[\varepsilon]=0$、$\operatorname{Var}(\varepsilon)=\sigma_\varepsilon^2$。財富的實際擾動是 $w\varepsilon$，變異數為 $w^2\sigma_\varepsilon^2$；確定損失是 $w\theta$。直接代進剛才的結果：</p>
+<div class="math">\[w\theta\approx\frac12A(w)\,w^2\sigma_\varepsilon^2.\]</div>
+<p class="plain">兩邊除以 $w$：</p>
+<div class="math">\[\theta\approx\frac12R(w)\,\sigma_\varepsilon^2,\qquad R(w)=wA(w)=-\frac{w\,u&#x27;&#x27;(w)}{u&#x27;(w)}.\]</div>
+<p class="plain">$R(w)$ 是<strong>相對風險趨避係數</strong>（relative risk aversion），Pratt 寫成 $r^*(x)=xr(x)$。兩個係數的分工很清楚：問願意付多少錢，用 $A$；問願意付財富的幾成，用 $R$。$P_2$ 有金額單位，$\theta$ 沒有單位，兩者不能互換。</p>
+<h3>這個近似什麼時候不能用</h3>
+<p class="plain">$P_2\approx\frac12A(w)\sigma^2$ 是 $t\to0$ 的局部結果。風險很大、或分配的尾端很厚（極端結果的機率衰減得慢，使三階以上的動差相對 $\sigma^2$ 不可忽略）時，被丟掉的 $o(t^2)$ 不一定還小，必須回到原始定義直接解 $u(w-P_2)=E[u(w+\varepsilon)]$。</p>
+<p class="plain">另外，Pratt 定義的 $P_2$ 對應的是<strong>賣價</strong>那一側：$w+E[\tilde Z]-P_2$ 是他手上已經握有這個賭局時，願意賣掉它的最低價，Pratt 稱為要價（asking price，式 (3a)）。如果問的是「他最多願意花多少錢買進這個賭局」，那是另一個量，稱為出價（bid price，式 (3b)），由 $u(w)=E[u(w+\tilde Z-P_2^{b})]$ 決定（上標 $b$ 只是用來標示這是出價那一側，不是次方）。差別在於買進時賭局已經連同付出的價金一起進入他的財富，賣出時沒有。兩者在風險很小時一致，風險大時不同。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>承上題。</p><p>（a）用 $P_2\approx\frac12A(w)\sigma^2$ 近似，和精確值比較。</p><p>（b）把同一筆風險改寫成財富的比例，用 $\theta\approx\frac12R(w)\sigma_\varepsilon^2$ 算願意放棄的財富比例，</p><p>再換回金額，確認兩條路得到同一個答案。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）風險溢酬是繞著期望財富 $w&#x27;=100.5$ 定義的，所以係數在那裡取值：</p><p>$A(100.5)=\frac{1/w&#x27;^2}{1/w&#x27;}=\frac1{100.5}=0.009950$。</p><div class="math">\[P_2\approx\tfrac12(0.009950)(2.25)=0.011194\ \text{萬}=111.9\ \text{元}.\]</div><p>精確值是 111.95 元，誤差約 $0.01\%$。這麼準是因為 $\sigma/w=1.5\%$ 很小，被丟掉的 $o(t^2)$ 真的可以忽略。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）比例風險是 $\varepsilon=X/w&#x27;$，變異數 $\sigma_\varepsilon^2=\frac{2.25}{100.5^2}=2.2277\times10^{-4}$。</p><p>對數效用的 $R(w)=wA(w)=1$，所以</p><div class="math">\[\theta\approx\tfrac12(1)(2.2277\times10^{-4})=1.1139\times10^{-4},\]</div><p>也就是願意放棄財富的萬分之 1.11。換回金額：$w&#x27;\theta=100.5\times1.1139\times10^{-4}=0.011194$ 萬，與（a）相同。</p><p>兩條路一定一致，因為 $R=wA$，而比例風險的變異數剛好多除一個 $w^2$。</p></div><p class="source-link">延伸電子文獻：<a href="https://msuweb.montclair.edu/~lebelp/PrattRiskSmalllargeEC1964.pdf" target="_blank" rel="noopener">Pratt (1964)</a></p></article><article id="s05" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>05｜常見的效用函數，以及 DARA 的真正條件</h2><h3>一張對照表</h3>
+<p class="plain">下面五個效用函數幾乎涵蓋課程後面的所有計算。$A(w)=-\frac{u&#x27;&#x27;}{u&#x27;}$ 是<a class="xref" href="#s04">第 04 節</a>的<button type="button" class="term" data-term="ara" aria-label="絕對風險趨避係數：顯示說明">絕對風險趨避係數</button>，$R(w)=wA(w)$ 是<button type="button" class="term" data-term="rra" aria-label="相對風險趨避係數：顯示說明">相對風險趨避係數</button>。</p>
+<div class="table-wrap"><table><tr><th>效用函數</th><th>一階與二階導數</th><th>$A(w)$</th><th>$R(w)$ 與適用範圍</th></tr><tr><td>線性 $u(w)=w$</td><td>$u&#x27;=1,\ u&#x27;&#x27;=0$</td><td>$0$</td><td>$0$，風險中立</td></tr><tr><td>二次 $u(w)=w-\frac b2w^2$</td><td>$u&#x27;=1-bw,\ u&#x27;&#x27;=-b$</td><td>$\frac b{1-bw}$</td><td>$\frac{bw}{1-bw}$，限 $b&gt;0,\ w&lt;\frac1b$</td></tr><tr><td>對數 $u(w)=\ln w$</td><td>$u&#x27;=\frac1w,\ u&#x27;&#x27;=-\frac1{w^2}$</td><td>$\frac1w$</td><td>$1$，限 $w&gt;0$</td></tr><tr><td>冪次 $u(w)=\frac{w^{1-\gamma}}{1-\gamma}$</td><td>$u&#x27;=w^{-\gamma},\ u&#x27;&#x27;=-\gamma w^{-\gamma-1}$</td><td>$\frac\gamma w$</td><td>$\gamma$，限 $w&gt;0,\ \gamma&gt;0,\ \gamma\ne1$</td></tr><tr><td>指數 $u(w)=-e^{-cw}$</td><td>$u&#x27;=ce^{-cw},\ u&#x27;&#x27;=-c^2e^{-cw}$</td><td>$c$</td><td>$cw$，限 $c&gt;0$</td></tr></table></div>
+<p class="plain">每一列的 $A$ 都是把第二欄的兩個導數相除後約分得到的，值得自己動手算一次，特別是冪次那一列：</p>
+<div class="math">\[A(w)=-\frac{-\gamma w^{-\gamma-1}}{w^{-\gamma}}=\gamma\,\frac{w^{-\gamma-1}}{w^{-\gamma}}=\frac\gamma w.\]</div>
+<p class="plain">指數效用的 $A$ 是常數，稱為<strong>固定絕對風險趨避</strong>（constant absolute risk aversion, CARA）。對數與冪次效用的 $R$ 是常數，稱為<strong>固定相對風險趨避</strong>（constant relative risk aversion, CRRA）。對數效用是 CRRA 不是 CARA，這點容易記反。</p>
+<p class="plain">二次效用那一列要特別小心：$u&#x27;=1-bw$ 只在 $w&lt;\frac1b$ 時為正，超過這個財富之後「錢越多越糟」，不能再當效用函數用。</p>
+<h3>對數效用是冪次效用的極限</h3>
+<p class="plain">表上把對數與冪次分成兩列，但它們其實是同一族。直接在 $\frac{w^{1-\gamma}}{1-\gamma}$ 裡令 $\gamma\to1$ 會得到 $\frac{w^0}{0}$，沒有意義。先減掉一個常數再取極限就可以——減常數不改變偏好：</p>
+<div class="math">\[\tilde u_\gamma(w)=\frac{w^{1-\gamma}-1}{1-\gamma}.\]</div>
+<p class="plain">令 $h=1-\gamma$，則 $w^{h}=e^{h\ln w}$，把指數函數展開：</p>
+<div class="math">\[\frac{w^{h}-1}{h}=\frac{e^{h\ln w}-1}{h}=\frac{1+h\ln w+\frac{h^2}{2}(\ln w)^2+\cdots-1}{h}=\ln w+\frac h2(\ln w)^2+\cdots\]</div>
+<p class="plain">$h\to0$（也就是 $\gamma\to1$）時，後面的項全部消失，剩下 $\ln w$。所以對數效用就是 $\gamma=1$ 的 CRRA，表上的 $R=1$ 與 $R=\gamma$ 是連續接起來的。</p>
+<h3>DARA 要的比「有預防心」更多</h3>
+<p class="plain"><strong>遞減絕對風險趨避</strong>（decreasing absolute risk aversion, DARA）指財富增加時，對同一筆固定金額風險的厭惡會下降，也就是 $A&#x27;(w)&lt;0$。這是 Pratt（1964）認為最合理的描述性假設：越有錢的人，願意為同一份保險付的錢越少。</p>
+<p class="plain">它對三階導數有什麼要求？直接對 $A(w)=-\frac{u&#x27;&#x27;}{u&#x27;}$ 用商數微分法則：</p>
+<div class="math">\[A&#x27;(w)=-\frac{u&#x27;&#x27;&#x27;(w)u&#x27;(w)-u&#x27;&#x27;(w)u&#x27;&#x27;(w)}{[u&#x27;(w)]^2}=\frac{[u&#x27;&#x27;(w)]^2-u&#x27;&#x27;&#x27;(w)u&#x27;(w)}{[u&#x27;(w)]^2}.\]</div>
+<p class="plain">分母是正的，所以 $A&#x27;(w)&lt;0$ 等價於分子為負：</p>
+<div class="math">\[[u&#x27;&#x27;(w)]^2&lt;u&#x27;&#x27;&#x27;(w)u&#x27;(w).\]</div>
+<p class="plain">左邊是平方，嚴格風險趨避時為正，所以右邊必須為正；而 $u&#x27;&gt;0$，因此</p>
+<div class="math">\[u&#x27;&#x27;&#x27;(w)&gt;0.\]</div>
+<p class="plain">但反過來不成立，這是重點。$u&#x27;&#x27;&#x27;&gt;0$ 只保證右邊為正，不保證它大過左邊那個平方。CARA 就是現成的反例：$u=-e^{-cw}$ 的 $u&#x27;&#x27;&#x27;=c^3e^{-cw}&gt;0$，但 $A&#x27;=0$，不是 DARA。<strong>三階導數為正只是必要條件，不是充分條件。</strong></p>
+<h3>用預防係數把條件寫乾淨</h3>
+<p class="plain">把 $u&#x27;&#x27;&#x27;$ 的強弱也寫成一個比值，條件會變得好讀。定義<strong>絕對預防係數</strong>（absolute prudence，Kimball 1989）：</p>
+<div class="math">\[P(w)=-\frac{u&#x27;&#x27;&#x27;(w)}{u&#x27;&#x27;(w)}.\]</div>
+<p class="plain">它的形式和 $A(w)$ 一模一樣，只是把 $u$ 整體往上推了一階。嚴格風險趨避時 $u&#x27;&#x27;&lt;0$，所以 $u&#x27;&#x27;&#x27;&gt;0$ 等價於 $P&gt;0$。</p>
+<p class="plain">現在把 $A&#x27;$ 改寫。從上面的分子出發，同除以 $[u&#x27;(w)]^2$：</p>
+<div class="math">\[A&#x27;(w)=\frac{[u&#x27;&#x27;]^2}{[u&#x27;]^2}-\frac{u&#x27;&#x27;&#x27;u&#x27;}{[u&#x27;]^2}=A(w)^2-\frac{u&#x27;&#x27;&#x27;}{u&#x27;}.\]</div>
+<p class="plain">後面那一項補上 $u&#x27;&#x27;$ 湊成兩個已知的比值：</p>
+<div class="math">\[\frac{u&#x27;&#x27;&#x27;}{u&#x27;}=\frac{u&#x27;&#x27;&#x27;}{u&#x27;&#x27;}\cdot\frac{u&#x27;&#x27;}{u&#x27;}=(-P)\cdot(-A)=PA.\]</div>
+<p class="plain">所以</p>
+<div class="math">\[A&#x27;(w)=A(w)^2-A(w)P(w)=A(w)\big[A(w)-P(w)\big].\]</div>
+<p class="plain">嚴格風險趨避時 $A&gt;0$，於是</p>
+<div class="math">\[A&#x27;(w)&lt;0\iff P(w)&gt;A(w).\]</div>
+<p class="plain">DARA 的真正內容是：<strong>預防的強度要超過風險趨避的強度。</strong> 這條式子也直接解釋了 CARA 的情形——CARA 的 $P=c=A$，兩者相等，所以 $A&#x27;=0$，剛好卡在邊界上。</p>
+<p class="plain">$P$ 這個量不是為了這裡才發明的。<a class="xref" href="#s06">第 06 節</a>會看到它本來就是從另一個問題長出來的：收入變得不確定時，一個人會多存多少錢。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳的 $u(w)=\ln w$。</p><p>（a）算 $A(w)$、$R(w)$、$P(w)$。</p><p>（b）用 $A&#x27;(w)=A(w)[A(w)-P(w)]$ 驗算 $A&#x27;$，並判斷是不是 DARA。</p><p>（c）三階導數為正成立嗎？它足以保證 DARA 嗎？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）$u&#x27;=\frac1w$、$u&#x27;&#x27;=-\frac1{w^2}$、三階導數是 $\frac2{w^3}$，所以</p><div class="math">\[A(w)=\frac{1/w^2}{1/w}=\frac1w,\qquad R(w)=wA(w)=1,\qquad P(w)=\frac{2/w^3}{1/w^2}=\frac2w.\]</div><p>$R\equiv1$ 正是「對數效用是 $\gamma=1$ 的 CRRA」。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）直接微分：$A&#x27;(w)=-\frac1{w^2}$。用恆等式：</p><p>$A(A-P)=\frac1w\left(\frac1w-\frac2w\right)=-\frac1{w^2}$，相同。$A&#x27;&lt;0$，所以是 DARA。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）三階導數 $\frac2{w^3}&gt;0$ 成立，但它不足以保證 DARA——CARA 的三階導數也是正的，卻不是 DARA。</p><p>這裡真正讓 DARA 成立的是 $P=\frac2w$ 大於 $A=\frac1w$。</p></div><p class="source-link">延伸電子文獻：<a href="https://msuweb.montclair.edu/~lebelp/PrattRiskSmalllargeEC1964.pdf" target="_blank" rel="noopener">Pratt (1964)</a></p></article><article id="s06" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>06｜預防性儲蓄：收入變得不確定，為什麼會多存</h2><h3>先處理沒有風險的情況</h3>
+<p class="plain">設現在的財富是 $w_0$、未來的收入是 $w_1$。儲蓄 $s$ 把現在的消費減少 $s$、未來的消費增加 $s$（先令利率為零、未來效用不折現；這兩個假設最後會放寬）。兩期的效用函數分別記為 $u$ 與 $v$，總目標是</p>
+<div class="math">\[J(s)=u(w_0-s)+v(w_1+s).\]</div>
+<p class="plain">對 $s$ 微分。兩項的鏈鎖律各帶一個內層導數，前面那項的內層是 $-1$：</p>
+<div class="math">\[J&#x27;(s)=-u&#x27;(w_0-s)+v&#x27;(w_1+s).\]</div>
+<p class="plain">這條式子逐項都有意思：第一項是現在少消費一元的效用損失，第二項是未來多消費一元的效用增加。最適儲蓄 $s^*$ 讓兩者相等，</p>
+<div class="math">\[u&#x27;(w_0-s^*)=v&#x27;(w_1+s^*).\]</div>
+<p class="plain">再微分一次確認這真的是最大值：</p>
+<div class="math">\[J&#x27;&#x27;(s)=u&#x27;&#x27;(w_0-s)+v&#x27;&#x27;(w_1+s)&lt;0,\]</div>
+<p class="plain">兩項都是負的（兩期效用都凹），所以 $J$ 嚴格凹，$J&#x27;$ 嚴格遞減，內部駐點若存在就是唯一的最大值。</p>
+<p class="plain">如果兩期的效用函數相同、而且退休後收入為零（$w_1=0$），那麼 $u&#x27;(w_0-s^*)=u&#x27;(s^*)$；$u&#x27;$ 嚴格遞減因此是一對一的，於是 $w_0-s^*=s^*$，得到 $s^*=\frac{w_0}2$。兩期消費相等，這就是<strong>消費平滑</strong>（consumption smoothing）。</p>
+<h3>加入風險之後，判斷的關鍵在哪裡</h3>
+<p class="plain">現在讓未來收入加上一個平均為零的風險 $\varepsilon$：</p>
+<div class="math">\[\widetilde J(s)=u(w_0-s)+E\big[v(w_1+s+\varepsilon)\big].\]</div>
+<p class="plain">要問的是：最適儲蓄會往哪個方向移動？</p>
+<p class="plain">判斷方向有一個標準技巧：<strong>不去重新解新問題，而是把舊的解代進新問題，看斜率往哪邊倒。</strong> 新目標仍然嚴格凹（取期望不會破壞凹性），所以如果在舊解 $s^*$ 處新的斜率是正的，最適點就在右邊，也就是要多存。</p>
+<p class="plain">把 $s^*$ 代進新的斜率，並用舊的一階條件 $u&#x27;(w_0-s^*)=v&#x27;(w_1+s^*)$ 把第一項換掉：</p>
+<div class="math">\[\widetilde J&#x27;(s^*)=-u&#x27;(w_0-s^*)+E\big[v&#x27;(w_1+s^*+\varepsilon)\big]=E\big[v&#x27;(w_1+s^*+\varepsilon)\big]-v&#x27;(w_1+s^*).\]</div>
+<p class="plain">所以整個問題縮成一句話：<strong>加了一個平均為零的風險之後，邊際效用的期望值會變大還是變小？</strong></p>
+<p class="plain">這正是 <button type="button" class="term" data-term="jensen" aria-label="Jensen 不等式：顯示說明">Jensen 不等式</button>的形式，只是作用的對象不是 $v$ 而是 $v&#x27;$。對一個平均為零的風險，$E[g(x+\varepsilon)]\ge g(x)$ 的條件是 $g$ 為<strong>凸</strong>函數。這裡 $g=v&#x27;$，而 $v&#x27;$ 凸等價於 $(v&#x27;)&#x27;&#x27;=v&#x27;&#x27;&#x27;\ge0$。所以</p>
+<div class="math">\[v&#x27;&#x27;&#x27;&gt;0\quad\Longrightarrow\quad \widetilde J&#x27;(s^*)&gt;0\quad\Longrightarrow\quad s^{**}&gt;s^*.\]</div>
+<figure><img src="assets/diagrams/prudence.svg" alt="邊際效用為凸時，弦在曲線上方，風險把預期邊際效用推高"><figcaption>依原稿概念以向量圖重繪；示意圖，非實證資料。</figcaption></figure>
+<p class="plain">圖上用 $v&#x27;(c)=1/c$（也就是對數效用），在 $c=3$ 加上各半機率 $\pm1.5$ 的風險。弦的中點 $E[v&#x27;(c+\varepsilon)]=0.444$ 高於曲線上的 $v&#x27;(3)=0.333$，把這個高度拉回曲線得到 $c-P_3=2.25$，所以預防溢酬（precautionary premium）$P_3=0.75$。形狀和<a class="xref" href="#s03">第 03 節</a>的 Jensen 圖一模一樣，只是曲線從 $v$ 換成 $v&#x27;$、凹換成凸。</p>
+<p class="plain">值得停下來看清楚這件事：決定會不會多存的是<strong>三階</strong>導數，不是二階。風險趨避（$v&#x27;&#x27;&lt;0$）本身完全沒有用到。一個怕風險但 $v&#x27;&#x27;&#x27;=0$ 的人（例如二次效用），面對收入風險不會多存一塊錢。「怕風險所以多存錢」這個說法是錯的，正確的說法是「邊際效用是凸的，所以多存錢」。</p>
+<h3>預防性這個名字從哪裡來</h3>
+<p class="plain">上面這種「因為未來不確定而多存的錢」稱為<strong>預防性儲蓄</strong>（precautionary saving）；把風險換算成金額的那個量叫<strong>預防溢酬</strong>（precautionary premium），記成 $P_3$，下面馬上會定義。</p>
+<p class="plain">Kimball（1989）替 $v&#x27;&#x27;&#x27;&gt;0$ 這個性質取名為<strong>預防性</strong>（prudence），並且定義強度：</p>
+<div class="math">\[P_v(x)=-\frac{v&#x27;&#x27;&#x27;(x)}{v&#x27;&#x27;(x)}.\]</div>
+<p class="plain">他的論證是一個刻意的類比。Arrow–Pratt 的 $A=-\frac{u&#x27;&#x27;}{u&#x27;}$ 之所以是好的風險趨避指標，是因為「$A_1\ge A_2$ 處處成立」等價於「$u_1$ 是 $u_2$ 的遞增<strong>凹轉換</strong>（concave transformation）」（<a class="xref" href="#s08">第 08 節</a>會證）。同樣的數學結果套到<strong>邊際效用</strong>上，就得到：$P_1\ge P_2$ 處處成立，等價於 $v_1&#x27;$ 是 $v_2&#x27;$ 的遞增凹轉換。Kimball 的說法是，風險趨避衡量的是「多不喜歡不確定性」，預防性衡量的則是「面對不確定性時多願意預先準備」。</p>
+<p class="plain">強度可以換算成金額。定義<strong>預防溢酬</strong>（precautionary premium）$P_3$ 為使下式成立的金額：</p>
+<div class="math">\[E\big[v&#x27;(x+\varepsilon)\big]=v&#x27;(x-P_3).\]</div>
+<p class="plain">這與<a class="xref" href="#s04">第 04 節</a><button type="button" class="term" data-term="premium" aria-label="風險溢酬：顯示說明">風險溢酬</button>的定義完全同形，只是把 $v$ 換成 $v&#x27;$。所以推導也完全一樣：左邊展開到二階、右邊展開到一階，一階項因 $E[\varepsilon]=0$ 消失，得到</p>
+<div class="conclusion"><span class="tag">筆記原本只寫到這個結果</span><div class="math">\[P_v(x)=-\frac{v&#x27;&#x27;&#x27;(x)}{v&#x27;&#x27;(x)},\qquad P_3\approx\frac12P_v(x)\,\sigma_\varepsilon^2\]</div><p>筆記上與 Pratt 的 $A=-u&#x27;&#x27;/u&#x27;$ 並列寫出這兩個條件，上面是它們的來源。</p></div>
+<p class="plain">$P_3$ 為正的意思是：風險讓未來的預期邊際效用上升，上升的幅度相當於未來財富少了 $P_3$。因為 $v&#x27;&#x27;&lt;0$，邊際效用隨財富下降而上升，所以「財富少了 $P_3$」與「邊際效用變高」是同一回事。（筆記上的「marginal utility &lt; 0」應理解為邊際效用的斜率為負，也就是 $v&#x27;&#x27;&lt;0$，不是 $v&#x27;&lt;0$。）</p>
+<h3>多存多少，不只是會多存</h3>
+<p class="plain">上面只證明了方向。要算幅度，就在原解附近把新的一階條件展開。令無風險時的最適消費為 $c_0=w_0-s^*$、$c_1=w_1+s^*$，新增儲蓄為 $\delta=s^{**}-s^*$。風險很小時，把 $\widetilde J&#x27;(s^*+\delta)=0$ 展開並只保留到 $\sigma_\varepsilon^2$ 與 $\delta$ 的一次項：</p>
+<div class="math">\[0\approx\underbrace{\big[-u&#x27;(c_0)+v&#x27;(c_1)\big]}_{=0\ \text{（原本的一階條件）}}+\underbrace{\big[u&#x27;&#x27;(c_0)+v&#x27;&#x27;(c_1)\big]\delta}_{\text{多存一點讓斜率降多少}}+\underbrace{\tfrac12v&#x27;&#x27;&#x27;(c_1)\sigma_\varepsilon^2}_{\text{風險把斜率推高多少}}.\]</div>
+<p class="plain">中間那一項是 $J&#x27;&#x27;$ 乘上位移，描述多存一點會如何把斜率壓回去：現在更缺錢讓放棄消費更痛苦（$u&#x27;&#x27;&lt;0$），未來更有錢讓再存一元的幫助變小（$v&#x27;&#x27;&lt;0$），兩個效果同向。第三項是風險把未來預期邊際效用推高的幅度。解出 $\delta$：</p>
+<div class="math">\[\delta\approx\frac{-\,v&#x27;&#x27;&#x27;(c_1)\,\sigma_\varepsilon^2}{2\big[u&#x27;&#x27;(c_0)+v&#x27;&#x27;(c_1)\big]}.\]</div>
+<p class="plain">有預防性時分子的 $-v&#x27;&#x27;&#x27;\sigma^2_\varepsilon$ 為負，分母也是負的，所以 $\delta&gt;0$。</p>
+<p class="plain">這條式子也說清楚了 $P_3$ 與 $\delta$ 的差別：$P_3$ 只處理未來那一邊，把風險換算成「未來財富等於少了多少」；$\delta$ 是真正多存的錢，還要除以「今天少花一元有多難受」。預防心很強的人不一定存很多，如果他現在的消費也壓不下去的話。</p>
+<h3>把利率與折現放回去</h3>
+<p class="plain">若未來效用以折現因子 $\beta&gt;0$ 計價，而且儲蓄有無風險利率 $r$，則未來消費是 $w_1+(1+r)s+\varepsilon$，一階條件變成</p>
+<div class="math">\[u&#x27;(w_0-s)=\beta(1+r)\,E\big[v&#x27;(w_1+(1+r)s+\varepsilon)\big].\]</div>
+<p class="plain">$1+r$ 出現兩次而且意思不同：右邊括號裡的那個是「今天多存一元，未來會多出多少消費」；括號外的那個是鏈鎖律帶出來的，因為對 $s$ 微分時內層函數的導數是 $1+r$。$\beta$ 則是把未來效用換算成今天評價的權重。</p>
+<h3>邊界</h3>
+<p class="plain">未來那一項的符號是加號不是減號：儲蓄流入的是未來的可用資源。另外，上面全程假設最適解落在內部。有借貸限制、或最適解卡在邊界（例如不能負儲蓄）時，一階條件要改成不等式；非嚴格凹的目標只保證駐點是最大值，不保證唯一。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳現在有 200 萬、退休後沒有收入，兩期效用都是 $\ln$，利率為零也不折現。</p><p>（a）沒有風險時最適儲蓄 $s^*$ 是多少？</p><p>（b）若未來收入加上各半機率 $+1$ 或 $-1$ 的風險，他會多存還是少存？用斜率的符號判斷。</p><p>（c）算預防溢酬 $P_3$ 與實際多存的 $\delta$，並解釋為什麼兩者不同。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）一階條件是 $u&#x27;(200-s)=v&#x27;(s)$，也就是 $\frac1{200-s}=\frac1s$，解得 $s^*=100$。兩期消費相等。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）把 $s^*$ 代進新的斜率：</p><div class="math">\[\widetilde J&#x27;(s^*)=E[v&#x27;(100+\varepsilon)]-v&#x27;(100)=\tfrac12\left(\tfrac1{101}+\tfrac1{99}\right)-\tfrac1{100} =0.01000102-0.01000000&gt;0.\]</div><p>斜率是正的，所以最適點往右移，會<strong>多存</strong>。用到的是 $v&#x27;=1/c$ 為凸函數，也就是三階導數為正。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）$P(c)=\frac2c=0.02$、$\sigma_\varepsilon^2=1$，所以 $P_3\approx\tfrac12(0.02)(1)=0.01$ 萬。</p><p>實際多存的是</p><div class="math">\[\delta\approx\frac{-\,2/c_1^3\cdot\sigma_\varepsilon^2}{2[u&#x27;&#x27;(c_0)+v&#x27;&#x27;(c_1)]} =\frac{-2\times10^{-6}}{2(-10^{-4}-10^{-4})}=0.005\ \text{萬}.\]</div><p>$\delta$ 剛好是 $P_3$ 的一半。$P_3$ 只處理未來那一邊（風險把未來的預期邊際效用推高多少），</p><p>真的要多存還得付「今天少花一元」的代價；這裡兩期的 $u&#x27;&#x27;$ 與 $v&#x27;&#x27;$ 大小相同，好處與代價各佔一半。</p></div><p class="source-link">延伸電子文獻：<a href="https://www.nber.org/papers/w2848.pdf" target="_blank" rel="noopener">Kimball (1990)</a></p></article><article id="s07" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>07｜風險配置：把壞事放在哪一個狀態</h2><h3>一個把高階導數變成選擇題的設計</h3>
+<p class="plain">到目前為止，$u&#x27;&#x27;&lt;0$、$u&#x27;&#x27;&#x27;&gt;0$、$u^{(4)}&lt;0$ 這些條件都是從推導的需要長出來的，本身沒有直接的行為意義。Eeckhoudt 與 Schlesinger（2005）設計了一組很乾淨的比較，讓每一階導數的正負號各自對應一個具體、可以回答的選擇題。</p>
+<p class="plain">作法是這樣：準備兩件壞事，再問「要把它們放在一起，還是分開放？」兩個方案的機率都是各半，而且兩個方案在平均值與其他動差上刻意設計成無法分辨，唯一的差別只有壞事的<strong>分配方式</strong>。</p>
+<p class="plain">以下 $W,L&gt;0$，$\varepsilon,\varepsilon_1,\varepsilon_2$ 都是平均為零的風險，最後一列的兩個風險彼此獨立。$w$ 是共同的背景財富，加它只是為了讓所有結果都落在效用的定義域內。中括號內兩項各有一半機率。</p>
+<div class="table-wrap"><table><tr><th>偏好</th><th>方案 A（分開放）</th><th>方案 B（放一起）</th><th>偏好 A 的條件</th></tr><tr><td><strong>風險趨避</strong>（risk aversion）</td><td>$[\,w+W-L,\ \ w\,]$</td><td>$[\,w+W,\ \ w-L\,]$</td><td>$u&#x27;&#x27;\le0$</td></tr><tr><td><strong>預防性</strong>（prudence）</td><td>$[\,w+W+\varepsilon,\ \ w\,]$</td><td>$[\,w+W,\ \ w+\varepsilon\,]$</td><td>$u&#x27;&#x27;&#x27;\ge0$</td></tr><tr><td><strong>節制性</strong>（temperance）</td><td>$[\,w+\varepsilon_1,\ \ w+\varepsilon_2\,]$</td><td>$[\,w+\varepsilon_1+\varepsilon_2,\ \ w\,]$</td><td>$u^{(4)}\le0$</td></tr></table></div>
+<p class="plain">讀表的方式是看「兩件壞事有沒有擠在同一個狀態」。第一列的兩件壞事是「少拿 $W$」與「損失 $L$」：A 把它們分開（一個狀態少拿 $W$ 但沒損失，另一個狀態有 $W$ 但要扣 $L$），B 把它們疊在同一個狀態。第二列把固定損失換成零均值風險 $\varepsilon$：A 把風險放在比較有錢的狀態，B 把風險放在比較窮的狀態。第三列則是兩個零均值風險，A 分開承擔、B 一起承擔。</p>
+<p class="plain">每一列的答案都是「偏好分開」，而且分別只需要二階、三階、四階導數的一個符號。這就是<strong>風險配置</strong>（risk apportionment）這個名字的來源。</p>
+<h3>預防性那一列的推導</h3>
+<p class="plain">要比較的是</p>
+<div class="math">\[\tfrac12u(w+W+\varepsilon)+\tfrac12u(w)\quad\text{對}\quad\tfrac12u(w+W)+\tfrac12u(w+\varepsilon),\]</div>
+<p class="plain">注意兩邊的 $\varepsilon$ 都要取期望。定義一個函數，專門描述「在財富 $z$ 上加一個零均值風險，效用會掉多少」：</p>
+<div class="math">\[D(z)=E\big[u(z+\varepsilon)\big]-u(z).\]</div>
+<p class="plain">風險趨避時 $D(z)\le0$（這就是 <button type="button" class="term" data-term="jensen" aria-label="Jensen 不等式：顯示說明">Jensen 不等式</button>）。把 A 減 B 的期望效用用 $D$ 寫出來：</p>
+<div class="math">\[\tfrac12\big\{E[u(w+W+\varepsilon)]+u(w)\big\}-\tfrac12\big\{u(w+W)+E[u(w+\varepsilon)]\big\}=\tfrac12\big[D(w+W)-D(w)\big].\]</div>
+<p class="plain">所以問題變成：$D$ 是遞增還是遞減？微分它：</p>
+<div class="math">\[D&#x27;(z)=E\big[u&#x27;(z+\varepsilon)\big]-u&#x27;(z).\]</div>
+<p class="plain">這個式子和<a class="xref" href="#s06">上一節</a>完全一樣——又是「對 $u&#x27;$ 用 Jensen 不等式」。$u&#x27;&#x27;&#x27;\ge0$ 使 $u&#x27;$ 為凸函數，於是 $D&#x27;(z)\ge0$，$D$ 遞增，因此 $D(w+W)\ge D(w)$，A 的期望效用不低於 B。</p>
+<p class="plain">結論用白話說：$D$ 是負的（承擔風險總是有損失），但 $D$ 遞增代表<strong>財富越高，同一筆風險造成的損失越小</strong>。既然非得承擔這個風險不可，就把它放在比較有錢的那個狀態。</p>
+<h3>節制性那一列的推導</h3>
+<p class="plain">這次兩件壞事都是零均值風險，而且彼此獨立。沿用剛才的 $D_1(z)=E[u(z+\varepsilon_1)]-u(z)$，把 A 減 B 寫出來（用到 $\varepsilon_1,\varepsilon_2$ 獨立，所以可以先對一個取期望）：</p>
+<div class="math">\[\tfrac12\big\{D_1(w)-E\big[D_1(w+\varepsilon_2)\big]\big\}.\]</div>
+<p class="plain">所以問題變成：在 $D_1$ 上加一個零均值風險，會讓它變大還是變小？這又是 Jensen 不等式，條件是 $D_1$ 的凹凸。微分兩次：</p>
+<div class="math">\[D_1&#x27;&#x27;(z)=E\big[u&#x27;&#x27;(z+\varepsilon_1)\big]-u&#x27;&#x27;(z).\]</div>
+<p class="plain">$u^{(4)}\le0$ 使 $u&#x27;&#x27;$ 為<strong>凹</strong>函數，Jensen 不等式於是給 $D_1&#x27;&#x27;(z)\le0$，也就是 $D_1$ 本身是凹的。再對 $D_1$ 用一次 Jensen：</p>
+<div class="math">\[E\big[D_1(w+\varepsilon_2)\big]\le D_1(w),\]</div>
+<p class="plain">所以 A 減 B 非負，偏好分開承擔。</p>
+<p class="plain">白話的讀法是：$D_1$ 凹代表「承擔第一個風險的損失，在財富波動時平均起來更嚴重」。已經扛著一個風險的時候，再疊上第二個風險的代價特別高，所以寧可一次只扛一個。</p>
+<p class="plain">注意這裡 Jensen 不等式用了兩次，而且作用的對象不同：第一次作用在 $u&#x27;&#x27;$ 上（得到 $D_1$ 凹），第二次作用在 $D_1$ 上（得到結論）。每多一階導數，就多套一層。</p>
+<h3>四階的等值位移</h3>
+<p class="plain">還有一個常見的寫法是 $E[u&#x27;&#x27;(x+\varepsilon)]=u&#x27;&#x27;(x-P_4)$。這是把<a class="xref" href="#s06">第 06 節</a>對 $v&#x27;$ 做的事再往上推一階，對 $u&#x27;&#x27;$ 做。同樣的小風險展開給出</p>
+<div class="math">\[P_4\approx\frac12\left(-\frac{u^{(4)}(x)}{u&#x27;&#x27;&#x27;(x)}\right)\sigma_\varepsilon^2,\qquad u&#x27;&#x27;&#x27;(x)\ne0.\]</div>
+<p class="plain">要小心的是：這是<strong>二階導數的等值位移</strong>，不能直接讀成「願意付多少錢消除風險」。<a class="xref" href="#s04">第 04 節</a>的 $P_2$ 之所以能讀成金額，是因為定義式的兩邊都是效用；這裡兩邊是二階導數，沒有對應的貨幣意義。要賦予它決策意義，必須另外指定一個決策問題（像<a class="xref" href="#s06">第 06 節</a>那樣，由一階條件導出儲蓄的變化）。</p>
+<h3>兩個例子</h3>
+<p class="from-notes"><span class="tag">筆記</span>上表的 $\varepsilon$ 取各半機率增加或減少 100。</p>
+<p class="plain">筆記上的棒球賽例子比較的是「支持的球隊贏、同時賭贏 1,000 元」與「支持的球隊輸、但賭贏 1,000 元」。如果把金錢與心情放在同一個尺度上寫成 $u(m+h)$，那麼後者有「用錢補償不利狀態」的效果，正好是第一列的風險配置。但如果實際偏好是兩個變數的效用 $u(m,h)$，結論要看交叉偏導數 $\frac{\partial^2u}{\partial m\partial h}$ 的符號——錢在心情好的時候比較有用，還是心情差的時候比較有用。單看金錢效用的二階導數不足以決定下注方向。</p>
+<p class="plain">筆記另外畫了全民健保前後、軍公教與非軍公教的儲蓄比較，記為 $s_1,s_2,s_3,s_4$，想問的是「醫療支出風險下降會不會減少預防性儲蓄」。這裡沒有可對照的論文題名或估計數字。方法上要注意：若用差異中的差異（difference-in-differences）來估計，必須先指定處理組與比較組，並要求兩組在沒有政策時的趨勢可比（平行趨勢），才能把兩組前後變動之差解釋為政策效果。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>背景財富 $w=100$，$W=10$、$L=5$，$\varepsilon$ 各半機率 $+1$ 或 $-1$，效用是 $\ln$。</p><p>（a）寫出風險趨避那一列的 A、B 兩個方案，並用數字驗證 A 較好。</p><p>（b）寫出預防性那一列，並說明要用到 $u$ 的第幾階導數。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）A 把兩件壞事分開、B 把它們疊在一起：</p><div class="math">\[A=[\,100+10-5,\ 100\,]=[\,105,\ 100\,],\qquad B=[\,100+10,\ 100-5\,]=[\,110,\ 95\,].\]</div><p>兩者的平均財富都是 102.5。期望效用：</p><div class="math">\[E[u(A)]=\tfrac12(\ln105+\ln100)=\tfrac12(4.653960+4.605170)=4.629565,\]</div><div class="math">\[E[u(B)]=\tfrac12(\ln110+\ln95)=\tfrac12(4.700480+4.553877)=4.627179.\]</div><p>A 勝出 $0.0024$。整個論證只用到 $u&#x27;&#x27;\le0$。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）預防性那一列是</p><div class="math">\[A=[\,100+10+\varepsilon,\ 100\,],\qquad B=[\,100+10,\ 100+\varepsilon\,],\]</div><p>也就是「零均值風險要放在比較有錢的狀態，還是比較窮的狀態」。</p><p>偏好 A 需要的是<strong>三階</strong>導數非負：它等價於 $D(z)=E[u(z+\varepsilon)]-u(z)$ 遞增，</p><p>而 $D&#x27;(z)=E[u&#x27;(z+\varepsilon)]-u&#x27;(z)\ge0$ 正是「對 $u&#x27;$ 用 Jensen 不等式」。</p></div><p class="source-link">延伸電子文獻：<a href="https://www.econstor.eu/bitstream/10419/18826/1/cesifo1_wp1462.pdf" target="_blank" rel="noopener">Eeckhoudt &amp; Schlesinger (2006)</a></p></article><article id="s08" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>08｜比較兩個人：凹轉換</h2><h3>「A 比 B 更怕風險」要怎麼定義</h3>
+<p class="plain"><a class="xref" href="#s04">第 04 節</a>的 $A(w)$ 是一個點上的局部量。要說「這個人處處比那個人更怕風險」，最直接的寫法是 $A_v(w)\ge A_u(w)$ 對所有 $w$ 成立。但這個條件只講導數，看不出行為上的後果。</p>
+<p class="plain">Pratt（1964）定理 1 證明了幾個條件完全等價。以下列出課程會用到的三個：</p>
+<blockquote>(a) $A_v(w)\ge A_u(w)$ 對所有 $w$ 成立。<br>(b) 對每一個風險與每一個財富，$v$ 的<button type="button" class="term" data-term="premium" aria-label="風險溢酬：顯示說明">風險溢酬</button>都不小於 $u$ 的。<br>(d) $v$ 可以寫成 $v=\phi\circ u$，其中 $\phi$ 遞增且凹。</blockquote>
+<p class="plain">(a) 是導數的語言，(b) 是願付金額的語言，(d) 是這一節的工具。轉換函數在筆記上寫成 $G$，本頁改用 $\phi$，以免與累積分配函數（cumulative distribution function, CDF）的 $G$ 混淆。</p>
+<p class="plain">(d) 的意思是：$v$ 這個人的評分表，可以由 $u$ 的評分表再經過一次「遞增但凹」的重新打分得到。遞增保證兩人對財富多寡的看法一致，凹則把高分那一端相對壓低——高結果的吸引力被削弱，於是整體看起來更怕風險。</p>
+<h3>從 (d) 推到導數：為什麼凹轉換就是更怕風險</h3>
+<p class="plain">令 $v(w)=\phi(u(w))$，$\phi&#x27;&gt;0$、$\phi&#x27;&#x27;\le0$。鏈鎖律給</p>
+<div class="math">\[v&#x27;(w)=\phi&#x27;(u(w))\,u&#x27;(w),\]</div>
+<p class="plain">再微分一次，第一項要用乘積法則，而 $\phi&#x27;(u(w))$ 對 $w$ 微分又要用一次鏈鎖律：</p>
+<div class="math">\[v&#x27;&#x27;(w)=\phi&#x27;&#x27;(u(w))\,[u&#x27;(w)]^2+\phi&#x27;(u(w))\,u&#x27;&#x27;(w).\]</div>
+<p class="plain">把兩者相除求 $A_v$：</p>
+<div class="math">\[A_v(w)=-\frac{v&#x27;&#x27;}{v&#x27;}=-\frac{\phi&#x27;&#x27;(u)[u&#x27;]^2+\phi&#x27;(u)u&#x27;&#x27;}{\phi&#x27;(u)u&#x27;}=-\frac{u&#x27;&#x27;}{u&#x27;}+\left(-\frac{\phi&#x27;&#x27;(u)}{\phi&#x27;(u)}\right)u&#x27;(w).\]</div>
+<p class="plain">所以</p>
+<div class="math">\[A_v(w)=A_u(w)+\underbrace{\left(-\frac{\phi&#x27;&#x27;(u(w))}{\phi&#x27;(u(w))}\right)u&#x27;(w)}_{\ge0}.\]</div>
+<p class="plain">多出來的那一項非負，因為 $u&#x27;&gt;0$、$\phi&#x27;&gt;0$、$\phi&#x27;&#x27;\le0$。$v$ 處處比 $u$ 更怕風險，而且多出來的部分正好是 $\phi$ 自己的「凹度」（形式與 $A$ 完全一樣，只是作用在效用分數上）乘上 $u&#x27;$。</p>
+<h3>從導數推回 (d)：那個 φ 怎麼造出來</h3>
+<p class="plain">反方向比較有意思，因為它說明凹性不是額外假設，而是算出來的。</p>
+<p class="plain">假設 $u,v$ 在同一個財富區間上嚴格遞增、二次可微，而且處處 $A_v\ge A_u$。因為 $u$ 嚴格遞增，它有唯一的反函數 $u^{-1}$。那麼 $\phi$ 根本沒得選——要讓 $v=\phi\circ u$ 成立，只能定義</p>
+<div class="math">\[\phi(z)=v\big(u^{-1}(z)\big).\]</div>
+<p class="plain">這裡的 $z=u(w)$ 是「效用分數」。剩下的工作是驗證這樣造出來的 $\phi$ 確實遞增且凹。</p>
+<p class="plain">令 $w=u^{-1}(z)$，則 $\frac{dw}{dz}=\frac1{u&#x27;(w)}$（反函數的導數）。於是</p>
+<div class="math">\[\phi&#x27;(z)=v&#x27;(w)\cdot\frac{dw}{dz}=\frac{v&#x27;(w)}{u&#x27;(w)}&gt;0.\]</div>
+<p class="plain">遞增成立。再微分一次，對 $z$ 微分時每一步都要再乘 $\frac{dw}{dz}=\frac1{u&#x27;}$，所以會比對 $w$ 微分多除一個 $u&#x27;$：</p>
+<div class="math">\[\phi&#x27;&#x27;(z)=\frac{d}{dw}\!\left[\frac{v&#x27;(w)}{u&#x27;(w)}\right]\cdot\frac1{u&#x27;(w)}=\frac{v&#x27;&#x27;u&#x27;-v&#x27;u&#x27;&#x27;}{[u&#x27;]^2}\cdot\frac1{u&#x27;}=\frac{v&#x27;&#x27;u&#x27;-v&#x27;u&#x27;&#x27;}{[u&#x27;]^3}.\]</div>
+<p class="plain">把分子提出 $v&#x27;u&#x27;$ 整理成兩個風險趨避係數之差：</p>
+<div class="math">\[v&#x27;&#x27;u&#x27;-v&#x27;u&#x27;&#x27;=v&#x27;u&#x27;\left(\frac{v&#x27;&#x27;}{v&#x27;}-\frac{u&#x27;&#x27;}{u&#x27;}\right)=v&#x27;u&#x27;\big[A_u(w)-A_v(w)\big].\]</div>
+<p class="plain">代回去：</p>
+<div class="math">\[\phi&#x27;&#x27;(z)=\frac{v&#x27;(w)}{[u&#x27;(w)]^2}\big[A_u(w)-A_v(w)\big]\ \le\ 0,\]</div>
+<p class="plain">因為前面的乘數為正，而假設給了 $A_u-A_v\le0$。凹性成立。</p>
+<h3>從 φ 回到願付金額</h3>
+<p class="plain">(d) 推到 (b) 只需要 <button type="button" class="term" data-term="jensen" aria-label="Jensen 不等式：顯示說明">Jensen 不等式</button>，而且不需要小風險近似，整個風險分配都適用。</p>
+<p class="plain">令同一個隨機財富 $X$ 對兩人的<button type="button" class="term" data-term="ce" aria-label="確定等值：顯示說明">確定等值</button>分別為 $CE_u,CE_v$。$\phi$ 是凹的，把 Jensen 不等式用在隨機變數 $u(X)$ 上：</p>
+<div class="math">\[E[v(X)]=E\big[\phi(u(X))\big]\le\phi\big(E[u(X)]\big)=\phi\big(u(CE_u)\big)=v(CE_u).\]</div>
+<p class="plain">最後一步用了 $CE_u$ 的定義 $u(CE_u)=E[u(X)]$，以及 $\phi\circ u=v$。而左邊依定義等於 $v(CE_v)$，所以</p>
+<div class="math">\[v(CE_v)\le v(CE_u).\]</div>
+<p class="plain">$v$ 嚴格遞增，兩邊套上 $v^{-1}$ 得 $CE_v\le CE_u$。兩人面對同一個 $E[X]$，所以風險溢酬</p>
+<div class="math">\[E[X]-CE_v\ \ge\ E[X]-CE_u.\]</div>
+<p class="plain">更怕風險的人，願意用更少的確定金額換掉同一項風險，也就願意付更多錢消除它。</p>
+<figure><img src="assets/diagrams/concave-transform.svg" alt="同一個賭局下，較彎的效用曲線對應較低的確定等值"><figcaption>依原稿概念以向量圖重繪；示意圖，非實證資料。</figcaption></figure>
+<p class="plain">圖上兩條曲線都從 $(0,0)$ 到 $(100,1)$，差別只在彎的程度：$u=(w/100)^{1/2}$ 與更彎的 $v=(w/100)^{1/4}$。同樣是各半機率拿 0 或 100 的賭局，兩人的期望效用都是 $0.5$，但把這個高度拉回各自的曲線，$u$ 的確定等值是 25 元，$v$ 只有 6.25 元。更怕風險的人願意用更少的確定金額換掉同一項風險。</p>
+<p class="plain">這個工具是第 09 與 10 節的共同基礎：那兩題都是把 $\phi$ 的導數遞減這件事，代進某個一階條件裡，看斜率往哪邊倒。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小林的效用是 $v(w)=-\frac1{2w^2}$（也就是 $\gamma=3$ 的 <button type="button" class="term" data-term="crra" aria-label="CRRA：顯示說明">CRRA</button>）。</p><p>（a）驗證小林處處比小陳（$u=\ln w$）更怕風險。</p><p>（b）找出使 $v=\phi\circ u$ 成立的 $\phi$，並驗證它遞增且凹。</p><p>（c）算小林面對 $X$ 的風險溢酬，和小陳的 112 元比較。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）$v&#x27;=w^{-3}&gt;0$、$v&#x27;&#x27;=-3w^{-4}$，所以 $A_v=\frac{3w^{-4}}{w^{-3}}=\frac3w$。</p><p>小陳的 $A_u=\frac1w$。處處有 $A_v=3A_u&gt;A_u$，所以小林更怕風險。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）令 $z=u(w)=\ln w$，則 $w=e^{z}$，所以 $\phi(z)=v(e^{z})=-\tfrac12e^{-2z}$。</p><p>驗證：$\phi&#x27;(z)=e^{-2z}&gt;0$、$\phi&#x27;&#x27;(z)=-2e^{-2z}&lt;0$，確實遞增且凹。</p><p>也可以用通式核對：$\phi&#x27;&#x27;(z)=\frac{v&#x27;}{(u&#x27;)^2}[A_u-A_v]=w^{-3}\cdot w^2\cdot\left(\frac1w-\frac3w\right)=-\frac{2}{w^2}=-2e^{-2z}$，一致。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）</p><div class="math">\[E[v(100+X)]=\tfrac12\left(-\tfrac1{2(102)^2}\right)+\tfrac12\left(-\tfrac1{2(99)^2}\right)=-4.95368\times10^{-5}.\]</div><p>解 $-\frac1{2CE^2}=-4.95368\times10^{-5}$ 得 $CE=100.4664$，所以</p><p>$P_2=100.5-100.4664=0.0336$ 萬 $\approx336$ 元。</p><p>小陳是 112 元，比值恰好是 $3$，也就是兩人 $R$ 的比。</p><p>這不是巧合：$\theta\approx\frac12R\sigma_\varepsilon^2$ 對同一個比例風險是線性於 $R$ 的。</p></div><p class="source-link">延伸電子文獻：<a href="https://msuweb.montclair.edu/~lebelp/PrattRiskSmalllargeEC1964.pdf" target="_blank" rel="noopener">Pratt (1964)</a></p></article><article id="s09" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>09｜★ 保險作業：越怕風險，為什麼買得越多</h2><h3>題目</h3>
+<p class="plain">初始財富為 $w$，損失 $L&gt;0$ 以機率 $\pi$ 發生。每一單位保額的保費是 $p$，購買的保額是 $q$，限制 $0\le q\le L$。兩位風險趨避者的效用是 $u$ 與 $v$，其中 $v=\phi\circ u$、$\phi&#x27;&gt;0$、$\phi&#x27;&#x27;\le0$（也就是<a class="xref" href="#s08">第 08 節</a>的「$v$ 處處更怕風險」）。證明 $v$ 選的保額不會比 $u$ 少。</p>
+<h3>參考解答</h3>
+<p class="plain"><strong>第一步：把兩個狀態的財富寫出來。</strong> 保費不論有沒有出險都要付，理賠只有出險才拿得到。所以</p>
+<div class="math">\[\text{出險：}\ w_L=w-L+q-pq=w-L+(1-p)q,\qquad \text{未出險：}\ w_N=w-pq.\]</div>
+<p class="plain">目標函數是期望效用：</p>
+<div class="math">\[J_u(q)=\pi\,u(w_L)+(1-\pi)\,u(w_N).\]</div>
+<p class="plain"><strong>第二步：對保額微分。</strong> $w_L$ 對 $q$ 的導數是 $1-p$，$w_N$ 對 $q$ 的導數是 $-p$：</p>
+<div class="math">\[J_u&#x27;(q)=\pi(1-p)\,u&#x27;(w_L)-(1-\pi)p\,u&#x27;(w_N).\]</div>
+<p class="plain">兩項的意思分別是：多買一單位保險，在出險時淨增加 $1-p$ 元（理賠扣掉保費），在未出險時淨減少 $p$ 元。</p>
+<p class="plain">以下假設 $0&lt;p&lt;1$、效用嚴格凹，而且最適保額 $q_u^*$ 落在內部。此時 $J_u&#x27;(q_u^*)=0$，也就是</p>
+<div class="math">\[\pi(1-p)\,u&#x27;(w_L)=(1-\pi)p\,u&#x27;(w_N)\ \equiv\ d&gt;0.\]</div>
+<p class="plain">兩邊都是正數，記成共同值 $d$，這一步是整題的關鍵——它讓下一步可以把兩項合併。</p>
+<p class="plain"><strong>第三步：在同一個保額上，算 $v$ 的斜率。</strong> 由鏈鎖律 $v&#x27;(x)=\phi&#x27;(u(x))\,u&#x27;(x)$：</p>
+<div class="math">\[J_v&#x27;(q_u^*)=\pi(1-p)\,\phi&#x27;(u(w_L))\,u&#x27;(w_L)-(1-\pi)p\,\phi&#x27;(u(w_N))\,u&#x27;(w_N).\]</div>
+<p class="plain">現在把第二步的結果代進去。第一項的 $\pi(1-p)u&#x27;(w_L)$ 等於 $d$，第二項的 $(1-\pi)p\,u&#x27;(w_N)$ 也等於 $d$，兩項都只剩 $\phi&#x27;$：</p>
+<div class="math">\[J_v&#x27;(q_u^*)=d\,\big\{\phi&#x27;(u(w_L))-\phi&#x27;(u(w_N))\big\}.\]</div>
+<p class="plain"><strong>第四步：判斷花括號的符號。</strong> 因為 $q_u^*\le L$，出險後的財富不會比未出險時多：</p>
+<div class="math">\[w_L-w_N=(q_u^*-L)\le0\quad\Longrightarrow\quad w_L\le w_N\quad\Longrightarrow\quad u(w_L)\le u(w_N),\]</div>
+<p class="plain">最後一步用了 $u$ 遞增。而 $\phi&#x27;&#x27;\le0$ 表示 $\phi&#x27;$ 遞減，所以把比較小的數 $u(w_L)$ 代進 $\phi&#x27;$ 會得到比較大的值：</p>
+<div class="math">\[\phi&#x27;(u(w_L))\ \ge\ \phi&#x27;(u(w_N))\quad\Longrightarrow\quad J_v&#x27;(q_u^*)\ \ge\ 0.\]</div>
+<p class="plain"><strong>第五步：從斜率推回最適點。</strong> $J_v$ 也是凹的（風險趨避者的目標函數），所以 $J_v&#x27;$ 遞減。既然在 $q_u^*$ 處斜率還沒降到零，零點必定在它右邊：</p>
+<div class="math">\[q_v^*\ \ge\ q_u^*.\]</div>
+<p class="plain">若最適解落在可行區間的邊界（$q=0$ 或 $q=L$），用單側斜率做同樣的比較即可。</p>
+<h3>這個論證在說什麼</h3>
+<p class="plain">多買一單位保險，等於把購買力從「未出險的比較有錢的狀態」搬到「出險的比較窮的狀態」。$\phi&#x27;$ 遞減的意思，正是更怕風險的人給窮狀態的相對權重更高。所以在 $u$ 已經覺得「買夠了」的那一點上，$v$ 還覺得值得再多買一點。</p>
+<p class="plain">這個結構會在<a class="xref" href="#s10">下一節</a>原封不動地再用一次，只是搬動的方向相反。</p>
+<h3>兩個邊界情況</h3>
+<p class="plain">保費<strong>精算公平</strong>（actuarially fair）時 $p=\pi$，一階條件變成 $u&#x27;(w_L)=u&#x27;(w_N)$，也就是 $w_L=w_N$，解出 $q=L$：兩位嚴格風險趨避者都會買全額保險，所以比較的結果會是相等而不是嚴格大於。這也是為什麼題目的結論要寫成「不較少」。</p>
+<p class="plain">筆記上機率、單價與保額的字母有混用，本頁統一為 $\pi$（出險機率）、$p$（每單位保費）、$q$（保額）——這組就是筆記上用的字母。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳財富 100 萬，有 $\pi=0.2$ 的機率損失 $L=10$ 萬。每單位保額的保費 $p=0.25$，保額 $q$ 可在 $[0,10]$ 之間選。效用是 $\ln$。</p><p>（a）寫出兩個狀態的期末財富。</p><p>（b）寫出一階條件，並求小陳的最適保額 $q^*$。</p><p>（c）保費是精算公平的嗎？這對答案有什麼影響？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）出險時付保費也領理賠，未出險時只付保費：</p><div class="math">\[w_L=100-10+(1-0.25)q=90+0.75q,\qquad w_N=100-0.25q.\]</div></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）一階條件是 $\pi(1-p)u&#x27;(w_L)=(1-\pi)p\,u&#x27;(w_N)$。代入 $u&#x27;=1/w$、$\pi=0.2$、$p=0.25$：</p><div class="math">\[0.2(0.75)\frac1{90+0.75q}=0.8(0.25)\frac1{100-0.25q} \ \Longleftrightarrow\ \frac{0.15}{90+0.75q}=\frac{0.2}{100-0.25q}.\]</div><p>交叉相乘：$0.15(100-0.25q)=0.2(90+0.75q)$，即 $15-0.0375q=18+0.15q$，</p><p>所以 $-3=0.1875q$，$q=-16$。負數落在可行區間 $[0,10]$ 之外，所以<strong>最適保額是邊界解 $q^*=0$</strong>。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）精算公平要求 $p=\pi=0.2$，但這裡 $p=0.25$，保費貴了 25%。</p><p>加價太多時，連風險趨避者都可能完全不買。驗算：在 $q=0$ 處的斜率</p><p>$J_u&#x27;(0)=0.15\cdot\frac1{90}-0.2\cdot\frac1{100}=0.001667-0.002=-0.000333&lt;0$，確實一開始就往下。</p><p>若改成 $p=0.2$（精算公平），一階條件變成 $\frac{0.16}{90+0.8q}=\frac{0.16}{100-0.2q}$，</p><p>解得 $90+0.8q=100-0.2q$，$q=10=L$，也就是全額保險——與<a class="xref" href="#s09">第 09 節</a>的邊界結論一致。</p></div><p class="source-link">延伸電子文獻：<a href="https://msuweb.montclair.edu/~lebelp/PrattRiskSmalllargeEC1964.pdf" target="_blank" rel="noopener">Pratt (1964)</a></p></article><article id="s10" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>10｜★ 投資作業：越怕風險，為什麼持有的風險資產越少</h2><h3>題目</h3>
+<p class="plain">把財富標準化為一。風險資產的毛報酬是 $X$，無風險資產的毛報酬是 $r$，並假設 $E[X]&gt;r$（風險資產平均而言比較好，否則沒有人會買）。投入比例 $\alpha$ 到風險資產，期末財富是</p>
+<div class="math">\[W_\alpha=r+\alpha(X-r).\]</div>
+<p class="plain">在同樣的機會下比較 $u$ 與更怕風險的 $v=\phi\circ u$。證明 $v$ 持有的比例不會比 $u$ 多。</p>
+<h3>參考解答</h3>
+<p class="plain"><strong>第一步：目標與導數。</strong> 期末財富對 $\alpha$ 的導數是 $X-r$，所以</p>
+<div class="math">\[J_u&#x27;(\alpha)=E\big[(X-r)\,u&#x27;(W_\alpha)\big],\qquad J_u&#x27;&#x27;(\alpha)=E\big[(X-r)^2u&#x27;&#x27;(W_\alpha)\big]&lt;0.\]</div>
+<p class="plain">二階導數為負，因為 $(X-r)^2\ge0$ 而 $u&#x27;&#x27;&lt;0$，所以 $J_u$ 嚴格凹。</p>
+<p class="plain">順帶確認最適比例是正的：在 $\alpha=0$ 時財富確定等於 $r$，$u&#x27;(r)$ 是常數可以提出期望符號：</p>
+<div class="math">\[J_u&#x27;(0)=u&#x27;(r)\,\big(E[X]-r\big)&gt;0.\]</div>
+<p class="plain">斜率在零點為正，所以從完全不持有開始，稍微買一點一定更好。只要 $E[X]&gt;r$，風險趨避者都會持有一些風險資產。</p>
+<p class="plain">令 $\alpha_u^*$ 為 $u$ 的最適比例，則</p>
+<div class="math">\[E\big[(X-r)\,u&#x27;(W_{\alpha_u^*})\big]=0.\]</div>
+<p class="plain"><strong>第二步：在同一個比例上算 $v$ 的斜率。</strong> 由鏈鎖律，</p>
+<div class="math">\[J_v&#x27;(\alpha_u^*)=E\big[(X-r)\,\phi&#x27;(u(W_{\alpha_u^*}))\,u&#x27;(W_{\alpha_u^*})\big].\]</div>
+<p class="plain"><a class="xref" href="#s09">上一節</a>是用一階條件把兩項湊成同一個常數 $d$；這一節的結果是一個期望值，不能逐項相消，所以要換一個作法——<strong>先在每一個狀態上建立不等式，再取期望。</strong> 目標是把隨機的 $\phi&#x27;(u(W_{\alpha_u^*}))$ 換成常數 $\phi&#x27;(u(r))$。</p>
+<p class="plain"><strong>第三步：分兩種狀態討論。</strong> 關鍵在於 $W_{\alpha_u^*}-r=\alpha_u^*(X-r)$ 與 $X-r$ 同號（因為 $\alpha_u^*&gt;0$）。</p>
+<p class="plain">當 $X\ge r$ 時，$W_{\alpha_u^*}\ge r$，所以 $u(W_{\alpha_u^*})\ge u(r)$，而 $\phi&#x27;$ 遞減給</p>
+<div class="math">\[\phi&#x27;(u(W_{\alpha_u^*}))\le\phi&#x27;(u(r)).\]</div>
+<p class="plain">兩邊乘上非負的 $(X-r)\,u&#x27;(W_{\alpha_u^*})$，不等號方向不變。</p>
+<p class="plain">當 $X&lt;r$ 時，$W_{\alpha_u^*}&lt;r$，上面的大小關係整個反過來：$\phi&#x27;(u(W_{\alpha_u^*}))&gt;\phi&#x27;(u(r))$。但這次要乘的 $(X-r)$ 是<strong>負的</strong>，乘上負數不等號要翻轉，結果又回到同一個方向。</p>
+<p class="plain">所以不論落在哪一種狀態，都有</p>
+<div class="math">\[(X-r)\,\phi&#x27;(u(W_{\alpha_u^*}))\,u&#x27;(W_{\alpha_u^*})\ \le\ (X-r)\,\phi&#x27;(u(r))\,u&#x27;(W_{\alpha_u^*}).\]</div>
+<p class="plain">這一步是整題的核心，也是最容易出錯的地方：<strong>漏掉「乘上負數要翻轉不等號」，結論會整個反過來。</strong></p>
+<p class="plain"><strong>第四步：取期望。</strong> 右邊的 $\phi&#x27;(u(r))$ 是常數，可以提到期望符號外面，剩下的正好是 $u$ 的一階條件：</p>
+<div class="math">\[J_v&#x27;(\alpha_u^*)\ \le\ \phi&#x27;(u(r))\cdot\underbrace{E\big[(X-r)\,u&#x27;(W_{\alpha_u^*})\big]}_{=0}=0.\]</div>
+<p class="plain"><strong>第五步：從斜率推回最適點。</strong> $J_v$ 凹，所以 $J_v&#x27;$ 遞減。既然在 $\alpha_u^*$ 處斜率已經不是正的，零點必定在它左邊或同一點：</p>
+<div class="math">\[\alpha_v^*\ \le\ \alpha_u^*.\]</div>
+<p class="plain">若限制 $0\le\alpha\le1$，邊界解用單側條件處理。</p>
+<h3>為什麼方向和保險相反</h3>
+<p class="plain">兩題用的是同一個工具（$\phi&#x27;$ 遞減），結論的方向卻相反，因為「多做一單位」在兩題裡做的事不一樣。</p>
+<p class="plain">買保險是把錢從好狀態搬到壞狀態，縮小兩個狀態的差距；增持風險資產是讓好狀態更好、壞狀態更壞，擴大差距。更怕風險的人給壞狀態的相對權重較高，所以他會多買前者、少買後者。</p>
+<p class="plain">兩題的證明結構則完全一樣：把對方的最適解代進自己的一階條件，用 $\phi&#x27;$ 遞減判斷斜率的符號，再用目標函數的凹性把斜率的符號翻譯成最適點的位置。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳把 100 萬全部拿來配置。風險資產的毛報酬 $X$ 各半機率是 $1.3$ 或 $0.9$，無風險毛報酬 $r=1.02$。效用是 $\ln$。</p><p>（a）確認 $E[X]&gt;r$。</p><p>（b）求小陳的最適比例 $\alpha_u^*$。</p><p>（c）小林（$v=-\frac1{2w^2}$）的 $\alpha_v^*$ 會比較大還是比較小？算出來驗證。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）$E[X]=\tfrac12(1.3)+\tfrac12(0.9)=1.10&gt;1.02$。所以從 $\alpha=0$ 開始買一點一定更好。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）期末財富（每一元）是 $W_\alpha=r+\alpha(X-r)$，兩個狀態的 $X-r$ 分別是 $+0.28$ 與 $-0.12$。</p><p>一階條件 $E[(X-r)/W_\alpha]=0$：</p><div class="math">\[\tfrac12\cdot\frac{0.28}{1.02+0.28\alpha}+\tfrac12\cdot\frac{-0.12}{1.02-0.12\alpha}=0.\]</div><p>去分母：$0.28(1.02-0.12\alpha)=0.12(1.02+0.28\alpha)$，</p><p>即 $0.2856-0.0336\alpha=0.1224+0.0336\alpha$，所以 $0.1632=0.0672\alpha$，$\alpha_u^*=2.4286$。</p><p>（可以放空無風險資產時的無限制解；若限制 $\alpha\le1$，就取邊界 $\alpha=1$。）</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）更怕風險的人持有比較少。小林的一階條件是 $E[(X-r)W_\alpha^{-3}]=0$：</p><div class="math">\[\tfrac12\cdot\frac{0.28}{(1.02+0.28\alpha)^3}=\tfrac12\cdot\frac{0.12}{(1.02-0.12\alpha)^3} \ \Longleftrightarrow\ \left(\frac{1.02-0.12\alpha}{1.02+0.28\alpha}\right)^3=\frac{0.12}{0.28}=0.42857.\]</div><p>兩邊開立方：$\frac{1.02-0.12\alpha}{1.02+0.28\alpha}=0.75394$。</p><p>整理得 $1.02-0.12\alpha=0.76902+0.21110\alpha$，所以 $0.25098=0.33110\alpha$，$\alpha_v^*=0.7580$。</p><p>確實遠小於小陳的 $2.4286$，與<a class="xref" href="#s10">第 10 節</a>的結論一致。</p><p>順帶一提，兩個答案的比約是 $3.2$，和 $\gamma$ 的比 $3$ 很接近——<button type="button" class="term" data-term="crra" aria-label="CRRA：顯示說明">CRRA</button> 下最適比例大致與 $\gamma$ 成反比。</p></div><p class="source-link">延伸電子文獻：<a href="https://msuweb.montclair.edu/~lebelp/PrattRiskSmalllargeEC1964.pdf" target="_blank" rel="noopener">Pratt (1964)</a></p></article><article id="s11" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>11｜已知效用與未知效用，是兩種不同的問題</h2><h3>兩種問法</h3>
+<p class="plain">比較兩個方案時，問題其實有兩個版本，而且解法完全不同。</p>
+<p class="plain"><strong>第一種：知道這個人的效用函數。</strong> 那就沒什麼好說的，直接算 $E_F[u(X)]$ 與 $E_G[u(X)]$ 比大小。筆記上的例子是 $u(x)=-\frac1{2x^2}$（限 $x&gt;0$），導數是</p>
+<div class="math">\[u&#x27;(x)=x^{-3}&gt;0,\qquad u&#x27;&#x27;(x)=-3x^{-4}&lt;0,\]</div>
+<p class="plain">遞增且凹，是一個合格的風險趨避效用，把各方案的機率密度（probability density）代進積分算出來就有答案。</p>
+<p class="plain"><strong>第二種：不知道這個人的效用函數，只知道他屬於某一類人。</strong> 例如只知道「他偏好更多財富」，或再加上「他怕風險」。這時候不能隨便挑一個效用函數代表所有人——挑 $u(x)=x$ 算出來的排序，對 $u(x)=\ln x$ 的人不一定成立。</p>
+<p class="plain">第二種問法要的是一個更強的結論：<strong>在整個效用類（class of utility functions，也就是滿足指定條件的所有效用函數所成的集合）裡，每一個人都同意的排序。</strong> 這就是<strong>隨機優越</strong>（stochastic dominance）。</p>
+<p class="plain">這個區別決定了後面六節的做法。既然 $u$ 未知，就不能留在式子裡，必須想辦法把它消掉，只留下已知符號的導數與分配本身的某個量。<a class="xref" href="#s12">第 12 節</a>開始就是在做這件事，而且每多限制一階導數，就多消掉一層。</p>
+<h3>平均數—變異數法為什麼只是特例</h3>
+<p class="plain">實務上常用「比較平均與變異數」來排序方案。它什麼時候和期望效用一致？</p>
+<p class="plain">二次效用 $u(x)=x-\frac b2x^2$ 可以直接算出來。利用 $E[X^2]=\sigma^2+\mu^2$（這條來自變異數的定義 $\sigma^2=E[X^2]-\mu^2$）：</p>
+<div class="math">\[E[u(X)]=E[X]-\frac b2E[X^2]=\mu-\frac b2\big(\sigma^2+\mu^2\big).\]</div>
+<p class="plain">右邊只用到 $\mu$ 與 $\sigma^2$，沒有其他東西。所以在二次效用下，期望效用確實只由平均與變異數決定；給定相同的 $\mu$，最大化期望效用就等於最小化 $\sigma^2$。</p>
+<p class="plain">但這個等價關係有兩個限制。第一，二次效用只在 $w&lt;\frac1b$ 時遞增（見<a class="xref" href="#s05">第 05 節</a>），超過就變成「錢越多越糟」。第二，一般的效用函數會用到 $E[X^3]$、$E[X^4]$ 等高階動差（moment），不是只看前兩個。</p>
+<p class="plain">所以「平均與變異數」不是風險趨避的通用準則，而是「二次效用」或「分配只由前兩個動差決定（例如常態）」這兩種特殊情形下的結果。<a class="xref" href="#s15">第 15 節</a>會給出一個具體的反例：兩個方案的平均相同、變異數也排得出高低，卻沒有二階<strong>隨機優越</strong>（second-order stochastic dominance）的關係。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>兩個方案：$F$ 各半機率給 $0$ 或 $60$；$G$ 各半機率給 $0$ 或 $50$。</p><p>（a）若決策者的效用是<a class="xref" href="#s11">第 11 節</a>的 $u(x)=-\frac1{2x^2}$（限 $x&gt;0$），把兩個方案都平移到 $+100$ 的背景財富上，直接比期望效用。</p><p>（b）如果只知道「錢越多越好」，能不能排序？要用哪一節的工具？</p><p>（c）平均數—變異數法在這裡會給出什麼答案？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）平移後 $F$ 是各半 $100$ 或 $160$，$G$ 是各半 $100$ 或 $150$：</p><div class="math">\[E_F[u]=\tfrac12\left(-\tfrac1{2\cdot100^2}\right)+\tfrac12\left(-\tfrac1{2\cdot160^2}\right)=-2.5977\times10^{-5},\]</div><div class="math">\[E_G[u]=\tfrac12\left(-\tfrac1{2\cdot100^2}\right)+\tfrac12\left(-\tfrac1{2\cdot150^2}\right)=-2.6111\times10^{-5}.\]</div><p>$E_F&gt;E_G$，所以這位決策者偏好 $F$。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）可以。這兩個方案的關係比「某一個人偏好 $F$」更強：$F$ 的每一個結果都不比 $G$ 差，</p><p>所以<a class="xref" href="#s12">第 12 節</a>的一階隨機優越（first-order stochastic dominance, FSD）成立，<strong>每一個</strong>遞增效用都偏好 $F$，不必知道 $u$ 是什麼。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）$E_F=30$、$\operatorname{Var}_F=900$；$E_G=25$、$\operatorname{Var}_G=625$。</p><p>$F$ 的平均比較高但變異數也比較大，所以平均數—變異數法<strong>排不出來</strong>。</p><p>這正是<a class="xref" href="#s15">第 15 節</a>的警告：不先固定平均就拿變異數當壞事，會把「多了一個賺錢機會」誤判成變差。</p></div></article><article id="s12" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>12｜一階隨機優越：把未知的效用函數消掉</h2><h3>問題在哪裡</h3>
+<p class="plain">比較兩個方案時，如果知道這個人的 $u$，直接算 $E[u]$ 比大小就好。但常見的情況是不知道 $u$，只知道一些定性的性質，例如「錢多比較好」。</p>
+<p class="plain">於是問題變成：給定兩個分配 $F$、$G$，什麼條件能保證<strong>每一個</strong>滿足 $u&#x27;\ge0$ 的人都覺得 $F$ 不比 $G$ 差？</p>
+<p class="plain">形式上要處理的是</p>
+<div class="math">\[\Delta_u=E_F[u(X)]-E_G[u(X)]=\int_a^b u(x)\,[f(x)-g(x)]\,dx\ \ge\ 0\quad\text{對所有遞增的 }u.\]</div>
+<p class="plain">先假設兩個分配都落在 $[a,b]$、有密度（density）$f,g$，而且端點沒有集中的機率（也就是沒有哪一個單點本身帶著正機率）；離散的情形最後再說。</p>
+<p class="plain">直接盯著這個式子沒有用。我們對 $u$ 一無所知，而 $f-g$ 必定有正有負——兩個密度的積分都等於一，相減後正負面積必須互相抵銷。所以 $u\,(f-g)$ 的正負完全取決於 $u$ 在哪些區間比較大，而那正是我們不知道的事。</p>
+<p class="plain">但有一件事是知道的：$u&#x27;\ge0$。所以整個策略只有一句話——<strong>想辦法把式子裡的 $u$ 換成 $u&#x27;$。</strong></p>
+<h3>做法一：把效用改寫成一層一層的門檻</h3>
+<p class="plain">要把 $u$ 換成 $u&#x27;$，手上唯一的工具是微積分基本定理：</p>
+<div class="math">\[u(x)-u(a)=\int_a^x u&#x27;(t)\,dt.\]</div>
+<p class="plain">但直接拿來用會卡住。等一下 $x$ 要換成隨機的 $X$，而這條式子的積分上限就是 $x$——<strong>積分的範圍本身會跟著隨機變動</strong>，期望值沒辦法直接搬進積分裡面。</p>
+<p class="plain">解決的辦法是把「會動的上限」改寫成「固定的範圍，加上一個開關」。$\int_a^x u&#x27;(t)\,dt$ 與 $\int_a^b u&#x27;(t)\,dt$ 的差別，只在於後者多算了 $t\ge x$ 那一段。所以只要在被積函數上乘一個開關，把 $t\ge x$ 的部分歸零，上限就可以固定成 $b$：</p>
+<div class="math">\[u(x)=u(a)+\int_a^b u&#x27;(t)\,\mathbf 1_{\{x&gt;t\}}\,dt.\]</div>
+<p class="plain">這裡的 $\mathbf 1_{\{\cdot\}}$ 是<strong>指示函數</strong>（indicator function）：大括號裡的條件成立時它等於一，否則等於零。條件 $x&gt;t$ 成立的範圍正好是 $t&lt;x$，所以右邊的積分實際上就是 $\int_a^x u&#x27;(t)\,dt$，等式成立。</p>
+<p class="plain">這個改寫沒有變更任何內容，只是把隨機的東西搬了位置：積分範圍固定成 $[a,b]$，而所有隨機性都跑進開關裡——開關的期望值是我們算得出來的。</p>
+<p class="plain">現在把 $x$ 換成隨機的 $X$ 並取期望。期望與對 $t$ 的積分可以交換，因為被積函數非負且有界（這一步由 Tonelli 定理保證，該定理說非負函數的重積分可以任意調換次序）：</p>
+<div class="math">\[E[u(X)]=u(a)+\int_a^b u&#x27;(t)\,E\big[\mathbf 1_{\{X&gt;t\}}\big]\,dt.\]</div>
+<p class="plain">開關的期望值就是它等於一的機率——一個只取 0 與 1 的隨機變數，期望值等於它取到 1 的機率：</p>
+<div class="math">\[E\big[\mathbf 1_{\{X&gt;t\}}\big]=\Pr(X&gt;t)=1-F_X(t).\]</div>
+<p class="plain">代回去：</p>
+<div class="math">\[E[u(X)]=u(a)+\int_a^b u&#x27;(t)\,\big[1-F_X(t)\big]\,dt.\]</div>
+<p class="plain">這條式子現在可以逐項讀出意思。$u&#x27;(t)\,dt$ 是「從 $t$ 再往上爬一小段，多值多少」；$1-F_X(t)$ 是「真的爬過 $t$ 的機率」。<strong>一個人的總評價，等於把每個門檻的「爬過它值多少」乘上「爬過它的機率」，全部加起來。</strong> 式子裡不再有 $u$ 本身的未知量，只剩下 $u&#x27;$ 與一個機率。</p>
+<p class="plain">兩個方案相減，$u(a)$ 與 $1$ 都消掉：</p>
+<div class="math">\[\Delta_u=\int_a^b u&#x27;(t)\,\big[F_G(t)-F_F(t)\big]\,dt.\]</div>
+<h3>從這條式子讀出定理</h3>
+<p class="plain">式子裡 $u&#x27;(t)\ge0$ 是已知的，而 $F_G(t)-F_F(t)$ 與 $u$ 無關。兩個方向都可以直接讀出來。</p>
+<p class="plain"><strong>充分性。</strong> 若對所有 $t$ 都有 $F_F(t)\le F_G(t)$，中括號處處非負，整條積分是兩個非負函數相乘再積分，必定非負。所以每一個遞增的 $u$ 都滿足 $\Delta_u\ge0$。</p>
+<p class="plain"><strong>必要性。</strong> 反過來，若某個門檻 $t_0$ 有 $F_F(t_0)&gt;F_G(t_0)$，我們要造出一個遞增的 $u$ 讓 $\Delta_u&lt;0$。取</p>
+<div class="math">\[u_{t_0}(x)=\mathbf 1_{\{x&gt;t_0\}},\]</div>
+<p class="plain">也就是「超過門檻得一分，否則得零分」的階梯函數，它是遞增的。它的期望效用就等於「超過 $t_0$ 的機率」，也就是上面那條式子裡的 $1-F(t_0)$，所以</p>
+<div class="math">\[\Delta_{u_{t_0}}=\big[1-F_F(t_0)\big]-\big[1-F_G(t_0)\big]=F_G(t_0)-F_F(t_0)&lt;0.\]</div>
+<p class="plain">這個 $u$ 不連續；若堅持要可微，把階梯換成在 $t_0$ 附近陡峭上升的光滑遞增函數即可，$\Delta_u$ 會任意接近上式而仍為負。</p>
+<p class="plain">兩個方向合起來就是<strong>一階隨機優越</strong>（first-order stochastic dominance, FSD）：</p>
+<div class="math">\[X_F\succeq_1X_G\iff F_F(x)\le F_G(x)\ \text{對所有 }x\iff E_F[u(X)]\ge E_G[u(X)]\ \text{對所有遞增 }u.\]</div>
+<p class="plain">CDF 比較低的意思是「落在任何門檻以下的機率比較小」，等價地「超過任何門檻的機率比較大」。</p>
+<h3>做法二：分部積分，其實是同一件事</h3>
+<p class="plain">課堂上通常直接用分部積分。由 $F&#x27;=f$、$G&#x27;=g$：</p>
+<div class="math">\[\Delta_u=\int_a^b u(x)\,[f(x)-g(x)]\,dx=\Big[u(x)\big(F(x)-G(x)\big)\Big]_a^b+\int_a^b u&#x27;(x)\,\big[G(x)-F(x)\big]\,dx.\]</div>
+<p class="plain">邊界項為零，因為兩個 CDF 在 $x=a$ 同為零、在 $x=b$ 同為一，括號裡的差在兩端都消失。結果與做法一完全相同。</p>
+<p class="plain">分部積分在這裡的作用可以用一句話概括：<strong>它把微分從不知道的那一邊，搬到知道的那一邊。</strong> 原式的微分落在分配上（密度是 CDF 的導數），分部積分之後落在效用上（變成 $u&#x27;$）。我們剛好不知道 $u$、知道 $u&#x27;\ge0$，所以這個搬移正中要害。<a class="xref" href="#s14">第 14 節</a>與<a class="xref" href="#s17">第 17 節</a>會把同一招再用一次、兩次，每多用一次就多消掉一階導數的資訊，換來對效用更強的假設。</p>
+<h3>例子</h3>
+<p class="plain">各半機率得到 $0$ 或 $60$，一階優越於各半機率得到 $0$ 或 $50$。</p>
+<p class="plain">把兩條 CDF 攤開看：$x&lt;0$ 時都是 $0$；$0\le x&lt;50$ 時都是 $0.5$；$50\le x&lt;60$ 時，$0/50$ 方案已經累積到 $1$，$0/60$ 方案還停在 $0.5$；$x\ge60$ 時都是 $1$。所以 $F_{0/60}\le F_{0/50}$ 處處成立，中間那一段嚴格較低。</p>
+<figure><img src="assets/diagrams/fsd.svg" alt="0與60方案的CDF在50至60之間低於0與50方案"><figcaption>依原稿概念以向量圖重繪；示意圖，非實證資料。</figcaption></figure>
+<h3>「分配比較好」不等於「每個狀態都比較好」</h3>
+<p class="plain">常見的誤讀是把 FSD 當成「不管發生什麼事，$X_F$ 都拿得比 $X_G$ 多」。FSD 只是兩個<strong>邊際分配</strong>的比較，沒有規定這兩個隨機變數如何一起發生，它們甚至可能來自完全不同的實驗。</p>
+<p class="plain">不過兩者的關係可以講得很精確，而且是建設性的：FSD 等價於<strong>存在一種把兩者綁在一起的方式，使逐狀態比較成立</strong>。做法是用分位數。令 $q_F(\alpha)=\inf\{x:F_F(x)\ge\alpha\}$，這叫 $F$ 的<strong>分位數函數</strong>（quantile function），意思是「要讓累積機率至少達到 $\alpha$，門檻最低要訂在哪裡」。取同一個均勻分配的隨機數 $U\sim\text{Uniform}(0,1)$，定義</p>
+<div class="math">\[\hat X=q_F(U),\qquad \hat Y=q_G(U).\]</div>
+<p class="plain">標準結果是 $\hat X$ 的分配恰為 $F$、$\hat Y$ 的分配恰為 $G$。而「$F_F\le F_G$ 處處成立」等價於「$q_F\ge q_G$ 處處成立」，於是 $\hat X\ge\hat Y$ 在每一次抽到的 $U$ 上都成立。</p>
+<p class="plain">所以正確的說法是：逐狀態優越推得出 FSD；而 FSD 推得出「可以重新配對成逐狀態優越」。原來那兩個隨機變數本身不必有這個性質。分位數的版本會在<a class="xref" href="#s13">下一節</a>繼續用。</p>
+<h3>離散分配</h3>
+<p class="plain">上面的分部積分假設了密度存在。離散時 CDF 是階梯函數，把 $\int u\,d(F-G)$ 讀成 Stieltjes 積分（Stieltjes integral，也就是把「對 $x$ 積分」換成「對 CDF 的增量積分」，階梯函數的增量就是各點的機率），或直接對做法一的層層分解取和，結論不變。要注意的只是在跳點上固定一種慣例（本文一律用右連續的 $F(x)=\Pr(X\le x)$），因為單點的取值不影響積分的值。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>沿用上題的 $F$（各半 $0$／$60$）與 $G$（各半 $0$／$50$）。</p><p>（a）寫出兩條 CDF，確認 $F(x)\le G(x)$ 處處成立。</p><p>（b）用階梯效用 $u_{t_0}(x)=\mathbf 1_{\{x&gt;t_0\}}$ 在 $t_0=55$ 算效用差，解釋它在證明中的角色。</p><p>（c）用分位數耦合寫出一組逐狀態優越的配對。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）</p><div class="math">\[F(x)=\begin{cases}0,&amp;x&lt;0\\ 0.5,&amp;0\le x&lt;60\\ 1,&amp;x\ge60\end{cases} \qquad G(x)=\begin{cases}0,&amp;x&lt;0\\ 0.5,&amp;0\le x&lt;50\\ 1,&amp;x\ge50\end{cases}\]</div><p>在 $[50,60)$ 上 $F=0.5&lt;1=G$，其他地方相等，所以 $F\le G$ 處處成立。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）$E_F[u_{55}]=\Pr(X_F&gt;55)=0.5$，$E_G[u_{55}]=\Pr(X_G&gt;55)=0$，差是 $+0.5$。</p><p>一般式是 $\Delta_{u_{t_0}}=G(t_0)-F(t_0)$，這裡 $=1-0.5=0.5$ ✓。</p><p>它的角色是<strong>必要性</strong>：如果某個門檻上 $F&gt;G$，這個階梯效用就會給出負的效用差，</p><p>也就是找到了一個「錢越多越好」的人反對這個排序。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）取 $U\sim\text{Uniform}(0,1)$，</p><div class="math">\[\hat X=q_F(U)=\begin{cases}0,&amp;U\le0.5\\ 60,&amp;U&gt;0.5\end{cases} \qquad \hat Y=q_G(U)=\begin{cases}0,&amp;U\le0.5\\ 50,&amp;U&gt;0.5\end{cases}\]</div><p>每一個 $U$ 都有 $\hat X\ge\hat Y$。注意這是<strong>重新配對</strong>出來的，原本的兩個隨機變數不必有這個性質。</p></div></article><article id="s13" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>13｜分位數與 VaR：看得見門檻，也看得見它的盲點</h2><h3>分位數是 CDF 的反函數</h3>
+<p class="plain"><strong>分位數</strong>（quantile）回答的是：「要讓累積機率至少達到 $\alpha$，門檻最低要訂在哪裡？」正式定義是</p>
+<div class="math">\[q_X(\alpha)=\inf\{x:F_X(x)\ge\alpha\},\qquad 0&lt;\alpha&lt;1.\]</div>
+<p class="plain">用 $\inf$（下確界，也就是「滿足條件的最小值，或最小值不存在時的最大下界」）而不是直接寫 $F_X^{-1}(\alpha)$，是因為 $F_X$ 不一定可逆：離散分配的 CDF 是階梯函數，有些 $\alpha$ 根本沒有對應的 $x$ 使 $F_X(x)=\alpha$；而 CDF 有平坦段時，滿足等式的 $x$ 又不只一個。取下確界讓兩種情況都有唯一的答案。</p>
+<p class="plain"><a class="xref" href="#s12">上一節</a>的耦合構造已經用到一個事實，這裡正式寫下來：</p>
+<div class="math">\[X_F\succeq_1X_G\iff q_F(\alpha)\ge q_G(\alpha)\quad\text{對所有 }\alpha\in(0,1).\]</div>
+<p class="plain">兩個敘述是同一件事的上下翻轉。$F_F\le F_G$ 是「固定門檻比機率」，$q_F\ge q_G$ 是「固定機率比門檻」。CDF 處處比較低，等價於同一個累積機率要爬到比較高的位置才達得到。</p>
+<h3>VaR 只是把分位數加個負號</h3>
+<p class="plain">筆記上用報酬的左尾機率 $\alpha$ 來定義<strong>風險值</strong>（Value at Risk, VaR）：</p>
+<div class="math">\[\operatorname{VaR}_{1-\alpha}(X)=-q_X(\alpha),\qquad \operatorname{VaR}_{1-\alpha}^{+}(X)=\max\{-q_X(\alpha),\,0\}.\]</div>
+<p class="plain">負號的作用只是換個說話方向：$q_X(\alpha)$ 是「最差的 $\alpha$ 比例會落在這個報酬以下」，加負號之後變成「損失大概到這個金額」。第二個版本多取一次與零的最大值，把「其實還在賺錢」的情形壓成零損失。</p>
+<p class="plain">常態分配時有閉式解。$X\sim N(\mu,\sigma^2)$ 的分位數是</p>
+<div class="math">\[q_X(\alpha)=\mu+z_\alpha\sigma=\mu-z_{1-\alpha}\sigma,\]</div>
+<p class="plain">後一個等號用了標準常態的對稱性 $z_\alpha=-z_{1-\alpha}$。所以</p>
+<div class="math">\[\operatorname{VaR}_{1-\alpha}(X)=z_{1-\alpha}\sigma-\mu,\]</div>
+<p class="plain">正是<a class="xref" href="#s02">第 02 節</a>表上的第二列。</p>
+<figure><img src="assets/diagrams/var-ctm.svg" alt="常態密度的左尾；分位數是一條線，條件尾端平均是整塊的平均"><figcaption>依原稿概念以向量圖重繪；示意圖，非實證資料。</figcaption></figure>
+<p class="plain">圖上是常態密度，陰影是最差的 $\alpha$ 那一段。虛線標的分位數只是<strong>一條線的位置</strong>；<a class="xref" href="#s14">下一節</a>要用的條件尾端平均（conditional tail mean），量的是整塊陰影的平均，所以會落在那條線的左邊。</p>
+<h3>它看不到什麼</h3>
+<p class="plain"><strong>第一，幾個點不能代表整條線。</strong> FSD 確實推得出「每一個信賴水準的 VaR 都不較高」，因為那等價於所有分位數都不較差。但反過來不成立：只檢查 1%、5%、10% 這幾個點，證明不了所有 $\alpha$ 的排序。截零的版本更糟——它把所有正的分位數一律壓成零，原本不同的方案在那一段變得無法區分，更推不回完整的 FSD。</p>
+<p class="plain"><strong>第二，它完全不管跨過門檻之後會多慘。</strong> 這是 VaR 最常被批評的地方，用一個例子就看得很清楚：</p>
+<div class="table-wrap"><table><tr><th>方案</th><th>結果</th><th>95% 水準的 VaR</th></tr><tr><td>A</td><td>確定損失 1</td><td>1</td></tr><tr><td>B</td><td>99% 機率損失 0，1% 機率損失 1,000</td><td>0</td></tr></table></div>
+<p class="plain">在 95% 這個水準上，B 的 VaR 比 A 低，看起來比較安全。但 B 的最差結果比 A 嚴重 1,000 倍。原因是 VaR 只讀「第 5 個百分位落在哪裡」這一個點，而 B 的災難藏在第 1 個百分位，門檻沒看到的地方。</p>
+<p class="plain">這不是說 VaR 沒有用，而是說它回答的是一個很窄的問題：「在指定的機率水準下，損失的門檻在哪裡。」要知道跨過門檻之後平均會多慘，需要的是<a class="xref" href="#s16">第 16 節</a>的<strong>條件尾端平均</strong>（conditional tail mean）。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>沿用小陳的案子 $X$（各半機率 $+2$ 萬或 $-1$ 萬）。</p><p>（a）寫出分位數函數 $q_X(\alpha)$，並說明為什麼 $\alpha=0.5$ 時非得用 $\inf$ 不可。</p><p>（b）算 $\operatorname{VaR}_{0.75}(X)$ 與 $\operatorname{VaR}_{0.75}^{+}(X)$；再算 $\operatorname{VaR}_{0.25}$ 的兩個版本。</p><p>（c）另一個案子 $Z$ 是：$5\%$ 機率賠 $20$ 萬、$20\%$ 機率賠 $0.5$ 萬、$75\%$ 機率賺 $2$ 萬。</p><p>在 $75\%$ 這個信賴水準上比兩個案子的 VaR，然後說明這個比較漏掉了什麼。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）$X$ 的 CDF 是階梯：$F_X(x)=0$（$x&lt;-1$）、$0.5$（$-1\le x&lt;2$）、$1$（$x\ge2$）。依定義 $q_X(\alpha)=\inf\{x:F_X(x)\ge\alpha\}$，</p><div class="math">\[q_X(\alpha)=\begin{cases}-1,&amp;0&lt;\alpha\le0.5\\ 2,&amp;0.5&lt;\alpha&lt;1.\end{cases}\]</div><p>$\alpha=0.5$ 這一點正是<a class="xref" href="#s13">第 13 節</a>說的兩種麻煩同時出現的地方。滿足 $F_X(x)\ge0.5$ 的 $x$ 是整個 $[-1,\infty)$，沒有最小的「等於」可言——$F_X$ 在 $[-1,2)$ 上是平的，等於 $0.5$ 的 $x$ 有無限多個；取下確界才挑出唯一的答案 $-1$。</p><p>反過來，$\alpha=0.3$ 時根本沒有任何 $x$ 使 $F_X(x)=0.3$（CDF 從 $0$ 直接跳到 $0.5$），寫 $F_X^{-1}(0.3)$ 是沒有定義的，但 $\inf$ 仍然給出 $-1$。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）<a class="xref" href="#s13">第 13 節</a>的定義是 $\operatorname{VaR}_{1-\alpha}(X)=-q_X(\alpha)$，所以 $75\%$ 水準對應左尾 $\alpha=0.25$：</p><div class="math">\[\operatorname{VaR}_{0.75}(X)=-q_X(0.25)=-(-1)=1\ \text{萬},\qquad \operatorname{VaR}_{0.75}^{+}(X)=\max\{1,0\}=1\ \text{萬}.\]</div><p>$25\%$ 水準對應 $\alpha=0.75$，這時分位數已經跳到正的那一邊：</p><div class="math">\[\operatorname{VaR}_{0.25}(X)=-q_X(0.75)=-2\ \text{萬},\qquad \operatorname{VaR}_{0.25}^{+}(X)=\max\{-2,0\}=0.\]</div><p>負的 VaR 要讀成「在這個水準上根本沒有損失，還賺 2 萬」。截零的版本把這個資訊壓掉了，這正是<a class="xref" href="#s13">第 13 節</a>說它推不回完整 FSD 的原因：所有「其實在賺錢」的分位數都被壓成同一個 $0$，彼此再也分不出來。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）$Z$ 的 CDF 是 $0.05$（$-20\le z&lt;-0.5$）、$0.25$（$-0.5\le z&lt;2$）、$1$（$z\ge2$）。所以 $q_Z(0.25)=-0.5$，</p><div class="math">\[\operatorname{VaR}_{0.75}(Z)=0.5\ \text{萬}\ &lt;\ 1\ \text{萬}=\operatorname{VaR}_{0.75}(X).\]</div><p>照這個數字讀，$Z$ 比小陳原本的案子「安全一半」。但 $Z$ 有 $5\%$ 機率賠掉 $20$ 萬，是 $X$ 最差結果的二十倍。</p><p>原因就是<a class="xref" href="#s13">第 13 節</a>那張表的情形：$75\%$ 水準只讀「第 $25$ 個百分位落在哪裡」這一個點，而 $Z$ 的災難藏在第 $5$ 個百分位，門檻看不到的地方。要把「跨過門檻之後平均多慘」算進來，需要<a class="xref" href="#s16">第 16 節</a>的條件尾端平均——下一題就會對同一個 $Z$ 算一次。</p></div></article><article id="s14" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>14｜二階隨機優越：把「跌多深」也算進來</h2><h3>為什麼要再積分一次</h3>
+<p class="plain"><a class="xref" href="#s12">第 12 節</a>的 FSD 條件很強：CDF 要<strong>處處</strong>較低。實際的兩個方案常常互有勝負，CDF 會交叉，這時 FSD 判不出高下，但並不表示沒有人能排序。</p>
+<p class="plain">出路是縮小效用類。FSD 的結論對「所有遞增的 $u$」成立，包括風險愛好者。如果我們只關心風險趨避者，那就多知道一個條件 $u&#x27;&#x27;\le0$，應該可以換到比較寬鬆的分配條件。</p>
+<p class="plain">而「多用一個導數的符號」在技術上的意思，<a class="xref" href="#s12">第 12 節</a>已經講過了：<strong>再分部積分一次。</strong> 每做一次，被積分的一方就多累積一層，而效用那一方就多掉一階導數。</p>
+<p class="plain">從<a class="xref" href="#s12">第 12 節</a>的結果出發。記 $D_1(x)=G(x)-F(x)$，並定義它的累積：</p>
+<div class="math">\[D_2(x)=\int_a^x D_1(t)\,dt,\qquad D_2(a)=0.\]</div>
+<p class="plain">對 $\Delta_u=\int_a^b u&#x27;(x)D_1(x)\,dx$ 分部積分，取 $D_1=D_2&#x27;$：</p>
+<div class="math">\[\Delta_u=\Big[u&#x27;(x)D_2(x)\Big]_a^b-\int_a^b u&#x27;&#x27;(x)D_2(x)\,dx=u&#x27;(b)D_2(b)+\int_a^b\big[-u&#x27;&#x27;(x)\big]D_2(x)\,dx.\]</div>
+<p class="plain">下界那一項為零，因為 $D_2(a)=0$；第二項的負號被我移進括號裡，讓權重變成正的。</p>
+<p class="plain">現在看這條式子的兩個權重：$u&#x27;(b)\ge0$，而 $-u&#x27;&#x27;(x)\ge0$（這就是新用上的風險趨避條件）。兩個都非負，所以只要 $D_2(x)\ge0$ 處處成立，$\Delta_u$ 就非負。</p>
+<p class="plain">寫成累積積分的記號會比較好對照後面的高階版本。約定 $F^{(1)}=F$、</p>
+<div class="math">\[F^{(2)}(x)=\int_a^x F(t)\,dt,\]</div>
+<p class="plain">（圓括號上標接在分配 $F,G$ 後面時是<strong>積分</strong>的次數）則 $D_2=G^{(2)}-F^{(2)}$，條件就是</p>
+<div class="math">\[X_F\succeq_2X_G\iff F^{(2)}(x)\le G^{(2)}(x)\quad\text{對所有 }x.\]</div>
+<p class="plain">這就是<strong>二階隨機優越</strong>（second-order stochastic dominance, SSD）。一階要求 CDF 處處較低；二階允許 CDF 交叉，只要求「從最左端開始累積的不利面積」不較大。</p>
+<figure><img src="assets/diagrams/ssd.svg" alt="兩條CDF交叉，但有利面積先累積，所以累積面積始終不吃虧"><figcaption>依原稿概念以向量圖重繪；示意圖，非實證資料。</figcaption></figure>
+<p class="plain">圖上 $F$ 是各半機率 40 或 60，$G$ 是各半機率 20 或 70。在 60 到 70 之間 $F$ 的 CDF 反而<strong>比較高</strong>，所以沒有一階優越。但有利的那塊面積（20 到 40，大小 10）先出現，不利的那塊（60 到 70，大小 5）後出現，從最左端累積起來始終不吃虧，所以二階優越成立。</p>
+<h3>必要性：找一個會反對的人</h3>
+<p class="plain">充分性上面已經有了。必要性要證的是：如果某個門檻 $t$ 讓 $D_2(t)&lt;0$，就存在一個遞增凹的 $u$ 反對這個排序。</p>
+<p class="plain">取</p>
+<div class="math">\[u_t(x)=\min(x,t).\]</div>
+<p class="plain">它在 $t$ 以下斜率為一、以上斜率為零，遞增而且凹——意思是「超過 $t$ 的收益封頂，低於 $t$ 的差異照算」。待會會看到，這個函數的效用差剛好就是 $D_2(t)$，所以只要 $D_2(t)&lt;0$，這個人就偏好 $G$。</p>
+<p class="plain">$u_t$ 在轉折點不可微。要堅持可微的話，用光滑的遞增凹函數逼近它即可；或者直接採用「凹但不要求處處可微」的效用類，結論一樣。</p>
+<h3>累積面積到底是什麼：期望缺口</h3>
+<p class="plain">$F^{(2)}$ 看起來只是為了湊出二階導數而硬做的積分。其實它有很乾淨的意思。</p>
+<p class="plain">定義<strong>期望缺口</strong>（expected shortfall below a threshold）</p>
+<div class="math">\[H_X(t)=E\big[(t-X)_+\big],\qquad (z)_+=\max(z,0),\]</div>
+<p class="plain">也就是「落在門檻 $t$ 以下時平均差多少」（高於門檻的情形計為零）。</p>
+<p class="plain">要證 $H_X(t)=F^{(2)}(t)$，用的是<a class="xref" href="#s12">第 12 節</a>一模一樣的手法：把一個隨上限變動的量，改寫成固定範圍加一個開關。固定一個結果 $x$，</p>
+<div class="math">\[(t-x)_+=\int_a^t\mathbf 1_{\{x\le z\}}\,dz.\]</div>
+<p class="plain">驗證兩種情況：$x&gt;t$ 時，區間 $[a,t]$ 上的 $z$ 都小於 $x$，開關全關，積分為零；$x\le t$ 時，開關在 $z\in[x,t]$ 上全開，積分等於 $t-x$。兩種情況都對。</p>
+<p class="plain">把 $x$ 換成隨機的 $X$ 取期望，並交換期望與積分（被積函數非負有界，Tonelli 定理）：</p>
+<div class="math">\[H_X(t)=\int_a^t E\big[\mathbf 1_{\{X\le z\}}\big]\,dz=\int_a^t F_X(z)\,dz=F^{(2)}(t).\]</div>
+<p class="plain">所以 SSD 的條件可以完全用白話說：<strong>每一個門檻的平均缺口都不較大。</strong> 第二次積分不是技術上的湊數，它把「跌破門檻的機率」升級成「跌破門檻的機率乘上跌多深」。FSD 只數機率，所以很嚴格；SSD 允許某些門檻的機率比較差，只要跌下去的幅度補得回來。</p>
+<p class="plain">有了這個等式，上一段的必要性也就算得出來了。因為 $\min(x,t)=t-(t-x)_+$，</p>
+<div class="math">\[\Delta_{u_t}=\big[t-H_F(t)\big]-\big[t-H_G(t)\big]=H_G(t)-H_F(t)=D_2(t).\]</div>
+<h3>兩個直接推論</h3>
+<p class="plain"><strong>SSD 的平均數不較低。</strong> 在 $t=b$（所有結果的上界）取值，缺口變成 $b-X$，因為所有結果都在門檻以下：</p>
+<div class="math">\[F^{(2)}(b)=E[b-X_F]=b-E[X_F]\quad\Longrightarrow\quad D_2(b)=E[X_F]-E[X_G].\]</div>
+<p class="plain">SSD 要求 $D_2\ge0$ 處處成立，在 $x=b$ 這一點就給出 $E[X_F]\ge E[X_G]$。</p>
+<p class="plain"><strong>FSD 推得出 SSD。</strong> $F\le G$ 處處成立，兩邊從 $a$ 積到 $x$，不等號保持，所以 $F^{(2)}\le G^{(2)}$。這也符合直覺：風險趨避者是「所有遞增效用者」的一個子集合，大家都同意的排序，其中一部分人當然也同意。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳現在有第二個選擇：案子 $Y$ 是各半機率 $+3$ 萬或 $-2$ 萬。</p><p>（a）兩個案子的平均與變異數各是多少？有沒有<button type="button" class="term" data-term="fsd" aria-label="一階隨機優越：顯示說明">一階隨機優越</button>？</p><p>（b）用期望缺口 $H(t)=E[(t-X)_+]$ 檢查 $X\succeq_2Y$ 是否成立。</p><p>（c）小陳的效用是 $u(w)=\ln w$、現有財富 $100$ 萬。直接算兩個案子的期望效用，看是否與（b）的結論一致。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）兩個案子的平均都是 $0.5$ 萬：</p><div class="math">\[E[X]=\tfrac12(-1)+\tfrac12(2)=0.5,\qquad E[Y]=\tfrac12(-2)+\tfrac12(3)=0.5.\]</div><p>變異數分別是 $\operatorname{Var}(X)=\tfrac12(1.5)^2+\tfrac12(1.5)^2=2.25$、$\operatorname{Var}(Y)=\tfrac12(2.5)^2+\tfrac12(2.5)^2=6.25$。</p><p>一階優越<strong>不成立</strong>，因為兩條 CDF 交叉：在 $x=-1.5$ 處 $F_X=0&lt;0.5=F_Y$（$X$ 比較好），但在 $x=2.5$ 處 $F_X=1&gt;0.5=F_Y$（$Y$ 比較好）。<a class="xref" href="#s12">第 12 節</a>要求 CDF 處處較低，這裡辦不到。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）兩條缺口函數分段寫出來。$X$ 的結果是 $-1$ 與 $2$，各半：</p><div class="math">\[H_X(t)=\begin{cases}0,&amp;t\le-1\\ \tfrac12(t+1),&amp;-1\le t\le2\\ t-0.5,&amp;t\ge2;\end{cases} \qquad H_Y(t)=\begin{cases}0,&amp;t\le-2\\ \tfrac12(t+2),&amp;-2\le t\le3\\ t-0.5,&amp;t\ge3.\end{cases}\]</div><p>每一段都比一次。$t\in[-2,-1]$：$H_X=0\le\tfrac12(t+2)=H_Y$。$t\in[-1,2]$：差額 $H_Y-H_X=\tfrac12$，固定為正。$t\in[2,3]$：$H_Y-H_X=\tfrac12(t+2)-(t-0.5)=1.5-\tfrac12t\ge0$（在 $t=3$ 恰好為零）。$t\ge3$：兩者都等於 $t-0.5$，差額為零。</p><p>所以 $H_X(t)\le H_Y(t)$ 處處成立。<a class="xref" href="#s14">第 14 節</a>證過 $H_X=F^{(2)}$，所以這就是 $F^{(2)}\le G^{(2)}$，也就是 $X\succeq_2Y$：<strong>每一個風險趨避者都不會偏好 $Y$</strong>，即使一階優越判不出來。</p><p>右端點那一段值得多看一眼。$t\ge3$ 之後兩條線完全重合，這不是巧合——<a class="xref" href="#s14">第 14 節</a>算過 $F^{(2)}(b)=b-E[X]$，兩個案子的平均相同，所以超過兩者的最大結果之後缺口必然相等。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）</p><div class="math">\[E[\ln(100+X)]=\tfrac12\ln99+\tfrac12\ln102=4.6100463,\qquad E[\ln(100+Y)]=\tfrac12\ln98+\tfrac12\ln103=4.6098482.\]</div><p>$X$ 的期望效用較高，與（b）一致。換成<button type="button" class="term" data-term="ce" aria-label="確定等值：顯示說明">確定等值</button>更好讀：$e^{4.6100463}=100.4888$ 萬，$e^{4.6098482}=100.4668$ 萬。</p><p>兩個案子的平均報酬同樣是 $0.5$ 萬，但小陳對 $X$ 的評價是 $0.4888$ 萬、對 $Y$ 只有 $0.4668$ 萬，差額 $0.022$ 萬（約 $220$ 元）就是多出來的波動要他付的代價。</p><p>注意這一小題只驗證了<strong>一個人</strong>的偏好，而（b）的結論強得多：它對所有遞增凹效用都成立，不必知道小陳用的是哪個 $u$。</p></div></article><article id="s15" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>15｜SSD 與變異數：必要不等於充分</h2><h3>題目一：SSD 推得出什麼</h3>
+<p class="plain"><strong>問：若 $X_F\succeq_2X_G$，是否必有 $E[X_F]\ge E[X_G]$？是否必有 $\operatorname{Var}(X_F)\le\operatorname{Var}(X_G)$？</strong></p>
+<p class="plain">平均數會，變異數不會。</p>
+<p class="plain">平均數的部分<a class="xref" href="#s14">第 14 節</a>已經證了：在 $x=b$ 取 $D_2(b)\ge0$ 就是 $E[X_F]\ge E[X_G]$。</p>
+<p class="plain">變異數的部分只要一個反例。令 $X_G$ 確定等於 $0$，$X_F$ 各半機率取 $0$ 或 $2$。</p>
+<p class="plain">$X_F$ 的每一個結果都不比 $X_G$ 差，所以每一個遞增效用都偏好 $F$，FSD 成立，SSD 也跟著成立。但是</p>
+<div class="math">\[E[X_F]=1,\quad\operatorname{Var}(X_F)=1;\qquad E[X_G]=0,\quad\operatorname{Var}(X_G)=0.\]</div>
+<p class="plain">$F$ 的變異數反而比較大。</p>
+<p class="plain">原因是變異數不管波動來自哪一邊（<a class="xref" href="#s02">第 02 節</a>的拆解式）。這裡多出來的波動全部來自「有一半機會多賺 2 元」，沒有任何結果變差。<strong>不先固定平均就拿變異數當壞事，會把「多了一個賺錢機會」誤判成「變差了」。</strong></p>
+<h3>題目二：平均相同時，SSD 為什麼推得出變異數較小</h3>
+<p class="plain"><strong>問：若 $E[X_F]=E[X_G]$ 且 $X_F\succeq_2X_G$，證明 $\operatorname{Var}(X_F)\le\operatorname{Var}(X_G)$。</strong></p>
+<p class="plain">上一題說明了為什麼需要「平均相同」這個前提。有了它，證明只要再積分一次。</p>
+<p class="plain">SSD 給的是 $D_2(x)\ge0$ 對所有 $x$ 成立。把它從 $a$ 積到 $b$，不等號保持：</p>
+<div class="math">\[\int_a^b D_2(x)\,dx\ \ge\ 0\quad\Longleftrightarrow\quad G^{(3)}(b)\ \ge\ F^{(3)}(b),\]</div>
+<p class="plain">其中 $F^{(3)}(b)=\int_a^bF^{(2)}(x)\,dx$ 是第三次累積。</p>
+<p class="plain">接著要把 $F^{(3)}(b)$ 換成動差。用<a class="xref" href="#s14">第 14 節</a>的等式 $F^{(2)}(x)=E[(x-X_F)_+]$，再交換積分與期望：</p>
+<div class="math">\[F^{(3)}(b)=\int_a^b E\big[(x-X_F)_+\big]\,dx=E\!\left[\int_a^b (x-X_F)_+\,dx\right]=E\!\left[\int_{X_F}^b (x-X_F)\,dx\right]=\frac12E\big[(b-X_F)^2\big].\]</div>
+<p class="plain">倒數第二步把下限換成 $X_F$，因為 $x&lt;X_F$ 時正部函數為零。</p>
+<p class="plain">展開平方：</p>
+<div class="math">\[F^{(3)}(b)=\frac12\Big\{b^2-2b\,E[X_F]+E[X_F^2]\Big\}.\]</div>
+<p class="plain">$G$ 同理。相減時 $b^2$ 消掉，而兩方案平均相同使 $-2bE[X]$ 那一項也消掉，只剩</p>
+<div class="math">\[G^{(3)}(b)-F^{(3)}(b)=\frac12\Big\{E[X_G^2]-E[X_F^2]\Big\}\ \ge\ 0.\]</div>
+<p class="plain">最後用 $\operatorname{Var}(X)=E[X^2]-\mu^2$，兩方案的 $\mu$ 相同所以減掉同一個數：</p>
+<div class="math">\[\operatorname{Var}(X_G)\ \ge\ \operatorname{Var}(X_F).\]</div>
+<h3>反方向為什麼不成立</h3>
+<p class="plain">平均相同時，「變異數較小」是 SSD 的必要條件。但它不是充分條件——變異數較小的方案，不保證所有風險趨避者都偏好它。</p>
+<p class="plain">反例：$X_F$ 各半機率為 $-1$ 或 $1$；$X_G$ 以 $90\%$ 機率為 $-0.5$、$10\%$ 機率為 $4.5$。</p>
+<p class="plain">兩者的平均都是零。變異數分別是</p>
+<div class="math">\[\operatorname{Var}(X_F)=1,\qquad \operatorname{Var}(X_G)=0.9(0.5)^2+0.1(4.5)^2=0.225+2.025=2.25.\]</div>
+<p class="plain">$F$ 的變異數小得多。但在門檻 $t=-0.75$ 算<button type="button" class="term" data-term="shortfall" aria-label="期望缺口：顯示說明">期望缺口</button>：</p>
+<div class="math">\[H_F(-0.75)=\tfrac12\big(-0.75-(-1)\big)=0.125,\qquad H_G(-0.75)=0,\]</div>
+<p class="plain">因為 $G$ 的最差結果 $-0.5$ 還在門檻之上，完全沒有缺口。$H_F&gt;H_G$ 違反 SSD 的條件，所以 $F$ 並不 SSD $G$。</p>
+<p class="plain">直覺上，$F$ 有一半機率掉到 $-1$，比 $G$ 的最差結果 $-0.5$ 還低。有些風險趨避者特別在意最差的那一段，他們會偏好 $G$，即使 $G$ 的整體波動大得多。</p>
+<p class="plain"><strong>變異數可以用來排除一些錯誤排序，但不能單獨證明所有風險趨避者都會同意。</strong> 要證明，還是得回到每一個門檻的缺口。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳的第三個選擇 $W$ 是：$90\%$ 機率小賠 $0.25$ 萬、$10\%$ 機率大賺 $7.25$ 萬。</p><p>（a）確認 $W$ 與 $X$ 的平均相同，並比較變異數。</p><p>（b）$X$ 的變異數比較小，$X$ 是否二階優越於 $W$？</p><p>（c）找一個遞增凹的效用函數，它偏好變異數較大的 $W$。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）</p><div class="math">\[E[W]=0.9(-0.25)+0.1(7.25)=-0.225+0.725=0.5,\]</div><p>與 $E[X]=0.5$ 相同。變異數</p><div class="math">\[\operatorname{Var}(W)=0.9(0.25)^2+0.1(7.25)^2-(0.5)^2=0.05625+5.25625-0.25=5.0625,\]</div><p>遠大於 $\operatorname{Var}(X)=2.25$。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）<strong>不成立。</strong> 在 $t=-0.5$ 這個門檻算缺口：</p><div class="math">\[H_X(-0.5)=\tfrac12\big(-0.5-(-1)\big)=0.25,\qquad H_W(-0.5)=0,\]</div><p>因為 $W$ 的最差結果 $-0.25$ 還在門檻之上，完全沒有缺口。$H_X&gt;H_W$ 違反 $H_X\le H_W$ 的要求，所以 $X\not\succeq_2W$。</p><p>反方向也不成立：在 $t=2$ 處 $H_X(2)=1.5$ 而 $H_W(2)=0.9(2.25)=2.025$，這次換成 $W$ 的缺口較大。兩個方向都有違反的門檻，<strong>兩個案子在 SSD 下排不出來</strong>。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）用<a class="xref" href="#s14">第 14 節</a>證必要性時的那個封頂效用。取 $t_0=99.5$（也就是財富封頂在 $99.5$ 萬），</p><div class="math">\[u(w)=\min(w,\,99.5).\]</div><p>它斜率非負、而且凹（在 $99.5$ 處折一下，之後水平），屬於 SSD 涵蓋的效用類。算期望：</p><div class="math">\[E[u(100+X)]=\tfrac12(99)+\tfrac12(99.5)=99.25,\qquad E[u(100+W)]=0.9(99.5)+0.1(99.5)=99.5.\]</div><p>這個人偏好 $W$。他的特徵是「賺多少都封頂，但虧多少都照算」，所以只盯著最差的那一段：$X$ 有一半機率掉到 $99$ 萬，而 $W$ 最差也還有 $99.75$ 萬。</p><p><strong>結論</strong>：平均相同時，變異數較小是 SSD 的必要條件（<a class="xref" href="#s15">第 15 節</a>證過），但不是充分條件。要宣稱所有風險趨避者都同意，還是得回去檢查每一個門檻的缺口。</p></div><p class="source-link">延伸電子文獻：<a href="https://elischolar.library.yale.edu/cowles-discussion-paper-series/508/" target="_blank" rel="noopener">Rothschild &amp; Stiglitz (1970)</a></p></article><article id="s16" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>16｜條件尾端平均：換一個角度切尾端</h2><h3>兩種切法</h3>
+<p class="plain"><a class="xref" href="#s14">第 14 節</a>是<strong>固定金額門檻</strong>，問「跌到 $t$ 以下平均差多少」。另一種同樣自然的問法是<strong>固定機率</strong>：問「最差的那 $\alpha$ 比例結果，平均是多少」。</p>
+<p class="plain">銀行與保險的風險報告大多用第二種，因為「最差 5% 的情形平均會虧多少」比「跌破某個金額時平均差多少」更好溝通。這一節要做兩件事：把第二種寫成公式，然後證明它和 SSD 完全等價。</p>
+<h3>定義</h3>
+<p class="plain">用<button type="button" class="term" data-term="quantile" aria-label="分位數：顯示說明">分位數</button>把「最差 $\alpha$ 比例」挑出來。把<a class="xref" href="#s13">第 13 節</a>的定義再寫一次：$q_X(t)=\inf\{x:F_X(x)\ge t\}$，讀成「要讓累積機率至少達到 $t$，門檻最低要訂在哪裡」。它隨 $t$ 遞增——累積機率的要求越高，門檻就得訂得越高——所以 $t$ 從 $0$ 跑到 $\alpha$ 掃過的，正是從最差的結果開始往上數的那 $\alpha$ 比例：</p>
+<div class="math">\[L_X(\alpha)=\int_0^\alpha q_X(t)\,dt,\qquad \operatorname{CTM}_\alpha(X)=\frac{L_X(\alpha)}{\alpha}.\]</div>
+<p class="plain">$L_X(\alpha)$ 是最差 $\alpha$ 比例的<strong>總額</strong>，除以 $\alpha$ 之後的 $\operatorname{CTM}$ 是<strong>條件尾端平均</strong>（conditional tail mean），也就是那一群結果的平均。</p>
+<p class="plain">以損失為正方向時，同一個量常寫成<strong>預期短缺</strong>（expected shortfall）$\operatorname{ES}_{1-\alpha}(X)=-\operatorname{CTM}_\alpha(X)$。</p>
+<p class="plain">本節要證的等價條件是</p>
+<div class="math">\[X_F\succeq_2X_G\iff L_F(\alpha)\ge L_G(\alpha)\quad\text{對所有 }0&lt;\alpha\le1.\]</div>
+<p class="plain">$\alpha=1$ 時整個分配都被掃過，$L_X(1)=\int_0^1q_X(t)\,dt=E[X]$（分位數在 $(0,1)$ 上的平均就是期望值，這是<a class="xref" href="#s12">第 12 節</a>耦合構造的同一個事實）。所以 $\alpha=1$ 這個端點給的正是 $E[X_F]\ge E[X_G]$——<a class="xref" href="#s14">第 14 節</a>從 $D_2(b)\ge0$ 得到的平均數必要條件，在這裡自動包含在內。</p>
+<h3>兩種切法之間怎麼換</h3>
+<p class="plain">$H_X(t)$ 固定金額、$L_X(\alpha)$ 固定機率，要把其中一個換成另一個，關鍵是找出「門檻訂在哪裡，剛好收進 $\alpha$ 比例的結果」。這件事可以寫成一個最大化問題。</p>
+<p class="plain">考察 $\alpha t-H_X(t)$，把它看成 $t$ 的函數。對 $t$ 微分（連續分配時 $H_X&#x27;(t)=F_X(t)$，這由<a class="xref" href="#s14">第 14 節</a>的 $H_X(t)=\int_a^tF_X$ 直接得到）：</p>
+<div class="math">\[\frac{d}{dt}\big[\alpha t-H_X(t)\big]=\alpha-F_X(t).\]</div>
+<p class="plain">這個導數的符號看得出門檻該往哪裡移。$F_X(t)&lt;\alpha$ 時導數為正，表示門檻還太低、沒有收足 $\alpha$ 的機率，往右移會更好；$F_X(t)&gt;\alpha$ 時導數為負，表示收過頭了，扣掉的缺口增加得比 $\alpha t$ 快。所以最大值發生在 $F_X(t)=\alpha$，也就是 $t=q_X(\alpha)$：</p>
+<div class="math">\[L_X(\alpha)=\max_t\big\{\alpha t-H_X(t)\big\}.\]</div>
+<p class="plain">驗證一下最大值確實等於 $L_X(\alpha)$。沒有門檻原子時（也就是 $q=q_X(\alpha)$ 這一點本身不帶正機率），</p>
+<div class="math">\[H_X(q)=E\big[(q-X)\mathbf 1_{\{X\le q\}}\big]=q\Pr(X\le q)-E\big[X\mathbf 1_{\{X\le q\}}\big]=\alpha q-E\big[X\mathbf 1_{\{X\le q\}}\big],\]</div>
+<p class="plain">移項得到 $\alpha q-H_X(q)=E[X\mathbf 1_{\{X\le q\}}]$，正是最差 $\alpha$ 比例的總額。</p>
+<p class="plain">反方向也成立。固定 $t$，對 $\alpha t-L_X(\alpha)$ 微分，由 $L_X&#x27;(\alpha)=q_X(\alpha)$：</p>
+<div class="math">\[\frac{d}{d\alpha}\big[\alpha t-L_X(\alpha)\big]=t-q_X(\alpha),\]</div>
+<p class="plain">分位數還低於 $t$ 時繼續納入結果，超過 $t$ 就停。所以</p>
+<div class="math">\[H_X(t)=\max_{0\le\alpha\le1}\big\{\alpha t-L_X(\alpha)\big\},\qquad L_X(0)=0.\]</div>
+<p class="plain">兩條式子互為反運算：給定其中一個函數，另一個就被決定了。</p>
+<h3>等價性</h3>
+<p class="plain">有了這兩條式子，等價性只要讀一次符號。</p>
+<p class="plain">若 $H_F(t)\le H_G(t)$ 對所有 $t$ 成立（這就是 SSD），那麼在第一條最大化式裡，$F$ 每個 $t$ 扣掉的量都比較小，所以最大值較大：$L_F(\alpha)\ge L_G(\alpha)$。</p>
+<p class="plain">反過來，若 $L_F(\alpha)\ge L_G(\alpha)$ 對所有 $\alpha$ 成立，那麼在第二條最大化式裡 $F$ 扣掉的量較大，最大值較小：$H_F(t)\le H_G(t)$。</p>
+<p class="plain">兩個方向都成立，所以兩種條件完全等價。以上在共同有界的取值範圍下說明；一階動差有限的無界情形可以適當延伸。</p>
+<h3>離散分配要把機率切開</h3>
+<p class="plain">筆記上的尾端平均寫成密度形式 $\frac1\alpha\int_a^{q_X(\alpha)}xf(x)\,dx$。連續而且 $\Pr(X\le q_X(\alpha))$ 恰好等於 $\alpha$ 時，這和上面的定義相同。離散時會出問題，因為門檻那一點可能帶著一整塊機率，照單全收就超過 $\alpha$ 了。</p>
+<p class="plain">舉例：$X$ 以 $10\%$ 機率等於 $-10$、$20\%$ 等於 $0$、$70\%$ 等於 $5$。要算最差 $20\%$：</p>
+<p class="plain">先收下全部 $10\%$ 的 $-10$，還差 $10\%$；再從「等於 $0$」那 $20\%$ 裡<strong>只取 $10\%$</strong>。於是</p>
+<div class="math">\[L_X(0.2)=0.1\times(-10)+0.1\times 0=-1,\qquad \operatorname{CTM}_{0.2}(X)=\frac{-1}{0.2}=-5.\]</div>
+<p class="plain">如果圖方便直接算 $E[X\mid X\le0]$，分母會變成 $0.3$，得到 $-10/3$——那其實算的是最差 $30\%$，不是最差 $20\%$。用分位數積分的定義就不會犯這個錯，因為 $\int_0^{0.2}q_X(t)\,dt$ 自動只取到 $0.2$ 為止。</p>
+<h3>一個常見的誤用</h3>
+<p class="plain">SSD 保證<strong>所有</strong>尾端水準的 ES 排序一致。但反過來，只查一個 $\alpha$（例如只看 ES 97.5%）不足以證明 SSD——這和<a class="xref" href="#s13">第 13 節</a>對單一 VaR 的批評是同一回事，只是從一個點換成一條線上的一個點。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p><a class="xref" href="#s13">第 13 節</a>的案子 $Z$ 在 $20\%$ 這個水準上剛好切在兩塊機率的接縫處，看不出切開機率的必要。這一題把數字改成 $Z&#x27;$：$10\%$ 機率賠 $8$ 萬、$20\%$ 機率賠 $1$ 萬、$70\%$ 機率賺 $3$ 萬，門檻就會落在機率塊的中間。</p><p>（a）算 $L_{Z&#x27;}(0.2)$ 與 $\operatorname{CTM}_{0.2}(Z&#x27;)$。</p><p>（b）如果圖方便改算 $E[Z&#x27;\mid Z&#x27;\le-1]$，會得到什麼？那個數字其實是哪一個水準的尾端平均？</p><p>（c）用<a class="xref" href="#s16">第 16 節</a>的最大化式 $L(\alpha)=\max_t\{\alpha t-H(t)\}$ 驗算（a）。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）先寫分位數。$Z&#x27;$ 的 CDF 在 $-8$ 跳到 $0.1$、在 $-1$ 跳到 $0.3$、在 $3$ 跳到 $1$，所以</p><div class="math">\[q_{Z&#x27;}(t)=\begin{cases}-8,&amp;0&lt;t\le0.1\\ -1,&amp;0.1&lt;t\le0.3\\ 3,&amp;0.3&lt;t&lt;1.\end{cases}\]</div><p>最差 $20\%$ 的總額就是把 $q$ 從 $0$ 積到 $0.2$：</p><div class="math">\[L_{Z&#x27;}(0.2)=\int_0^{0.1}(-8)\,dt+\int_{0.1}^{0.2}(-1)\,dt=0.1(-8)+0.1(-1)=-0.9\ \text{萬}.\]</div><p>讀法是：全部 $10\%$ 的 $-8$ 萬先收下，還差 $10\%$，再從「等於 $-1$」那 $20\%$ 裡<strong>只取一半</strong>。條件尾端平均是</p><div class="math">\[\operatorname{CTM}_{0.2}(Z&#x27;)=\frac{-0.9}{0.2}=-4.5\ \text{萬},\]</div><p>以損失為正方向就是 $\operatorname{ES}_{0.8}(Z&#x27;)=4.5$ 萬。</p><p>對照<a class="xref" href="#s13">第 13 節</a>的門檻：$\operatorname{VaR}_{0.8}(Z&#x27;)=-q_{Z&#x27;}(0.2)=1$ 萬。<strong>門檻說 1 萬，跨過門檻之後的平均是 4.5 萬</strong>，差了四倍半——這就是<a class="xref" href="#s13">第 13 節</a>說門檻看不到的那一段。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）</p><div class="math">\[E[Z&#x27;\mid Z&#x27;\le-1]=\frac{0.1(-8)+0.2(-1)}{0.1+0.2}=\frac{-1}{0.3}=-3.33\ \text{萬}.\]</div><p>分母變成 $0.3$，因為「等於 $-1$」那一整塊機率被照單全收了。這個數字其實是</p><div class="math">\[\operatorname{CTM}_{0.3}(Z&#x27;)=\frac{L_{Z&#x27;}(0.3)}{0.3}=\frac{0.1(-8)+0.2(-1)}{0.3}=-3.33,\]</div><p>也就是最差 $30\%$ 的平均，不是最差 $20\%$ 的。用分位數積分的定義不會犯這個錯，因為 $\int_0^{0.2}q$ 自動只取到 $0.2$ 為止，門檻上那塊機率會被切開。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）<a class="xref" href="#s16">第 16 節</a>證過 $L(\alpha)=\max_t\{\alpha t-H(t)\}$，而且最大值發生在 $t=q(\alpha)=-1$。先算缺口：</p><div class="math">\[H_{Z&#x27;}(-1)=E\big[(-1-Z&#x27;)_+\big]=0.1\big(-1-(-8)\big)=0.7.\]</div><p>代進去：</p><div class="math">\[0.2\times(-1)-0.7=-0.9=L_{Z&#x27;}(0.2)\ \checkmark\]</div><p>再試兩個不是最佳的門檻，確認它們真的比較小。$t=-8$：$H=0$，目標值 $0.2(-8)-0=-1.6&lt;-0.9$（門檻太低，還沒收足 $20\%$ 的機率）。$t=0$：$H_{Z&#x27;}(0)=0.1(8)+0.2(1)=1.0$，目標值 $0.2(0)-1.0=-1.0&lt;-0.9$（收過頭，扣掉的缺口比 $\alpha t$ 增加得快）。</p><p>兩邊都比最佳值小，正是<a class="xref" href="#s16">第 16 節</a>算導數 $\alpha-F(t)$ 時說的那兩種情形。</p></div></article><article id="s17" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>17｜高階隨機優越：繼續積分下去會發生什麼</h2><h3>重複積分到底在做什麼</h3>
+<p class="plain"><a class="xref" href="#s12">第 12 節</a>比的是 $F$ 與 $G$ 本身，<a class="xref" href="#s14">第 14 節</a>比的是它們各積分一次之後的 $F^{(2)}$、$G^{(2)}$。
+再積分下去會得到什麼？直接看式子很難有感覺，但換成「每個結果被賦予多少權重」就清楚了。</p>
+<p class="plain">先把已經有的兩階寫成同一個形式。第一階是 CDF，用<button type="button" class="term" data-term="indicator" aria-label="指示函數：顯示說明">指示函數</button>寫出來：</p>
+<div class="math">\[F^{(1)}(x)=F(x)=\Pr(X\le x)=E\big[\mathbf 1_{\{X\le x\}}\big].\]</div>
+<p class="plain">每一個落在門檻 $x$ 以下的結果都算<strong>一次</strong>，不管它落到多低。這就是為什麼 FSD 很嚴格：
+它只問「有沒有跌破」。</p>
+<p class="plain">第二階在<a class="xref" href="#s14">第 14 節</a>算過，等於<button type="button" class="term" data-term="shortfall" aria-label="期望缺口：顯示說明">期望缺口</button>：</p>
+<div class="math">\[F^{(2)}(x)=\int_a^x F(t)\,dt=E\big[(x-X)_+\big].\]</div>
+<p class="plain">現在每個跌破門檻的結果被賦予的權重不再是 1，而是 $(x-X)$——<strong>它跌破了多深</strong>。
+筆記上在推完這一條之後寫了一句「用 $(x-t)$ 可以想像成用距離」，講的就是這件事。</p>
+<p class="plain">再積分一次會發生什麼？把 $F^{(2)}$ 的式子代進去：</p>
+<div class="math">\[F^{(3)}(x)=\int_a^x F^{(2)}(t)\,dt=\int_a^x E\big[(t-X)_+\big]\,dt
+=E\!\left[\int_a^x (t-X)_+\,dt\right].\]</div>
+<p class="plain">裡面那個積分可以直接算。$(t-X)_+$ 在 $t&lt;X$ 時為零，所以積分其實從 $X$ 開始：</p>
+<div class="math">\[\int_a^x (t-X)_+\,dt=\int_X^x (t-X)\,dt=\left[\frac{(t-X)^2}{2}\right]_{t=X}^{t=x}=\frac{(x-X)_+^2}{2}.\]</div>
+<p class="plain">所以</p>
+<div class="math">\[F^{(3)}(x)=\frac12E\big[(x-X)_+^2\big].\]</div>
+<p class="plain">權重從「距離」變成「距離的平方」。跌破兩倍深的結果，貢獻變成四倍——
+也就是說，第三階比第二階<strong>更在意特別慘的那幾個結果</strong>。</p>
+<p class="plain">這個模式會一直持續下去。每多積分一次，距離的次方就多一次，而積分本身會吐出一個
+新的除數，所以</p>
+<div class="math">\[F^{(n)}(x)=\frac1{(n-1)!}\,E\big[(x-X)_+^{\,n-1}\big]
+=\frac1{(n-1)!}\int_a^x(x-t)^{n-1}f(t)\,dt.\]</div>
+<p class="plain"><strong>最後那個等號只是把期望寫回積分：$(x-t)^{n-1}$ 在 $t&gt;x$ 時不需要考慮，所以積分到 $x$ 為止。</strong></p>
+<p class="plain">把四階並排看，整件事就只是「權重越來越偏重極端」：</p>
+<div class="table-wrap"><table><tr><th>階</th><th>公式</th><th>每個跌破門檻的結果算幾分</th><th>看重的是</th></tr><tr><td>1</td><td>$F(x)$</td><td>$1$</td><td>有沒有跌破</td></tr><tr><td>2</td><td>$E[(x-X)_+]$</td><td>距離</td><td>跌破多深</td></tr><tr><td>3</td><td>$\frac12E[(x-X)_+^2]$</td><td>距離的平方</td><td>深的那幾個特別重</td></tr><tr><td>$n$</td><td>$\frac1{(n-1)!}E[(x-X)_+^{\,n-1}]$</td><td>距離的 $n-1$ 次方</td><td>越來越只看最極端的</td></tr></table></div>
+<p class="plain">對應到效用那一邊也是同一回事。<a class="xref" href="#s12">第 12 節</a>只用到 $u&#x27;\ge0$（喜歡多一點），
+<a class="xref" href="#s14">第 14 節</a>多用 $u&#x27;&#x27;\le0$（怕波動），<a class="xref" href="#s17">第 17 節</a>再多用 $u&#x27;&#x27;&#x27;\ge0$（在窮的時候特別怕）。
+<strong>分配那一邊多積分一次，效用那一邊就多消耗一階導數的符號。</strong></p>
+<h3>階乘是怎麼跑出來的</h3>
+<p class="plain">上面是從期望值推的。若直接看積分，階乘來自重複積分 $t^{n-1}$ 時每次掉出來的係數。
+驗證的方式是反過來微分一次，看會不會回到前一階。這需要處理「積分上限與被積函數都含 $x$」
+的情形，也就是 <strong>Leibniz 微分法則</strong>（Leibniz integral rule）：</p>
+<div class="math">\[\frac{d}{dx}\int_{a(x)}^{b(x)}k(x,t)\,dt=\int_{a(x)}^{b(x)}\frac{\partial k}{\partial x}(x,t)\,dt
++k\big(x,b(x)\big)b&#x27;(x)-k\big(x,a(x)\big)a&#x27;(x).\]</div>
+<p class="plain">三項各有來源：第一項是被積函數本身隨 $x$ 變動，第二、三項是積分區間的兩端移動時，
+新增或移除的那一小段。</p>
+<p class="plain">套到 $F^{(n)}$：上限是 $x$（所以 $b&#x27;=1$），但 $t=x$ 時被積函數 $(x-t)^{n-1}$ 等於零（$n\ge2$），
+所以邊界那一項消失；下限固定（$a&#x27;=0$），第三項也沒了。只剩第一項：</p>
+<div class="math">\[\frac{d}{dx}F^{(n)}(x)=\frac{1}{(n-1)!}\int_a^x (n-1)(x-t)^{n-2}f(t)\,dt
+=\frac{n-1}{(n-1)!}\int_a^x (x-t)^{n-2}f(t)\,dt=F^{(n-1)}(x),\]</div>
+<p class="plain">因為 $\frac{n-1}{(n-1)!}=\frac{1}{(n-2)!}$。階乘剛好把微分掉出來的 $n-1$ 吃掉，這就是它存在的理由。</p>
+<h3>第 n 階優越的條件</h3>
+<p class="plain"><strong>高階隨機優越</strong>（higher-order stochastic dominance）對應的效用類，是導數符號交替的那一類：</p>
+<div class="math">\[(-1)^{k+1}u^{(k)}(x)\ge0,\qquad k=1,\dots,n,\]</div>
+<p class="plain">也就是 $u&#x27;\ge0$、$u&#x27;&#x27;\le0$、$u&#x27;&#x27;&#x27;\ge0$、$u^{(4)}\le0$，依此類推。<a class="xref" href="#s07">第 07 節</a>替前四階各給了一個行為上的意思，這裡再寫一次，因為下面兩節都會用到：</p>
+<div class="table-wrap"><table><tr><th>階</th><th>符號條件</th><th>名稱</th><th>行為上的意思</th></tr><tr><td>1</td><td>$u&#x27;\ge0$</td><td>遞增</td><td>錢越多越好</td></tr><tr><td>2</td><td>$u&#x27;&#x27;\le0$</td><td><strong>風險趨避</strong>（risk aversion）</td><td>不喜歡波動</td></tr><tr><td>3</td><td>$u&#x27;&#x27;&#x27;\ge0$</td><td><strong>預防</strong>（prudence）</td><td>財富低的時候特別怕波動，所以會先多存一點</td></tr><tr><td>4</td><td>$u^{(4)}\le0$</td><td><strong>節制</strong>（temperance）</td><td>不願意把兩個獨立的風險放到同一個狀態</td></tr></table></div>
+<p class="plain">每多一階，要求的就是「上一階的那個傾向本身也隨財富變動」，所以階數越高、涵蓋的人越少，而能排序的分配對就越多。</p>
+<p class="plain">記 $D_j=G^{(j)}-F^{(j)}$。反覆分部積分 $n-1$ 次，效用差變成</p>
+<div class="math">\[\Delta_u=\sum_{k=1}^{n-1}(-1)^{k+1}u^{(k)}(b)\,D_{k+1}(b)+(-1)^{n+1}\int_a^b u^{(n)}(x)\,D_n(x)\,dx.\]</div>
+<p class="plain">最後的積分項與前兩節同型：權重 $(-1)^{n+1}u^{(n)}$ 依效用類的假設非負，所以 $D_n\ge0$ 處處成立就夠。</p>
+<p class="plain"><strong>但前面那個加總不會自己消失。</strong> 這是高階情形與二階最大的差別。每做一次分部積分都會留下一個 $x=b$ 的邊界項（$x=a$ 那端為零，因為 $D_j(a)=0$），而這些項的符號不是自動的，必須另外要求：</p>
+<div class="conclusion"><span class="tag">筆記原本只寫到這個結果</span><div class="math">\[G^{(n)}(x)\ge F^{(n)}(x)\ \text{對所有 }x,\qquad G^{(k)}(b)\ge F^{(k)}(b),\ \ k=2,\dots,n-1\]</div><p>筆記列出了重複積分與 Leibniz 法則，但沒有推到這組邊界條件；上面是它們為什麼會留下來。</p></div>
+<p class="plain">以三階為例，除了整條三重積分的不等式，還要 $G^{(2)}(b)\ge F^{(2)}(b)$——而<a class="xref" href="#s14">第 14 節</a>算過 $D_2(b)=E[X_F]-E[X_G]$，所以那個邊界條件就是平均數條件。</p>
+<p class="plain">二階的情形之所以看起來沒有這個麻煩，是因為那時加總只有一項 $u&#x27;(b)D_2(b)$，而 $D_2\ge0$ 的整條條件已經在 $x=b$ 蓋住它了。從三階開始，整條條件管的是 $D_3$，管不到 $D_2(b)$，所以必須另外寫出來。</p>
+<h3>兩個容易誤會的地方</h3>
+<p class="plain"><strong>三階優越不等於「偏態較大」。</strong> 三階優越要求的是遞增、凹、三階導數非負這一整類效用都同意，條件是上面那條三重積分不等式加邊界條件。偏態只是分配的一個動差，和這個條件沒有一對一的關係。</p>
+<p class="plain"><strong>取值範圍無界時不能直接代 $b$。</strong> 上面所有式子都在共同有界區間 $[a,b]$ 上推導，邊界項是在 $x=b$ 取值的。若分配的取值範圍沒有上界，必須另外確認重複積分收斂，以及 $x\to\infty$ 時邊界項的極限存在且符號正確。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>還是小陳的案子 $X$（各半 $+2$ 萬或 $-1$ 萬）。</p><p>（a）在門檻 $x=0$ 分別算 $F^{(1)}(0)$、$F^{(2)}(0)$、$F^{(3)}(0)$，兩種算法各算一次：一次用積分的定義，一次用期望值的公式。</p><p>（b）驗證對 $F^{(3)}$ 微分會回到 $F^{(2)}$，並指出 Leibniz 微分法則的三項各自發生了什麼事。</p><p>（c）如果另一個案子的平均報酬比 $X$ 低，它有沒有可能三階優越於 $X$？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）<strong>用期望值公式</strong>（<a class="xref" href="#s17">第 17 節</a>的 $F^{(n)}(x)=\frac1{(n-1)!}E[(x-X)_+^{n-1}]$）：</p><div class="math">\[F^{(1)}(0)=\Pr(X\le0)=\tfrac12,\qquad F^{(2)}(0)=E\big[(0-X)_+\big]=\tfrac12(1)=\tfrac12,\qquad F^{(3)}(0)=\tfrac12E\big[(0-X)_+^2\big]=\tfrac12\cdot\tfrac12\cdot1^2=\tfrac14.\]</div><p>只有 $-1$ 那個結果跌破門檻，所以三條式子裡真正有貢獻的都只有它一項，權重依序是 $1$、$1$、$\frac12\cdot1^2$。</p><p><strong>用積分的定義</strong>：在 $[-1,2]$ 上 $F(x)=\frac12$，所以</p><div class="math">\[F^{(2)}(0)=\int_{-1}^{0}\tfrac12\,dt=\tfrac12\ \checkmark,\qquad F^{(3)}(0)=\int_{-1}^{0}F^{(2)}(t)\,dt=\int_{-1}^{0}\tfrac12(t+1)\,dt=\tfrac12\left[\tfrac{t^2}2+t\right]_{-1}^{0}=\tfrac12\cdot\tfrac12=\tfrac14\ \checkmark\]</div><p>兩種算法一致。差別只在看的角度：期望值版本是「每個跌破門檻的結果算幾分」（<a class="xref" href="#s17">第 17 節</a>那張表的第三欄），積分版本是「把前一階的曲線下面積再累積一次」。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）用<a class="xref" href="#s17">第 17 節</a>的寫法 $F^{(3)}(x)=\frac1{2}\int_{-1}^{x}(x-t)^2f(t)\,dt$，上限與被積函數都含 $x$，所以要用 Leibniz 法則。三項的下場是：</p><p><strong>邊界項（上限）</strong> $k(x,x)\cdot b&#x27;(x)$：$b&#x27;(x)=1$，但被積函數在 $t=x$ 等於 $(x-x)^2=0$，所以這一項是零。</p><p><strong>邊界項（下限）</strong>：下限固定在 $-1$，$a&#x27;(x)=0$，這一項也是零。</p><p><strong>被積函數本身</strong>：$\frac{\partial}{\partial x}(x-t)^2=2(x-t)$，留下</p><div class="math">\[\frac{d}{dx}F^{(3)}(x)=\frac12\int_{-1}^{x}2(x-t)f(t)\,dt=\int_{-1}^{x}(x-t)f(t)\,dt=F^{(2)}(x).\]</div><p>具體對一下。在 $-1\le x\le2$ 上只有 $-1$ 那個結果跌破門檻，所以</p><div class="math">\[F^{(3)}(x)=\tfrac12E\big[(x-X)_+^2\big]=\tfrac12\cdot\tfrac12(x+1)^2=\frac{(x+1)^2}4 \quad\Longrightarrow\quad \frac{d}{dx}F^{(3)}(x)=\frac{x+1}2=F^{(2)}(x)\ \checkmark\]</div><p>在 $x=0$ 代入：$F^{(3)}(0)=\frac14$ ✓、$F^{(2)}(0)=\frac12$ ✓。</p><p>階乘的角色在這裡看得很清楚：微分平方掉出來的 $2$，剛好被 $\frac1{2!}$ 的那個 $2$ 吃掉。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）<strong>不可能。</strong> <a class="xref" href="#s17">第 17 節</a>推出的條件除了整條 $G^{(3)}\ge F^{(3)}$，還有一個邊界條件 $G^{(2)}(b)\ge F^{(2)}(b)$，而<a class="xref" href="#s14">第 14 節</a>算過</p><div class="math">\[G^{(2)}(b)-F^{(2)}(b)=\big(b-E[X_G]\big)-\big(b-E[X_F]\big)=E[X_F]-E[X_G].\]</div><p>所以那個邊界條件就是「平均不較低」。若 $E[X_F]&lt;E[X_G]$，邊界條件直接違反，不管三重積分的不等式長得多漂亮，三階優越都不成立。</p><p>直覺上也該如此：$U_3$ 這一類效用包含了全部的風險趨避者，而風險中立者（$u$ 線性，$u&#x27;&#x27;=0$、$u&#x27;&#x27;&#x27;=0$，符號條件以等號成立）就在裡面，他只比平均。平均較低的案子說服不了他。</p></div></article><article id="s18" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>18｜風險配置定理，以及「幾乎」優越</h2><h3>把<a class="xref" href="#s07">第 07 節</a>一般化</h3>
+<p class="plain"><a class="xref" href="#s07">第 07 節</a>比較的是具體的彩券對：兩件壞事放一起，還是分開。Eeckhoudt、Schlesinger 與 Tsetlin 把它推廣成一條定理，而且交代了階數為什麼會相加。</p>
+<p class="plain">設定如下。$X_g\succeq_N X_b$ 表示 $X_g$ 在第 $N$ 階優越於 $X_b$，$Y_g\succeq_M Y_b$ 同理；下標 $g,b$ 是「比較好」與「比較差」。四個隨機變數有界且<strong>彼此獨立</strong>。比較兩張各半機率的彩券：</p>
+<div class="math">\[A=\big[\,X_g+Y_b,\ \ X_b+Y_g\,\big],\qquad B=\big[\,X_g+Y_g,\ \ X_b+Y_b\,\big].\]</div>
+<p class="plain">$A$ 把一好一壞配在一起，$B$ 把兩個壞的集中在同一個狀態。</p>
+<div class="conclusion"><span class="tag">筆記原本只寫到這個結果</span><p>$A$ 在第 $N+M$ 階優越於 $B$。</p><p>筆記只寫到下面那條雙重積分，沒有推到階數為什麼相加。</p></div>
+<p class="plain"><a class="xref" href="#s07">第 07 節</a>的三列正好是這條定理的三個特例，把那三列再寫一次：</p>
+<div class="table-wrap"><table><tr><th><a class="xref" href="#s07">第 07 節</a>的情形</th><th>兩邊的優越階數</th><th>$N+M$</th><th>需要的符號</th></tr><tr><td>一筆確定的收入 $W$ 與一筆確定的損失 $L$，哪個狀態放哪個</td><td>$1+1$</td><td>2</td><td>$u&#x27;&#x27;\le0$（風險趨避）</td></tr><tr><td>一筆確定的收入 $W$ 與一個平均為零的風險 $\varepsilon$</td><td>$1+2$</td><td>3</td><td>$u&#x27;&#x27;&#x27;\ge0$（預防）</td></tr><tr><td>兩個平均為零的獨立風險 $\varepsilon_1,\varepsilon_2$</td><td>$2+2$</td><td>4</td><td>$u^{(4)}\le0$（節制）</td></tr></table></div>
+<p class="plain">階數是這樣湊出來的：「收到 $W$」對上「沒收到」、以及「沒有損失」對上「損失 $L$」，都是逐結果較好，所以是一階優越；「什麼都沒有」對上「平均為零的風險 $\varepsilon$」則是平均相同、只多了波動，所以是二階優越。把兩邊的階數相加就得到那一列需要的導數階數。這也說明了那三列為什麼分別需要二階、三階、四階導數的符號。</p>
+<h3>為什麼階數會相加</h3>
+<p class="plain">把兩張彩券的期望效用差寫開，$\frac12$ 來自各半機率：</p>
+<div class="math">\[E[u(A)]-E[u(B)]=\tfrac12\Big\{E[u(X_g+Y_b)]+E[u(X_b+Y_g)]-E[u(X_g+Y_g)]-E[u(X_b+Y_b)]\Big\}.\]</div>
+<p class="plain">證明的技巧是<strong>把雙重比較縮成單一比較</strong>：先把 $Y$ 那一邊吸收進一個新函數，再對 $X$ 用已知的優越關係。</p>
+<p class="plain">記 $U_j$ 為「前 $j$ 階導數正負交替」的效用類（<a class="xref" href="#s17">第 17 節</a>的定義）。任取 $u\in U_{N+M}$，定義</p>
+<div class="math">\[v(w)=E\big[u(w+Y_b)\big]-E\big[u(w+Y_g)\big],\]</div>
+<p class="plain">也就是「在財富 $w$ 上，把 $Y$ 從好換成壞，效用掉多少」。獨立性在這裡是必要的：它保證同一個 $v$ 可以用在任何 $X$ 的結果上，不必隨 $X$ 改用 $Y$ 的條件分配。</p>
+<p class="plain">把上面四項按 $X$ 的兩個結果重新分組。四項裡有兩項的 $X$ 是 $X_g$、另兩項是 $X_b$：</p>
+<div class="math">\[\underbrace{E[u(X_g+Y_b)]-E[u(X_g+Y_g)]}_{X=X_g\ \text{的那兩項}}
+\ +\ \underbrace{E[u(X_b+Y_g)]-E[u(X_b+Y_b)]}_{X=X_b\ \text{的那兩項}}.\]</div>
+<p class="plain">第一組在 $X_g$ 上「把 $Y$ 從好換成壞」，正是 $v$ 的定義代入 $w=X_g$ 再對 $X_g$ 取期望，也就是 $E[v(X_g)]$。第二組的順序相反——是「把 $Y$ 從壞換成好」——所以它等於 $-E[v(X_b)]$。於是</p>
+<div class="math">\[2\big(E[u(A)]-E[u(B)]\big)=E\big[v(X_g)\big]-E\big[v(X_b)\big].\]</div>
+<p class="plain">這一步能成立，靠的就是獨立性：$v(w)=E[u(w+Y_b)]-E[u(w+Y_g)]$ 裡的期望只對 $Y$ 取，而把 $w$ 換成隨機的 $X$ 再取期望時，$Y$ 的分配不隨 $X$ 改變，兩層期望才能這樣拆開（Fubini 定理）。</p>
+<p class="plain">現在只要證明 $v\in U_N$，就可以直接套用 $X_g\succeq_NX_b$ 得到右邊非負。</p>
+<p class="plain">驗證 $v$ 的導數符號。對 $1\le k\le N$，把 $(-1)^ku^{(k)}(w+y)$ 看成 $y$ 的函數。因為 $u\in U_{N+M}$，這個函數對 $y$ 的前 $M$ 階導數符號仍然正負交替，也就是它屬於 $U_M$。於是 $Y$ 的 $M$ 階優越給出</p>
+<div class="math">\[(-1)^k\Big\{E\big[u^{(k)}(w+Y_g)\big]-E\big[u^{(k)}(w+Y_b)\big]\Big\}\ \ge\ 0,\]</div>
+<p class="plain">而括號裡的東西正好是 $-v^{(k)}(w)$，所以 $(-1)^{k+1}v^{(k)}(w)\ge0$，這就是 $v\in U_N$ 的定義。</p>
+<p class="plain">階數相加的來源至此很清楚：<strong>$u$ 的 $N+M$ 階符號條件被分成兩段用掉</strong>，先拿 $M$ 階給 $Y$ 的優越關係，再拿 $N$ 階給 $X$ 的優越關係。每微分一次就消耗一階，所以兩邊的需求直接相加。</p>
+<p class="plain">（以上是文獻的證明思路；筆記只寫到雙重積分那一步。在獨立且有密度時，效用差也可以寫成 $\frac12\iint u(x+y)[f_g(x)-f_b(x)][h_b(y)-h_g(y)]\,dx\,dy$。）</p>
+<h3>當優越只差一點點：近乎隨機優越</h3>
+<p class="plain">傳統的優越條件要求「處處」成立，所以只要有一小段違反，整個關係就不成立，即使那一段小到不可思議。筆記上的例子很極端：</p>
+<p class="from-notes"><span class="tag">筆記</span>$A$ 以 $99\%$ 機率得到一百萬、$1\%$ 機率損失 $1$；$B$ 確定得到 $0$。</p>
+<p class="plain">$A$ 的 CDF 在 $-1$ 到 $0$ 之間是 $0.01$，而 $B$ 是 $0$，所以 $A$ 的 CDF 在這一段<strong>較高</strong>，FSD 不成立。但在 $0$ 到一百萬之間，$A$ 的 CDF 遠低於 $B$。</p>
+<p class="plain"><strong>近乎隨機優越</strong>（almost stochastic dominance, ASD）的作法是：限制效用函數不能太極端，換取容許少量的違反。量化的方式是比較兩塊面積：</p>
+<div class="math">\[A_-=\int(F-G)_+\,dx\ \text{（不利面積）},\qquad A_+=\int(G-F)_+\,dx\ \text{（有利面積）}.\]</div>
+<p class="plain">本例中 $A_-=0.01\times1=0.01$，$A_+=0.99\times10^6\approx990{,}000$，比率是</p>
+<div class="math">\[\frac{A_-}{A_-+A_+}=\frac{0.01}{990{,}000.01}\approx1.01\times10^{-8}.\]</div>
+<p class="plain">比率小得驚人。但這<strong>不能</strong>用來宣稱「所有人都偏好 $A$」，原因可以直接算出來。</p>
+<p class="plain">設效用的斜率被限制在 $m\le u&#x27;\le M$（$0&lt;m\le M$）。效用差是 $\int u&#x27;(x)\,(G-F)\,dx$，把有利與不利兩段分開估計：有利的那一段至少貢獻 $m\,A_+$，不利的那一段最多扣掉 $M\,A_-$，所以</p>
+<div class="math">\[\Delta_u\ \ge\ m\,A_+-M\,A_-.\]</div>
+<p class="plain">要讓這個下界非負，需要 $\frac{A_-}{A_+}\le\frac mM$，整理之後等價於</p>
+<div class="math">\[\frac{A_-}{A_-+A_+}\ \le\ \frac{m}{m+M}.\]</div>
+<p class="plain">所以「面積比夠小」本身沒有結論，它必須搭配一個 $\frac mM$ 的限制才有意義。如果容許 $M/m$ 大到 $10^8$ 以上——也就是容許有人對那一小段損失極度敏感——這個例子仍然排不出來。</p>
+<p class="plain"><strong>容許多少違反，和容許效用函數多極端，是同一件事的兩面。</strong></p>
+<h3>分數階</h3>
+<p class="plain"><strong>分數階隨機優越</strong>（fractional degree stochastic dominance）走的是另一條細化路線：在整數階之間插入連續的階數，對應介於兩個效用類之間的偏好集合。它與 ASD 都在細化傳統排序，但定義不同，不能互相代換。</p>
+<p class="plain">閱讀清單裡 Huang、Tzeng 與 Zhao 的正式版是 2020 年（*Management Science* 66(10): 4630–4647）。筆記只點到主題，沒有寫出足以完整重建的判定式，所以這裡不列公式。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳同時面對兩件獨立的壞事：專案風險 $X_b$ 是各半機率 $\pm20$ 萬，匯率風險 $Y_b$ 是各半機率 $\pm10$ 萬；$X_g=Y_g=0$ 表示那一邊沒有風險。</p><p>（a）說明為什麼 $X_g\succeq_2X_b$、$Y_g\succeq_2Y_b$，並寫出定理預測的階數。</p><p>（b）把兩張彩券 $A$（一好一壞配在一起）與 $B$（兩個壞的集中）的結果列出來，用小陳的 $u(w)=\ln w$、$w=100$ 萬算期望效用，驗證 $A$ 不較差。</p><p>（c）小陳另有一個案子：$99\%$ 機率賺 $50$ 萬、$1\%$ 機率賠 $0.01$ 萬（一百元）。和「什麼都不做」比，一階優越成立嗎？算近乎隨機優越的面積比，並說出它需要搭配什麼才有結論。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）$X_b$ 的平均是零，$X_g=0$ 是確定的，兩者平均相同而 $X_b$ 有波動。這是「平均不變、純粹加上波動」的情形，所以每一個風險趨避者都偏好 $X_g$，也就是 $X_g\succeq_2X_b$（$N=2$）。</p><p>檢查一下缺口也一樣：$H_{X_g}(t)=(t-0)_+$，而 $H_{X_b}(t)=\frac12(t+20)_+$ 在 $t\le20$ 時都不小於它（例如 $t=0$：$H_{X_g}=0$、$H_{X_b}=10$）。$Y$ 那一邊同理，$M=2$。</p><p>定理（<a class="xref" href="#s18">第 18 節</a>）給的階數是 $N+M=4$，所以 $A\succeq_4B$。要用到 $u^{(4)}\le0$，也就是<a class="xref" href="#s07">第 07 節</a>的<strong>節制</strong>那一列。小陳的 $\ln$ 符合：$u&#x27;=\frac1w&gt;0$、$u&#x27;&#x27;=-\frac1{w^2}&lt;0$、$u&#x27;&#x27;&#x27;=\frac2{w^3}&gt;0$、$u^{(4)}=-\frac6{w^4}&lt;0$，四階的符號條件全部滿足，所以他屬於 $U_4$，定理的結論對他有效。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）$A$ 是各半機率拿到 $X_g+Y_b$（各半 $\pm10$）或 $X_b+Y_g$（各半 $\pm20$），所以四個結果機率各 $\frac14$：</p><div class="math">\[A\in\{+10,\,-10,\,+20,\,-20\}\ \Longrightarrow\ \text{期末財富}\ \{110,90,120,80\}.\]</div><p>$B$ 是各半機率拿到 $X_g+Y_g=0$ 或 $X_b+Y_b$（兩個獨立風險相加，四個結果各 $\frac14$：$\pm30,\pm10$），所以</p><div class="math">\[B:\ \tfrac12\ \text{的機率財富}=100;\quad \tfrac18\ \text{各}\ \{130,110,90,70\}.\]</div><p>算期望效用（把對數合併成乘積比較快）：</p><div class="math">\[E[\ln(100+A)]=\tfrac14\ln(110\cdot90\cdot120\cdot80)=\tfrac14\ln(95{,}040{,}000)=4.5924521,\]</div><div class="math">\[E[\ln(100+B)]=\tfrac12\ln100+\tfrac18\ln(130\cdot110\cdot90\cdot70)=\tfrac12\ln100+\tfrac18\ln(90{,}090{,}000)=4.5921251.\]</div><p>$A$ 較高 ✓。換成<button type="button" class="term" data-term="ce" aria-label="確定等值：顯示說明">確定等值</button>：$e^{4.5924521}=98.7362$ 萬、$e^{4.5921251}=98.7040$ 萬，差 $0.0323$ 萬，約 $320$ 元。</p><p>兩張彩券的平均財富都是 $100$ 萬、兩個風險也完全一樣，差別<strong>只在怎麼配對</strong>。把兩件壞事排開（$A$），比讓它們擠在同一個狀態（$B$）好 $320$ 元——這就是<a class="xref" href="#s07">第 07 節</a>的風險配置，只是這次兩邊都是二階，所以需要到四階的符號條件。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）<strong>一階優越不成立。</strong> 這個案子的 CDF 在 $[-0.01,0)$ 上等於 $0.01$，而「什麼都不做」的 CDF 在那裡是 $0$，所以案子的 CDF 在這一小段<strong>較高</strong>，違反<a class="xref" href="#s12">第 12 節</a>的處處較低。</p><p>算面積比。不利的那一段寬 $0.01$ 萬、高 $0.01$；有利的那一段寬 $50$ 萬、高 $0.99$：</p><div class="math">\[A_-=0.01\times0.01=10^{-4},\qquad A_+=0.99\times50=49.5,\qquad \frac{A_-}{A_-+A_+}=\frac{10^{-4}}{49.5001}\approx2.02\times10^{-6}.\]</div><p>比率小到百萬分之二。但<a class="xref" href="#s18">第 18 節</a>證過，面積比本身沒有結論，它必須搭配效用斜率的上下界 $m\le u&#x27;\le M$：</p><div class="math">\[m\,A_+-M\,A_-\ \ge\ 0\quad\Longleftrightarrow\quad \frac{A_-}{A_+}\le\frac mM\quad\Longleftrightarrow\quad \frac Mm\ \le\ \frac{A_+}{A_-}=\frac{49.5}{10^{-4}}=495{,}000.\]</div><p>所以結論是：<strong>只要容許的斜率比 $M/m$ 不超過約 $4.95\times10^5$，就可以說「這一類人都偏好接案」</strong>；如果容許有人對那一百元的損失敏感到五十萬倍，這個案子仍然排不出來。容許多少違反，和容許效用多極端，是同一件事的兩面。</p></div><p class="source-link">延伸電子文獻：<a href="https://dhenriet.perso.centrale-med.fr/assurance1/Eeckhoudt.pdf" target="_blank" rel="noopener">Eeckhoudt, Schlesinger &amp; Tsetlin (2009)</a> · <a href="https://pubsonline.informs.org/doi/10.1287/mnsc.48.8.1074.169" target="_blank" rel="noopener">Leshno &amp; Levy (2002)</a> · <a href="https://pubsonline.informs.org/doi/10.1287/mnsc.2019.3406" target="_blank" rel="noopener">Huang, Tzeng &amp; Zhao (2020)</a></p></article><article id="s19" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>19｜Aumann–Serrano：用「誰會接受」來定義風險有多大</h2><h3>想要的是什麼</h3>
+<p class="plain"><a class="xref" href="#s04">第 04 節</a>的<button type="button" class="term" data-term="premium" aria-label="風險溢酬：顯示說明">風險溢酬</button>是<strong>某個人</strong>對<strong>某個賭局</strong>的評價，換個人就換一個數字。Aumann 與 Serrano（2008）問的是另一個問題：能不能給一個賭局一個<strong>客觀的</strong>風險數字，只看賭局本身，不看是誰在承擔？</p>
+<p class="plain">變異數是最直覺的候選，但它完全不理會報酬。各半機率賺 105 或賠 100，和各半機率賺 205 或賠 100，變異數差不多，可是後者明顯好做得多。直覺上，風險應該把「會賠多少」與「平均能賺多少」一起看。</p>
+<p class="plain">AS 的作法很迂迴但很漂亮：<strong>不直接量賭局，而是去問「要多不怕風險的人，才剛好肯接受它」。</strong> 需要的膽量越大，這個賭局就越危險。這樣定出來的數字只跟賭局有關，因為「剛好肯接受的那個人」本身就是由賭局決定的。</p>
+<p class="plain">以下設賭局 $X$ 只有有限多個結果，而且</p>
+<div class="math">\[E[X]&gt;0,\qquad \Pr(X&lt;0)&gt;0.\]</div>
+<p class="plain">第一個條件讓賭局有被接受的餘地（平均會賠的賭局沒有人該接受）。第二個條件讓它真的有風險：如果永遠不會賠，任何人都會接受，問「誰肯接受」就沒有意義。這裡必須是嚴格的 $X&lt;0$，不是 $X\le0$，理由在下面會變得很具體。</p>
+<h3>為什麼非得用 <button type="button" class="term" data-term="cara" aria-label="CARA：顯示說明">CARA</button> 效用</h3>
+<p class="plain">要讓答案只跟賭局有關，必須先把「這個人現在有多少錢」排除掉。一般的效用函數做不到這件事：同一個賭局，窮的時候可能拒絕、富的時候可能接受。</p>
+<p class="plain">AS 式 (4.2.1) 指出，剛好有一類效用函數沒有這個問題：</p>
+<blockquote>一個人具有固定絕對風險趨避（CARA），若且唯若對任何賭局，他在所有財富水準上要嘛都接受、要嘛都拒絕。</blockquote>
+<p class="plain">往一個方向的證明只要一行。CARA 效用是 $u(w)=-e^{-cw}$（$c&gt;0$），接受的條件是 $E[u(w+X)]\ge u(w)$，也就是</p>
+<div class="math">\[-E\big[e^{-c(w+X)}\big]\ \ge\ -e^{-cw}.\]</div>
+<p class="plain">把 $e^{-cw}$ 從期望裡提出來（它是常數），兩邊再同除以 $-e^{-cw}$。<strong>這一步是除以負數，不等號要翻轉</strong>：</p>
+<div class="math">\[E\big[e^{-cX}\big]\ \le\ 1.\]</div>
+<p class="plain">財富 $w$ 整個消失了。所以 CARA 提供的是一個「與財富無關的環境」，可以在裡面單獨評價賭局本身——這正是要找客觀指標時需要的東西。<a class="xref" href="#s04">第 04 節</a>算過 CARA 的 $A(w)=c$ 恆為常數，與這裡的結論是同一件事的兩種說法。</p>
+<h3>接受與否隨 c 單調，而且只有一個臨界點</h3>
+<p class="plain">接下來要確定「剛好肯接受的那個人」存在而且唯一。令</p>
+<div class="math">\[h(c)=E\big[e^{-cX}\big]-1,\]</div>
+<p class="plain">接受條件就是 $h(c)\le0$。有限賭局可以逐項微分：</p>
+<div class="math">\[h&#x27;(c)=E\big[-X e^{-cX}\big],\qquad h&#x27;&#x27;(c)=E\big[X^2e^{-cX}\big].\]</div>
+<p class="plain">四件事決定了 $h$ 的形狀。</p>
+<p class="plain">第一，$h(0)=E[1]-1=0$。$c=0$ 是風險中立，永遠落在門檻上。這是一個一定存在、但不是我們要的根。</p>
+<p class="plain">第二，$h&#x27;(0)=-E[X]&lt;0$。所以從 $c=0$ 往右走，$h$ 先往下掉。這裡用到了 $E[X]&gt;0$。</p>
+<p class="plain">第三，$h&#x27;&#x27;(c)=E[X^2e^{-cX}]&gt;0$ 對所有 $c$ 成立（指數恆正，$X^2\ge0$ 且 $X$ 不恆為零），所以 $h$ 嚴格凸。</p>
+<p class="plain">第四，$c\to\infty$ 時 $h(c)\to\infty$。因為有某個結果 $x_-&lt;0$ 以正機率 $p_-$ 發生，那一項是 $p_-e^{-cx_-}=p_-e^{c|x_-|}$，隨 $c$ 指數發散，而其他項都非負。<strong>這是 $\Pr(X&lt;0)&gt;0$ 唯一被用到的地方</strong>：如果最差的結果只是 $0$，那一項只會是常數 $p_0$，$h$ 可能永遠停在負的區域，根本沒有正根。</p>
+<p class="plain">一個從零出發、先往下、嚴格凸、最後趨向無限大的連續函數，必定在某個 $c^*&gt;0$ 再次穿越零；嚴格凸保證它只穿越一次。於是</p>
+<div class="math">\[0&lt;c\le c^*\ \Rightarrow\ h(c)\le0\ \text{（接受）},\qquad c&gt;c^*\ \Rightarrow\ h(c)&gt;0\ \text{（拒絕）}.\]</div>
+<p class="plain">$c$ 越大代表越怕風險，所以這正是「夠不怕的人才會接受」。</p>
+<figure><img src="assets/diagrams/as-root.svg" alt="門檻函數從零出發先下降再上升，唯一正根決定風險指數"><figcaption>依原稿概念以向量圖重繪；示意圖，非實證資料。</figcaption></figure>
+<p class="plain">圖上是 $X$ 各半機率賺 2 元或賠 1 元時的 $h(c)$。四個性質在圖上一目了然：從原點出發、因為 $E[X]&gt;0$ 先往下、嚴格凸所以只彎一次、因為有負結果而往上發散。唯一的正根在 $c^*\approx0.481$，左邊接受、右邊拒絕。</p>
+<h3>定義與單位</h3>
+<p class="plain">AS 定理 A 把風險指標定義成這個臨界係數的倒數：</p>
+<div class="math">\[\mathcal R_{AS}(X)=\frac1{c^*},\qquad\text{其中 }c^*\text{ 是 }E\Big[e^{-X/\mathcal R_{AS}(X)}\Big]=1\text{ 的唯一正根。}\]</div>
+<p class="plain">取倒數有兩個理由。方向上，$c$ 大代表人怕風險，取倒數後 $\mathcal R$ 大代表賭局危險，讀起來才順。單位上，$cX$ 必須無單位，所以 $c$ 的單位是「每元」，倒數之後 $\mathcal R$ 的單位就是<strong>錢</strong>。因此 $\mathcal R_{AS}(X)$ 可以直接讀成「要有多少風險承受能力，才剛好肯接受這個賭局」，而且兩個賭局的指標可以直接相除比較倍數。這是 AS 的<strong>正齊次</strong>（positive homogeneity）公理保證的：$\mathcal R(tX)=t\,\mathcal R(X)$，把賭局的每一個金額都放大 $t$ 倍，風險指標也剛好放大 $t$ 倍，所以說「這個賭局的風險是那個的兩倍」是有意義的，不只是「比較危險」。</p>
+<p class="plain">把接受條件翻成 $\mathcal R$ 的語言：$\frac1c\ge\mathcal R_{AS}(X)$。這裡的 $\frac1c$ 稱為<strong>風險容忍度</strong>（risk tolerance），是風險趨避係數的倒數，單位同樣是錢。所以接受的條件就是：這個人的風險容忍度不低於這個賭局的風險指標。</p>
+<h3>算一個完整的例子</h3>
+<p class="plain">設 $X$ 各半機率賺 2 元或賠 1 元，平均 0.5 元。門檻方程是</p>
+<div class="math">\[\tfrac12e^{-2c}+\tfrac12e^{c}=1.\]</div>
+<p class="plain">令 $y=e^{c}$，正根要求 $y&gt;1$。兩邊乘以 $2y^2$ 把負指數清掉：</p>
+<div class="math">\[1+y^3=2y^2\quad\Longleftrightarrow\quad y^3-2y^2+1=0\quad\Longleftrightarrow\quad(y-1)(y^2-y-1)=0.\]</div>
+<p class="plain">$y=1$ 對應被排除的 $c=0$。$y^2-y-1=0$ 大於一的根是黃金比例 $\frac{1+\sqrt5}2\approx1.618$。所以</p>
+<div class="math">\[c^*=\ln\frac{1+\sqrt5}2\approx0.4812,\qquad \mathcal R_{AS}(X)=\frac1{c^*}\approx2.08\ \text{元}.\]</div>
+<p class="plain">讀法是：要承擔這個「賠一塊、賺兩塊」的賭局，大約需要 2.08 元的風險承受能力。</p>
+<p class="plain">AS 第 V.B 節列了同一族的其他例子，拿來感覺這個指標的行為很有用。以下都是各半機率，而且賠的金額一律是 1 元：</p>
+<div class="table-wrap"><table><tr><th>賺的金額</th><th>平均</th><th>風險指標</th><th>變異數</th></tr><tr><td>很大</td><td>很大</td><td>1.44 元（$1/\ln2$）</td><td>很大</td></tr><tr><td>3 元</td><td>1 元</td><td>1.64 元</td><td>4</td></tr><tr><td>2 元</td><td>0.5 元</td><td>2.08 元</td><td>2.25</td></tr><tr><td>1.10 元</td><td>0.05 元</td><td>11.01 元</td><td>1.1025</td></tr></table></div>
+<p class="plain">最大損失一直是 1 元，賠的機率一直是一半，但指標從 1.44 元一路跳到 11 元。<strong>最大損失幾乎沒有說到風險</strong>，真正讓指標爆炸的是平均報酬趨近零。變異數在這裡剛好反著走：四列的變異數由大到小，風險指標卻由小到大。</p>
+<h3>它跟「變異數除以平均」的關係</h3>
+<p class="plain"><a class="xref" href="#s20">下一節</a>會證明 $X\sim N(\mu,\sigma^2)$ 時 $\mathcal R_{AS}(X)=\frac{\sigma^2}{2\mu}$，正是<a class="xref" href="#s02">第 02 節</a>表中的第三個量。對非常態的賭局，這只是近似。同一組例子可以看出近似何時準：</p>
+<div class="table-wrap"><table><tr><th>賭局（各半）</th><th>精確指標</th><th>$\sigma^2/2\mu$</th><th>誤差</th></tr><tr><td>$+2/-1$</td><td>2.078</td><td>2.250</td><td>8%</td></tr><tr><td>$+1.10/-1$</td><td>11.008</td><td>11.025</td><td>0.2%</td></tr><tr><td>$+105/-100$</td><td>2100.4</td><td>2101.3</td><td>0.04%</td></tr></table></div>
+<p class="plain">規律是：<strong>賭局的金額相對於指標本身越小，近似越準。</strong> 原因看得到。把 $E[e^{-X/\mathcal R}]=1$ 兩邊取對數，左邊變成 $\ln E[e^{sX}]$ 在 $s=-1/\mathcal R$ 的值。這個函數叫 $X$ 的<strong>累積量母函數</strong>（cumulant generating function），把它在 $s=0$ 附近展開，係數依序是平均 $\mu$、變異數 $\sigma^2$，再來是三階、四階的<strong>累積量</strong>（cumulant）$\kappa_3,\kappa_4,\dots$（$\kappa_3$ 與偏態有關、$\kappa_4$ 與峰態有關）。展開後右邊等於 $\ln 1=0$：</p>
+<div class="math">\[-\frac\mu{\mathcal R}+\frac{\sigma^2}{2\mathcal R^2}-\frac{\kappa_3}{6\mathcal R^3}+\cdots=0.\]</div>
+<p class="plain">兩邊乘上 $\mathcal R^2$ 之後，三階以上的累積量 $\kappa_3,\kappa_4,\dots$ 都帶著 $1/\mathcal R$ 的因子。$\mathcal R$ 很大時這些修正項就微不足道，只剩 $-\mu\mathcal R+\frac{\sigma^2}2=0$，也就是 $\mathcal R=\frac{\sigma^2}{2\mu}$。常態分配的三階以上累積量全部等於零，所以那條公式對常態是精確的，不是近似。</p>
+<h3>邊界</h3>
+<p class="plain">賭局若不是有限的，還要另外確認 $E[e^{-cX}]$ 在需要的 $c$ 上存在。損失側的尾端太厚時，這個期望可能發散，方程就無解——光有正平均並不保證可解。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳的案子 $X$（各半 $+2$ 萬或 $-1$ 萬）就是<a class="xref" href="#s19">第 19 節</a>算過的那個賭局，只是單位換成萬元。</p><p>（a）寫出門檻方程並解出 $c^*$ 與 $\mathcal R_{AS}(X)$。</p><p>（b）如果同一個案子用元計價（各半 $+20{,}000$ 或 $-10{,}000$），$c^*$ 與 $\mathcal R_{AS}$ 各變成多少？</p><p>（c）小陳（$u=\ln w$）與小林（$u=-\frac1{2w^2}$）都不是 CARA，不能直接套 AS 的接受條件。用他們在 $w=100$ 萬處的局部<button type="button" class="term" data-term="ara" aria-label="絕對風險趨避係數：顯示說明">絕對風險趨避係數</button>估風險容忍度，判斷他們會不會接案，再用期望效用直接驗證。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）門檻方程是 $E[e^{-cX}]=1$：</p><div class="math">\[\tfrac12e^{-2c}+\tfrac12e^{c}=1.\]</div><p>令 $y=e^{c}$（正根要求 $y&gt;1$），兩邊乘 $2y^2$ 把負指數清掉：</p><div class="math">\[1+y^3=2y^2\quad\Longleftrightarrow\quad(y-1)(y^2-y-1)=0.\]</div><p>$y=1$ 是被排除的 $c=0$（風險中立那個根）。$y^2-y-1=0$ 大於一的根是黃金比例 $\frac{1+\sqrt5}2$，所以</p><div class="math">\[c^*=\ln\frac{1+\sqrt5}2\approx0.4812\ \text{（每萬元）},\qquad \mathcal R_{AS}(X)=\frac1{c^*}\approx2.078\ \text{萬}.\]</div><p>讀法：要接這個「賠一萬、賺兩萬」的案子，大約需要 $2.078$ 萬的風險承受能力。對照 $\frac{\sigma^2}{2\mu}=\frac{2.25}{1}=2.25$ 萬，高估約 $8\%$——因為這是兩點賭局，不是常態，<a class="xref" href="#s19">第 19 節</a>量過這個偏差。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）這就是<strong>正齊次</strong>公理在做事。把金額放大 $10{,}000$ 倍，$\mathcal R$ 也放大 $10{,}000$ 倍：</p><div class="math">\[\mathcal R_{AS}(10^4X)=10^4\,\mathcal R_{AS}(X)\approx20{,}781\ \text{元}.\]</div><p>$c^*$ 則反向縮小：$c^*\approx0.4812/10^4=4.812\times10^{-5}$ 每元。從單位就看得出來：$cX$ 必須無單位，$X$ 的單位變成元，$c$ 的單位就得變成「每元」。</p><p>驗算也很快：門檻方程是 $\frac12e^{-20000c}+\frac12e^{10000c}=1$，代入 $c=4.812\times10^{-5}$ 得到指數 $-0.9624$ 與 $0.4812$，和（a）完全一樣。<strong>指標的數值會隨計價單位改變，但「哪一個案子比較危險」與「倍數是多少」不會。</strong></p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）絕對風險趨避係數 $A(w)=-\frac{u&#x27;&#x27;}{u&#x27;}$（<a class="xref" href="#s04">第 04 節</a>）。小陳的 $\ln$：$A(w)=\frac1w$，在 $w=100$ 萬處 $A=0.01$ 每萬元，風險容忍度 $\frac1A=100$ 萬。小林的 <button type="button" class="term" data-term="crra" aria-label="CRRA：顯示說明">CRRA</button>（$\gamma=3$）：$A(w)=\frac\gamma w=0.03$，容忍度 $33.3$ 萬。</p><p>兩個容忍度都遠大於 $\mathcal R_{AS}(X)=2.078$ 萬，所以依 AS 的接受條件（容忍度不低於風險指標）兩人都會接案。</p><p>直接驗證：</p><div class="math">\[E[\ln(100+X)]=4.6100463&gt;\ln100=4.6051702\ \checkmark\]</div><div class="math">\[E\!\left[-\tfrac1{2(100+X)^2}\right]=-4.95368\times10^{-5}&gt;-\tfrac1{2\cdot100^2}=-5.0\times10^{-5}\ \checkmark\]</div><p>兩人都接。</p><p><strong>但要記得這只是局部近似。</strong> AS 的接受條件是為 CARA 寫的：<a class="xref" href="#s19">第 19 節</a>證過，CARA 才有「所有財富水準上要嘛都接受、要嘛都拒絕」的性質，財富才能從條件裡消掉。小陳與小林的 $A(w)$ 隨財富下降（<button type="button" class="term" data-term="dara" aria-label="DARA：顯示說明">DARA</button>，<a class="xref" href="#s05">第 05 節</a>），所以嚴格來說他們的答案會隨 $w$ 改變；案子相對於身家很小時，拿 $A(w)$ 當常數來估才站得住。</p></div><p class="source-link">延伸電子文獻：<a href="https://math.huji.ac.il/raumann/pdf/Economic%20Index%20of%20Riskiness.pdf" target="_blank" rel="noopener">Aumann &amp; Serrano (2008)</a></p></article><article id="s20" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>20｜常態下的閉式解，與 SSD 一致性</h2><h3>先把常態的指數期望算出來</h3>
+<p class="plain"><a class="xref" href="#s19">上一節</a>的門檻方程是 $E[e^{-X/\mathcal R}]=1$，左邊是一個期望值。要得到閉式解，必須先知道常態分配的 $E[e^{tX}]$ 等於什麼。這個量叫 $X$ 的<strong>動差生成函數</strong>（moment generating function, MGF）。</p>
+<p class="plain">直接寫出積分，把常態密度乘上 $e^{tx}$：</p>
+<div class="math">\[E[e^{tX}]=\int_{-\infty}^{\infty}e^{tx}\cdot\frac1{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)dx.\]</div>
+<p class="plain">兩個指數合併之後，指數部分是 $tx-\frac{(x-\mu)^2}{2\sigma^2}$，這是 $x$ 的二次式。對二次式只有一招：<strong>配方</strong>。</p>
+<div class="math">\[tx-\frac{(x-\mu)^2}{2\sigma^2}=-\frac{x^2-2\mu x+\mu^2-2\sigma^2tx}{2\sigma^2}=-\frac{x^2-2(\mu+\sigma^2t)x+\mu^2}{2\sigma^2}.\]</div>
+<p class="plain">把前兩項湊成完全平方，需要補上 $(\mu+\sigma^2t)^2$ 再減掉：</p>
+<div class="math">\[=-\frac{\big(x-\mu-\sigma^2t\big)^2-(\mu+\sigma^2t)^2+\mu^2}{2\sigma^2}=-\frac{(x-\mu-\sigma^2t)^2}{2\sigma^2}+\mu t+\frac12\sigma^2t^2,\]</div>
+<p class="plain">最後一步把 $\frac{(\mu+\sigma^2t)^2-\mu^2}{2\sigma^2}=\frac{2\mu\sigma^2t+\sigma^4t^2}{2\sigma^2}$ 約分。</p>
+<p class="plain">配方的好處現在看得出來。後面兩項與 $x$ 無關，可以整個提到積分外面；剩下的積分是一個「平均移到 $\mu+\sigma^2t$、變異數仍為 $\sigma^2$」的完整常態密度，而完整的機率密度積分等於一。所以</p>
+<div class="math">\[E[e^{tX}]=\exp\!\left(\mu t+\frac12\sigma^2t^2\right).\]</div>
+<p class="plain">配方在這裡做的事，就是把一個看起來很難的積分，變成「一個總機率為一的分配」乘上「一個算得出來的常數」。</p>
+<h3>代回門檻方程</h3>
+<p class="plain">令 $t=-\frac1{\mathcal R}$：</p>
+<div class="math">\[\exp\!\left(-\frac\mu{\mathcal R}+\frac{\sigma^2}{2\mathcal R^2}\right)=1.\]</div>
+<p class="plain">實數的指數函數等於一，只有在指數為零時發生。所以</p>
+<div class="math">\[-\frac\mu{\mathcal R}+\frac{\sigma^2}{2\mathcal R^2}=0.\]</div>
+<p class="plain">兩邊乘以正的 $\mathcal R^2$（$\mathcal R&gt;0$，所以方向不變）：</p>
+<div class="math">\[-\mu\mathcal R+\frac{\sigma^2}2=0.\]</div>
+<div class="conclusion"><span class="tag">筆記原本只寫到這個結果</span><div class="math">\[\mathcal R_{AS}(X)=\frac{\sigma^2}{2\mu}\]</div><p>這個公式在筆記上是直接列出來的（<a class="xref" href="#s02">第 02 節</a>表上的第三列），上面是它的來源。它隨變異數上升、隨平均報酬下降，兩個方向都符合直覺。</p></div>
+<p class="plain">要強調的是：<strong>這個閉式解依賴整個分配是常態，不只依賴知道平均與變異數。</strong> <a class="xref" href="#s19">上一節</a>的例子已經量過偏差——同樣的 $\mu,\sigma^2$，非常態的賭局算出來的指標會不同，差多少取決於三階以上的累積量（cumulant）相對 $\mathcal R$ 有多大。</p>
+<h3>★ SSD 一致性</h3>
+<p class="plain"><strong>題目：若 $X_F\succeq_2X_G$，證明 $\mathcal R_{AS}(X_F)\le\mathcal R_{AS}(X_G)$。</strong></p>
+<p class="plain">這是一個合理的指標該有的性質：所有風險趨避者都覺得 $F$ 不較差，$F$ 的風險指標就不該反而比較高。</p>
+<p class="plain">證明只要兩步。令 $c_G=\frac1{\mathcal R_{AS}(X_G)}$，也就是對 $G$ 恰好無差異的那個係數。</p>
+<p class="plain"><strong>第一步：找一個會發言的人。</strong> 指數效用 $-e^{-c_Gx}$ 本身就是遞增且凹的（$u&#x27;=c_Ge^{-c_Gx}&gt;0$、$u&#x27;&#x27;=-c_G^2e^{-c_Gx}&lt;0$），所以它屬於 SSD 所涵蓋的效用類。既然所有風險趨避者都偏好 $F$，這一位當然也是：</p>
+<div class="math">\[E\big[-e^{-c_GX_F}\big]\ \ge\ E\big[-e^{-c_GX_G}\big]=-1,\]</div>
+<p class="plain">右邊等於 $-1$ 是因為 $c_G$ 的定義就是讓 $E[e^{-c_GX_G}]=1$。</p>
+<p class="plain"><strong>第二步：翻譯回門檻函數。</strong> 兩邊同乘 $-1$（不等號翻轉）再減一：</p>
+<div class="math">\[E\big[e^{-c_GX_F}\big]\le1\quad\Longleftrightarrow\quad h_F(c_G)\le0.\]</div>
+<p class="plain"><a class="xref" href="#s19">上一節</a>證過 $h_F$ 的形狀：它在 $(0,c_F^*)$ 上為負、在 $c_F^*$ 之後為正。所以 $h_F(c_G)\le0$ 直接給出 $c_G\le c_F^*$。取倒數（倒數會翻轉大小關係）：</p>
+<div class="math">\[\mathcal R_{AS}(X_F)=\frac1{c_F^*}\le\frac1{c_G}=\mathcal R_{AS}(X_G).\]</div>
+<p class="plain">白話的讀法是：$F$ 不需要比 $G$ 更高的風險承受能力。那位對 $G$ 恰好無差異的人，面對 $F$ 會嚴格願意接受（或至少不會更不願意），所以 $F$ 的臨界點更靠右，指標更小。</p>
+<h3>離散資料怎麼求根</h3>
+<p class="plain">實際算的時候沒有閉式解，要解</p>
+<div class="math">\[h(c)=\sum_i p_ie^{-cx_i}-1=0\]</div>
+<p class="plain">的正根。<a class="xref" href="#s19">上一節</a>證過 $h$ 嚴格凸、從零出發先降後升，所以求根很安全：</p>
+<p class="plain">先從一個很小的正數出發，確認 $h&lt;0$（在 $c^*$ 左邊）。再把上界逐步加倍，直到 $h&gt;0$，這一定會發生，因為有負結果使 $h\to\infty$。現在根被夾在兩個端點之間，用二分法收斂即可。</p>
+<p class="plain">數值上要注意 $e^{-cx_i}$ 在 $x_i$ 很負、$c$ 很大時會溢位。作法是先提出最大的指數項再相加（也就是用數值穩定的 log-sum-exp 寫法）。最後取 $\mathcal R=\frac1c$。</p>
+<p class="plain">（筆記只要求求根，演算法是這裡補充的。<a class="xref" href="#s19">第 19 節</a>的 $+2/-1$ 例子正好可以用來驗證程式：答案應該是 $1/\ln\frac{1+\sqrt5}2\approx2.078$。）</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>（a）小陳把兩個標的近似成常態：甲案 $\mu=0.5$ 萬、$\sigma^2=2.25$；乙案 $\mu=1$ 萬、$\sigma^2=4$。用閉式解比風險指標。</p><p>（b）<a class="xref" href="#s14">第 14 節</a>證過 $X\succeq_2Y$（$X$ 各半 $+2/-1$，$Y$ 各半 $+3/-2$）。算兩者的 AS 指標，驗證 SSD 一致性。</p><p>（c）把（b）的兩個精確值和 $\frac{\sigma^2}{2\mu}$ 對照，說明為什麼 $Y$ 的近似反而比較準。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）</p><div class="math">\[\mathcal R_{AS}(\text{甲})=\frac{2.25}{2(0.5)}=2.25\ \text{萬},\qquad \mathcal R_{AS}(\text{乙})=\frac{4}{2(1)}=2\ \text{萬}.\]</div><p>乙案的變異數幾乎是甲案的兩倍，但風險指標反而<strong>較低</strong>，因為平均報酬也翻倍了。</p><p>這是 AS 和變異數最不一樣的地方（<a class="xref" href="#s19">第 19 節</a>那張表講的就是這件事）：只看波動會說甲案安全，把報酬一起算進來就反過來。要注意閉式解依賴整個分配是常態，不只依賴知道前兩個動差。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）$Y$ 的門檻方程是 $\frac12e^{-3c}+\frac12e^{2c}=1$。令 $y=e^{c}&gt;1$，兩邊乘 $2y^3$：</p><div class="math">\[1+y^5=2y^3\quad\Longleftrightarrow\quad y^5-2y^3+1=0\quad\Longleftrightarrow\quad(y-1)(y^4+y^3-y^2-y-1)=0.\]</div><p>$y=1$ 又是被排除的 $c=0$。四次式在 $y=1$ 處為 $-1$、在 $y=1.2$ 處為 $+0.162$，而且在 $y&gt;1$ 上遞增，所以恰有一個根，數值求得 $y^*\approx1.17872$：</p><div class="math">\[c^*_Y=\ln1.17872\approx0.16443,\qquad \mathcal R_{AS}(Y)\approx6.082\ \text{萬}.\]</div><p>對照 $\mathcal R_{AS}(X)\approx2.078$ 萬：</p><div class="math">\[\mathcal R_{AS}(X)=2.078\ \le\ 6.082=\mathcal R_{AS}(Y)\ \checkmark\]</div><p>與<a class="xref" href="#s20">第 20 節</a>證的 SSD 一致性相符。那裡的證明可以在這裡走一遍：指數效用 $-e^{-c_Y^*x}$ 本身遞增且凹，既然所有風險趨避者都偏好 $X$，他也偏好，所以 $E[e^{-c_Y^*X}]\le E[e^{-c_Y^*Y}]=1$，也就是 $h_X(c_Y^*)\le0$，而 $h_X$ 在 $c_X^*$ 之後才轉正，於是 $c_Y^*\le c_X^*$，取倒數就得到上式。</p><p>數值驗算：$\frac12e^{-2(0.16443)}+\frac12e^{0.16443}=\frac12(0.71977)+\frac12(1.17872)=0.94925\le1$ ✓。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）</p><p>| 案子 | 精確 $\mathcal R_{AS}$ | $\frac{\sigma^2}{2\mu}$ | 誤差 | 最大賠額／指標 |</p><p>|---|---|---|---|---|</p><p>| $X$（$+2/-1$） | 2.078 萬 | 2.25 萬 | $8.3\%$ | $1/2.078=0.48$ |</p><p>| $Y$（$+3/-2$） | 6.082 萬 | 6.25 萬 | $2.8\%$ | $2/6.082=0.33$ |</p></div>
+<p class="plain"><a class="xref" href="#s19">第 19 節</a>的規律是「賭局金額相對於指標本身越小，近似越準」。$Y$ 的賭注比 $X$ 大，但它的指標也大得更多，所以相對尺度 $L/\mathcal R$ 反而較小，近似較準。
+理由在累積量展開：$-\frac\mu{\mathcal R}+\frac{\sigma^2}{2\mathcal R^2}-\frac{\kappa_3}{6\mathcal R^3}+\cdots=0$，兩邊乘 $\mathcal R^2$ 之後，三階以上的累積量都帶著 $1/\mathcal R$ 的因子。$\mathcal R$ 相對賭注越大，那些修正項越可以丟掉。常態分配的三階以上累積量全部為零，所以對常態那條公式是精確的。
+（這裡兩個案子都是對稱的兩點賭局，$\kappa_3=0$，誤差主要來自 $\kappa_4$。）</p><p class="source-link">延伸電子文獻：<a href="https://math.huji.ac.il/raumann/pdf/Economic%20Index%20of%20Riskiness.pdf" target="_blank" rel="noopener">Aumann &amp; Serrano (2008)</a></p></article><article id="s21" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>21｜Foster–Hart：換一個問法，問要有多少家底</h2><h3>另一種門檻</h3>
+<p class="plain"><a class="xref" href="#s19">第 19 節</a>固定賭局、去找「臨界的風險趨避係數」。Foster 與 Hart（2009）問的是另一個同樣自然的問題：<strong>固定偏好，去找臨界的財富。</strong></p>
+<p class="plain">換句話說：「我要有多少身家，才敢接這個賭局？」這個數字一樣只跟賭局有關（因為偏好被固定住了），而且它的單位天生就是錢。</p>
+<p class="plain">設定與<a class="xref" href="#s19">第 19 節</a>相同：$X$ 是有限賭局、$E[X]&gt;0$、$\Pr(X&lt;0)&gt;0$。再多一個量：最大損失</p>
+<div class="math">\[L=-\min X&gt;0.\]</div>
+<p class="plain">固定的偏好取對數效用 $u(w)=\ln w$。選對數有兩個理由：它是 <button type="button" class="term" data-term="crra" aria-label="CRRA：顯示說明">CRRA</button>（<button type="button" class="term" data-term="rra" aria-label="相對風險趨避係數：顯示說明">相對風險趨避係數</button>等於一，見<a class="xref" href="#s05">第 05 節</a>；注意<strong>不是</strong> <button type="button" class="term" data-term="cara" aria-label="CARA：顯示說明">CARA</button>，這點容易記反），而且它在 $w\to0$ 時趨向 $-\infty$，等於內建了「不能破產」的要求——這讓最大損失 $L$ 自然成為定義域的邊界。</p>
+<p class="plain">無差異條件是「接受之後的期望效用等於不接受」：</p>
+<div class="math">\[E\big[\ln(w+X)\big]=\ln w\quad\Longleftrightarrow\quad E\!\left[\ln\!\left(1+\frac Xw\right)\right]=0,\]</div>
+<p class="plain">右式是把 $\ln(w+X)-\ln w=\ln\frac{w+X}{w}$ 合併的結果。定義域要求 $w&gt;L$，否則最差結果會讓對數的引數變成非正。</p>
+<p class="plain"><strong>Foster–Hart 風險量</strong>（Foster–Hart measure of riskiness）$\mathcal R_{FH}(X)$ 就是滿足這條式子的臨界財富 $w^*$。</p>
+<h3>為什麼要換成財富的倒數</h3>
+<p class="plain">想證明臨界財富存在且唯一，直覺上會想直接對 $w$ 微分 $E[\ln(1+X/w)]$。但這樣做很不好處理：正結果與負結果的影響混在一起，而且這個函數對 $w$ 不是全域單調的。</p>
+<p class="plain">換個變數就乾淨了。令</p>
+<div class="math">\[t=\frac1w,\qquad 0&lt;t&lt;\frac1L,\]</div>
+<p class="plain">並定義 $k(t)=E[\ln(1+tX)]$。這個代換不只是技術技巧——$t$ 有明確的意思：<strong>它衡量這筆賭局相對於家底有多大。</strong> 家底越大，$t$ 越小，賭局佔身家的比重越輕。</p>
+<p class="plain">現在 $k$ 的形狀四件事就看完了，而且和<a class="xref" href="#s19">第 19 節</a>的 $h$ 恰好是鏡像。先把<a class="xref" href="#s20">上一節</a>的 $h$ 寫回來以便對照：$h(c)=E[e^{-cX}]-1$，接受條件是 $h(c)\le0$；它從 $h(0)=0$ 出發、因為 $h&#x27;(0)=-E[X]&lt;0$ 先往<strong>下</strong>、因為 $h&#x27;&#x27;&gt;0$ 嚴格<strong>凸</strong>、最後因為有負結果而往 $+\infty$ 發散，唯一正根 $c^*$ 的<strong>左邊</strong>接受。$k$ 這一邊每一項都翻過來：</p>
+<div class="math">\[k(0)=\ln 1=0,\qquad k&#x27;(t)=E\!\left[\frac X{1+tX}\right],\qquad k&#x27;&#x27;(t)=-E\!\left[\frac{X^2}{(1+tX)^2}\right]&lt;0.\]</div>
+<p class="plain">$k&#x27;(0)=E[X]&gt;0$，所以從原點往右是<strong>上升</strong>的。$k&#x27;&#x27;&lt;0$ 表示嚴格<strong>凹</strong>。而當 $t\uparrow\frac1L$ 時，最大損失那一項的 $1+tX\to0$，對數趨向 $-\infty$，又因為那個結果有正機率，整個期望趨向 $-\infty$。</p>
+<p class="plain">一條從零出發、先上升、嚴格凹、最後掉到負無限的連續函數，必定再穿越零一次，而且只有一次。記那個根為 $t^*$，則</p>
+<div class="math">\[0&lt;t\le t^*\ \Rightarrow\ k(t)\ge0\ \text{（接受）},\qquad t&gt;t^*\ \Rightarrow\ k(t)&lt;0\ \text{（拒絕）}.\]</div>
+<p class="plain">倒數回去，$t\le t^*$ 等價於 $w\ge\frac1{t^*}$，所以</p>
+<div class="math">\[\mathcal R_{FH}(X)=\frac1{t^*}:\qquad w\ge\mathcal R_{FH}(X)\ \text{才接受}.\]</div>
+<p class="plain">取倒數把方向翻過來，和<a class="xref" href="#s19">第 19 節</a>一樣。</p>
+<figure><img src="assets/diagrams/fh-root.svg" alt="門檻函數從零出發先上升再掉向負無限，唯一正根決定臨界財富"><figcaption>依原稿概念以向量圖重繪；示意圖，非實證資料。</figcaption></figure>
+<p class="plain">圖的形狀正好是<a class="xref" href="#s20">上一節</a>的上下顛倒：$k(t)$ 從原點出發先<strong>往上</strong>（$E[X]&gt;0$）、嚴格凹、靠近破產邊界 $t\to1/L$ 時掉向負無限。唯一的正根在 $t^*=0.5$，取倒數就是臨界財富 2 元。接受的範圍是根的左邊，也就是賭局占家底比重夠小的時候。</p>
+<h3>算同一個例子</h3>
+<p class="plain">用<a class="xref" href="#s19">第 19 節</a>的賭局：各半機率賺 2 元或賠 1 元。最大損失 $L=1$，所以要求 $w&gt;1$。無差異條件是</p>
+<div class="math">\[\tfrac12\ln\!\left(1+\frac2w\right)+\tfrac12\ln\!\left(1-\frac1w\right)=0.\]</div>
+<p class="plain">兩邊乘二，再用 $\ln a+\ln b=\ln(ab)$ 合併，然後取指數（$e^0=1$）：</p>
+<div class="math">\[\left(1+\frac2w\right)\left(1-\frac1w\right)=1.\]</div>
+<p class="plain">展開左邊：$1-\frac1w+\frac2w-\frac2{w^2}=1+\frac1w-\frac2{w^2}$。令它等於一，兩邊減一再乘以正的 $w^2$：</p>
+<div class="math">\[w-2=0\quad\Longrightarrow\quad \mathcal R_{FH}(X)=2\ \text{元}.\]</div>
+<p class="plain">驗算：財富 2 元時，兩個結果的期末財富是 4 與 1，幾何平均是 $\sqrt{4\times1}=2$，正好等於初始財富——這就是對數效用下的無差異（對數期望相等等價於幾何平均相等）。</p>
+<p class="plain">同一個賭局，AS 指標約 2.078 元、FH 約 2 元，兩個數字不同。這不是誰算錯，而是兩個指標問的問題不同：AS 問「要多不怕風險」，FH 問「要多有錢」。</p>
+<h3>兩種門檻的對照</h3>
+<div class="table-wrap"><table><tr><th></th><th>Aumann–Serrano</th><th>Foster–Hart</th></tr><tr><td>固定的是</td><td>賭局</td><td>對數偏好</td></tr><tr><td>找的是</td><td>臨界風險趨避係數 $c^*$</td><td>臨界財富 $w^*$</td></tr><tr><td>財富的角色</td><td>被消去（CARA 的性質）</td><td>就是答案本身</td></tr><tr><td>指標</td><td>$1/c^*$</td><td>$w^*$</td></tr><tr><td>需要最大損失有限嗎</td><td>不需要</td><td>需要（對數的定義域）</td></tr></table></div>
+<p class="plain">最後一列是實務上最容易出錯的地方。常態賭局沒有有限的最大損失，所以不存在任何有限的 $w$ 能保證 $w+X&gt;0$，<strong>FH 對常態賭局沒有定義</strong>。<a class="xref" href="#s20">第 20 節</a>能用常態算 AS，不表示可以把同一個常態直接塞進 FH 的對數式。一般連續分配的 FH 存在性比有限賭局複雜得多。</p>
+<h3>一般化的方向</h3>
+<p class="plain">筆記上以 CRRA 效用 $u_\gamma(w)=\frac{w^{1-\gamma}}{1-\gamma}$（$\gamma&gt;1$）引介 Bali、Cakici 與 Chabi-Yo 的推廣。把對數換成一般的 $\gamma$，臨界財富由</p>
+<div class="math">\[E\!\left[\frac{(w+X)^{1-\gamma}}{1-\gamma}\right]=\frac{w^{1-\gamma}}{1-\gamma},\qquad w&gt;L\]</div>
+<p class="plain">決定。$\gamma\to1$ 時這條式子會接回對數的條件，論證和<a class="xref" href="#s05">第 05 節</a>一樣，這裡再寫一次。直接把 $\gamma=1$ 代進 $\frac{w^{1-\gamma}}{1-\gamma}$ 會得到分母為零的無意義式子，所以先減掉一個與 $w$ 無關的常數（減常數不改變偏好，因為期望效用的比較只看差）：</p>
+<div class="math">\[\tilde u_\gamma(w)=\frac{w^{1-\gamma}-1}{1-\gamma}.\]</div>
+<p class="plain">再令 $\gamma\to1$。用 $w^{1-\gamma}=e^{(1-\gamma)\ln w}$ 與 $e^z-1\approx z$（$z\to0$）：</p>
+<div class="math">\[\tilde u_\gamma(w)=\frac{e^{(1-\gamma)\ln w}-1}{1-\gamma}\ \longrightarrow\ \frac{(1-\gamma)\ln w}{1-\gamma}=\ln w.\]</div>
+<p class="plain">所以對數效用是 CRRA 這一族在 $\gamma=1$ 的極限，不是族外的特例。</p>
+<p class="plain">計算時要留意符號：$\gamma&gt;1$ 使分母 $1-\gamma$ 為負，比較兩邊大小而要約掉這個分母時，不等號必須翻轉。另外，不同論文對風險量的<strong>正規化</strong>方式不同，不能把所有「臨界財富」一律當成 AS 指標的同一個數值來比較，要依各自原文的定義。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>（a）對小陳的案子 $X$（各半 $+2/-1$ 萬）求 $\mathcal R_{FH}(X)$，並用幾何平均驗算。</p><p>（b）對<a class="xref" href="#s14">第 14 節</a>的 $Y$（各半 $+3/-2$ 萬）也算一次，和 AS 指標並排比較。</p><p>（c）再看一個案子 $V$：$90\%$ 機率賺 $0.5$ 萬、$10\%$ 機率賠 $4$ 萬。算它的兩個指標。兩個指標的大小關係和前兩題一樣嗎？</p><p>（d）如果把 $X$ 換成常態分配，FH 還算得出來嗎？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）最大損失 $L=1$ 萬，所以定義域是 $w&gt;1$。無差異條件（<a class="xref" href="#s21">第 21 節</a>）是</p><div class="math">\[\tfrac12\ln\!\left(1+\frac2w\right)+\tfrac12\ln\!\left(1-\frac1w\right)=0.\]</div><p>兩邊乘二、合併對數、取指數：</p><div class="math">\[\left(1+\frac2w\right)\left(1-\frac1w\right)=1 \ \Longrightarrow\ 1+\frac1w-\frac2{w^2}=1 \ \Longrightarrow\ \frac1w=\frac2{w^2} \ \Longrightarrow\ \mathcal R_{FH}(X)=w^*=2\ \text{萬}.\]</div><p><strong>幾何平均驗算</strong>：財富 $2$ 萬時兩個期末結果是 $4$ 與 $1$，幾何平均 $\sqrt{4\times1}=2$，正好等於初始財富。對數效用下「期望對數相等」等價於「幾何平均相等」，所以這確實是無差異點。</p><p>小陳有 $100$ 萬，遠高於 $2$ 萬的門檻，所以接案——和（@@19）用 AS 得到的結論一致。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）$Y$ 的最大損失 $L=2$ 萬，條件是</p><div class="math">\[\tfrac12\ln\!\left(1+\frac3w\right)+\tfrac12\ln\!\left(1-\frac2w\right)=0 \ \Longrightarrow\ \left(1+\frac3w\right)\left(1-\frac2w\right)=1.\]</div><p>展開：$1+\frac1w-\frac6{w^2}=1\ \Longrightarrow\ \frac1w=\frac6{w^2}\ \Longrightarrow\ \mathcal R_{FH}(Y)=6$ 萬。</p><p>並排看：</p></div>
+<div class="table-wrap"><table><tr><th>案子</th><th>$\mathcal R_{AS}$</th><th>$\mathcal R_{FH}$</th><th>最大損失 $L$</th></tr><tr><td>$X$（$+2/-1$）</td><td>2.078 萬</td><td>2 萬</td><td>1 萬</td></tr><tr><td>$Y$（$+3/-2$）</td><td>6.082 萬</td><td>6 萬</td><td>2 萬</td></tr><tr><td>$V$（$+0.5$／$-4$）</td><td>19.39 萬</td><td>20.64 萬</td><td>4 萬</td></tr></table></div>
+<p class="plain">兩個指標都說 $Y$ 比 $X$ 危險約三倍，<strong>排序一致</strong>（<a class="xref" href="#s20">第 20 節</a>的 SSD 一致性保證了 AS 這一邊，FH 這邊在這兩個案子上剛好同向）。</p>
+<div class="exans"><span class="tag">參考解答</span><p>（c）$V$ 的平均是 $0.9(0.5)+0.1(-4)=0.05$ 萬，很小但為正，所以兩個指標都有定義。</p><p>AS：解 $0.9e^{-0.5c}+0.1e^{4c}=1$ 的正根，得 $c^*\approx0.05156$，$\mathcal R_{AS}(V)\approx19.39$ 萬。</p><p>FH：解 $0.9\ln(1+0.5t)+0.1\ln(1-4t)=0$ 在 $(0,\frac14)$ 上的根，得 $t^*\approx0.04840$，$\mathcal R_{FH}(V)\approx20.64$ 萬。</p><p><strong>大小關係翻過來了。</strong> $X$ 與 $Y$ 都是 $\mathcal R_{AS}&gt;\mathcal R_{FH}$，$V$ 卻是 $\mathcal R_{AS}&lt;\mathcal R_{FH}$。</p><p>原因可以算出來。賭注相對於指標很小時，兩個門檻方程都可以展開（<a class="xref" href="#s19">第 19 節</a>對 AS 做過一次）：</p><div class="math">\[\text{AS：}\ -\mu\mathcal R+\frac{\sigma^2}2-\frac{\kappa_3}{6\mathcal R}+\cdots=0, \qquad \text{FH：}\ -\mu w+\frac{E[X^2]}2-\frac{E[X^3]}{3w}+\cdots=0.\]</div><p>第二條是把 $\ln(1+\frac Xw)=\frac Xw-\frac{X^2}{2w^2}+\frac{X^3}{3w^3}-\cdots$ 取期望、再乘上 $w^2$ 得到的。兩條式子的差別有兩處：FH 的主項是 $\frac{E[X^2]}{2\mu}=\frac{\sigma^2}{2\mu}+\frac\mu2$，比 AS 的主項大一點；而三階項的係數 $\frac13$ 比 AS 的 $\frac16$ <strong>大一倍</strong>。</p><p>$V$ 的賭注相對指標很小（$\frac4{20.64}\approx19\%$），展開很準，可以直接對帳：主項分別是 $18.225$ 與 $18.25$，三階修正分別是 $+1.13$ 與 $+2.03$，合起來 $19.35$ 與 $20.28$，和精確值 $19.39$、$20.64$ 相去不遠。$V$ 是強烈左偏的（$E[X^3]=-6.29$），而 FH 對三階動差的敏感度約為 AS 的兩倍，所以它要求的家底被推得更高。</p><p>$X$ 與 $Y$ 則是賭注與指標同一個量級（$\frac LR$ 各約 $50\%$ 與 $33\%$），展開根本不適用（代進去會得到 $1.33$ 與 $5.44$，離精確值很遠），只能照（a）（b）那樣精確求解。</p><p>結論是：<strong>兩個指標不是彼此的常數倍，也不保證同向排序。</strong> 報告裡寫哪一個，就得說清楚問的是「要多不怕風險」還是「要多有錢」。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（d）<strong>算不出來。</strong> 常態分配的取值範圍是整條實線，沒有有限的最大損失，所以不存在任何有限的 $w$ 能保證 $w+X&gt;0$；只要有正機率落在 $-w$ 以下，$\ln(w+X)$ 就沒有定義，期望值是 $-\infty$。</p><p><a class="xref" href="#s20">第 20 節</a>能用常態算 AS，是因為指數效用對任何實數都有定義（只要損失側的尾端夠薄、MGF 存在）。這兩件事不能互推——<a class="xref" href="#s21">第 21 節</a>對照表的最後一列就是這個。</p></div><p class="source-link">延伸電子文獻：<a href="https://math.huji.ac.il/~hart/papers/risk090512.pdf" target="_blank" rel="noopener">Foster &amp; Hart (2009)</a> · <a href="https://pubsonline.informs.org/doi/10.1287/mnsc.1110.1373" target="_blank" rel="noopener">Bali, Cakici &amp; Chabi-Yo (2011)</a></p></article><article id="s22" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>22｜★ 分散與避險：兩個不等式與一個最適比率</h2><h3>題目一：各半配置的標準差</h3>
+<p class="plain"><strong>題目：證明把兩項投資各放一半，整體標準差不超過兩者標準差的平均。</strong></p>
+<p class="plain">先算變異數。由變異數的展開式（$\operatorname{Var}(aX+bY)=a^2\sigma_X^2+b^2\sigma_Y^2+2ab\operatorname{Cov}(X,Y)$）：</p>
+<div class="math">\[\operatorname{Var}\!\left(\frac{X+Y}2\right)=\frac{\sigma_X^2}4+\frac{\sigma_Y^2}4+\frac{\operatorname{Cov}(X,Y)}2.\]</div>
+<p class="plain">要證的右邊是</p>
+<div class="math">\[\left(\frac{\sigma_X+\sigma_Y}2\right)^2=\frac{\sigma_X^2}4+\frac{\sigma_Y^2}4+\frac{\sigma_X\sigma_Y}2.\]</div>
+<p class="plain">兩邊只差第三項，所以整題歸結到一件事：$\operatorname{Cov}(X,Y)\le\sigma_X\sigma_Y$。</p>
+<p class="plain">這就是 <strong>Cauchy–Schwarz 不等式</strong>（Cauchy–Schwarz inequality）用在隨機變數 $X-E[X]$ 與 $Y-E[Y]$ 上的結果：兩個偏離平均的量相乘，期望值不會超過各自「長度」的乘積。等號只在兩者完全線性相關時成立。</p>
+<p class="plain">所以</p>
+<div class="math">\[\operatorname{Var}\!\left(\frac{X+Y}2\right)\le\left(\frac{\sigma_X+\sigma_Y}2\right)^2,\]</div>
+<p class="plain">兩邊都非負，開根號不改變方向，得證。</p>
+<p class="plain"><strong>分散為什麼有效，就寫在等號條件裡</strong>：只有在兩項投資完全同向移動時才取等號，否則一邊的偏離會被另一邊抵銷掉一部分。</p>
+<h3>題目二：把平均也放進去比</h3>
+<p class="plain">標準差不管報酬。筆記上改問「變異數除以兩倍平均」這個比值（也就是常態下的 AS 指標形狀）混合之後會怎樣。</p>
+<p class="plain"><strong>題目：令 $\mu_X,\mu_Y&gt;0$、$Z=\frac{X+Y}2$，比較 $\frac{\operatorname{Var}(Z)}{2E[Z]}$ 與兩個原比值的平均。</strong></p>
+<p class="plain">分兩步，各用一次 Cauchy–Schwarz，但兩次控制的東西不同。</p>
+<p class="plain"><strong>第一步</strong>用題目一的結果換掉分子，並注意 $2E[Z]=\mu_X+\mu_Y$：</p>
+<div class="math">\[\frac{\operatorname{Var}(Z)}{2E[Z]}\ \le\ \frac{(\sigma_X+\sigma_Y)^2}{4(\mu_X+\mu_Y)}.\]</div>
+<p class="plain"><strong>第二步</strong>要證</p>
+<div class="math">\[\frac{(\sigma_X+\sigma_Y)^2}{4(\mu_X+\mu_Y)}\ \le\ \frac14\left(\frac{\sigma_X^2}{\mu_X}+\frac{\sigma_Y^2}{\mu_Y}\right),\]</div>
+<p class="plain">也就是 $(\sigma_X+\sigma_Y)^2\le(\mu_X+\mu_Y)\left(\frac{\sigma_X^2}{\mu_X}+\frac{\sigma_Y^2}{\mu_Y}\right)$。</p>
+<p class="plain">這次用的是普通向量的 Cauchy–Schwarz $(a\cdot b)^2\le(a\cdot a)(b\cdot b)$。取</p>
+<div class="math">\[a=\big(\sqrt{\mu_X},\ \sqrt{\mu_Y}\big),\qquad b=\left(\frac{\sigma_X}{\sqrt{\mu_X}},\ \frac{\sigma_Y}{\sqrt{\mu_Y}}\right),\]</div>
+<p class="plain">則 $a\cdot b=\sigma_X+\sigma_Y$、$a\cdot a=\mu_X+\mu_Y$、$b\cdot b=\frac{\sigma_X^2}{\mu_X}+\frac{\sigma_Y^2}{\mu_Y}$，代進去正是所求。</p>
+<p class="plain">兩次的分工是：<strong>第一次限制兩項投資能一起晃動到什麼程度</strong>（控制共變異數），<strong>第二次把各自的報酬補償放回分母再比較</strong>（控制加權平均）。最右邊正好是兩個原比值的各半加權平均，所以結論是混合之後的比值不會比較差。</p>
+<p class="plain"><strong>這裡有一個界限要說清楚。</strong> 這組不等式只需要正的平均與有限的變異數，它本身成立。但要把每個比值都稱為「AS 指標」，需要混合後的分配仍是常態——例如 $X,Y$ 聯合常態。各自的邊際分配是常態並不夠，兩個常態變數的和不一定是常態。</p>
+<h3>最小變異數避險比率</h3>
+<p class="plain">筆記上用現貨多頭搭配期貨空頭。令</p>
+<div class="math">\[H_\alpha=R_s-\alpha R_f,\]</div>
+<p class="plain">其中 $R_s$ 是現貨報酬、$R_f$ 是<strong>期貨</strong>報酬（這個下標與前面章節的無風險利率無關），$\alpha$ 是<strong>避險比率</strong>（hedge ratio）。目標是讓整體波動最小：</p>
+<div class="math">\[V(\alpha)=\operatorname{Var}(H_\alpha)=\sigma_s^2+\alpha^2\sigma_f^2-2\alpha\operatorname{Cov}(R_s,R_f).\]</div>
+<p class="plain">這是 $\alpha$ 的二次式，而且 $\alpha^2$ 的係數 $\sigma_f^2&gt;0$，所以開口向上，有唯一最小值。記 $c=\operatorname{Cov}(R_s,R_f)$，配方：</p>
+<div class="math">\[V(\alpha)=\sigma_f^2\left(\alpha-\frac c{\sigma_f^2}\right)^2+\sigma_s^2-\frac{c^2}{\sigma_f^2}.\]</div>
+<p class="plain">後兩項與 $\alpha$ 無關，第一項是非負的平方，令它為零就是最小值：</p>
+<div class="math">\[\alpha_{MV}^*=\frac{\operatorname{Cov}(R_s,R_f)}{\sigma_f^2}.\]</div>
+<p class="plain">（微分設零會得到同一個答案，配方的好處是順便看到最小的變異數是 $\sigma_s^2-\frac{c^2}{\sigma_f^2}$，也就是現貨變異數扣掉被避掉的那一部分。）</p>
+<p class="plain">實作上要注意：這是用報酬率估計的<strong>暴險比例</strong>，實際要下多少口期貨還要依現貨市值、期貨價格與合約乘數換算。若禁止負避險或有部位上限，把無限制解投影到可行區間即可。</p>
+<h3>如果改成最小化風險指標</h3>
+<p class="plain">最小變異數完全不理會報酬。若改成最小化 $\mathcal R_{AS}(H_\alpha)$，避險同時會改變平均與波動，答案一般就不一樣了。</p>
+<p class="plain">假設各個避險組合都是常態，而且平均 $m(\alpha)=\mu_s-\alpha\mu_f&gt;0$，那麼<a class="xref" href="#s20">第 20 節</a>的閉式解 $\mathcal R_{AS}=\frac{\sigma^2}{2\mu}$ 可以直接套用，最小化 AS 指標等於最小化</p>
+<div class="math">\[\mathcal R_{AS}(H_\alpha)=\frac{V(\alpha)}{2m(\alpha)}\ \equiv\ \mathcal R(\alpha).\]</div>
+<p class="plain">這是兩個函數相除，用商數微分法則 $\left(\frac fg\right)&#x27;=\frac{f&#x27;g-fg&#x27;}{g^2}$：</p>
+<div class="math">\[\mathcal R&#x27;(\alpha)=\frac{V&#x27;(\alpha)\cdot2m(\alpha)-V(\alpha)\cdot2m&#x27;(\alpha)}{4m(\alpha)^2}
+=\frac{V&#x27;(\alpha)m(\alpha)-V(\alpha)m&#x27;(\alpha)}{2m(\alpha)^2}.\]</div>
+<p class="plain">分母 $2m(\alpha)^2&gt;0$，所以設零只要看分子。兩個導數分別是</p>
+<div class="math">\[V&#x27;(\alpha)=\frac{d}{d\alpha}\big(\sigma_s^2+\alpha^2\sigma_f^2-2\alpha c\big)=2\big(\alpha\sigma_f^2-c\big),
+\qquad m&#x27;(\alpha)=\frac{d}{d\alpha}\big(\mu_s-\alpha\mu_f\big)=-\mu_f.\]</div>
+<p class="plain">代進分子（注意 $-V\cdot(-\mu_f)$ 變成 $+\mu_fV$）：</p>
+<div class="math">\[2\big(\alpha\sigma_f^2-c\big)\big(\mu_s-\alpha\mu_f\big)+\mu_fV(\alpha)=0.\]</div>
+<p class="plain">這條式子直接說明了兩個目標何時一致：<strong>若 $\mu_f=0$，第二項消失，剩下 $\alpha\sigma_f^2-c=0$，就回到最小變異數解。</strong> 期貨的期望報酬不為零時，多避一點險會壓低波動，但也會吃掉期望收益，兩者必須一起權衡。另外，一階條件只給候選解，還要和可行區間的端點比較目標值。</p>
+<h3>多資產版本</h3>
+<p class="plain">Markowitz 的一般化只是把兩項擴成 $n$ 項：</p>
+<div class="math">\[E[R_p]=\sum_iw_i\mu_i,\qquad \operatorname{Var}(R_p)=\sum_i\sum_jw_iw_j\sigma_{ij}.\]</div>
+<p class="plain">給定目標平均 $k$，最小化變異數並滿足 $\sum_iw_i\mu_i=k$ 與 $\sum_iw_i=1$；是否禁止放空（$w_i\ge0$）要另外列為限制，因為它會改變解的性質。</p>
+<p class="plain">筆記另外提到市值加權與等權重。這兩種權重會給出不同的投資組合，報告裡要交代用的是哪一種。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳把資金對半分給兩個案子：$X$（$\sigma_X=1.5$、$\mu_X=0.5$）與 $Y$（$\sigma_Y=2.5$、$\mu_Y=0.5$），兩者的相關係數是 $\rho$。</p><p>（a）對 $\rho=1,0,-1$ 算 $Z=\frac{X+Y}2$ 的標準差，並和<a class="xref" href="#s22">第 22 節</a>的上界 $\frac{\sigma_X+\sigma_Y}2$ 對照。</p><p>（b）對同樣三種 $\rho$ 算 $\frac{\operatorname{Var}(Z)}{2E[Z]}$，和兩個原比值的平均比較。</p><p>（c）小陳改用期貨避險：現貨 $\sigma_s^2=2.25$、期貨 $\sigma_f^2=4$、$\operatorname{Cov}=2.4$。求最小變異數避險比率與避險後的變異數。</p><p>（d）若期貨的期望報酬是 $\mu_f=0.1$、現貨是 $\mu_s=0.5$，改成最小化 AS 指標，最適比率變成多少？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）用 $\operatorname{Var}(Z)=\frac{\sigma_X^2}4+\frac{\sigma_Y^2}4+\frac{\rho\sigma_X\sigma_Y}2$：</p></div>
+<div class="table-wrap"><table><tr><th>$\rho$</th><th>$\operatorname{Var}(Z)$</th><th>$\sigma_Z$</th><th>上界 $\frac{\sigma_X+\sigma_Y}2$</th></tr><tr><td>$1$</td><td>$4.0$</td><td>$2.0$</td><td>$2.0$（等號）</td></tr><tr><td>$0$</td><td>$2.125$</td><td>$1.458$</td><td>$2.0$</td></tr><tr><td>$-1$</td><td>$0.25$</td><td>$0.5$</td><td>$2.0$</td></tr></table></div>
+<p class="plain">$\rho=1$ 時取到等號，正是<a class="xref" href="#s22">第 22 節</a>說的 Cauchy–Schwarz 等號條件：兩項投資完全線性相關時，分散完全無效。$\rho$ 往下走，一邊的偏離被另一邊抵銷掉一部分，標準差就掉下來。</p>
+<div class="exans"><span class="tag">參考解答</span><p>（b）兩個案子的平均都是 $0.5$，所以 $E[Z]=0.5$、$2E[Z]=1$，比值的分母全都是 $1$，比值在數值上等於變異數。兩個原比值是 $\frac{2.25}1=2.25$ 與 $\frac{6.25}1=6.25$，平均 $4.25$。</p></div>
+<div class="table-wrap"><table><tr><th>$\rho$</th><th>$\frac{\operatorname{Var}(Z)}{2E[Z]}$</th><th>兩個原比值的平均</th></tr><tr><td>$1$</td><td>$4.0$</td><td>$4.25$</td></tr><tr><td>$0$</td><td>$2.125$</td><td>$4.25$</td></tr><tr><td>$-1$</td><td>$0.25$</td><td>$4.25$</td></tr></table></div>
+<p class="plain">三種情形都不超過 $4.25$ ✓。注意 $\rho=1$ 時第一步的不等式取等號（$\sigma_Z$ 達到上界），但整體仍嚴格小於 $4.25$——那是第二步的 Cauchy–Schwarz 在發揮作用，它要在 $\frac{\sigma_X}{\mu_X}=\frac{\sigma_Y}{\mu_Y}$ 時才取等號，而這裡 $\frac{1.5}{0.5}\ne\frac{2.5}{0.5}$。
+要把這三個比值稱為 AS 指標，還需要混合後的分配是常態（例如 $X,Y$ 聯合常態）。這兩個案子是兩點賭局，所以這裡的結論只是「這個比值會下降」，不是「AS 指標會下降」。</p>
+<div class="exans"><span class="tag">參考解答</span><p>（c）</p><div class="math">\[\alpha_{MV}^*=\frac{\operatorname{Cov}(R_s,R_f)}{\sigma_f^2}=\frac{2.4}{4}=0.6.\]</div><p>避險後的變異數用<a class="xref" href="#s22">第 22 節</a>配方得到的式子：</p><div class="math">\[V(\alpha^*)=\sigma_s^2-\frac{c^2}{\sigma_f^2}=2.25-\frac{2.4^2}{4}=2.25-1.44=0.81\quad(\sigma=0.9).\]</div><p>換個角度看同一個數字：$\rho=\frac{2.4}{1.5\times2}=0.8$，而 $V(\alpha^*)=\sigma_s^2(1-\rho^2)=2.25(1-0.64)=0.81$ ✓。波動從 $1.5$ 降到 $0.9$，降幅 $40\%$，上限由相關係數決定——$\rho$ 若是 $1$ 就能完全避掉。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（d）照<a class="xref" href="#s22">第 22 節</a>的一階條件 $2(\alpha\sigma_f^2-c)(\mu_s-\alpha\mu_f)+\mu_fV(\alpha)=0$，代入數字：</p><div class="math">\[2(4\alpha-2.4)(0.5-0.1\alpha)+0.1(2.25+4\alpha^2-4.8\alpha)=0.\]</div><p>展開第一項得 $-0.8\alpha^2+4.48\alpha-2.4$，第二項得 $0.4\alpha^2-0.48\alpha+0.225$，相加：</p><div class="math">\[-0.4\alpha^2+4\alpha-2.175=0\quad\Longleftrightarrow\quad \alpha^2-10\alpha+5.4375=0\quad\Longrightarrow\quad \alpha=\frac{10\pm\sqrt{78.25}}2.\]</div><p>兩個根是 $0.577$ 與 $9.423$。後者使 $m(\alpha)=0.5-0.1\alpha$ 變成負的（平均報酬為負，AS 指標失去意義），所以取</p><div class="math">\[\alpha^*_{AS}\approx0.577\ &lt;\ 0.6=\alpha^*_{MV}.\]</div><p>驗算目標值 $\frac{V(\alpha)}{2m(\alpha)}$：在 $\alpha=0.577$ 是 $0.9181$，在 $\alpha=0.6$ 是 $0.9205$，在 $\alpha=0.5$ 是 $0.9444$ ✓ 確實以 $0.577$ 為最小。</p><p><strong>避得少一點比較好，因為每多避一單位就吃掉 $0.1$ 的期望報酬。</strong> <a class="xref" href="#s22">第 22 節</a>的式子直接說明了兩個目標何時一致：$\mu_f=0$ 時第二項消失，一階條件退回 $\alpha\sigma_f^2=c$，兩個答案就重合。</p></div><p class="source-link">延伸電子文獻：<a href="https://scholars.lib.ntu.edu.tw/entities/publication/9dacc3e3-c021-4d8d-97b4-417b8238d005" target="_blank" rel="noopener">Chen, Ho &amp; Tzeng (2014)</a></p></article><article id="s23" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>23｜選擇權：從複製出發，而不是從公式出發</h2><h3>給付函數與一個似曾相識的形狀</h3>
+<p class="plain">履約價（strike price）$K$、到期股價 $S_T$。<strong>買權</strong>（call option）給持有人在到期日以 $K$ 買進的權利，<strong>賣權</strong>（put option）給賣出的權利。只有在划算時才會行使，所以到期給付是</p>
+<div class="math">\[\text{買權：}(S_T-K)_+,\qquad \text{賣權：}(K-S_T)_+.\]</div>
+<p class="plain">賣權的期望給付是</p>
+<div class="math">\[E_P\big[(K-S_T)_+\big]=\int_0^K(K-s)f_P(s)\,ds.\]</div>
+<p class="plain">這個形狀<a class="xref" href="#s14">第 14 節</a>出現過：它就是<button type="button" class="term" data-term="shortfall" aria-label="期望缺口：顯示說明">期望缺口</button> $H_X(K)$，只是門檻換成履約價、缺口換成給付。<strong>賣權的作用正是把「跌破門檻的那一段」買下來</strong>，所以它和 SSD 的累積缺口是同一個數學物件。</p>
+<p class="plain">但期望給付還不是今天的價格。下面要解釋為什麼。</p>
+<figure><img src="assets/diagrams/option.svg" alt="買權與賣權在履約價兩側的到期給付"><figcaption>依原稿概念以向量圖重繪；示意圖，非實證資料。</figcaption></figure>
+<h3>為什麼定價要換一套機率</h3>
+<p class="plain">先看最簡單的情形：一期、兩個狀態。股價從 $S_0$ 變成 $S_u$ 或 $S_d$，無風險毛報酬 $B=e^{rT}$，並假設</p>
+<div class="math">\[S_d&lt;BS_0&lt;S_u\]</div>
+<p class="plain">（否則股票會被無風險資產單方面支配，存在<strong>無套利</strong>（no-arbitrage，即不存在「零成本、不會虧、有機會賺」的交易）機會）。</p>
+<p class="plain">任何衍生契約在兩個狀態給付 $V_u,V_d$。關鍵想法是：<strong>用股票和現金把這份給付複製出來。</strong> 買 $\Delta$ 股股票、今天存入現金 $b$，到期的兩個狀態要分別對上：</p>
+<div class="math">\[\Delta S_u+bB=V_u,\qquad \Delta S_d+bB=V_d.\]</div>
+<p class="plain">兩式相減，$bB$ 消掉：</p>
+<div class="math">\[\Delta=\frac{V_u-V_d}{S_u-S_d}.\]</div>
+<p class="plain">再代回第二式解出 $b$：</p>
+<div class="math">\[bB=V_d-\Delta S_d=V_d-\frac{V_u-V_d}{S_u-S_d}S_d
+\quad\Longrightarrow\quad
+b=\frac1B\cdot\frac{V_d(S_u-S_d)-(V_u-V_d)S_d}{S_u-S_d}
+=\frac1B\cdot\frac{V_dS_u-V_uS_d}{S_u-S_d}.\]</div>
+<p class="plain">第二步只是把 $V_d$ 乘開：$V_dS_u-V_dS_d-V_uS_d+V_dS_d$，中間兩個 $V_dS_d$ 相消。</p>
+<p class="plain">今天建立這個<strong>複製投資組合</strong>（replicating portfolio）的成本是 $\Delta S_0+b$。這一步的代數值得攤開來看，因為風險中立機率就是從這裡長出來的：</p>
+<div class="math">\[V_0=\Delta S_0+b
+=\frac{(V_u-V_d)S_0}{S_u-S_d}+\frac1B\cdot\frac{V_dS_u-V_uS_d}{S_u-S_d}.\]</div>
+<p class="plain">把 $\frac1B$ 提到最前面（第一項要同時乘上 $B$ 再除回去），通分：</p>
+<div class="math">\[V_0=\frac1B\cdot\frac{B S_0(V_u-V_d)+V_dS_u-V_uS_d}{S_u-S_d}.\]</div>
+<p class="plain">分子裡 $V_u$ 與 $V_d$ 各出現兩次，把它們分別收攏：</p>
+<div class="math">\[V_u\ \text{的係數}=BS_0-S_d,\qquad V_d\ \text{的係數}=S_u-BS_0.\]</div>
+<p class="plain">兩個係數相加剛好是 $S_u-S_d$，也就是分母。所以除下去之後，兩個係數的和等於一：</p>
+<div class="math">\[V_0=\frac1B\left\{\frac{BS_0-S_d}{S_u-S_d}V_u+\frac{S_u-BS_0}{S_u-S_d}V_d\right\}.\]</div>
+<p class="plain">記 $q=\frac{BS_0-S_d}{S_u-S_d}$，則第二個係數就是 $1-q$：</p>
+<div class="math">\[V_0=B^{-1}\big\{qV_u+(1-q)V_d\big\},\qquad q=\frac{BS_0-S_d}{S_u-S_d}.\]</div>
+<p class="plain">這個結果有三件事值得注意。</p>
+<p class="plain">第一，$q$ 落在 $0$ 與 $1$ 之間（由上面的無套利假設），所以它<strong>長得像機率</strong>。它被稱為<strong>風險中立機率</strong>（risk-neutral probability）。</p>
+<p class="plain">第二，$q$ 完全由 $S_0,S_u,S_d,B$ 決定，<strong>完全沒有用到真實的上漲機率</strong>。真實機率是多少，不影響複製成本。</p>
+<p class="plain">第三，價格必須等於複製成本，否則有套利：契約比複製組合貴，就賣契約、買複製組合，今天收差額、到期兩邊給付完全抵銷；便宜則反過來做。</p>
+<p class="plain">所以「風險中立評價」不是假設大家都風險中立，而是：<strong>定價機率是讓現有價格彼此一致的那組權重，它來自複製成本的約束。</strong> 連續時間的模型延續同一個邏輯，只是需要更多市場與交易假設。</p>
+<p class="plain">折現與機率都換過之後，價格寫成</p>
+<div class="math">\[C_0=e^{-rT}E^*\big[(S_T-K)_+\big],\qquad P_0=e^{-rT}E^*\big[(K-S_T)_+\big].\]</div>
+<p class="plain">算平均會拿到多少（用 $P$），與算今天該付多少（用 $Q$ 並折現），是兩件事。</p>
+<h3>風險中立這個詞的另一個用法</h3>
+<p class="plain">風險中立效用 $u(x)=x$ 只比較期望值。在相同的機會成本與計價基準下，若風險資產與無風險資產的期望報酬相同，風險中立者對兩者無差異。</p>
+<p class="plain">筆記上把「風險中立」與「無風險報酬」並列的那一句應該這樣讀，不能推成「風險中立者必定偏好無風險資產」——他只是不要求額外的補償，不是討厭風險。</p>
+<h3>Black–Scholes 的兩個常態項各自在算什麼</h3>
+<p class="plain">對不配息股票、固定利率與波動率的標準連續模型，買權價格是</p>
+<div class="conclusion"><span class="tag">筆記原本只寫到這個結果</span><div class="math">\[C_0=S_0N(d_1)-Ke^{-rT}N(d_2),\qquad d_1=\frac{\ln\frac{S_0}K+(r+\frac12\sigma^2)T}{\sigma\sqrt T},\qquad d_2=d_1-\sigma\sqrt T\]</div><p>筆記直接寫出了這條式子，其中 $N(\cdot)$ 是標準常態的 CDF。下面拆解兩個常態項各自在算什麼。兩個常態項看起來很像，但算的是不同的東西，這一段把它們拆開。</p></div>
+<p class="plain">在模型的風險中立分配下，終值是對數常態：</p>
+<div class="math">\[S_T=S_0\exp\!\left(\big(r-\tfrac{\sigma^2}2\big)T+\sigma\sqrt T\,Z\right),\qquad Z\sim N(0,1).\]</div>
+<p class="plain"><strong>先處理「會不會履約」。</strong> 價內條件 $S_T&gt;K$ 兩邊取對數並移項：</p>
+<div class="math">\[\big(r-\tfrac{\sigma^2}2\big)T+\sigma\sqrt T\,Z&gt;\ln\frac K{S_0}\quad\Longleftrightarrow\quad Z&gt;-d_2.\]</div>
+<p class="plain">所以 $\Pr^*(S_T&gt;K)=\Pr(Z&gt;-d_2)=N(d_2)$（用了標準常態的對稱性）。這解釋了第二項：$Ke^{-rT}N(d_2)$ 是「履約時要付的 $K$」乘上「履約的機率」再折現。</p>
+<p class="plain"><strong>再處理「履約時會拿到多少」。</strong> 把給付拆成兩塊：</p>
+<div class="math">\[C_0=e^{-rT}\Big\{E^*\big[S_T\mathbf 1_{\{Z&gt;-d_2\}}\big]-K\Pr^*(Z&gt;-d_2)\Big\}.\]</div>
+<p class="plain">第一項<strong>不能</strong>寫成 $E^*[S_T]\timesN(d_2)$，因為股票終值與「是否價內」高度相關——價內的時候股票本來就比較貴。必須按狀態加權算。</p>
+<p class="plain">令 $a=\sigma\sqrt T$，把標準常態密度記為 $\varphi(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$。計算會用到一個配方恆等式。招數和<a class="xref" href="#s20">第 20 節</a>算 MGF 時一樣，那裡的作法再寫一次：指數部分是 $z$ 的二次式時，把它湊成「完全平方加常數」，平方那一塊還原成一個總機率為一的常態密度，常數那一塊提到積分外面。這裡的二次式是 $az-\frac{z^2}2$：</p>
+<div class="math">\[e^{az}\varphi(z)=\frac1{\sqrt{2\pi}}e^{az-z^2/2}=\frac1{\sqrt{2\pi}}e^{a^2/2}e^{-(z-a)^2/2}=e^{a^2/2}\varphi(z-a).\]</div>
+<p class="plain">它說的是：密度乘上 $e^{az}$ 之後，形狀不變，只是整個平移了 $a$，再乘上一個常數。代進去：</p>
+<div class="math">\[E^*\big[S_T\mathbf 1_{\{Z&gt;-d_2\}}\big]=S_0e^{(r-\sigma^2/2)T}e^{\sigma^2T/2}\int_{-d_2}^{\infty}\varphi(z-\sigma\sqrt T)\,dz=S_0e^{rT}N\big(d_2+\sigma\sqrt T\big)=S_0e^{rT}N(d_1).\]</div>
+<p class="plain">代回折現式，$e^{rT}$ 與 $e^{-rT}$ 抵銷，得到正文的公式。</p>
+<p class="plain">所以兩個常態項的分工是：<strong>$N(d_2)$ 只算「會不會拿到」，$N(d_1)$ 還要算「拿到時值多少」。</strong> 平移 $\sigma\sqrt T$ 正是「按股票價值加權」造成的。順帶一提，$N(d_1)$ 在這個模型裡也是買權的 Delta（價格對股價的敏感度），但它不是真實世界的履約機率——$N(d_2)$ 才是機率，而且是風險中立機率下的。</p>
+<h3>不靠模型的價格界限</h3>
+<p class="plain">就算不相信任何模型，光靠逐狀態比較與無套利，也能把買權價格夾住。</p>
+<p class="plain">每一個到期狀態都有</p>
+<div class="math">\[0\le(S_T-K)_+\le S_T,\qquad (S_T-K)_+\ge S_T-K.\]</div>
+<p class="plain">第一條：給付非負，而且不會超過股票本身。第二條：給付至少等於「直接履約」的價值（價外時 $S_T-K$ 為負，而給付為零，仍然成立）。</p>
+<p class="plain">在可交易、無套利、無股利等條件下，每個狀態給付都不較低的資產，今天的價格不能較低。把三條翻譯過來（$S_T-K$ 這一組要用 $S_0-Ke^{-rT}$，因為 $K$ 是到期才付）：</p>
+<div class="math">\[\max\big\{0,\ S_0-Ke^{-rT}\big\}\ \le\ C_0\ \le\ S_0.\]</div>
+<p class="plain">這裡用的是<strong>逐狀態</strong>支配，比<a class="xref" href="#s12">第 12 節</a>的 FSD 強。FSD 只比較兩個邊際分配，不規定它們如何共同發生，所以推不出價格關係；定價需要的是「同一個狀態下誰付得多」，再加上可交易與無套利。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳手上有一檔股票，現價 $S_0=100$，一期後只有兩個狀態：$S_u=120$ 或 $S_d=90$。無風險毛報酬 $B=e^{rT}=1.02$。履約價 $K=100$。</p><p>（a）檢查無套利條件，然後用複製投資組合求賣權的價格，再用風險中立機率求一次，確認兩者相同。</p><p>（b）若真實的上漲機率是 $0.5$，賣權的期望給付折現後是多少？為什麼和（a）不同？</p><p>（c）求買權價格，用不靠模型的價格界限檢查，並驗證買權與賣權的價差。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）無套利要求 $S_d&lt;BS_0&lt;S_u$：$90&lt;102&lt;120$ ✓。</p><p>賣權的給付是 $(K-S_T)_+$，所以 $V_u=(100-120)_+=0$、$V_d=(100-90)_+=10$。</p><p><strong>複製法</strong>。買 $\Delta$ 股股票、存入現金 $b$，要求兩個狀態都對上：</p><div class="math">\[\Delta(120)+1.02b=0,\qquad \Delta(90)+1.02b=10.\]</div><p>兩式相減消掉 $b$：$\Delta=\frac{0-10}{120-90}=-\frac13$（<strong>放空</strong>三分之一股，因為賣權和股票反向）。代回第一式：$b=\frac{40}{1.02}=39.2157$。今天的成本</p><div class="math">\[P_0=\Delta S_0+b=-\frac{100}3+39.2157=5.8824.\]</div><p><strong>風險中立法</strong>。</p><div class="math">\[q=\frac{BS_0-S_d}{S_u-S_d}=\frac{102-90}{30}=0.4,\qquad P_0=\frac1{1.02}\big\{0.4(0)+0.6(10)\big\}=\frac6{1.02}=5.8824\ \checkmark\]</div><p>兩者相同不是巧合——<a class="xref" href="#s23">第 23 節</a>證過，$q$ 就是把複製成本整理之後長出來的那組權重。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）</p><div class="math">\[e^{-rT}E_P\big[(K-S_T)_+\big]=\frac{0.5(10)}{1.02}=4.9020\ &lt;\ 5.8824.\]</div><p>差了約 $0.98$。原因不是誰算錯，而是兩個問題不同：$E_P$ 算的是「平均會拿到多少」，而價格要算的是「今天複製這份給付要花多少錢」。真實機率完全不進入複製方程——$\Delta$ 與 $b$ 的解只用到 $S_0,S_u,S_d,B$。</p><p>順帶一提，$E_P[(K-S_T)_+]=H_{S_T}(100)=5$ 正是<a class="xref" href="#s14">第 14 節</a>的期望缺口，門檻取在履約價。<strong>賣權買的就是「跌破門檻那一段」</strong>，所以它和 SSD 的累積缺口是同一個數學物件；只是定價時要換成 $q$ 並折現。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）買權的給付是 $V_u=(120-100)_+=20$、$V_d=0$：</p><div class="math">\[C_0=\frac1{1.02}\big\{0.4(20)+0.6(0)\big\}=\frac8{1.02}=7.8431,\qquad \Delta_{\text{call}}=\frac{20-0}{30}=\frac23.\]</div><p><strong>價格界限</strong>（<a class="xref" href="#s23">第 23 節</a>，只靠逐狀態比較與無套利）：</p><div class="math">\[\max\Big\{0,\ S_0-Ke^{-rT}\Big\}=\max\Big\{0,\ 100-\frac{100}{1.02}\Big\}=1.9608\ \le\ 7.8431\ \le\ 100=S_0\ \checkmark\]</div><p><strong>買賣權價差</strong>：</p><div class="math">\[C_0-P_0=7.8431-5.8824=1.9608=S_0-Ke^{-rT}\ \checkmark\]</div><p>這條關係（買權減賣權等於股票減折現履約價）不需要任何分配假設，因為兩邊在每一個狀態的給付完全相同：$(S_T-K)_+-(K-S_T)_+=S_T-K$，不管 $S_T$ 落在哪裡。價格相等是無套利的直接結果。</p></div><p class="source-link">補充教材：<a href="https://www.columbia.edu/~mh2078/FoundationsFE/BlackScholes.pdf">Martin Haugh（Columbia University）：The Black-Scholes Model</a>。本文的二項複製與配方計算為教學展開。</p></article><article id="s24" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>24｜★ 折現時間作業與課程提示</h2><h3>題目</h3>
+<p class="plain">一元在 $t_1$ 或 $t_2$ 各半機率收到，與一元在平均時間 $\frac{t_1+t_2}2$ 確定收到，哪一個的現值比較高？筆記只列了比較式，以下是參考解答。</p>
+<h3>參考解答</h3>
+<p class="plain">這題表面上在問時間，實際上問的還是凹凸。</p>
+<p class="plain">固定每期折現率 $r&gt;-1$，折現因子是</p>
+<div class="math">\[d(t)=(1+r)^{-t}.\]</div>
+<p class="plain">要比較的兩個量分別是 $\frac12d(t_1)+\frac12d(t_2)$ 與 $d\!\left(\frac{t_1+t_2}2\right)$——一個是函數值的平均，一個是平均處的函數值。這正是 <button type="button" class="term" data-term="jensen" aria-label="Jensen 不等式：顯示說明">Jensen 不等式</button>的形狀，所以只要判斷 $d$ 的凹凸。</p>
+<p class="plain">把 $d$ 寫成指數形式再微分比較快。$d(t)=e^{-t\ln(1+r)}$，所以</p>
+<div class="math">\[d&#x27;(t)=-\ln(1+r)\,(1+r)^{-t},\qquad d&#x27;&#x27;(t)=\big[\ln(1+r)\big]^2(1+r)^{-t}\ \ge\ 0.\]</div>
+<p class="plain">二階導數是一個平方乘上一個正數，所以<strong>折現因子對時間是凸函數</strong>。由 Jensen 不等式（凸函數的方向與凹函數相反）：</p>
+<div class="math">\[\frac12\frac1{(1+r)^{t_1}}+\frac12\frac1{(1+r)^{t_2}}\ \ge\ \frac1{(1+r)^{\frac{t_1+t_2}2}}.\]</div>
+<p class="plain">隨機收款的期望現值比較高。</p>
+<h3>為什麼會這樣</h3>
+<p class="plain">凸的意思是「提早收到帶來的現值增加，大於同樣幅度延後造成的現值減少」。折現因子隨時間指數衰減，而指數衰減在早期掉得快、後期掉得慢，所以把收款時間往兩邊拉開，早的那一邊賺到的比晚的那一邊賠掉的多。</p>
+<p class="plain">$r=0$ 時 $\ln(1+r)=0$，二階導數為零，折現因子是常數，兩邊相等。$t_1=t_2$ 時當然也相等。</p>
+<h3>界限</h3>
+<p class="plain">這條結果比較的是<strong>線性現值法則下的金額</strong>，不是消費效用。它假設折現率固定、兩個時點收到的金額相同。如果收款時間與利率或金額一起隨機變動，就不能直接套用。</p>
+<p class="plain">它也沒有宣稱「風險趨避者會喜歡隨機收款」——那是效用層面的問題，要另外把現值放進效用函數才能討論。</p>
+<h3>課程提示</h3>
+<p class="exam"><span class="tag">考試</span>期中考與期末考各十題、約一小時。<strong>七到八題來自上課、作業與筆記，其餘為延伸。</strong></p>
+<p class="exam"><span class="tag">考試</span>筆記記的是期中考 11/2、期末考 12/21，<strong>但沒有註明年份</strong>，只是當時的課程紀錄，不能當成目前學期的通知。</p>
+<p class="from-notes"><span class="tag">筆記</span>報告在 11/23、每組約二十分鐘，簡報約二十至三十頁、印出來裝訂；既有文獻介紹不超過五分鐘，重點放在自己的研究。另有 9/14 前選論文的舊提示。研究的延伸方向可以換市場、更新資料期間或改變方法，但必須理解方程式、數學與研究問題。這些日期同樣沒有年份。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>小陳有一筆 $100$ 萬的款項，兩種收款方式：各半機率在第 $1$ 年或第 $5$ 年收到，或確定在第 $3$ 年收到。每期折現率 $r=5\%$。</p><p>（a）兩者的期望現值各是多少？差多少？</p><p>（b）要在哪一個確定的時點收到，才和隨機收款的期望現值相同？這個數字說明了什麼？</p><p>（c）$r=0$ 時呢？</p><p>（d）可不可以由此推論「小陳會偏好隨機的收款時間」？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）折現因子 $d(t)=1.05^{-t}$：</p><div class="math">\[d(1)=0.952381,\qquad d(5)=0.783526,\qquad d(3)=0.863838.\]</div><p>隨機收款的期望折現因子是 $\frac12(0.952381+0.783526)=0.867954$，確定在第 $3$ 年是 $0.863838$。乘上 $100$ 萬：</p><div class="math">\[86.7954\ \text{萬}\ &gt;\ 86.3838\ \text{萬},\qquad \text{差額}\ 0.4116\ \text{萬}\approx4{,}116\ \text{元}.\]</div><p>隨機收款的現值較高，與<a class="xref" href="#s24">第 24 節</a>用 Jensen 不等式得到的方向一致（$d$ 對 $t$ 是凸函數，所以函數值的平均不低於平均處的函數值）。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（b）解 $1.05^{-\bar t}=0.867954$，取對數：</p><div class="math">\[\bar t=-\frac{\ln0.867954}{\ln1.05}=\frac{0.141617}{0.048790}=2.903.\]</div><p>也就是「各半機率第 1 年或第 5 年」在現值上等於「確定在第 2.903 年」，比平均時點 $3$ 年<strong>提早約 0.097 年（約 35 天）</strong>。</p><p>這個數字把凸性量化了：把收款時間往兩邊各拉開兩年，早的那一邊賺到的現值比晚的那一邊賠掉的多，淨效果相當於整體提前一個多月。拉得越開，提前的幅度越大。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（c）$r=0$ 時 $d(t)\equiv1$，$d&#x27;&#x27;(t)=[\ln(1+r)]^2(1+r)^{-t}=0$，折現因子是常數，Jensen 不等式以等號成立。兩種方式的現值都是 $100$ 萬，差額為零。</p><p>$t_1=t_2$ 時當然也相等——這兩個是唯一的等號情形。</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（d）<strong>不能。</strong> 這一題比的是<strong>線性現值法則下的金額</strong>，不是效用。它只說「期望現值較高」，而小陳是風險趨避的（$u=\ln$），他對一個現值不確定的款項還會要求<button type="button" class="term" data-term="premium" aria-label="風險溢酬：顯示說明">風險溢酬</button>（<a class="xref" href="#s04">第 04 節</a>的 $P_2$）。</p><p>具體一點：隨機收款的現值本身是個隨機變數，各半機率為 $95.24$ 萬或 $78.35$ 萬，期望 $86.80$ 萬、標準差 $8.44$ 萬；確定收款是 $86.38$ 萬，完全沒有波動。</p><p>一個波動 $8.44$ 萬的方案，平均只高出 $0.42$ 萬——這正是<a class="xref" href="#s14">第 14 節</a>的局面：平均較高但有波動，二階優越判不出來，要看是誰在選。</p><p>所以 $86.80&gt;86.38$ 是一個算術事實（折現因子是凸的），不是偏好結論。要談偏好，還得先交代小陳在哪一期消費、能不能借貸，才知道「現值」對他的效用意味著什麼。</p><p><a class="xref" href="#s24">第 24 節</a>的界限講得很清楚：這條結果假設折現率固定、兩個時點的金額相同，而且沒有把現值放進效用函數。要討論偏好，就得另外設定。</p></div></article><article id="s25" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>25｜中英術語對照與符號索引</h2><h3>術語</h3>
+<div class="table-wrap"><table><tr><th>中文</th><th>英文</th><th>本筆記中的用途</th><th>主要出現</th></tr><tr><td>毛報酬／淨報酬率／對數報酬率</td><td>Gross / net / log return</td><td>三種報酬定義，取值範圍不同</td><td><a class="xref" href="#s01">01</a></td></tr><tr><td>共變異數</td><td>Covariance</td><td>跨期或跨資產的連動，決定能否用 $\sqrt{T}$ 法則</td><td><a class="xref" href="#s01">01</a>, <a class="xref" href="#s22">22</a></td></tr><tr><td>期望值／變異數／標準差</td><td>Expectation / variance / standard deviation</td><td>分配的前兩個動差</td><td><a class="xref" href="#s02">02</a></td></tr><tr><td>麥考利存續期間</td><td>Macaulay duration</td><td>以現值為權重的收款時間平均</td><td><a class="xref" href="#s02">02</a></td></tr><tr><td>效用函數／期望效用</td><td>Utility function / expected utility</td><td>先換算再加權的評價架構</td><td><a class="xref" href="#s03">03</a></td></tr><tr><td><button type="button" class="term" data-term="jensen" aria-label="Jensen 不等式：顯示說明">Jensen 不等式</button></td><td>Jensen&#x27;s inequality</td><td>凹函數下 $E[u(X)]\le u(E[X])$</td><td><a class="xref" href="#s03">03</a></td></tr><tr><td><button type="button" class="term" data-term="ce" aria-label="確定等值：顯示說明">確定等值</button></td><td>Certainty equivalent</td><td>與風險方案等值的確定金額</td><td><a class="xref" href="#s03">03</a></td></tr><tr><td><button type="button" class="term" data-term="premium" aria-label="風險溢酬：顯示說明">風險溢酬</button></td><td>Risk premium</td><td>期望值減確定等值</td><td><a class="xref" href="#s03">03</a>, <a class="xref" href="#s04">04</a></td></tr><tr><td>絕對／<button type="button" class="term" data-term="rra" aria-label="相對風險趨避係數：顯示說明">相對風險趨避係數</button></td><td>Absolute / relative risk aversion</td><td>$A=-u&#x27;&#x27;/u&#x27;$ 與 $R=wA$</td><td><a class="xref" href="#s04">04</a></td></tr><tr><td>要價／出價</td><td>Asking price / bid price</td><td>賣掉與買進賭局的兩種價格</td><td><a class="xref" href="#s04">04</a></td></tr><tr><td><button type="button" class="term" data-term="cara" aria-label="CARA：顯示說明">CARA</button>／<button type="button" class="term" data-term="crra" aria-label="CRRA：顯示說明">CRRA</button></td><td>Constant absolute / relative risk aversion</td><td>指數效用與對數、冪次效用</td><td><a class="xref" href="#s05">05</a>, <a class="xref" href="#s19">19</a></td></tr><tr><td>遞減絕對風險趨避</td><td>Decreasing absolute risk aversion (<button type="button" class="term" data-term="dara" aria-label="DARA：顯示說明">DARA</button>)</td><td>$A&#x27;&lt;0$，等價於 $P&gt;A$</td><td><a class="xref" href="#s05">05</a></td></tr><tr><td><button type="button" class="term" data-term="prudence" aria-label="絕對預防係數：顯示說明">絕對預防係數</button></td><td>Absolute prudence</td><td>$P=-u&#x27;&#x27;&#x27;/u&#x27;&#x27;$</td><td><a class="xref" href="#s05">05</a>, <a class="xref" href="#s06">06</a></td></tr><tr><td>預防性儲蓄／預防溢酬</td><td>Precautionary saving / premium</td><td>收入不確定時多存的錢與其換算</td><td><a class="xref" href="#s06">06</a></td></tr><tr><td>節制性</td><td>Temperance</td><td>$u^{(4)}\le0$，不把獨立風險集中</td><td><a class="xref" href="#s07">07</a></td></tr><tr><td>風險配置</td><td>Risk apportionment</td><td>把壞事分開放的偏好</td><td><a class="xref" href="#s07">07</a>, <a class="xref" href="#s18">18</a></td></tr><tr><td><button type="button" class="term" data-term="phi" aria-label="凹轉換：顯示說明">凹轉換</button></td><td>Concave transformation</td><td>$v=\phi\circ u$，比較兩人的工具</td><td><a class="xref" href="#s08">08</a></td></tr><tr><td>精算公平</td><td>Actuarially fair</td><td>保費等於期望損失</td><td><a class="xref" href="#s09">09</a></td></tr><tr><td>累積分配函數</td><td>Cumulative distribution function (CDF)</td><td>結果不超過門檻的機率</td><td><a class="xref" href="#s12">12</a></td></tr><tr><td><button type="button" class="term" data-term="indicator" aria-label="指示函數：顯示說明">指示函數</button></td><td>Indicator function</td><td>把會動的積分上限換成固定範圍</td><td><a class="xref" href="#s12">12</a>, <a class="xref" href="#s14">14</a></td></tr><tr><td>一階／<button type="button" class="term" data-term="ssd" aria-label="二階隨機優越：顯示說明">二階隨機優越</button></td><td>First- / second-order stochastic dominance</td><td>一整類偏好都同意的排序</td><td><a class="xref" href="#s12">12</a>, <a class="xref" href="#s14">14</a></td></tr><tr><td><button type="button" class="term" data-term="quantile" aria-label="分位數：顯示說明">分位數</button>／分位數函數</td><td>Quantile / quantile function</td><td>固定機率對應的門檻</td><td><a class="xref" href="#s13">13</a></td></tr><tr><td><button type="button" class="term" data-term="var" aria-label="風險值：顯示說明">風險值</button></td><td>Value at Risk (VaR)</td><td>指定尾端水準的損失門檻</td><td><a class="xref" href="#s13">13</a></td></tr><tr><td><button type="button" class="term" data-term="shortfall" aria-label="期望缺口：顯示說明">期望缺口</button></td><td>Expected shortfall below a threshold</td><td>$E[(t-X)_+]$，等於 CDF 下方面積</td><td><a class="xref" href="#s14">14</a></td></tr><tr><td><button type="button" class="term" data-term="ctm" aria-label="條件尾端平均：顯示說明">條件尾端平均</button>／預期短缺</td><td>Conditional tail mean / expected shortfall</td><td>最差固定比例結果的平均</td><td><a class="xref" href="#s16">16</a></td></tr><tr><td><button type="button" class="term" data-term="leibniz" aria-label="Leibniz 微分法則：顯示說明">Leibniz 微分法則</button></td><td>Leibniz integral rule</td><td>積分界線會動時的微分</td><td><a class="xref" href="#s17">17</a></td></tr><tr><td>高階隨機優越</td><td>Higher-order stochastic dominance</td><td>導數符號交替的效用類</td><td><a class="xref" href="#s17">17</a></td></tr><tr><td>近乎隨機優越</td><td>Almost stochastic dominance (ASD)</td><td>限制極端偏好後容許少量違反</td><td><a class="xref" href="#s18">18</a></td></tr><tr><td>分數階隨機優越</td><td>Fractional degree stochastic dominance</td><td>整數階之間的排序延伸</td><td><a class="xref" href="#s18">18</a></td></tr><tr><td>風險指標</td><td>Index of riskiness</td><td>以接受門檻衡量賭局風險</td><td><a class="xref" href="#s19">19</a>, <a class="xref" href="#s21">21</a></td></tr><tr><td>風險容忍度</td><td>Risk tolerance</td><td>$1/c$，風險趨避係數的倒數</td><td><a class="xref" href="#s19">19</a></td></tr><tr><td>正齊次</td><td>Positive homogeneity</td><td>$\mathcal R(tX)=t\mathcal R(X)$</td><td><a class="xref" href="#s19">19</a></td></tr><tr><td>累積量／累積量母函數</td><td>Cumulant / cumulant generating function</td><td>$\ln E[e^{sX}]$ 的展開係數</td><td><a class="xref" href="#s19">19</a></td></tr><tr><td><button type="button" class="term" data-term="mgf" aria-label="動差生成函數：顯示說明">動差生成函數</button></td><td>Moment generating function (MGF)</td><td>$E[e^{tX}]$，常態有閉式</td><td><a class="xref" href="#s20">20</a></td></tr><tr><td>最適避險比率</td><td>Optimal hedge ratio</td><td>使指定風險目標最小的部位比例</td><td><a class="xref" href="#s22">22</a></td></tr><tr><td><button type="button" class="term" data-term="noarb" aria-label="無套利：顯示說明">無套利</button></td><td>No-arbitrage</td><td>不存在零成本而不會虧的交易</td><td><a class="xref" href="#s23">23</a></td></tr><tr><td>複製投資組合</td><td>Replicating portfolio</td><td>用股票與現金做出同樣的給付</td><td><a class="xref" href="#s23">23</a></td></tr><tr><td>風險中立機率</td><td>Risk-neutral probability</td><td>讓現有價格彼此一致的權重</td><td><a class="xref" href="#s23">23</a></td></tr><tr><td>買權／賣權／履約價</td><td>Call / put option / strike price</td><td>到期給付 $(S_T-K)_+$ 與 $(K-S_T)_+$</td><td><a class="xref" href="#s23">23</a></td></tr><tr><td>均值保持擴散</td><td>Mean-preserving spread</td><td>平均不變而增加風險的分配變化</td><td><a class="xref" href="#s14">14</a>, <a class="xref" href="#s15">15</a></td></tr><tr><td>正線性轉換</td><td>Positive affine transformation</td><td>$v=a+bu$（$b&gt;0$）描述同一個偏好，所以 $u&#x27;&#x27;$ 的大小沒有意義</td><td><a class="xref" href="#s04">04</a></td></tr><tr><td><button type="button" class="term" data-term="cauchy" aria-label="Cauchy–Schwarz 不等式：顯示說明">Cauchy–Schwarz 不等式</button></td><td>Cauchy–Schwarz inequality</td><td>$\operatorname{Cov}(X,Y)\le\sigma_X\sigma_Y$，分散有效的來源</td><td><a class="xref" href="#s22">22</a></td></tr><tr><td>買賣權價差</td><td>Put–call parity</td><td>$C_0-P_0=S_0-Ke^{-rT}$，逐狀態給付相同所以價格相同</td><td><a class="xref" href="#s23">23</a></td></tr></table></div>
+<h3>符號</h3>
+<p class="plain">本筆記的符號依手寫筆記，與部分論文的寫法不同，整理如下。</p>
+<p class="plain"><strong>三個溢酬用同一組字母。</strong> 筆記把它們寫成 $P_2,P_3,P_4$，依序是對效用、對一階導數、對二階導數定義的等值位移：</p>
+<div class="math">\[E[u(x+\varepsilon)]=u(x-P_2),\qquad E[u&#x27;(x+\varepsilon)]=u&#x27;(x-P_3),\qquad E[u&#x27;&#x27;(x+\varepsilon)]=u&#x27;&#x27;(x-P_4).\]</div>
+<p class="plain">$P_2$ 是風險溢酬（Pratt 寫成 $\pi$），$P_3$ 是預防溢酬（Kimball 寫成 $\psi$），$P_4$ 是四階的等值位移。寫成同一組字母的好處是一眼看出它們是同一個操作往上推一階。</p>
+<p class="plain"><strong>係數。</strong> $A(w)=-\frac{u&#x27;&#x27;}{u&#x27;}$ 是<button type="button" class="term" data-term="ara" aria-label="絕對風險趨避係數：顯示說明">絕對風險趨避係數</button>，$R(w)=wA(w)$ 是相對係數，$P(w)=-\frac{u&#x27;&#x27;&#x27;}{u&#x27;&#x27;}$ 是絕對預防係數。筆記把前兩個寫成 Absolute／Relative Risk Aversion Index。</p>
+<p class="plain"><strong>上標。</strong> 接在分配後面的 $F^{(n)},G^{(n)}$ 是<strong>積分</strong>的次數（$F^{(1)}=F$、$F^{(2)}=\int F$、…）；接在效用後面的 $u^{(n)}$ 是<strong>微分</strong>的階數。筆記就是這樣區分的：靠前面是什麼函數來判斷。$D_n=G^{(n)}-F^{(n)}$。</p>
+<p class="plain"><strong>優越的方向。</strong> 筆記一律寫成 $G^{(n)}(x)\ge F^{(n)}(x)$，也就是「$F$ 比較好」。本文有時寫成 $F\le G$，是同一件事。</p>
+<p class="plain"><strong>風險指標。</strong> $\mathcal R_{AS}$ 與 $\mathcal R_{FH}$ 是賭局的兩種風險指標，都以金額為單位但定義不同。筆記稱 Index。</p>
+<p class="plain"><strong>選擇權。</strong> $N(\cdot)$ 是標準常態 CDF，$E^*$ 是風險中立機率下的期望值。</p>
+<p class="plain">$(z)_+=\max(z,0)$ 是正部函數，$\mathbf 1_{\{\cdot\}}$ 是指示函數，$q_X(\alpha)$ 是分位數，$N(\cdot)$ 是標準常態 CDF，$\varphi$ 是標準常態密度。</p>
+<p class="plain">$P_2$ 有兩個用途，依章節區分：第 <a class="xref" href="#s03">03</a>、<a class="xref" href="#s04">04</a> 節是風險溢酬；<a class="xref" href="#s09">第 09 節</a>保險作業是損失機率（該節的保額是 $q$、單位保費是 $p$）。<a class="xref" href="#s22">第 22 節</a>的 $R_f$ 指期貨報酬，不是無風險利率。</p>
+<h3>練習與參考解答</h3>
+<div class="exbox"><span class="tag">練習</span><p>把小陳的案子 $X$（各半 $+2$ 萬或 $-1$ 萬，背景財富 $100$ 萬、$u=\ln w$）走完整本筆記的所有指標，然後回答：哪一個數字回答哪一個問題？</p><p>（a）填出下表的每一格。</p><p>（b）$\mathcal R_{AS}=2.078$ 萬、$\mathcal R_{FH}=2$ 萬、$\operatorname{VaR}_{0.75}=1$ 萬、$P_2=112$ 元——這四個數字都以「錢」為單位，為什麼差這麼多？</p><p>（c）小林（$u=-\frac1{2w^2}$，相對風險趨避係數 $\gamma=3$）接同一個案子，哪些數字會變、哪些不會？</p></div>
+<div class="exans"><span class="tag">參考解答</span><p>（a）</p></div>
+<div class="table-wrap"><table><tr><th>量</th><th>符號</th><th>數值</th><th>出處</th></tr><tr><td>平均</td><td>$E[X]$</td><td>$0.5$ 萬</td><td><a class="xref" href="#s02">02</a></td></tr><tr><td>變異數／標準差</td><td>$\sigma^2,\sigma$</td><td>$2.25$／$1.5$ 萬</td><td><a class="xref" href="#s02">02</a></td></tr><tr><td>確定等值（財富）</td><td>$CE$</td><td>$100.4888$ 萬</td><td><a class="xref" href="#s03">03</a></td></tr><tr><td>風險溢酬</td><td>$P_2$</td><td>$0.0112$ 萬 $=112$ 元</td><td><a class="xref" href="#s04">04</a></td></tr><tr><td>絕對風險趨避係數</td><td>$A(100)$</td><td>$0.01$ 每萬元</td><td><a class="xref" href="#s04">04</a></td></tr><tr><td>風險容忍度</td><td>$1/A$</td><td>$100$ 萬</td><td><a class="xref" href="#s19">19</a></td></tr><tr><td>$75\%$ 水準風險值</td><td>$\operatorname{VaR}_{0.75}$</td><td>$1$ 萬</td><td><a class="xref" href="#s13">13</a></td></tr><tr><td>最差一半的平均</td><td>$\operatorname{CTM}_{0.5}$</td><td>$-1$ 萬</td><td><a class="xref" href="#s16">16</a></td></tr><tr><td>AS 風險指標</td><td>$\mathcal R_{AS}$</td><td>$2.078$ 萬</td><td><a class="xref" href="#s19">19</a></td></tr><tr><td>常態近似</td><td>$\sigma^2/2\mu$</td><td>$2.25$ 萬</td><td><a class="xref" href="#s20">20</a></td></tr><tr><td>FH 風險量</td><td>$\mathcal R_{FH}$</td><td>$2$ 萬</td><td><a class="xref" href="#s21">21</a></td></tr></table></div>
+<p class="plain">（$P_2$ 的驗算：$E[\ln(100+X)]=4.6100463$，$CE=e^{4.6100463}=100.4888$，而 $100+E[X]=100.5$，相減得 $0.0112$ 萬。<a class="xref" href="#s04">第 04 節</a>的近似式 $\frac12A(w)\sigma^2=\frac12(0.01)(2.25)=0.01125$ 萬，誤差約 $0.5\%$。）</p>
+<div class="exans"><span class="tag">參考解答</span><p>（b）因為它們是四個不同問題的答案，單位相同不代表可以互比。</p></div>
+<p class="plain"><strong>$P_2=112$ 元</strong>：小陳<strong>願意付多少</strong>去換掉這個案子的不確定性。它同時取決於他的效用（$\ln$）與他的財富（$100$ 萬）——換個人或換個財富就換一個數字。這是<a class="xref" href="#s04">第 04 節</a>的量。</p>
+<p class="plain"><strong>$\operatorname{VaR}_{0.75}=1$ 萬</strong>：在 $75\%$ 的信賴水準下，<strong>損失的門檻</strong>在哪裡。它只讀分配的一個分位點，既不看跨過門檻之後多慘（<a class="xref" href="#s13">第 13 節</a>），也不看任何人的偏好。</p>
+<p class="plain"><strong>$\mathcal R_{AS}=2.078$ 萬</strong>：要有<strong>多少風險承受能力</strong>（$1/c$）才剛好肯接。它只看賭局，不看任何特定的人——「剛好肯接受的那個人」是由賭局本身決定的。</p>
+<p class="plain"><strong>$\mathcal R_{FH}=2$ 萬</strong>：固定對數偏好，要<strong>多有家底</strong>才敢接。同樣只看賭局。</p>
+<p class="plain">三個「只看賭局」的數字裡，$\operatorname{VaR}$ 完全不管報酬（只看左尾一個點），另外兩個都把平均報酬算進去，所以它們比 $\operatorname{VaR}$ 大得多。而 $P_2$ 比三者都小兩個數量級，因為小陳的 $100$ 萬遠高於這個案子的規模——<a class="xref" href="#s04">第 04 節</a>的近似式 $\frac12A(w)\sigma^2$ 裡 $A(w)=\frac1w$ 很小，溢酬就很小。
+<strong>把這四個數字混用是風險報告最常見的錯誤。</strong> 寫「這個案子的風險是 2 萬」之前，要先說清楚問的是門檻、承受能力、家底，還是願付價格。</p>
+<div class="exans"><span class="tag">參考解答</span><p>（c）分成兩類。</p></div>
+<p class="plain"><strong>不會變</strong>的是只看賭局的那一欄：$E[X]$、$\sigma^2$、$\operatorname{VaR}$、$\operatorname{CTM}$、$\mathcal R_{AS}$、$\mathcal R_{FH}$。這正是<a class="xref" href="#s19">第 19 節</a>要客觀指標的理由——換人不換值。（$\mathcal R_{FH}$ 固定的是對數偏好，所以它也不隨小林的 $\gamma=3$ 改變。）</p>
+<p class="plain"><strong>會變</strong>的是和人有關的那一欄：
+\[A(100)=\frac\gamma w=\frac3{100}=0.03\ \text{每萬元}\ (\text{三倍}),\qquad \frac1A=33.3\ \text{萬}.\]
+\[E\big[v(100+X)\big]=-4.95368\times10^{-5}\ \Longrightarrow\ CE=100.4664\ \text{萬},\qquad P_2=0.0336\ \text{萬}=336\ \text{元}.\]
+溢酬剛好是小陳的<strong>三倍</strong>（$112\to336$ 元），和 $A(w)$ 的三倍一致——這正是<a class="xref" href="#s04">第 04 節</a>近似式 $P_2\approx\frac12A(w)\sigma^2$ 預測的：$\sigma^2$ 沒變，$A$ 變三倍，溢酬就變三倍。
+兩人都接案（<a class="xref" href="#s19">第 19 節</a>驗證過），因為兩人的風險容忍度（$100$ 萬與 $33.3$ 萬）都遠高於 $\mathcal R_{AS}=2.078$ 萬。</p></article><article id="references" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>26｜電子文獻與書目校正</h2><p>六張閱讀清單共 69 筆，以下全數文字化。提供已定位的作者網站、學術典藏、工作論文及出版頁。工作論文可能與正式版不同；標示「待查全文」者僅依原清單轉錄，尚未逐篇查核內容與卷頁。電子來源查找日期：2026/10/26。</p><p>課堂主線可依序對照 Pratt（風險趨避）、Kimball（預防性）、Eeckhoudt 與 Schlesinger（風險配置）、Rothschild 與 Stiglitz（風險增加）、Aumann 與 Serrano、Foster 與 Hart（風險指數）。全文連結供延伸閱讀，不表示所有文獻內容都已授課或納入正文。</p><p>已確認的書目校正：Müller 等（2017）為 63(9):2933–2947；Huang、Tzeng 與 Zhao 的 Fractional Degree Stochastic Dominance 正式版為 2020 年 66(10):4630–4647；Post 與 Kopa（2017）文章頁碼為 3381–3392，原單上的 3147–3529 是整期頁碼。</p><p><a href="https://www.insead.edu/faculty-research/academic-areas/decision-sciences">Müller 等書目核對</a> · <a href="https://pubsonline.informs.org/doi/10.1287/mnsc.2019.3406">Huang 等出版頁</a> · <a href="https://pubsonline.informs.org/doi/10.1287/mnsc.2016.2506">Post 與 Kopa 出版頁</a></p></article><article id="ref1" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>閱讀清單｜風險偏好：理論</h2><div class="reference"><p><strong>Pratt (1964)</strong> · Risk Aversion in the Small and in the Large</p><p class="journal">Econometrica 32:122–136 · <a href="https://msuweb.montclair.edu/~lebelp/PrattRiskSmalllargeEC1964.pdf" target="_blank" rel="noopener">PDF・大學網站典藏</a></p></div><div class="reference"><p><strong>Kimball (1990)</strong> · Precautionary Saving in the Small and in the Large</p><p class="journal">Econometrica 58:53–73 · <a href="https://www.nber.org/papers/w2848.pdf" target="_blank" rel="noopener">PDF・1989 工作論文版本</a></p></div><div class="reference"><p><strong>Eeckhoudt &amp; Schlesinger (2006)</strong> · Putting Risk in Its Proper Place</p><p class="journal">American Economic Review 96:280–289 · <a href="https://www.econstor.eu/bitstream/10419/18826/1/cesifo1_wp1462.pdf" target="_blank" rel="noopener">PDF・2005 工作論文版本</a></p></div><div class="reference"><p><strong>Chiu (2005)</strong> · Skewness Preference, Risk Aversion, and the Precedence Relations on Stochastic Changes</p><p class="journal">Management Science 51(12):1816–1828 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Denuit &amp; Eeckhoudt (2010)</strong> · A General Index of Absolute Risk Attitude</p><p class="journal">Management Science 56(4):712–715 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Ross (1981)</strong> · Some Stronger Measures of Risk Aversion in the Small and in the Large with Applications</p><p class="journal">Econometrica:621–638 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Jindapon &amp; Neilson (2007)</strong> · Higher-order Generalizations of Arrow–Pratt and Ross Risk Aversion: A Comparative Statics Approach</p><p class="journal">Journal of Economic Theory 136(1):719–728 · <span class="pending">待查全文</span></p></div></article><article id="ref2" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>閱讀清單｜風險偏好：估計</h2><div class="reference"><p><strong>Holt &amp; Laury (2002)</strong> · Risk Aversion and Incentive Effects</p><p class="journal">American Economic Review 92(5):1644–1655 · <a href="https://www.aeaweb.org/articles?id=10.1257/000282802762024700" target="_blank" rel="noopener">出版頁・全文存取依網站權限</a></p></div><div class="reference"><p><strong>Cohen &amp; Einav (2007)</strong> · Estimating Risk Preferences from Deductible Choice</p><p class="journal">American Economic Review 97(3):745–788 · <a href="https://web.stanford.edu/~leinav/pubs/AER2007.pdf" target="_blank" rel="noopener">PDF・作者網站</a></p></div><div class="reference"><p><strong>Bliss &amp; Panigirtzoglou (2004)</strong> · Option-implied Risk Aversion Estimates</p><p class="journal">Journal of Finance 59(1):407–446 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Dynan (1993)</strong> · How Prudent Are Consumers?</p><p class="journal">Journal of Political Economy 101(6):1104–1113 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Deck &amp; Schlesinger (2010)</strong> · Exploring Higher Order Risk Effects</p><p class="journal">Review of Economic Studies 77(4):1403–1420 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Deck &amp; Schlesinger (2014)</strong> · Consistency of Higher Order Risk Preferences</p><p class="journal">Econometrica 82(5):1913–1943 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Ebert &amp; Wiesen (2011)</strong> · Testing for Prudence and Skewness Seeking</p><p class="journal">Management Science 57(7):1334–1349 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Noussair, Trautmann &amp; Van de Kuilen (2014)</strong> · Higher Order Risk Attitudes, Demographics, and Financial Decisions</p><p class="journal">Review of Economic Studies 81(1):325–355 · <span class="pending">待查全文</span></p></div></article><article id="ref3" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>閱讀清單｜風險衡量：傳統與延伸</h2><div class="reference"><p><strong>Rothschild &amp; Stiglitz (1970)</strong> · Increasing Risk: I. A Definition</p><p class="journal">Journal of Economic Theory 2(3):225–243 · <a href="https://elischolar.library.yale.edu/cowles-discussion-paper-series/508/" target="_blank" rel="noopener">機構典藏・1969 前身工作論文（合併題名）</a></p></div><div class="reference"><p><strong>Ekern (1980)</strong> · Increasing Nth Degree Risk</p><p class="journal">Economics Letters 6(4):329–333 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Whitmore (1970)</strong> · Third-degree Stochastic Dominance</p><p class="journal">American Economic Review 60:457–459 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Eeckhoudt, Schlesinger &amp; Tsetlin (2009)</strong> · Apportioning of Risks via Stochastic Dominance</p><p class="journal">Journal of Economic Theory 144:994–1003 · <a href="https://dhenriet.perso.centrale-med.fr/assurance1/Eeckhoudt.pdf" target="_blank" rel="noopener">PDF・文章預刊版本</a></p></div><div class="reference"><p><strong>Leshno &amp; Levy (2002)</strong> · Preferred by “All” and Preferred by “Most” Decision Makers: Almost Stochastic Dominance</p><p class="journal">Management Science 48(8):1074–1085 · <a href="https://pubsonline.informs.org/doi/10.1287/mnsc.48.8.1074.169" target="_blank" rel="noopener">出版頁・全文存取依網站權限</a></p></div><div class="reference"><p><strong>Tzeng, Huang &amp; Shih (2013)</strong> · Revisiting Almost Second-Degree Stochastic Dominance</p><p class="journal">Management Science 59(5):1250–1254 · <a href="https://warwick.ac.uk/fac/soc/wbs/subjects/bsci/events/summerschool2015/abstracts/mosche_leshno_relevant_papers_-_revisiting_almost_second-degree_stochastic_dominance.pdf" target="_blank" rel="noopener">PDF・大學教學網站</a></p></div><div class="reference"><p><strong>Tsetlin, Winkler, Huang &amp; Tzeng (2015)</strong> · Generalized Almost Stochastic Dominance</p><p class="journal">Operations Research 63(2):363–377 · <a href="https://sites.insead.edu/facultyresearch/research/doc.cfm?did=54161" target="_blank" rel="noopener">PDF・2014 工作論文，作者排序與正式版不同</a></p></div><div class="reference"><p><strong>Müller, Scarsini, Tsetlin &amp; Winkler (2017)</strong> · Between First- and Second-Order Stochastic Dominance</p><p class="journal">Management Science 63(9):2933–2947 · <a href="https://flora.insead.edu/fichiersti_wp/inseadwp2015/2015-55.pdf" target="_blank" rel="noopener">PDF・2015 工作論文；原清單頁碼誤植</a></p></div><div class="reference"><p><strong>Huang, Tzeng &amp; Zhao (2020)</strong> · Fractional Degree Stochastic Dominance</p><p class="journal">Management Science 66(10):4630–4647 · <a href="https://pubsonline.informs.org/doi/10.1287/mnsc.2019.3406" target="_blank" rel="noopener">出版頁；原清單年份與卷頁修正</a></p></div><div class="reference"><p><strong>Levy (2016)</strong> · Aging Population, Retirement, and Risk Taking</p><p class="journal">Management Science 62(5):1415–1430 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Huang, Tzeng, Wang &amp; Zhao (2020)</strong> · Comment on “Aging Population, Retirement, and Risk Taking”</p><p class="journal">Management Science 66(6):2792–2795 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Huang, Tzeng, Wang &amp; Zhao (2020)</strong> · Operational Asymptotic Stochastic Dominance</p><p class="journal">European Journal of Operational Research 280(1):312–322 · <span class="pending">待查全文</span></p></div></article><article id="ref4" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>閱讀清單｜風險指數</h2><div class="reference"><p><strong>Aumann &amp; Serrano (2008)</strong> · An Economic Index of Riskiness</p><p class="journal">Journal of Political Economy 116(5):810–836 · <a href="https://math.huji.ac.il/raumann/pdf/Economic%20Index%20of%20Riskiness.pdf" target="_blank" rel="noopener">PDF・作者網站</a></p></div><div class="reference"><p><strong>Foster &amp; Hart (2009)</strong> · An Operational Measure of Riskiness</p><p class="journal">Journal of Political Economy 117(5):785–814 · <a href="https://math.huji.ac.il/~hart/papers/risk090512.pdf" target="_blank" rel="noopener">PDF・作者手稿（2009/05/12）</a></p></div><div class="reference"><p><strong>Bali, Cakici &amp; Chabi-Yo (2011)</strong> · A Generalized Measure of Riskiness</p><p class="journal">Management Science 57(8):1406–1423 · <a href="https://pubsonline.informs.org/doi/10.1287/mnsc.1110.1373" target="_blank" rel="noopener">出版頁・全文存取依網站權限</a></p></div><div class="reference"><p><strong>Hart (2011)</strong> · Comparing Risks by Acceptance and Rejection</p><p class="journal">Journal of Political Economy 119(4):617–638 · <a href="https://math.huji.ac.il/~hart/papers/risk-u.pdf" target="_blank" rel="noopener">PDF・作者網站</a></p></div></article><article id="ref5" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>閱讀清單｜報酬與風險估計</h2><div class="reference"><p><strong>Bakshi &amp; Madan (2000)</strong> · Spanning and Derivative-security Valuation</p><p class="journal">Journal of Financial Economics 55(2):205–238 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Bakshi, Kapadia &amp; Madan (2003)</strong> · Stock Return Characteristics, Skew Laws, and the Differential Pricing of Individual Equity Options</p><p class="journal">Review of Financial Studies 16(1):101–143 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Bakshi &amp; Madan (2006)</strong> · A Theory of Volatility Spreads</p><p class="journal">Management Science 52(12):1945–1955 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Bollerslev (1986)</strong> · Generalized Autoregressive Conditional Heteroskedasticity</p><p class="journal">Journal of Econometrics 31(3):307–327 · <a href="https://www.eeri.eu/documents/wp/EERI_RP_1986_01.pdf" target="_blank" rel="noopener">PDF・研究機構網站</a></p></div><div class="reference"><p><strong>Bollerslev, Tauchen &amp; Zhou (2009)</strong> · Expected Stock Returns and Variance Risk Premia</p><p class="journal">Review of Financial Studies 22:4463–4492 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Carr &amp; Wu (2009)</strong> · Variance Risk Premia</p><p class="journal">Review of Financial Studies 22(3):1311–1341 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Engle (1982)</strong> · Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation</p><p class="journal">Econometrica 50(4):987–1007 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Martin (2017)</strong> · What Is the Expected Return on the Market?</p><p class="journal">Quarterly Journal of Economics 132(1):367–433 · <a href="https://eprints.lse.ac.uk/67036/7/Martin_What%20is%20the%20expected%20return%20on%20the%20market_published_2017%20LSERO.pdf" target="_blank" rel="noopener">PDF・LSE 典藏正式版本</a></p></div></article><article id="ref6" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>閱讀清單｜風險指數的應用</h2><div class="reference"><p><strong>Anand, Li, Kurosaki &amp; Kim (2016)</strong> · Foster–Hart Optimal Portfolios</p><p class="journal">Journal of Banking &amp; Finance 68:117–130 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Bali, Cakici &amp; Chabi-Yo (2015)</strong> · A New Approach to Measuring Riskiness in the Equity Market: Implications for the Risk Premium</p><p class="journal">Journal of Banking &amp; Finance 57:101–117 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Chen, Ho &amp; Tzeng (2014)</strong> · Riskiness-minimizing Spot-futures Hedge Ratio</p><p class="journal">Journal of Banking &amp; Finance 40:154–164 · <a href="https://scholars.lib.ntu.edu.tw/entities/publication/9dacc3e3-c021-4d8d-97b4-417b8238d005" target="_blank" rel="noopener">臺大典藏書目；尚未取得全文</a></p></div><div class="reference"><p><strong>Homm &amp; Pigorsch (2012)</strong> · Beyond the Sharpe Ratio: An Application of the Aumann-Serrano Index to Performance Measurement</p><p class="journal">Journal of Banking &amp; Finance 36:2274–2284 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Kadan &amp; Liu (2014)</strong> · Performance Evaluation with High Moments and Disaster Risk</p><p class="journal">Journal of Financial Economics 113(1):131–155 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Kadan, Liu &amp; Liu (2016)</strong> · Generalized Systematic Risk</p><p class="journal">American Economic Journal: Microeconomics 8(2):86–127 · <span class="pending">待查全文</span></p></div></article><article id="ref7" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>閱讀清單｜績效比較</h2><div class="reference"><p><strong>Babalos, Mamatzakis &amp; Matousek (2015)</strong> · The Performance of US Equity Mutual Funds</p><p class="journal">Journal of Banking &amp; Finance 52:217–229 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Bali, Brown &amp; Demirtas (2013)</strong> · Do Hedge Funds Outperform Stocks and Bonds?</p><p class="journal">Management Science 59(8):1887–1903 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Denuit, Huang, Tzeng &amp; Wang (2014)</strong> · Almost Marginal Conditional Stochastic Dominance</p><p class="journal">Journal of Banking &amp; Finance 41:57–66 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Fong (2010)</strong> · A Stochastic Dominance Analysis of Yen Carry Trades</p><p class="journal">Journal of Banking &amp; Finance 34(6):1237–1246 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Annaert, Van Osselaer &amp; Verstraete (2009)</strong> · Performance Evaluation of Portfolio Insurance Strategies Using Stochastic Dominance Criteria</p><p class="journal">Journal of Banking &amp; Finance 33(2):272–280 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Abhyankar, Ho &amp; Zhao (2008)</strong> · Value versus Growth: Stochastic Dominance Criteria</p><p class="journal">Quantitative Finance 8(7):693–704 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Taylor (2014)</strong> · The Rise and Fall of Technical Trading Rule Success</p><p class="journal">Journal of Banking &amp; Finance 40:286–302 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Post &amp; Levy (2005)</strong> · Does Risk Seeking Drive Stock Prices? A Stochastic Dominance Analysis of Aggregate Investor Preferences and Beliefs</p><p class="journal">Review of Financial Studies 18(3):925–953 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Seyhun (1993)</strong> · Can Omitted Risk Factors Explain the January Effect? A Stochastic Dominance Approach</p><p class="journal">Journal of Financial and Quantitative Analysis:195–212 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Cho, Linton &amp; Whang (2007)</strong> · Are There Monday Effects in Stock Returns: A Stochastic Dominance Approach</p><p class="journal">Journal of Empirical Finance 14(5):736–755 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Gasbarro, Wong &amp; Zumwalt (2007)</strong> · Stochastic Dominance Analysis of iShares</p><p class="journal">European Journal of Finance 13(1):89–101 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Alkhazali &amp; Zoubi (2020)</strong> · Gold and Portfolio Diversification: A Stochastic Dominance Analysis of the Dow Jones Islamic Indices</p><p class="journal">Pacific-Basin Finance Journal 60:101264 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Daskalaki, Skiadopoulos &amp; Topaloglou (2017)</strong> · Diversification Benefits of Commodities: A Stochastic Dominance Efficiency Approach</p><p class="journal">Journal of Empirical Finance 44:250–269 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Abhyankar, Chen &amp; Ho (2006)</strong> · The Long-run Performance of Initial Public Offerings: Stochastic Dominance Criteria</p><p class="journal">Quarterly Review of Economics and Finance 46(4):620–637 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Fong, Lean &amp; Wong (2008)</strong> · Stochastic Dominance and Behavior towards Risk: The Market for Internet Stocks</p><p class="journal">Journal of Economic Behavior &amp; Organization 68(1):194–208 · <span class="pending">待查全文</span></p></div></article><article id="ref8" class="unit"><div class="unit-label">風險管理 / 整合筆記</div><h2>閱讀清單｜投資組合效率與選擇權界限</h2><div class="reference"><p><strong>Kopa &amp; Post (2009)</strong> · Portfolio Optimality Test Based on the First-order Stochastic Dominance Criterion</p><p class="journal">Journal of Financial and Quantitative Analysis 44:1103–1124 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Kuosmanen (2004)</strong> · Efficient Diversification According to Stochastic Dominance Criteria</p><p class="journal">Management Science 50:1390–1406 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Post (2003)</strong> · Empirical Tests for Stochastic Dominance Efficiency</p><p class="journal">Journal of Finance 58:1905–1931 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Post, Fang &amp; Kopa (2015)</strong> · Linear Tests for Decreasing Absolute Risk Aversion Stochastic Dominance</p><p class="journal">Management Science 61(7):1615–1629 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Post &amp; Kopa (2017)</strong> · Portfolio Choice Based on Third-Degree Stochastic Dominance</p><p class="journal">Management Science 63(10):3381–3392 · <a href="https://www.econstor.eu/bitstream/10419/166722/1/851379516.pdf" target="_blank" rel="noopener">PDF・2015 工作論文；原清單把整期頁碼當文章頁碼</a></p></div><div class="reference"><p><strong>Post &amp; Longarela (2020，依原清單)</strong> · Risk Arbitrage Opportunities for Stock Index Options</p><p class="journal">Operations Research · <span class="pending">待查全文與正式卷頁</span></p></div><div class="reference"><p><strong>Levy (1985)</strong> · Upper and Lower Bounds of Put and Call Option Value: Stochastic Dominance Approach</p><p class="journal">Journal of Finance 40(4):1197–1217 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Constantinides &amp; Perrakis (2002)</strong> · Stochastic Dominance Bounds on Derivatives Prices in a Multiperiod Economy with Proportional Transaction Costs</p><p class="journal">Journal of Economic Dynamics and Control 26(7–8):1323–1352 · <span class="pending">待查全文</span></p></div><div class="reference"><p><strong>Constantinides, Jackwerth &amp; Perrakis (2009)</strong> · Mispricing of S&amp;P 500 Index Options</p><p class="journal">Review of Financial Studies 22(3):1247–1277 · <span class="pending">待查全文</span></p></div></article></main><div id="glossary" hidden><div class="gdef" data-term="jensen"><p class="gterm">Jensen 不等式</p><p>對凹函數 $u$ 與任何隨機變數 $X$：$E[u(X)]\le u(E[X])$。幾何上，弦落在曲線下方——賭局的平均效用在弦上，確定拿平均金額的效用在曲線上。凸函數時不等號反向。證明是在平均處作切線，切線永遠在凹曲線上方，兩邊取期望後一階項消失。</p><p class="gsrc">定義在 <a class="xref" href="#s03">第 03 節</a></p></div><div class="gdef" data-term="ce"><p class="gterm">確定等值</p><p>滿足 $u(CE)=E[u(X)]$ 的那筆確定金額，也就是「拿多少現金就跟去賭一樣」。$u$ 嚴格遞增所以唯一。風險趨避時 $CE\le E[X]$。</p><p class="gsrc">定義在 <a class="xref" href="#s03">第 03 節</a></p></div><div class="gdef" data-term="premium"><p class="gterm">風險溢酬</p><p>$P_2=E[X]-CE$，為了擺脫風險願意少拿的金額（筆記寫成 $P_2$）。風險很小時 $P_2\approx\frac12A(w)\sigma^2$。</p><p class="gsrc">定義在 <a class="xref" href="#s03">第 03 節</a></p></div><div class="gdef" data-term="ara"><p class="gterm">絕對風險趨避係數</p><p>$A(w)=-\dfrac{u&#x27;&#x27;(w)}{u&#x27;(w)}=-\dfrac{d}{dw}\ln u&#x27;(w)$，也就是邊際效用下降的百分比速度。除以 $u&#x27;$ 是為了消掉效用計分單位的任意倍數。</p><p class="gsrc">定義在 <a class="xref" href="#s04">第 04 節</a></p></div><div class="gdef" data-term="rra"><p class="gterm">相對風險趨避係數</p><p>$R(w)=wA(w)$。問「願意付多少錢」用 $A$，問「願意付財富的幾成」用 $R$：$\theta\approx\frac12R(w)\sigma_\varepsilon^2$。</p><p class="gsrc">定義在 <a class="xref" href="#s04">第 04 節</a></p></div><div class="gdef" data-term="cara"><p class="gterm">CARA</p><p>固定絕對風險趨避（constant absolute risk aversion）。$u(w)=-e^{-cw}$ 的 $A(w)=c$ 恆為常數，所以接受一個賭局與否完全不看財富。<a class="xref" href="#s19">第 19 節</a>的風險指數就是靠這個性質把財富消掉的。</p><p class="gsrc">定義在 <a class="xref" href="#s05">第 05 節</a></p></div><div class="gdef" data-term="crra"><p class="gterm">CRRA</p><p>固定相對風險趨避（constant relative risk aversion）。冪次效用 $\frac{w^{1-\gamma}}{1-\gamma}$ 的 $R=\gamma$；對數效用是 $\gamma\to1$ 的極限，$R=1$。對數是 CRRA 不是 CARA。</p><p class="gsrc">定義在 <a class="xref" href="#s05">第 05 節</a></p></div><div class="gdef" data-term="dara"><p class="gterm">DARA</p><p>遞減絕對風險趨避：$A&#x27;(w)&lt;0$，越有錢越不怕同一筆金額的風險。它推得出 $u&#x27;&#x27;&#x27;&gt;0$，但反過來不成立——真正的條件是 $P(w)&gt;A(w)$。</p><p class="gsrc">定義在 <a class="xref" href="#s05">第 05 節</a></p></div><div class="gdef" data-term="prudence"><p class="gterm">絕對預防係數</p><p>$P(w)=-\dfrac{u&#x27;&#x27;&#x27;(w)}{u&#x27;&#x27;(w)}$，形式和 $A$ 一樣，只是整體往上推一階。它衡量「面對不確定時多願意預先準備」，決定收入風險會讓人多存多少。</p><p class="gsrc">定義在 <a class="xref" href="#s05">第 05 節</a></p></div><div class="gdef" data-term="phi"><p class="gterm">凹轉換</p><p>$v=\phi\circ u$ 且 $\phi&#x27;&gt;0,\phi&#x27;&#x27;\le0$。等價於「$v$ 處處比 $u$ 更怕風險」（Pratt 1964 定理 1）。$\phi&#x27;$ 遞減代表更怕風險的人給低財富狀態的相對權重更高，這是第 <a class="xref" href="#s09">09</a>、<a class="xref" href="#s10">10</a> 節兩題的共同工具。</p><p class="gsrc">定義在 <a class="xref" href="#s08">第 08 節</a></p></div><div class="gdef" data-term="indicator"><p class="gterm">指示函數</p><p>$\mathbf 1_{\{\cdot\}}$：條件成立時等於一，否則等於零。它的用處是把「會隨機變動的積分上限」換成「固定範圍加一個開關」，期望值才搬得進積分裡；而開關的期望值就是條件成立的機率。</p><p class="gsrc">定義在 <a class="xref" href="#s12">第 12 節</a></p></div><div class="gdef" data-term="fsd"><p class="gterm">一階隨機優越</p><p>$F\le G$ 處處成立，等價於每一個遞增效用都偏好 $F$。也等價於所有分位數都不較差，以及「可以重新配對成逐狀態優越」。</p><p class="gsrc">定義在 <a class="xref" href="#s12">第 12 節</a></p></div><div class="gdef" data-term="quantile"><p class="gterm">分位數</p><p>$q_X(\alpha)=\inf\{x:F_X(x)\ge\alpha\}$：要讓累積機率至少到 $\alpha$，門檻最低訂在哪裡。用下確界是因為離散時 CDF 跳過某些值、有平坦段時又不唯一。</p><p class="gsrc">定義在 <a class="xref" href="#s13">第 13 節</a></p></div><div class="gdef" data-term="var"><p class="gterm">風險值</p><p>$\operatorname{VaR}_{1-\alpha}(X)=-q_X(\alpha)$。它只讀「第 $\alpha$ 個百分位落在哪裡」這一個點，讀不到跨過門檻之後有多慘。</p><p class="gsrc">定義在 <a class="xref" href="#s13">第 13 節</a></p></div><div class="gdef" data-term="ssd"><p class="gterm">二階隨機優越</p><p>$F^{(2)}\le G^{(2)}$ 處處成立，等價於每一個遞增且凹的效用都偏好 $F$。一階要求 CDF 處處較低；二階允許交叉，只要從最左端累積的不利面積不較大。</p><p class="gsrc">定義在 <a class="xref" href="#s14">第 14 節</a></p></div><div class="gdef" data-term="shortfall"><p class="gterm">期望缺口</p><p>$H_X(t)=E[(t-X)_+]$，落在門檻以下時平均差多少。它等於 CDF 下方的面積 $\int_a^tF_X$，所以 SSD 可以完全用「每個門檻的平均缺口」來說。</p><p class="gsrc">定義在 <a class="xref" href="#s14">第 14 節</a></p></div><div class="gdef" data-term="ctm"><p class="gterm">條件尾端平均</p><p>$\operatorname{CTM}_\alpha(X)=\frac1\alpha\int_0^\alpha q_X(t)\,dt$：最差 $\alpha$ 比例結果的平均。以損失為正方向時稱為預期短缺。離散時要把門檻上那一塊機率切開，只取湊足 $\alpha$ 的部分。</p><p class="gsrc">定義在 <a class="xref" href="#s16">第 16 節</a></p></div><div class="gdef" data-term="leibniz"><p class="gterm">Leibniz 微分法則</p><p>$\frac{d}{dx}\int_{a(x)}^{b(x)}k(x,t)\,dt=\int\frac{\partial k}{\partial x}\,dt+k(x,b(x))b&#x27;(x)-k(x,a(x))a&#x27;(x)$。後兩項是積分區間兩端移動時新增或移除的那一小段。</p><p class="gsrc">定義在 <a class="xref" href="#s17">第 17 節</a></p></div><div class="gdef" data-term="asindex"><p class="gterm">風險指數</p><p>$\mathcal R_{AS}(X)=1/c^*$，其中 $c^*$ 是 $E[e^{-cX}]=1$ 的唯一正根。讀成「要有多少風險承受能力，才剛好肯接受這個賭局」，單位是錢。常態時等於 $\frac{\sigma^2}{2\mu}$。</p><p class="gsrc">定義在 <a class="xref" href="#s19">第 19 節</a></p></div><div class="gdef" data-term="mgf"><p class="gterm">動差生成函數</p><p>$E[e^{tX}]$。常態的是 $\exp(\mu t+\frac12\sigma^2t^2)$，由配方算出來：把指數裡的二次式湊成完全平方，剩下的積分是一個總機率為一的常態密度。</p><p class="gsrc">定義在 <a class="xref" href="#s20">第 20 節</a></p></div><div class="gdef" data-term="cauchy"><p class="gterm">Cauchy–Schwarz 不等式</p><p>用在隨機變數上給 $\operatorname{Cov}(X,Y)\le\sigma_X\sigma_Y$，等號只在完全線性相關時成立——這就是分散為什麼有效。用在普通向量上是 $(a\cdot b)^2\le(a\cdot a)(b\cdot b)$。</p><p class="gsrc">定義在 <a class="xref" href="#s22">第 22 節</a></p></div><div class="gdef" data-term="noarb"><p class="gterm">無套利</p><p>不存在「零成本、不會虧、有機會賺」的交易。它逼出「價格必須等於複製成本」，風險中立機率就是從這個約束長出來的，與真實的上漲機率無關。</p><p class="gsrc">定義在 <a class="xref" href="#s23">第 23 節</a></p></div></div><footer>風險管理整合筆記 · 公式與圖形可離線閱讀 · 參考論文連結需連線</footer></body></html>

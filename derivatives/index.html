@@ -1,6 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>衍生性金融商品｜從現金流到隨機定價</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/katex/katex.min.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script><style id="course-navigation-style">
-.course-switcher{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:28px;padding:13px 20px;background:#102f32;color:white;border-bottom:1px solid #2d5255;line-height:1.5}.course-brand{font-size:13px;letter-spacing:.08em;white-space:nowrap}.course-tabs{display:flex;gap:8px;flex-wrap:wrap}.course-tabs a{color:#d5e6df;text-decoration:none;font-size:14px;border:1px solid #527270;border-radius:6px;padding:8px 14px;white-space:nowrap}.course-tabs a[aria-current]{color:#143d36;background:#e0eee6;border-color:#e0eee6;font-weight:650}.course-tabs a:hover{background:#325857;color:#fff}.course-tabs a:focus-visible,.interview-links a:focus-visible{outline:3px solid #dbb66c;outline-offset:3px}nav[aria-label="筆記目錄"]{top:var(--coursebar-height,65px)}html{scroll-padding-top:calc(var(--coursebar-height,65px) + 100px)}.hero-links{flex-wrap:wrap}.interview-focus{margin-top:28px;padding:22px;background:#e6f0ea;border:1px solid #b9cfc4;border-radius:10px}.interview-focus h2{font-size:21px;margin:0 0 7px;line-height:1.5}.interview-focus p{font-size:14px;margin:0 0 13px;color:#415b58}.interview-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px}.interview-links a{font-size:14px;text-decoration:none;line-height:1.6;padding:5px 0}.interview-links a:hover{text-decoration:underline}.interview-links .qnum{display:inline-block;width:26px;color:#6a8077;font-variant-numeric:tabular-nums}.course-bridge{font-size:14px;padding:12px 16px;border-left:3px solid #8ab3a3;background:#f3f8f5;margin:25px 0}.print-mode .course-switcher,.print-mode .course-bridge{display:none}@media print{.course-switcher{display:none}}@media(max-width:650px){.course-switcher{gap:7px;padding:8px 12px;flex-direction:column}.course-brand{font-size:11px}.course-tabs a{font-size:12px;padding:7px 10px}.interview-focus{padding:16px}.interview-links{grid-template-columns:1fr}.interview-focus h2{font-size:19px}}
-</style><script>document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.course-switcher');const resize=()=>document.documentElement.style.setProperty('--coursebar-height',Math.ceil(b.getBoundingClientRect().height)+'px');resize();new ResizeObserver(resize).observe(b);});</script></head><body><div class="course-switcher" role="navigation" aria-label="切換課程"><span class="course-brand">面試學習筆記</span><div class="course-tabs"><a data-course="regression" href="../regression/index.html">回歸與時間數列</a><a data-course="derivatives" href="../derivatives/index.html" aria-current="page">衍生性金融商品</a></div></div><header><div class="eyebrow">FINANCIAL DERIVATIVES · INTEGRATED NOTES</div><h1>衍生性金融商品</h1><p class="subtitle">從現金流到隨機定價，一步一步理解公式</p><p class="intro">以契約、無套利與複製建立直覺，接上二項樹、隨機微積分與 Black–Scholes，再用 Greeks 和蒙地卡羅把定價變成可執行的風險分析。單頁整合閱讀，公式與教學圖均可離線顯示。</p><div class="hero-links"><a href="pdf/衍生性金融商品_整合筆記.pdf" download>下載整合 PDF</a><a href="assets/code/derivatives.ipynb" download>教學 Notebook</a><a href="#s46">面試重點</a><a href="#s44">習題與參考解答</a></div><section class="interview-focus" aria-label="面試重點快速入口"><h2>14 個面試主題：先理解，再練習口述</h2><p>依提問順序整理成立條件、推導、反例與參考回答。原有完整課程保留在下方目錄。</p><div class="interview-links"><a href="#s46"><span class="qnum">01</span>Put–Call parity</a><a href="#s47"><span class="qnum">02</span>套利與無套利</a><a href="#s48"><span class="qnum">03</span>Martingale、獨立與相關</a><a href="#s49"><span class="qnum">04</span>弱平穩與嚴格平穩</a><a href="#s50"><span class="qnum">05</span>B–S 五個輸入</a><a href="#s51"><span class="qnum">06</span>隱含波動率定義</a><a href="#s52"><span class="qnum">07</span>IV 數值求解</a><a href="#s53"><span class="qnum">08</span>IV 與三個月預測</a><a href="#s54"><span class="qnum">09</span>B–S 兩項的直覺</a><a href="#s55"><span class="qnum">10</span>理論價與市場價</a><a href="#s56"><span class="qnum">11</span>預測未來 sigma</a><a href="#s57"><span class="qnum">12</span>小朋友版 B–S</a><a href="#s58"><span class="qnum">13</span>B–S 假設與推導</a><a href="#s59"><span class="qnum">14</span>隨機漫步與布朗運動</a></div></section></header><nav aria-label="筆記目錄"><label for="section-select">閱讀章節</label><select id="section-select"><option value="s01">01　從契約到價格：整門課要回答什麼</option><option value="s02">02　時間價值：為什麼同一筆錢不能直接跨期相加</option><option value="s03">03　機率工具：把未來現金流寫成可以計算的量</option><option value="s04">04　微分與 Taylor 展開：公式中的敏感度從哪裡來</option><option value="s05">05　到期報酬、權利金與真正的損益</option><option value="s06">06　無套利與複製：定價不必先猜大家的喜好</option><option value="s07">07　期貨保證金：為什麼到期看似相同，中間卻不同</option><option value="s08">08　避險先問曝險，再問最適口數</option><option value="s09">09　遠期價格：融資買現貨為什麼決定交割價</option><option value="s10">10　股息、外匯與商品：持有成本要逐項記帳</option><option value="s11">11　遠期利率協定與交換：把一串付款拆回零息債</option><option value="s12">12　買賣權平價與價格上下界</option><option value="s13">13　履約價與到期日：單調性和凸性到底在比較什麼</option><option value="s14">14　提前履約：比較立即領取與繼續保留</option><option value="s15">15　基本組合：每一條折線都從契約相加而來</option><option value="s16">16　多腿策略、日曆價差與數位階梯</option><option value="s17">17　單期二項模型：先解股票與借款，再談機率</option><option value="s18">18　風險中立權重、狀態價格與市場完備性</option><option value="s19">19　多期 CRR 樹：每個節點重新做一次複製</option><option value="s20">20　美式二項樹：現在履約還是保留下一步選擇</option><option value="s21">21　二項終端加總與股票計價的機率</option><option value="s22">22　從二項樹到對數常態：要分清楚哪一個量的漂移</option><option value="s23">23　布朗運動、資訊與鞅：連續時間的基本語言</option><option value="s24">24　二次變差與 Itô 公式：平方項為什麼沒有消失</option><option value="s25">25　乘積、商、幾何布朗運動與均值回復</option><option value="s26">26　Black–Scholes 方程：自我融資如何消去實際漂移</option><option value="s27">27　把定價方程變成熱方程：每次換變數都有目的</option><option value="s28">28　常態核到 Black–Scholes 公式：兩個積分分開算</option><option value="s29">29　Girsanov 換測度：為什麼可以用另一套機率定價</option><option value="s30">30　Feynman–Kac：偏微分方程與期望值為何是同一件事</option><option value="s31">31　兩個常態機率、數位選擇權與價格密度</option><option value="s32">32　模型的檢查方式：先看邊界，再看數字</option><option value="s33">33　Delta 與 Gamma：先證明抵消項，再微分</option><option value="s34">34　Vega、Theta 與 Rho：單位、方向與微分過程</option><option value="s35">35　從 Taylor 損益到真正的 Delta–Gamma 避險</option><option value="s36">36　隱含波動率：把價格方程反過來解</option><option value="s37">37　蒙地卡羅估什麼：平均、標準誤與罕見事件</option><option value="s38">38　用 GBM 模擬價格：陣列中的每一格代表什麼</option><option value="s39">39　變異數縮減：對偶抽樣與控制變數</option><option value="s40">40　模擬 Greeks：為什麼共用亂數比一味縮小步長重要</option><option value="s41">41　路徑相依契約：平均、極值與監控日期都是條款</option><option value="s42">42　有限差分 PDE：與 Greeks 的參數差分是兩回事</option><option value="s43">43　程式閱讀順序與可重現練習</option><option value="s44">44　習題與參考解答</option><option value="s45">45　術語與延伸閱讀</option><option value="s46">46　面試 1｜Put–Call parity：先比付款，再談價格</option><option value="s47">47　面試 2｜套利與無套利：可執行的現金流才是證明</option><option value="s48">48　面試 3｜Martingale、independent 與 zero correlation</option><option value="s49">49　面試 4｜Weak／strong stationary：與鞅問的不是同一件事</option><option value="s50">50　面試 5｜B–S 的五個輸入，分別在控制什麼？</option><option value="s51">51　面試 6｜隱含波動率：把價格翻譯成模型參數</option><option value="s52">52　面試 7｜IV 為什麼要數值求根？怎樣算才穩？</option><option value="s53">53　面試 8｜三個月 IV 能否預測三個月後波動？</option><option value="s54">54　面試 9｜B–S 為何拆成兩項？N(d₁) 與 N(d₂) 是什麼？</option><option value="s55">55　面試 10｜為什麼理論價和市場價不同？</option><option value="s56">56　面試 11｜怎樣估計未來 sigma？先決定預測目標</option><option value="s57">57　面試 12｜小朋友也能懂的 B–S：這張票能用什麼做出來？</option><option value="s58">58　面試 13｜B–S 如何建立？假設如何一步步進入方程？</option><option value="s59">59　延伸追問｜Random walk、布朗運動與股價模型</option></select><button id="answers" aria-pressed="false">隱藏答案，自我測驗</button></nav><main><article class="unit" id="s01"><div class="unit-label">衍生性金融商品 · 01</div><h2>01　從契約到價格：整門課要回答什麼</h2><div class="origin">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>衍生性金融商品｜從現金流到隨機定價</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/katex/katex.min.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/auto-render.min.js"></script><script defer src="assets/app.js"></script><!-- INTERVIEW ASSETS START --><link rel="stylesheet" href="../shared/interview.css"><script defer src="../shared/interview.js"></script><!-- INTERVIEW ASSETS END --></head><body><!-- INTERVIEW NAV START --><nav class="site-nav" aria-label="課程與閱讀模式"><a class="brand" href="../index.html">面試學習筆記</a><label for="course-select">課程<select id="course-select"><option value="../regression/index.html">回歸與時間數列</option><option value="../derivatives/index.html" selected>衍生性金融商品</option><option value="../risk/index.html">風險管理</option><option value="../insurance/index.html">IFRS 17／保險經營</option></select></label><div class="mode-links"><a href="interview.html">面試速讀</a><a href="index.html" aria-current="page">完整筆記</a></div></nav><aside class="entry-callout">趕時間準備面試：<a href="interview.html">直接讀完整口述擬答</a>，需要時再展開推理與例子。</aside><!-- INTERVIEW NAV END --><header><div class="eyebrow">FINANCIAL DERIVATIVES · INTEGRATED NOTES</div><h1>衍生性金融商品</h1><p class="subtitle">從現金流到隨機定價，一步一步理解公式</p><p class="intro">以契約、無套利與複製建立直覺，接上二項樹、隨機微積分與 Black–Scholes，再用 Greeks 和蒙地卡羅把定價變成可執行的風險分析。單頁整合閱讀，公式與教學圖均可離線顯示。</p><div class="hero-links"><a href="pdf/衍生性金融商品_整合筆記.pdf" download>下載整合 PDF</a><a href="assets/code/derivatives.ipynb" download>教學 Notebook</a><a href="#s46">面試重點</a><a href="#s44">習題與參考解答</a></div><section class="interview-focus" aria-label="面試重點快速入口"><h2>14 個面試主題：先理解，再練習口述</h2><p>依提問順序整理成立條件、推導、反例與參考回答。原有完整課程保留在下方目錄。</p><div class="interview-links"><a href="#s46"><span class="qnum">01</span>Put–Call parity</a><a href="#s47"><span class="qnum">02</span>套利與無套利</a><a href="#s48"><span class="qnum">03</span>Martingale、獨立與相關</a><a href="#s49"><span class="qnum">04</span>弱平穩與嚴格平穩</a><a href="#s50"><span class="qnum">05</span>B–S 五個輸入</a><a href="#s51"><span class="qnum">06</span>隱含波動率定義</a><a href="#s52"><span class="qnum">07</span>IV 數值求解</a><a href="#s53"><span class="qnum">08</span>IV 與三個月預測</a><a href="#s54"><span class="qnum">09</span>B–S 兩項的直覺</a><a href="#s55"><span class="qnum">10</span>理論價與市場價</a><a href="#s56"><span class="qnum">11</span>預測未來 sigma</a><a href="#s57"><span class="qnum">12</span>小朋友版 B–S</a><a href="#s58"><span class="qnum">13</span>B–S 假設與推導</a><a href="#s59"><span class="qnum">14</span>隨機漫步與布朗運動</a></div></section></header><nav aria-label="筆記目錄"><label for="section-select">閱讀章節</label><select id="section-select"><option value="s01">01　從契約到價格：整門課要回答什麼</option><option value="s02">02　時間價值：為什麼同一筆錢不能直接跨期相加</option><option value="s03">03　機率工具：把未來現金流寫成可以計算的量</option><option value="s04">04　微分與 Taylor 展開：公式中的敏感度從哪裡來</option><option value="s05">05　到期報酬、權利金與真正的損益</option><option value="s06">06　無套利與複製：定價不必先猜大家的喜好</option><option value="s07">07　期貨保證金：為什麼到期看似相同，中間卻不同</option><option value="s08">08　避險先問曝險，再問最適口數</option><option value="s09">09　遠期價格：融資買現貨為什麼決定交割價</option><option value="s10">10　股息、外匯與商品：持有成本要逐項記帳</option><option value="s11">11　遠期利率協定與交換：把一串付款拆回零息債</option><option value="s12">12　買賣權平價與價格上下界</option><option value="s13">13　履約價與到期日：單調性和凸性到底在比較什麼</option><option value="s14">14　提前履約：比較立即領取與繼續保留</option><option value="s15">15　基本組合：每一條折線都從契約相加而來</option><option value="s16">16　多腿策略、日曆價差與數位階梯</option><option value="s17">17　單期二項模型：先解股票與借款，再談機率</option><option value="s18">18　風險中立權重、狀態價格與市場完備性</option><option value="s19">19　多期 CRR 樹：每個節點重新做一次複製</option><option value="s20">20　美式二項樹：現在履約還是保留下一步選擇</option><option value="s21">21　二項終端加總與股票計價的機率</option><option value="s22">22　從二項樹到對數常態：要分清楚哪一個量的漂移</option><option value="s23">23　布朗運動、資訊與鞅：連續時間的基本語言</option><option value="s24">24　二次變差與 Itô 公式：平方項為什麼沒有消失</option><option value="s25">25　乘積、商、幾何布朗運動與均值回復</option><option value="s26">26　Black–Scholes 方程：自我融資如何消去實際漂移</option><option value="s27">27　把定價方程變成熱方程：每次換變數都有目的</option><option value="s28">28　常態核到 Black–Scholes 公式：兩個積分分開算</option><option value="s29">29　Girsanov 換測度：為什麼可以用另一套機率定價</option><option value="s30">30　Feynman–Kac：偏微分方程與期望值為何是同一件事</option><option value="s31">31　兩個常態機率、數位選擇權與價格密度</option><option value="s32">32　模型的檢查方式：先看邊界，再看數字</option><option value="s33">33　Delta 與 Gamma：先證明抵消項，再微分</option><option value="s34">34　Vega、Theta 與 Rho：單位、方向與微分過程</option><option value="s35">35　從 Taylor 損益到真正的 Delta–Gamma 避險</option><option value="s36">36　隱含波動率：把價格方程反過來解</option><option value="s37">37　蒙地卡羅估什麼：平均、標準誤與罕見事件</option><option value="s38">38　用 GBM 模擬價格：陣列中的每一格代表什麼</option><option value="s39">39　變異數縮減：對偶抽樣與控制變數</option><option value="s40">40　模擬 Greeks：為什麼共用亂數比一味縮小步長重要</option><option value="s41">41　路徑相依契約：平均、極值與監控日期都是條款</option><option value="s42">42　有限差分 PDE：與 Greeks 的參數差分是兩回事</option><option value="s43">43　程式閱讀順序與可重現練習</option><option value="s44">44　習題與參考解答</option><option value="s45">45　術語與延伸閱讀</option><option value="s46">46　面試 1｜Put–Call parity：先比付款，再談價格</option><option value="s47">47　面試 2｜套利與無套利：可執行的現金流才是證明</option><option value="s48">48　面試 3｜Martingale、independent 與 zero correlation</option><option value="s49">49　面試 4｜Weak／strong stationary：與鞅問的不是同一件事</option><option value="s50">50　面試 5｜B–S 的五個輸入，分別在控制什麼？</option><option value="s51">51　面試 6｜隱含波動率：把價格翻譯成模型參數</option><option value="s52">52　面試 7｜IV 為什麼要數值求根？怎樣算才穩？</option><option value="s53">53　面試 8｜三個月 IV 能否預測三個月後波動？</option><option value="s54">54　面試 9｜B–S 為何拆成兩項？N(d₁) 與 N(d₂) 是什麼？</option><option value="s55">55　面試 10｜為什麼理論價和市場價不同？</option><option value="s56">56　面試 11｜怎樣估計未來 sigma？先決定預測目標</option><option value="s57">57　面試 12｜小朋友也能懂的 B–S：這張票能用什麼做出來？</option><option value="s58">58　面試 13｜B–S 如何建立？假設如何一步步進入方程？</option><option value="s59">59　延伸追問｜Random walk、布朗運動與股價模型</option></select><button id="answers" aria-pressed="false">隱藏答案，自我測驗</button></nav><main><article class="unit" id="s01"><div class="unit-label">衍生性金融商品 · 01</div><h2>01　從契約到價格：整門課要回答什麼</h2><div class="origin">
 <p>★簡報｜Course Overview、Lecture 2；學習順序與銜接說明為補充。</p>
 </div>
 <p><strong>衍生性金融商品（derivative）</strong>的現金流由另一個價格、利率或指標決定。先寫清楚契約承諾的現金流，再問今天應付多少錢，最後問價格變動時如何控制風險。這三個問題依序對應報酬函數、定價與避險。標的資產可能是股票、外匯、商品或債券，契約的名目本金只是計算現金流的尺度，不能直接當成目前市值或最大損失。</p>
@@ -840,9 +838,9 @@ C_0-P_0=S_0-D_0-Ke^{-rT}.
 <h3>用一筆交易證明，而不是說「價格怪怪的」</h3>
 <p>若 $S_0=100,K=100,r=0,C_0=12,P_0=8$，A 成本112，B成本108。賣出 A（賣買權、借入100），買入 B（買股票、買賣權），今天淨收4；到期兩組合付款完全抵消。把4存起來即可鎖住利益。若只有中間價顯示價差，卻不能在該價成交，仍不能證明可執行套利。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試時如何用30秒回答？</p></div>
-<div class="exans">
-<p>我會先建立買權加零息債，以及股票加賣權兩個組合；它們到期都支付股價與履約價中的較大者，所以無套利下今天價格相同。標準等式適用於同標的、同履約價與同到期的歐式選擇權，並需調整股息與融資成本。它來自現金流複製，不依賴 B–S 的分布假設；美式與交易摩擦下則不能直接套精確等式。</p>
-</div><div class="note-footer">衍生性金融商品 · 46</div></article><article class="unit" id="s47"><div class="unit-label">衍生性金融商品 · 47</div><h2>47　面試 2｜套利與無套利：可執行的現金流才是證明</h2><div class="origin">
+<div class="exans"><p>Put–Call parity 是相同標的、履約價與到期日的歐式買權、賣權、股票和無風險債券之間的價格關係。無股利時，買權加上一筆到期可領履約價的存款，等於賣權加股票，也就是 $C+Ke^{-rT}=P+S_0$。</p>
+<p>理由是到期時，不管股價高於或低於履約價，兩個組合都給我股價與履約價之中較大的那個。既然每個狀態的付款相同，今天價格就應相同，否則可以買便宜組合、賣貴組合，把差價鎖定。</p>
+<p>等式需要同樣的契約條件，以及可借貸、交易與必要放空、沒有足以吃掉差價的成本等條件。有股利要調整股票持有期間收到的股利，美式有提前履約權，通常不能直接套這個等式。這個關係不需要先假設股價是常態，也不需要 B–S 模型。</p><p><a href="interview.html#q01">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 46</div></article><article class="unit" id="s47"><div class="unit-label">衍生性金融商品 · 47</div><h2>47　面試 2｜套利與無套利：可執行的現金流才是證明</h2><div class="origin">
 <p>面試補充，銜接<a class="xref" href="#s06">第 06 節</a>的教材套利表。一般模型的可容許策略與等價鞅測度為延伸。</p>
 </div>
 <p>套利（arbitrage）是一個<strong>可實行、把所有成本算完後，不需淨投入且不承擔虧損可能，卻有正機率取得正收益</strong>的策略。用將初始收入存入銀行後的零淨投入表示，可寫為
@@ -857,9 +855,9 @@ V_0=0,\qquad V_T\ge0\ \text{幾乎必然},\qquad \mathbb P(V_T&gt;0)&gt;0.
 <p>實作時要列出每一腿在今天、途中、到期的現金流：買入付賣價、賣出收買價，計入借券費、股息補償、融資、保證金與交割。中途追加保證金可能使策略無法持續，即使到期理論付款互抵。連續時間還需限制策略為可容許（admissible），排除靠無限信用、不斷加倍下注的形式漏洞。</p>
 <p>在有限離散市場的標準條件下，無套利對應存在等價的風險中立機率，使折現資產價格成為鞅；完備市場再使此測度及可複製請求權價格唯一。一般連續時間的精確定理需更強的無免費午餐條件及技術假設。<strong>無套利不等於市場完備，也不等於每種不可複製商品都有唯一價格。</strong></p>
 <div class="exbox"><span class="tag">題目</span><p>面試時如何說明「可以用套利」的判準？</p></div>
-<div class="exans">
-<p>先找出相同或可比較的逐狀態現金流，再確認多空、融資及交割可實行。若價差扣除所有成本後仍讓零投入策略沒有下檔、又有正收益，才是套利。無套利定價是利用這種機會不應存在，約束價格；它不要求我能預測未來股價方向。</p>
-</div><div class="note-footer">衍生性金融商品 · 47</div></article><article class="unit" id="s48"><div class="unit-label">衍生性金融商品 · 48</div><h2>48　面試 3｜Martingale、independent 與 zero correlation</h2><div class="origin">
+<div class="exans"><p>套利是可執行的自融資策略，初始不需淨投入，未來在所有可能狀態不虧損，且至少有正機率獲利；也可以等價地把今天先拿到錢、未來不用淨付款的策略視為套利。重點是扣除融資與交易成本後，利潤仍由契約現金流鎖定。</p>
+<p>例如兩個組合到期付款完全一樣，價格卻不同，我可以買便宜的、賣貴的，讓未來收支相抵。無套利定價就是用這種比較限制合理價格。如果能用股票與借貸完全複製選擇權，選擇權價格就必須等於複製成本。</p>
+<p>覺得股票被低估、預期它會漲，仍然可能賠錢，所以是承擔風險的投資，未必是套利。現在和未來價格分配不同也不代表套利，因為時間價值、風險補償與不確定性本來就會讓分配不同。</p><p><a href="interview.html#q02">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 47</div></article><article class="unit" id="s48"><div class="unit-label">衍生性金融商品 · 48</div><h2>48　面試 3｜Martingale、independent 與 zero correlation</h2><div class="origin">
 <p>面試補充，銜接<a class="xref" href="#s23">第 23 節</a>。定義核對：<a href="https://math.mit.edu/~sheffield/2017600/martingalenotes.pdf">MIT martingale 講義</a>。另可切換回歸與時間數列的「白噪音、獨立與不可預測」單元。</p>
 </div>
 <p>鞅（martingale）必須相對於資訊集 $\mathcal F_t$ 和機率測度來說。過程 $M_t$ 要在 t 時已知、具有有限絕對期望，且對 $s&lt;t$ 滿足
@@ -878,9 +876,9 @@ E[(M_t-M_s)M_s]=E\{M_sE[M_t-M_s\mid\mathcal F_s]\}=0,
 <p>平方可積鞅的不同期增量互不相關，因未來增量的條件均值零。但零相關只排除線性關係。若 $X\sim N(0,1)$、$Y=X^2-1$，則 $\operatorname{Cov}(X,Y)=0$，卻有 $E(Y\mid X)=X^2-1$，完全能由 X 預測。若把 X、Y 當兩期增量，累加後不具有所需的鞅性。只有在適當的<strong>聯合高斯</strong>設定下，零共變異才可推出獨立；各變數分別常態不等於聯合高斯。</p>
 <p>在無股息 B–S 下，$e^{-rt}S_t$ 在風險中立測度 $\mathbb Q$ 下為鞅；實際測度 $\mathbb P$ 下若股票期望成長率為 $\mu\ne r$，它通常不是鞅。有股息時還要處理折現累積收益，不能只看除息股價。說「股價是鞅」時，面試官很可能追問：哪個股價、是否折現、在哪個測度、根據哪些資訊？</p>
 <div class="exbox"><span class="tag">題目</span><p>請用一句話串起三個概念。</p></div>
-<div class="exans">
-<p>鞅要求未來增量的條件均值為零；零均值且獨立於過去的增量可保證鞅，但鞅不要求增量獨立。平方可積時鞅增量互不相關，但零相關不足以推出鞅，而且鞅水準通常仍相關。</p>
-</div><div class="note-footer">衍生性金融商品 · 48</div></article><article class="unit" id="s49"><div class="unit-label">衍生性金融商品 · 49</div><h2>49　面試 4｜Weak／strong stationary：與鞅問的不是同一件事</h2><div class="origin">
+<div class="exans"><p>Martingale 是在指定機率與資訊下，已知現在所有資訊後，未來值的條件期望等於現在值的過程。也就是資訊可以告訴我波動多大，但不能讓我預測下一步的平均增量是正還是負。</p>
+<p>獨立比這個條件強：若增量彼此獨立、平均為零，累加起來會是 martingale；但 martingale 的增量不必獨立，因為明天的波動大小仍可以受今天影響。在二階動差存在時，不同時點的 martingale 增量互不相關，但水準本身可以高度相關。零相關只排除線性關係，更不等於獨立。</p>
+<p>金融定價常說折現資產價格在風險中立機率下是 martingale，是指定機率下的定價性質，不是說真實世界股價沒有風險溢酬。</p><p><a href="interview.html#q03">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 48</div></article><article class="unit" id="s49"><div class="unit-label">衍生性金融商品 · 49</div><h2>49　面試 4｜Weak／strong stationary：與鞅問的不是同一件事</h2><div class="origin">
 <p>面試補充；延伸使用既有回歸與時間數列第16–17節的定義與反例。</p>
 </div>
 <p>平穩性（stationarity）問的是把時間原點往後移，統計規則是否保持相同；鞅問的是知道過去後，未來條件均值如何變。兩個問題不能互換。</p>
@@ -924,9 +922,9 @@ E(X_t)=\mu,\qquad \operatorname{Cov}(X_t,X_{t+h})=\gamma(h).
 </table></div>
 <p>還有一個有力的追問：非平凡、平方可積的鞅能否同時弱平穩？因鞅增量與過去正交，$E[(M_t-M_s)^2]=E(M_t^2)-E(M_s^2)$；弱平穩使右側為零，因此每個固定 s、t 間 $M_t=M_s$ 幾乎必然。也就是在這些條件下，只能沒有真正的時間變動；可以是每條路徑各自維持某個隨機常數。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試時如何避免把 stationary 說成「沒有趨勢」？</p></div>
-<div class="exans">
-<p>先給弱平穩的有限二階矩、固定均值與只依間距的共變異，再說嚴格平穩要求全部有限維聯合分布平移不變。沒有肉眼趨勢不夠，例如零漂移隨機漫步的均值固定，但變異隨時間增加，仍不平穩。</p>
-</div><aside class="course-bridge">接著比較：<a href="../regression/index.html#s16">平穩與遍歷</a> · <a href="../regression/index.html#s17">白噪音與獨立</a></aside><div class="note-footer">衍生性金融商品 · 49</div></article><article class="unit" id="s50"><div class="unit-label">衍生性金融商品 · 50</div><h2>50　面試 5｜B–S 的五個輸入，分別在控制什麼？</h2><div class="origin">
+<div class="exans"><p>平穩性是在說資料的機率規律是否隨時間改變。弱平穩要求平均固定、有限變異數固定，而且兩期的共變異只取決於相隔多久，不取決於是哪一年。嚴格平穩則要求任意多個時點的聯合分配，在全部往後平移後都不變。</p>
+<p>我們需要它，是因為要用過去資料估計今天和未來的規律。如果平均或波動結構一直變，直接把十年前和今天混在一起估計就可能失準。不過平穩不是每一期數值一樣，也不是各期獨立；平穩 AR(1) 仍可有自我相關。</p>
+<p>嚴格平穩加有限二階動差可推出弱平穩，反過來一般不成立。隨機漫步的變異數隨時間累積，所以水準通常不平穩；它的一階差分若是同分配獨立增量，則可以平穩。</p><p><a href="interview.html#q04">讀例子與面試追問</a></p></div><aside class="course-bridge">接著比較：<a href="../regression/index.html#s16">平穩與遍歷</a> · <a href="../regression/index.html#s17">白噪音與獨立</a></aside><div class="note-footer">衍生性金融商品 · 49</div></article><article class="unit" id="s50"><div class="unit-label">衍生性金融商品 · 50</div><h2>50　面試 5｜B–S 的五個輸入，分別在控制什麼？</h2><div class="origin">
 <p>面試補充，銜接第 26–34 節。本節先採無股息歐式買權，避免把不同版本的輸入混在一起。</p>
 </div>
 <p>基本 Black–Scholes 模型將歐式買權寫為 $C_0=C(S_0,K,T,r,\sigma)$。若今天不是0，以剩餘期間 $\tau=T-t$ 取代 T。五個輸入都要同一貨幣與時間尺度；本篇利率連續複利、時間以年、sigma 年化。</p>
@@ -969,9 +967,8 @@ E(X_t)=\mu,\qquad \operatorname{Cov}(X_t,X_{t+h})=\gamma(h).
 <p>這裡 sigma 不是股價本身的標準差，也不是平均報酬。若每日對數報酬在常數波動、iid近似下標準差為1%，以一年252個交易日年化，sigma 約為 $0.01\sqrt{252}=15.87\%$；要乘平方根而非252，因獨立增量的<strong>變異</strong>才按時間相加。</p>
 <p>若有連續股息率 q，B–S–Merton 版本就多一個輸入 q；美式、離散股息、外匯、期貨選擇權的形式與輸入也需相應調整。面試問「五個」通常是在問無股息基本版本，最好先交代這個範圍。期限增加是否使價格上升也需指明契約及利率、股息條件，不要把所有選擇權一概而論。</p>
 <div class="exbox"><span class="tag">題目</span><p>為什麼沒有真實期望報酬率 mu？</p></div>
-<div class="exans">
-<p>在 B–S 假設下可用股票與債券動態複製選擇權，局部避險把股價風險及與其相連的 mu 項抵消，價格由複製成本決定。這不代表真實世界股票只賺無風險利率；那是風險中立定價表示，見<a class="xref" href="#s58">第 58 節</a>。</p>
-</div><div class="note-footer">衍生性金融商品 · 50</div></article><article class="unit" id="s51"><div class="unit-label">衍生性金融商品 · 51</div><h2>51　面試 6｜隱含波動率：把價格翻譯成模型參數</h2><div class="origin">
+<div class="exans"><p>無股利歐式選擇權的 B–S 價格使用五個輸入：目前股價、履約價、距離到期的時間、無風險利率，以及年化波動率。買權在股價較高、履約價較低時通常更有價值；波動率越大，上漲的可能利益增加，而買方最大到期損失仍受權利金限制，所以買權和賣權價格都隨波動率增加。</p>
+<p>時間與波動率必須使用一致單位，例如時間用年、波動率也用年化。若股票配息，還要加股息或股息率。真實世界預期報酬率不在這五個輸入裡，是因為複製避險和無套利把股票風險溢酬從定價方程中消去，不是因為股票實際報酬一定等於無風險利率。</p><p><a href="interview.html#q05">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 50</div></article><article class="unit" id="s51"><div class="unit-label">衍生性金融商品 · 51</div><h2>51　面試 6｜隱含波動率：把價格翻譯成模型參數</h2><div class="origin">
 <p>面試補充，銜接<a class="xref" href="#s36">第 36 節</a>；實際估計前需先確認契約型態、報價與利率股息輸入。</p>
 </div>
 <p>隱含波動率（implied volatility, IV）是令指定定價模型的價格等於觀察市場價格的波動率。無股息歐式買權中，其定義是
@@ -987,9 +984,8 @@ C_{BS}(S_0,K,T,r,\sigma_{IV})=C_{mkt}.
 <p>等於下界可能只對應 sigma=0 的邊界解；等於上界通常只能以 sigma 趨無窮逼近；超出範圍則沒有這個模型內的有效解。這時先查報價、單位、股息與契約，不把演算法未收斂當成「波動率一定很大」。</p>
 <p>買價與賣價通常會對應不同 IV，所以報一個中間價 IV 不等於真能用那個價格成交。深度價內／價外或近到期時 vega 小，價格只差一點點就能造成很大的 IV 差異：$\Delta\sigma\approx\Delta C/\mathrm{Vega}$。因此價格精度、資料同步與流動性直接決定反推的穩定性。</p>
 <div class="exbox"><span class="tag">題目</span><p>市場有不同履約價的 IV，是否違反「波動率只有一個」？</p></div>
-<div class="exans">
-<p>若所有期權都嚴格服從同一常數 sigma 的 B–S，才會反推相同值。實際 IV 形成微笑／偏斜與期限結構，表示市場價格不能被單一常數波動參數描述。IV 是逐契約的模型等價報價，不是每個履約價對應一支不同的實體股票。</p>
-</div><div class="note-footer">衍生性金融商品 · 51</div></article><article class="unit" id="s52"><div class="unit-label">衍生性金融商品 · 52</div><h2>52　面試 7｜IV 為什麼要數值求根？怎樣算才穩？</h2><div class="origin">
+<div class="exans"><p>隱含波動率是把市場選擇權價格代進定價模型，反過來找出能讓模型價格等於市場價格的波動率。它不是直接從過去股價算出來的標準差，而是把目前市場報價轉成模型中的波動率尺度，方便比較不同選擇權的貴便宜。</p>
+<p>計算時先固定股價、履約價、到期時間、利率和股利，再找出讓 B–S 價格和市場價相同的 sigma。對一般非退化歐式選擇權，價格隨 sigma 單調增加，因此有效範圍內可以找到唯一的有限解。實務要先檢查契約類型、買賣價差與無套利界限，否則錯誤報價可能根本沒有合理的解。</p><p><a href="interview.html#q06">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 51</div></article><article class="unit" id="s52"><div class="unit-label">衍生性金融商品 · 52</div><h2>52　面試 7｜IV 為什麼要數值求根？怎樣算才穩？</h2><div class="origin">
 <p>面試補充，銜接<a class="xref" href="#s36">第 36 節</a>。算法示例使用同一歐式無股息定價式；二分法、Newton 與 Brent 為數值方法補充。</p>
 </div>
 <p>一般沒有把普通 B–S 價格反解為 sigma 的簡單通用閉式公式。困難不是未知數很多，而是 sigma 同時在 $d_1,d_2$ 的分母、平方項以及常態累積函數內，無法像線性方程一樣移項隔離。可以用近似式或特殊情況的反解，但一般任意履約價仍用求根。</p>
@@ -1003,9 +999,8 @@ C_{BS}(S_0,K,T,r,\sigma_{IV})=C_{mkt}.
 <p>以 $S_0=K=100,r=5\%,T=1$、市場價約10.4506為例，sigma=10% 算約6.8050，30%算約14.2313，故根在兩者間；中點20%算約10.4506，已回到報價精度內。程式應同時檢查價格殘差、波動區間寬度、最大迭代次數與輸入有效性。</p>
 <p>特例也值得知道：若零利率、零股息且 $S_0=K$，有 $C/S_0=2N(\sigma\sqrt T/2)-1$，可用逆常態函數得到 $\sigma=2N^{-1}[(1+C/S_0)/2]/\sqrt T$。因此面試最精確的說法是「一般無簡單通用閉式反解，通常數值求根」，而非宣稱所有情況都絕對不可能直接反解。</p>
 <div class="exbox"><span class="tag">題目</span><p>你會在實作選什麼方法？</p></div>
-<div class="exans">
-<p>先驗證價格上下界與契約輸入，再用有根區間的二分或 Brent；若加 Newton 加速，會監控 vega 與步長並保留退回區間法的機制。收斂要看代回價格是否符合容忍誤差，不只看 sigma 小數位變化。</p>
-</div><div class="note-footer">衍生性金融商品 · 52</div></article><article class="unit" id="s53"><div class="unit-label">衍生性金融商品 · 53</div><h2>53　面試 8｜三個月 IV 能否預測三個月後波動？</h2><div class="origin">
+<div class="exans"><p>一般的 B–S 隱含波動率沒有方便的封閉解，所以把它當成求根問題。二分法先找一個價格偏低、一個價格偏高的 sigma，每次取中間值，穩定但較慢。Newton 法利用價格對 sigma 的導數 Vega 修正猜值，通常較快，但 Vega 太小時可能跳出合理範圍。實務可用 Brent 法，結合區間保護和較快的插值。</p>
+<p>我會先檢查價格在模型可達範圍內，再建立夾住根的區間，最後同時檢查價格誤差和參數變動是否夠小。深度價內、價外或快到期時 Vega 可能很小，即使價格只差一點，反解出的 IV 也可能差很多。</p><p><a href="interview.html#q07">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 52</div></article><article class="unit" id="s53"><div class="unit-label">衍生性金融商品 · 53</div><h2>53　面試 8｜三個月 IV 能否預測三個月後波動？</h2><div class="origin">
 <p>面試補充；風險溢酬概念參照 <a href="https://www.bis.org/publications/volatility-concepts-and-risk-premium">BIS 波動率說明</a>，並串接回歸與時間數列的 GARCH 與滾動驗證。</p>
 </div>
 <p>可以當作預測資訊，但不能把它當成未來已知的波動率。回答前先拆開兩個目標：「未來三個月整段期間的實現波動」與「三個月後那一天，或從那天起一個月的波動」。今天三個月到期的選擇權，主要包含<strong>現在到三個月到期</strong>整段期間的定價資訊，不是直接報三個月後那一瞬間的風險。</p>
@@ -1023,9 +1018,8 @@ v_{forward}(T_1,T_2)=\frac{T_2v(T_2)-T_1v(T_1)}{T_2-T_1}.
 這是總變異相減再除以期間，不是兩個波動率直接相減；也不能無條件用兩個 ATM 的 B–S IV 代入就宣稱精確得到遠期實現波動。</p>
 <p>實證上可比較歷史波動、GARCH、IV 及組合預測：以當時已知資訊估計 $RV_{t,H}=a+b\,IV_t^2+u_{t,H}$，採滾動樣本外驗證。重疊的三個月結果會相依，推論需處理重疊誤差；不能把每一天的三個月預測當成獨立觀測。是否改善預測是資料問題，不能先保證 IV 永遠勝過所有方法。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試的精簡回答？</p></div>
-<div class="exans">
-<p>三個月 IV 可以作為未來三個月平均風險的前瞻訊號，但不直接等於三個月後某一天的波動，也不保證無偏。它含風險溢酬、模型及流動性因素；我會先對齊預測期間與年化定義，再用滾動樣本外結果檢查它相對於歷史波動或 GARCH 的預測價值。</p>
-</div><div class="note-footer">衍生性金融商品 · 53</div></article><article class="unit" id="s54"><div class="unit-label">衍生性金融商品 · 54</div><h2>54　面試 9｜B–S 為何拆成兩項？N(d₁) 與 N(d₂) 是什麼？</h2><div class="origin">
+<div class="exans"><p>IV 含有市場對未來不確定性的資訊，所以可以當預測變數，但不能直接當成一定會實現的波動率。因為選擇權價格除了未來波動，還包含風險補償、供需與模型影響；定價使用的風險中立機率，也和預測真實結果的機率不同。</p>
+<p>還要先釐清「三個月」指什麼。三個月到期選擇權的 IV，主要對應現在到三個月這整段期間的波動，不是三個月那一天或之後一個月的波動。要預測未來三個月的實現變異數，我會用相同期間的 IV、歷史波動或 GARCH 做樣本外比較，讓資料決定哪個預測較好。</p><p><a href="interview.html#q08">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 53</div></article><article class="unit" id="s54"><div class="unit-label">衍生性金融商品 · 54</div><h2>54　面試 9｜B–S 為何拆成兩項？N(d₁) 與 N(d₂) 是什麼？</h2><div class="origin">
 <p>面試補充，重組第 21、28、31 節的推導。風險中立表示可參照 <a href="https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/d19208c017ada04f9261cfb41ab8d702_MIT18_S096F13_lecnote19.pdf">MIT B–S 講義</a>；以下用同一付款逐步拆解。</p>
 </div>
 <p>先不要背 $S_0N(d_1)-Ke^{-rT}N(d_2)$。買權到期的實際交易是：「只有股價高於 K 時，拿到一股股票，同時付 K 元。」用指示函數 $I=\mathbf1_{\{S_T&gt;K\}}$ 表示那個開關：
@@ -1068,9 +1062,9 @@ e^{-rT}E^{\mathbb Q}(S_TI)=S_0\int_{-d_1}^{\infty}\phi(u)\,du=S_0N(d_1).
 <p>第二種是動態複製的今天持倉：無股息時 Delta 為 $N(d_1)$，持有這麼多股花 $S_0N(d_1)$，另借入 $Ke^{-rT}N(d_2)$，淨成本是買權價。但持股與借款須隨時間和股價調整；不能把今天這組固定持倉放到到期，就宣稱所有終值仍精確等於買權。</p>
 <p>例如 $S_0=K=100,r=5\%,T=1,\sigma=20\%$ 時，$d_1=0.35,d_2=0.15$，$N(d_1)\approx0.63683$、$N(d_2)\approx0.55962$。收到股票那項約63.6831，付履約款那項約53.2325，差為10.4506。它不是「63.7%真實上漲機率減55.96%真實履約機率」。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試時怎樣回答最有邏輯？</p></div>
-<div class="exans">
-<p>我會先把到期報酬拆成在價內時收股票、同時付 K。固定付款可用風險中立履約機率 N(d₂) 加權；股票付款則不能把股價與履約事件當獨立，需按股價加權，積分後得到 S₀N(d₁)。另一個解讀是今天的 Delta 股票部位減融資部位，但複製必須動態調整。</p>
-</div><div class="note-footer">衍生性金融商品 · 54</div></article><article class="unit" id="s55"><div class="unit-label">衍生性金融商品 · 55</div><h2>55　面試 10｜為什麼理論價和市場價不同？</h2><div class="origin">
+<div class="exans"><p>買權到期只有在股價高於履約價時才會履約。履約時我拿到一股股票，同時支付履約價，所以報酬可以拆成「履約時拿到的股票」減掉「履約時支付的現金」。B–S 的兩項，就是分別計算這兩個有條件現金流的現值。</p>
+<p>第二項 $Ke^{-rT}N(d_2)$ 是履約價的現值乘風險中立履約機率。第一項 $S_0N(d_1)$ 是只有履約才交付股票這個請求權的價值。它不能直接用股價乘同一個履約機率，因為會履約的狀態正好是股票比較貴的狀態，股票價值和是否履約有關，因此加權後出現不同的 $N(d_1)$。</p>
+<p>無股利 B–S 下，$N(d_1)$ 也等於 Delta，也就是目前每張買權用多少股票做局部避險；但不能把它說成真實世界的履約機率。</p><p><a href="interview.html#q09">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 54</div></article><article class="unit" id="s55"><div class="unit-label">衍生性金融商品 · 55</div><h2>55　面試 10｜為什麼理論價和市場價不同？</h2><div class="origin">
 <p>面試補充，銜接第 32、35、36 節；以模型假設與可交易報價的差異分析。</p>
 </div>
 <p>先分清楚你把哪個 sigma 放進模型。如果使用歷史波動率，B–S 價格與市場不同可能反映市場對未來、尾部風險與供需的評價不同；若已用同一市場價反推出 IV，再代回同一模型與同一其他輸入，理應在數值誤差內回到原價。後者是校準的定義，不是模型成功預測了價格。</p>
@@ -1080,9 +1074,8 @@ e^{-rT}E^{\mathbb Q}(S_TI)=S_0\int_{-d_1}^{\infty}\phi(u)\,du=S_0N(d_1).
 <p>先確認報價時間、買賣方向、履約方式、股息與單位，再查基本無套利界限與 Put–Call parity；接著看 IV 曲面是否呈現系統性偏斜與期限結構，再選合適模型和避險方式。局部波動（local volatility）用股價與時間決定瞬時波動；隨機波動（stochastic volatility）再加一個風險狀態；跳躍模型加入突發價格變動。它們解決不同限制，也增加參數與校準、模型風險，不能只因複雜就保證更好。</p>
 <p>無套利是對可交易現金流的一致性限制；某個模型的準確性則取決於它的動態與交易假設。<strong>違反某個 B–S 報價，不必然違反無套利。</strong> 真正要稱套利，仍須提出在實際限制下可維持、逐狀態無虧損的交易，見<a class="xref" href="#s47">第 47 節</a>。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試時不能只說「因為現實不符合假設」，還能補什麼？</p></div>
-<div class="exans">
-<p>我會具體指出常數 sigma、無跳躍及連續無成本避險的落差，並檢查契約、股息、報價時間與 bid–ask。若 sigma 是由該市場價反推的 IV，代回同模型應相符；真正的模型檢驗要看跨契約一致性、樣本外價格或避險表現，而不是同一報價的校準誤差。</p>
-</div><div class="note-footer">衍生性金融商品 · 55</div></article><article class="unit" id="s56"><div class="unit-label">衍生性金融商品 · 56</div><h2>56　面試 11｜怎樣估計未來 sigma？先決定預測目標</h2><div class="origin">
+<div class="exans"><p>B–S 是在常數波動率、連續價格路徑、可連續無成本避險等假設下的價格。現實可能有波動率變動、價格跳躍、流動性與交易成本，股利、利率、提前履約或契約規格也可能和輸入不一致，所以模型價格會偏離市場。</p>
+<p>我會先檢查輸入與契約，再看模型假設。特別是，如果我用歷史波動率算 B–S，價格不同可能只是市場對未來風險的評價不同；如果我已經用同一筆市場價反解 IV，再代回同一模型，理論上本來就應重現那筆價格。因此 IV 校準成功不表示模型真的能預測未來，也不代表其他履約價都定得準。</p><p><a href="interview.html#q10">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 55</div></article><article class="unit" id="s56"><div class="unit-label">衍生性金融商品 · 56</div><h2>56　面試 11｜怎樣估計未來 sigma？先決定預測目標</h2><div class="origin">
 <p>面試補充，串接回歸與時間數列的 ARCH、GARCH 與預測評估。方法比較為教學延伸。</p>
 </div>
 <p>先問是預測下一日條件變異、未來三個月平均變異，還是要把一個 sigma 放進 B–S 做報價。真實機率下的風險預測、風險中立定價參數以及已實現樣本標準差，不能因為都叫 volatility 就視為同一物件。</p>
@@ -1135,9 +1128,8 @@ e^{-rT}E^{\mathbb Q}(S_TI)=S_0\int_{-d_1}^{\infty}\phi(u)\,du=S_0N(d_1).
 將其開根號得到常見的 RMS 波動尺度。這裡先加總變異再開根號，不能直接平均每日標準差來替代。由於根號非線性，$\sqrt{E_t(RV)}$ 一般也不等於 $E_t(\sqrt{RV})$；預測變異與預測波動率的最適答案會依損失函數而異。</p>
 <p>評估時用當時可得資訊滾動預測，以未來實現變異或合適代理變數檢查；可比較變異 MSE 或 $L(v,\hat v)=v/\hat v+\log\hat v$ 形式的 QLIKE（忽略只依 v 的常數項，且 $\hat v&gt;0$）。代理本身也有測量誤差。若最終用途是選擇權交易，還要看扣除成本的避險與定價表現，而非只報樣本內擬合。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試會怎麼提出可落地的方案？</p></div>
-<div class="exans">
-<p>先以歷史波動作基準，再用 GARCH 捕捉波動叢聚，若有選擇權資料則加入同期限 IV。把預測目標與年化尺度對齊，採滾動樣本外比較，並留意風險溢酬與制度變化。沒有一個方法可在所有市場、期限與損失函數下保證最佳。</p>
-</div><aside class="course-bridge">深入方法：<a href="../regression/index.html#s29">ARCH</a> · <a href="../regression/index.html#s30">GARCH</a> · <a href="../regression/index.html#s28">預測驗證</a></aside><div class="note-footer">衍生性金融商品 · 56</div></article><article class="unit" id="s57"><div class="unit-label">衍生性金融商品 · 57</div><h2>57　面試 12｜小朋友也能懂的 B–S：這張票能用什麼做出來？</h2><div class="origin">
+<div class="exans"><p>我會先定義要預測的是下一天，還是未來三個月整段的變異數。最簡單是歷史移動視窗標準差，假設近期資料有代表性；EWMA 讓近期報酬權重較高，可以較快反應波動變化；GARCH 利用大波動常接著大波動的群聚現象，預測條件變異數。若有高頻資料，可以用實現波動率與 HAR 類模型；也可加入選擇權 IV 的前瞻資訊。</p>
+<p>沒有一個方法在所有期間都最好。我會用滾動或擴張視窗做樣本外預測，確保每次只使用當時已知道的資料，再用一致期間與單位比較誤差。若要預測三個月，應累積各期預測變異數，不能把明天的 sigma 直接當成三個月的 sigma。</p><p><a href="interview.html#q11">讀例子與面試追問</a></p></div><aside class="course-bridge">深入方法：<a href="../regression/index.html#s29">ARCH</a> · <a href="../regression/index.html#s30">GARCH</a> · <a href="../regression/index.html#s28">預測驗證</a></aside><div class="note-footer">衍生性金融商品 · 56</div></article><article class="unit" id="s57"><div class="unit-label">衍生性金融商品 · 57</div><h2>57　面試 12｜小朋友也能懂的 B–S：這張票能用什麼做出來？</h2><div class="origin">
 <p>面試補充；以自編單期二項例銜接第 17–19、26 節，再區分簡化例與連續時間 B–S。</p>
 </div>
 <p>想像有張「一年後可以花100元買一件玩具」的票。到時玩具值120元，票幫你省20元；只值80元，你不使用它，票的付款是零。問題不是今天這張票「聽起來值多少」，而是能不能用別的東西，做出同樣的兩種結果。</p>
@@ -1174,9 +1166,9 @@ e^{-rT}E^{\mathbb Q}(S_TI)=S_0\int_{-d_1}^{\infty}\phi(u)\,du=S_0N(d_1).
 <p><strong>B–S 是把這種「用股票和借存款做出選擇權」的想法放到連續變動的世界。</strong> 未來不只兩種結果，持有股票的比例也不能永遠一半；當股價、時間改變，就依 Delta 調整。若股價按模型連續變動，能連續交易又沒有成本，這個動態策略可複製到期付款，初始成本就是公式給的價格。</p>
 <p>波動越大，買權為何更有價值？買方保留有利方向的收益，最不利的到期付款只是零；在保持相容均值等比較條件下，這個凸形付款會受益於分散增加。它不是免費獎勵，因一開始需支付較高票價。買方「到期不使用」的權利，正是價值來源的一部分。</p>
 <div class="exbox"><span class="tag">題目</span><p>如果只准說三句話？</p></div>
-<div class="exans">
-<p>選擇權像一張未來可以決定要不要用的購買券。B–S 問的是：今天要多少錢，才能靠股票和借存款、不斷調整，做出和這張券完全一樣的付款？在模型假設成立時，這個複製成本就是合理價格；它不是預言股票將漲到哪裡。</p>
-</div><div class="note-footer">衍生性金融商品 · 57</div></article><article class="unit" id="s58"><div class="unit-label">衍生性金融商品 · 58</div><h2>58　面試 13｜B–S 如何建立？假設如何一步步進入方程？</h2><div class="origin">
+<div class="exans"><p>想像有一張票，讓你明天可以用 100 元買玩具；如果玩具只值 80 元，就不要用票，如果值 120 元，這張票就幫你省 20 元。問題是這張票今天該賣多少錢。</p>
+<p>假設玩具今天值 100，明天只可能值 80 或 120，先忽略利息。我可以買半個玩具、借 40 元，今天自己付 10 元。明天玩具值 120 時，半個賣 60、還 40，剩 20；值 80 時，半個賣 40、還 40，剩零。這個組合在兩種情況都和票一樣，所以票今天就該值 10 元。</p>
+<p>B–S 把這個想法延伸到價格不停變動的世界：不斷調整股票和借貸，做出選擇權的付款，再用做出它的成本定價。它的意義是把「這張權利值多少」變成「用什麼可交易的組合能做出同樣結果」。</p><p><a href="interview.html#q12">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 57</div></article><article class="unit" id="s58"><div class="unit-label">衍生性金融商品 · 58</div><h2>58　面試 13｜B–S 如何建立？假設如何一步步進入方程？</h2><div class="origin">
 <p>面試補充，濃縮並串接第 23–30 節；本節為無股息、常數利率與波動、歐式付款的標準版本。</p>
 </div>
 <p>模型先描述可交易資產，而不是直接猜買權價格。銀行帳戶滿足 $dB_t=rB_tdt$；股票在真實測度下為幾何布朗運動：
@@ -1242,9 +1234,9 @@ mu 消失的原因是風險被股票部位抵消，連同其漂移貢獻一起�
 </table></div>
 <p>B–S 的重要性是把契約付款、可交易避險與價格敏感度放入同一個可計算框架。評價模型時應看它對目標用途是否足夠：簡單歐式的報價尺度與 Greeks 很有用，但不能因閉式公式漂亮就忽略尾部、流動性與動態避險誤差。完備性與假設才是唯一複製價格背後的條件。</p>
 <div class="exbox"><span class="tag">題目</span><p>如何一句話交代建模邏輯？</p></div>
-<div class="exans">
-<p>我先用 GBM 描述股票、用無風險帳戶描述融資，再對選擇權價格用 Itô，選 Delta 消去隨機項，以自我融資與無套利要求剩餘部位賺 r，配上歐式到期付款，才得到 B–S 方程與價格。</p>
-</div><div class="note-footer">衍生性金融商品 · 58</div></article><article class="unit" id="s59"><div class="unit-label">衍生性金融商品 · 59</div><h2>59　延伸追問｜Random walk、布朗運動與股價模型</h2><div class="origin">
+<div class="exans"><p>基本 B–S 假設股價遵循幾何布朗運動、波動率與無風險利率固定，市場可連續交易、可借貸與放空，沒有交易成本，並先考慮無股利歐式選擇權。幾何布朗運動讓股價維持正值，股價的隨機波動由同一個布朗運動驅動。</p>
+<p>接著用 Itô 公式寫出選擇權價格的變動，持有適量股票，把選擇權與股票的隨機項抵銷。既然剩下的自融資組合在瞬間沒有風險，無套利要求它賺無風險利率，因此得到 B–S 方程，再配合到期報酬求出價格。</p>
+<p>它的重要性是把定價與避險連在一起，提供 Delta、Vega 等風險語言；限制則是跳躍、隨機波動和離散交易會留下避險誤差。因此我會把它當成有明確假設的基準模型，再用市場資料檢查哪些假設需要放寬。</p><p><a href="interview.html#q13">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 58</div></article><article class="unit" id="s59"><div class="unit-label">衍生性金融商品 · 59</div><h2>59　延伸追問｜Random walk、布朗運動與股價模型</h2><div class="origin">
 <p>面試補充，銜接第 22–25 節。布朗運動公理核對：<a href="https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/3b97c6b0c282dd9dc024c4c7ffe3fba8_MIT18_S096F13_lecnote17.pdf">MIT Stochastic Processes II</a>。</p>
 </div>
 <p>隨機漫步（random walk）常定義為離散時間的獨立同分布增量累加：$X_n=X_0+\sum_{j=1}^n\xi_j$。最簡單的對稱漫步每次以相同機率走＋1或−1。若增量有均值 m，就有漂移；只有零均值且可積的增量等條件下，對自然資訊集才是鞅。「隨機」不等於「平均沒有方向」。</p>
@@ -1267,6 +1259,6 @@ S_t=S_0e^{(\mu-\sigma^2/2)t+\sigma W_t},\qquad
 所以正的初值保持正，價格呈對數常態；等間隔的對數報酬在常數參數模型下 iid 常態。$-\sigma^2/2$ 是對 log 使用 Itô 的曲率修正，讓 $E(S_t)=S_0e^{\mu t}$，不是任意下修預期報酬。</p>
 <p>布朗路徑連續卻幾乎必然處處不可微，二次變差為時間長度。這說明為何它不是一條只有斜率未知的平滑曲線，也說明 Itô 的二階項不能像一般微積分一樣丟掉。</p>
 <div class="exbox"><span class="tag">題目</span><p>面試最後如何連回 B–S？</p></div>
-<div class="exans">
-<p>隨機漫步用離散時間累加隨機步伐；標準布朗運動是具有連續路徑、獨立常態增量及變異等於時間長度的連續時間過程。B–S 用的是由布朗運動驅動的幾何布朗股價，正股價的對數變動是帶漂移的布朗運動。它的水準不平穩，但模型中的等長對數報酬增量可以平穩且獨立。</p>
-</div><div class="note-footer">衍生性金融商品 · 59</div></article></main><footer>衍生性金融商品 · 文字、公式與重繪圖整合筆記</footer></body></html>
+<div class="exans"><p>隨機漫步通常是在離散時間，把每一期的隨機增量累加起來，例如每次擲硬幣決定往前或往後走一步。布朗運動是在連續時間的隨機過程，從零出發、路徑連續，不重疊期間的增量獨立，長度為 h 的增量服從平均零、變異數 h 的常態分配。</p>
+<p>兩者的連結是，把隨機漫步的時間間隔縮短，同時把每一步的幅度按時間間隔平方根縮小，適當條件下會收斂到布朗運動。布朗運動水準的變異數隨時間增加，所以不是平穩過程；但固定長度的增量具有相同分配。</p>
+<p>B–S 使用的是幾何布朗運動來描述股價，不是直接把可能為負的布朗運動當成股價。它讓對數股價像帶漂移的布朗運動，股價因此保持正值。</p><p><a href="interview.html#q14">讀例子與面試追問</a></p></div><div class="note-footer">衍生性金融商品 · 59</div></article></main><footer>衍生性金融商品 · 文字、公式與重繪圖整合筆記</footer></body></html>
