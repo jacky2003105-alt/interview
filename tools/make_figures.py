@@ -722,10 +722,90 @@ def fx_buckets():
     ax.set_title('壽險業四桶金（2026 年 3 月底）', loc='left', fontsize=10.5)
     save(fig, 'fx_buckets')
 
+# 44. 買賣權平價：兩個便當盒
+def parity():
+    S = np.linspace(40, 160, 300); K = 100
+    fig, axs = plt.subplots(1, 2, figsize=(8, 3.1), sharey=True)
+    ax = axs[0]
+    ax.plot(S, np.maximum(S - K, 0), color=GOLD, lw=1.3, ls='--', label='買權')
+    ax.plot(S, np.full_like(S, K), color=GREY, lw=1.3, ls=':', label='存款（到期 100）')
+    ax.plot(S, np.maximum(S, K), color=GREEN, lw=2.4, label='合計')
+    ax.set_title('盒 A：買權＋存款', loc='left', fontsize=10.5)
+    ax = axs[1]
+    ax.plot(S, np.maximum(K - S, 0), color=RED, lw=1.3, ls='--', label='賣權')
+    ax.plot(S, S, color=BLUE, lw=1.3, ls=':', label='股票')
+    ax.plot(S, np.maximum(S, K), color=GREEN, lw=2.4, label='合計')
+    ax.set_title('盒 B：賣權＋股票', loc='left', fontsize=10.5)
+    for ax in axs:
+        ax.set_xlabel('到期股價'); ax.legend(frameon=False, fontsize=8.5, loc='upper left'); ax.set_ylim(0, 170)
+    axs[0].set_ylabel('到期拿到的錢')
+    save(fig, 'parity')
+
+# 45. 兩資產的效率前緣
+def frontier():
+    m1, m2, s1, s2 = .06, .10, .20, .30; w = np.linspace(0, 1, 200)
+    fig, ax = plt.subplots(figsize=(7.2, 3.4))
+    for rho, col in [(1, GREY), (.5, GOLD), (0, BLUE), (-1, GREEN)]:
+        sp = np.sqrt(w**2 * s1**2 + (1 - w)**2 * s2**2 + 2 * w * (1 - w) * rho * s1 * s2)
+        mp = w * m1 + (1 - w) * m2
+        ax.plot(sp * 100, mp * 100, color=col, lw=1.8, label=f'相關係數 {rho:g}')
+    ax.scatter([20, 30], [6, 10], color=INK, zorder=5)
+    ax.text(20.6, 5.8, '甲：波動 20%、報酬 6%', fontsize=9); ax.text(26, 10.25, '乙：波動 30%、報酬 10%', fontsize=9)
+    ax.set_xlabel('組合波動（%）'); ax.set_ylabel('組合預期報酬（%）'); ax.set_xlim(-1, 33)
+    ax.legend(frameon=False, fontsize=9, loc='upper left')
+    save(fig, 'frontier')
+
+# 46. 大數法則：樣本平均越來越穩
+def lln_running():
+    r = np.random.default_rng(12); n = np.arange(1, 10001)
+    fig, ax = plt.subplots(figsize=(7.6, 3.2))
+    for k, col in zip(range(3), [BLUE, GOLD, GREEN]):
+        x = r.random(10000) < .5; idx = np.unique(np.geomspace(1, 10000, 400).astype(int)) - 1
+        ax.plot(n[idx], (np.cumsum(x) / n * 100)[idx], color=col, lw=1.1)
+    nb = np.geomspace(1, 10000, 200); band = 1.96 * .5 / np.sqrt(nb) * 100
+    ax.fill_between(nb, 50 - band, 50 + band, color=LIGHT_GREEN, alpha=.6, label='95% 範圍：越來越窄')
+    ax.axhline(50, color=INK, lw=1, ls='--')
+    ax.set_xscale('log'); ax.set_ylim(20, 80); ax.set_xlabel('丟了幾次（對數刻度）'); ax.set_ylabel('正面比例（%）')
+    ax.text(12, 74, '丟 10 次：比例可能在 20%～80%', fontsize=9.5); ax.text(1500, 58, '丟 1 萬次：幾乎都在 49%～51%', fontsize=9.5)
+    ax.legend(frameon=False, fontsize=9, loc='lower right')
+    save(fig, 'lln_running')
+
+# 47. Risk pool：每人分攤成本的分配
+def pool_dist():
+    from scipy.stats import binom as B
+    fig, axs = plt.subplots(1, 3, figsize=(8.4, 2.9))
+    for ax, n, t in zip(axs, [1, 100, 10000], ['一個人自己承擔', '100 人一起分攤', '1 萬人一起分攤']):
+        k = np.arange(0, max(4, int(n * .01 * 3) + 5)); pmf = B.pmf(k, n, .01); cost = k * 100 / n
+        m = pmf > 1e-4
+        ax.bar(cost[m], pmf[m] * 100, width=(cost[1] - cost[0]) * .8 if n > 1 else 8, color=GREEN if n > 1 else RED)
+        ax.set_title(t, loc='left', fontsize=10.5); ax.set_xlabel('每人要付的錢（萬）')
+        ax.axvline(1, color=INK, ls='--', lw=1)
+    axs[0].set_ylabel('機率（%）'); axs[0].set_xticks([0, 100]); axs[0].text(5, 80, '99%：0\n1%：100 萬', fontsize=9)
+    axs[1].set_xlim(-.3, 5); axs[2].set_xlim(.5, 1.5)
+    axs[1].text(1.8, 25, '大多落在\n0～3 萬', fontsize=9); axs[2].text(1.17, 3.0, '幾乎都在\n1 萬附近', fontsize=9)
+    fig.tight_layout()
+    save(fig, 'pool_dist')
+
+# 48. 統計 × 風險管理流程
+def stats_rm():
+    fig, ax = plt.subplots(figsize=(8.2, 3.3)); ax.axis('off'); ax.set_xlim(0, 10); ax.set_ylim(0, 4)
+    steps = [('辨識', '哪裡會出事？', '探索分析、分群\n異常偵測'), ('衡量', '會損失多少？', '分配、MLE、GLM\nVaR／CTE、EVT\n相關、copula'),
+             ('處理', '怎麼定價、避險、\n準備資本？', '信賴度、貝氏\n蒙地卡羅模擬'), ('監控', '模型還準嗎？', '回測、假設檢定\n樣本外驗證\nA/E 經驗分析')]
+    for i, (a, b, c) in enumerate(steps):
+        x = .3 + i * 2.45
+        ax.add_patch(plt.Rectangle((x, 2.2), 2.1, 1.5, fc=LIGHT_GREEN, ec=GREEN, lw=1.2))
+        ax.text(x + 1.05, 3.35, a, ha='center', fontsize=12, weight='bold'); ax.text(x + 1.05, 2.65, b, ha='center', va='center', fontsize=9)
+        ax.add_patch(plt.Rectangle((x, .2), 2.1, 1.7, fc='#ffffff', ec=BLUE, lw=1.2))
+        ax.text(x + 1.05, 1.05, c, ha='center', va='center', fontsize=9, color=BLUE)
+        if i < 3: ax.annotate('', (x + 2.4, 2.95), (x + 2.1, 2.95), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.3))
+    ax.text(.3, 1.98, '統計工具', fontsize=9, color=BLUE)
+    save(fig, 'stats_rm')
+
 if __name__ == '__main__':
     for f in [tail_var_cte, return_vs_loss, normal_vs_t, var_subadd, cte_same, payoff_basic, payoff_strategies, binomial,
               fia, gmxb, delta_gamma, pooling, duration_gap, survival, reins_layers, copula, kupiec, utility, clt, smile, swap, price_yield, bs_nd, iv_solve,
               ts_stationary, shock_decay, spurious, acf_pacf, rw_drift_fan, coint, garch_cluster, walk_forward, logit, yield_pca, hetero_auto,
               ols_fit, pvalue, iv_dag, chow,
-              nanshan_bridge, merger_capital, covid_vs_auto, fx_buckets]:
+              nanshan_bridge, merger_capital, covid_vs_auto, fx_buckets,
+              parity, frontier, lln_running, pool_dist, stats_rm]:
         f()

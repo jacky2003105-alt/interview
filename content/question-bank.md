@@ -24,7 +24,7 @@
 
 ## 台大財金丙組：口試前兩天先讀這條路
 
-丙組最常把「商品 → 統計衡量 → 避險與資本」串起來問。專區共 26 題：[台大財金丙組：風管×保險×統計](ntuc/interview.html)。
+丙組最常把「商品 → 統計衡量 → 避險與資本」串起來問。專區共 30 題：[台大財金丙組：風管×保險×統計](ntuc/interview.html)。
 
 | 已知考題或高頻題型 | 先讀 | 回答要抓住的重點 |
 |---|---|---|
@@ -35,6 +35,9 @@
 | 台新新光、玉山三商合併在 IFRS 17 與 ICS 下的影響（曾被問過） | [金控併壽險](ntuc/interview.html#q24) | ICS 讓資本缺口必須補；CSM 讓保單價值可量化；合併分散風險但利差損還在 |
 | 防疫保單出了什麼問題、和車體險有何不同（曾被問過） | [防疫保單 vs 車體險](ntuc/interview.html#q25) | 全民同時出險、沒有資料、定額給付、逆選擇；車體險獨立、實損實賠、有自負額 |
 | 台幣走貶對壽險業是不是利多 | [外價金新制與 AC 債券攤銷](ntuc/interview.html#q26) | 利益先進四桶金、匯差分年攤；避險成本下降，但避險比率降低後匯率風險變大 |
+| 統計和風險管理有什麼關聯（雙主修必問） | [統計 × 風管](ntuc/interview.html#q30) | 風管四步驟（辨識、衡量、處理、監控）各對上統計方法：估計、分配與區間、檢定與驗證 |
+| 什麼是大數法則、risk pool | [大數法則](ntuc/interview.html#q27)、[風險集合](ntuc/interview.html#q28) | 平均穩定、不是次數扳回；每人分攤的標準差按 1÷√n 縮小；逆選擇與共同風險會讓池子失敗 |
+| 大數據與小數據 | [大數據 vs 小數據](ntuc/interview.html#q29) | 資料多只減隨機誤差、減不了偏誤；樣本少時用信賴度、貝氏、極值理論 |
 | 長壽風險、年金商品 | [長壽風險×GMxB×FIA](ntuc/interview.html#q01)、[保險經營版](insurance/interview.html#q12) | 個人與公司兩種長壽風險；台灣只准 GMDB；FIA 研議中 |
 | 保證商品與選擇權 | [GMxB 是賣出賣權](ntuc/interview.html#q02)、[GMMB 的 B–S 定價](ntuc/interview.html#q19)、[FIA 機制](ntuc/interview.html#q04) | 把條款寫成 payoff；利率低、波動高時保證變貴 |
 | 風管與統計的交集 | [大數法則與相關性](ntuc/interview.html#q10)、[GLM](ntuc/interview.html#q11)、[信賴度](ntuc/interview.html#q12)、[厚尾](ntuc/interview.html#q13)、[VaR 回測](ntuc/interview.html#q14)、[copula](ntuc/interview.html#q15) | 每個統計工具都對應一個保險決策 |
