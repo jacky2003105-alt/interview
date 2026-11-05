@@ -649,9 +649,83 @@ def chow():
     ax.legend(frameon=False, fontsize=9, loc='upper left')
     save(fig, 'chow')
 
+# 40. 南山人壽 IFRS 17 轉換：淨值怎麼變（依報導數字推算）
+def nanshan_bridge():
+    steps = [('轉換前淨值', 3571, 'base'), ('高利率舊保單\n負債改按現時利率', -691, 'd'), ('金融資產\n重新指定', 54, 'd'),
+             ('轉換後\n帳面淨值', 2934, 'base'), ('加回稅後 CSM\n（3,748×80%）', 2998, 'd'), ('調整後淨值', 5932, 'base')]
+    fig, ax = plt.subplots(figsize=(8, 3.4)); run = 0
+    for i, (lab, v, kind) in enumerate(steps):
+        if kind == 'base':
+            ax.bar(i, v, color=INK if i < 5 else GREEN, width=.6); run = v; ax.text(i, v + 80, f'{v:,}', ha='center', fontsize=10)
+        else:
+            lo = run if v > 0 else run + v
+            ax.bar(i, abs(v), bottom=lo, color=GREEN if v > 0 else RED, width=.6)
+            ax.text(i, run + max(v, 0) + 80, f'{v:+,}', ha='center', fontsize=10, color=GREEN if v > 0 else RED); run += v
+    ax.set_xticks(range(len(steps))); ax.set_xticklabels([s_[0] for s_ in steps], fontsize=9)
+    ax.set_ylabel('億元'); ax.set_ylim(0, 6700)
+    ax.set_title('南山人壽 2026 年接軌 IFRS 17：帳面淨值變少，但加回未來利潤後變多', loc='left', fontsize=10.5)
+    save(fig, 'nanshan_bridge')
+
+# 41. 合併與資本適足率（示意）
+def merger_capital():
+    labs = ['甲公司\n（體質好）', '乙公司\n（高利率舊保單多）', '直接相加', '合併後\n風險分散', '再增資 200']
+    cap = [300, 770, 1070, 1070, 1270]; req = [200, 1000, 1200, 1080, 1080]
+    ratio = [c / r for c, r in zip(cap, req)]
+    fig, ax = plt.subplots(figsize=(7.8, 3.2))
+    cols = [GREEN if r >= 1 else RED for r in ratio]
+    ax.bar(range(5), [r * 100 for r in ratio], color=cols, width=.55)
+    for i, r in enumerate(ratio): ax.text(i, r * 100 + 3, f'{r:.0%}', ha='center', fontsize=10)
+    ax.axhline(100, color=INK, ls='--', lw=1); ax.text(-.45, 103, '門檻 100%', fontsize=9, ha='left')
+    ax.set_xticks(range(5)); ax.set_xticklabels(labs, fontsize=9); ax.set_ylabel('資本適足率（%）'); ax.set_ylim(0, 170)
+    ax.set_title('示意：弱的併入強的，再加上分散與增資，比率才回到門檻以上', loc='left', fontsize=10.5)
+    save(fig, 'merger_capital')
+
+# 42. 防疫保單 vs 車體險
+def covid_vs_auto():
+    fig, axs = plt.subplots(1, 2, figsize=(8.2, 3.3))
+    q = np.linspace(0, 0.05, 200); ax = axs[0]
+    ax.plot(q * 100, q * 100000, color=RED, lw=2, label='每張預期理賠＝出險率×10 萬')
+    ax.axhline(500, color=GREEN, lw=1.6, ls='--', label='每張保費 500 元')
+    ax.scatter([0.5], [500], color=INK, zorder=5)
+    ax.annotate('出險率 0.5% 就打平\n（還沒算費用）', (0.5, 500), (2.2, 900), fontsize=9.5, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.set_xlabel('出險率（%）'); ax.set_ylabel('元'); ax.set_title('保費 500 元、隔離賠 10 萬', loc='left', fontsize=10.5)
+    ax.legend(frameon=False, fontsize=8.5, loc='upper left')
+    m = np.arange(24); r = np.random.default_rng(6)
+    car = 100 + r.normal(scale=6, size=24)
+    cov = np.r_[np.full(15, 2.0), [20, 180, 420, 600, 520, 380, 260, 160, 90]]
+    ax = axs[1]; ax.plot(m, car, color=BLUE, lw=1.8, label='車體險：每月理賠相對穩定')
+    ax.plot(m, cov, color=RED, lw=1.8, label='防疫保單：平常幾乎不賠，\n疫情爆發時同時暴增')
+    ax.set_xticks([0, 12, 23]); ax.set_xticklabels(['2021/1', '2022/1', '2022/12'])
+    ax.set_yticks([]); ax.set_ylabel('每月理賠（示意）'); ax.set_title('理賠隨時間的樣子（示意）', loc='left', fontsize=10.5)
+    ax.legend(frameon=False, fontsize=8.5, loc='upper left')
+    save(fig, 'covid_vs_auto')
+
+# 43. AC 債券匯差攤銷與四桶金
+def fx_buckets():
+    fig, axs = plt.subplots(1, 2, figsize=(8.2, 3.4), gridspec_kw=dict(width_ratios=[1.1, 1]))
+    ax = axs[0]; yrs = np.arange(1, 11)
+    ax.bar(yrs - .2, np.r_[30, np.zeros(9)], width=.4, color=GOLD, label='舊做法：今年一次認列 30 億')
+    ax.bar(yrs + .2, np.full(10, 3), width=.4, color=GREEN, label='新制：分剩餘 10 年，每年約 3 億')
+    ax.set_xticks(yrs); ax.set_xlabel('第幾年'); ax.set_ylabel('認列的匯兌利益（億）')
+    ax.set_title('同一筆匯差，認列的時間不同（示意）', loc='left', fontsize=10.5); ax.legend(frameon=False, fontsize=8.5)
+    ax = axs[1]
+    parts = [('P 波動準備金', 6006, BLUE), ('Q 固定準備金', 208, '#7fa6c6'), ('X 外匯風險固定準備', 2897, GREEN), ('Y 外匯風險強化準備', 0, LIGHT_GREEN)]
+    b = 0
+    for lab, v, c in parts:
+        ax.bar(0, v, bottom=b, color=c, width=.5)
+        if v > 0: ax.text(.3, b + v / 2, f'{lab}：{v:,} 億', va='center', fontsize=9)
+        b += v
+    ax.text(.3, 9500, 'Y 外匯風險強化準備：0（新制剛開始）', fontsize=9, color=GREEN)
+    ax.text(.3, 10300, f'合計 {b:,} 億，約可承受台幣升值 10.6%', fontsize=9.5)
+    ax.text(-.42, 3000, '負債項下', rotation=90, va='center', ha='center', fontsize=9); ax.text(-.42, 7650, '權益項下', rotation=90, va='center', ha='center', fontsize=9)
+    ax.set_xlim(-.55, 1.9); ax.set_ylim(0, 11000); ax.set_xticks([]); ax.set_ylabel('億元')
+    ax.set_title('壽險業四桶金（2026 年 3 月底）', loc='left', fontsize=10.5)
+    save(fig, 'fx_buckets')
+
 if __name__ == '__main__':
     for f in [tail_var_cte, return_vs_loss, normal_vs_t, var_subadd, cte_same, payoff_basic, payoff_strategies, binomial,
               fia, gmxb, delta_gamma, pooling, duration_gap, survival, reins_layers, copula, kupiec, utility, clt, smile, swap, price_yield, bs_nd, iv_solve,
               ts_stationary, shock_decay, spurious, acf_pacf, rw_drift_fan, coint, garch_cluster, walk_forward, logit, yield_pca, hetero_auto,
-              ols_fit, pvalue, iv_dag, chow]:
+              ols_fit, pvalue, iv_dag, chow,
+              nanshan_bridge, merger_capital, covid_vs_auto, fx_buckets]:
         f()

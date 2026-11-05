@@ -8,6 +8,11 @@ COURSES={'ntuc': '台大財金丙組：風管×保險×統計', 'statistics': '�
 FULL_COURSES={"regression","derivatives","risk","insurance"}
 
 ORDERS=json.loads((ROOT/'content/reading-order.json').read_text())
+# 檢查內容檔有沒有被跳脫字元弄壞（例如 \t 吃掉 \times 的 t、\f 吃掉 \frac 的 f）
+for _md in sorted((ROOT/'content').glob('*.md')):
+    for _i,_line in enumerate(_md.read_text(encoding='utf-8').split('\n'),1):
+        _bad=re.search(r'[\x00-\x09\x0b-\x1f]',_line)
+        if _bad: raise SystemExit(f'{_md.name} 第 {_i} 行有控制字元 {_bad.group()!r}：{_line[:60]!r}')
 
 # ── 名詞小抄：content/glossary.md 的名詞在每題第一次出現時加上提示，題末列出這題用到的名詞 ──
 def load_glossary():
@@ -184,7 +189,7 @@ for c in ['regression','derivatives','risk']:
 counts={c:len(parse(c)[1]) for c in COURSES}
 hero='<header class="study-hero"><div class="eyebrow">INTERVIEW FIELDNOTES · '+str(sum(counts.values()))+' ANSWERS</div><h1>把理解，說成答案。</h1><p>先讀能直接說出口的擬答，再按需要展開定義、原因、例子和追問。各科共用一套閱讀方式，隨時用上方下拉選單切換。</p><div class="hero-actions"><a href="pdf/跨課程_面試擬答與解析.pdf">下載跨課程擬答與解析 PDF</a></div></header>'
 desc={'regression':'從回歸假設到平穩性、ACF、GARCH：每個假設究竟在保護什麼結論？','derivatives':'從平價與套利到 B–S、IV：把契約付款、複製與風險預測連起來。','risk':'從 VaR、CTE 到效用與風險趨避：風險有多大，和人願意承擔多少。','insurance':'從保費、負債到 CSM、TW-ICS：利率、匯率與長期承諾怎麼管理。'}
-desc.update({'ntuc': '長壽風險接 GMxB／FIA、理賠與死亡率的統計模型、保證商品的定價與避險：丙組最常串起來問的 22 題。', 'statistics': '從抽樣誤差到信賴區間：統計量為什麼有分配、檢定究竟在判斷什麼？', 'international': '從報價方向到利率平價：換匯、套利與企業避險如何連起來？', 'corporate': '從增量現金流到估值與併購：一項決策究竟增加多少價值？', 'investments': '從分散風險到因子與效率市場：報酬來自風險、能力，還是運氣？', 'micro': '從彈性、選擇到廠商與政策：先講作用機制，再判斷受益者。', 'macro': '從 GDP 到 IS–LM 與通膨：分清需求、供給和預期。', 'money': '央行操作、信用創造與銀行風險：資金價格和金融穩定如何相連？', 'programming': '資料結構、金融模擬與樣本外驗證：把概念變成可檢查的流程。', 'current': '截至 2026/11/04 的近期官方事件：事實、預測與個人分析分開練習。'})
+desc.update({'ntuc': '長壽風險接 GMxB／FIA、理賠與死亡率的統計模型、保證商品的定價與避險，加上南山淨值、金控併壽險、防疫保單、外價金新制等時事：丙組最常串起來問的 26 題。', 'statistics': '從抽樣誤差到信賴區間：統計量為什麼有分配、檢定究竟在判斷什麼？', 'international': '從報價方向到利率平價：換匯、套利與企業避險如何連起來？', 'corporate': '從增量現金流到估值與併購：一項決策究竟增加多少價值？', 'investments': '從分散風險到因子與效率市場：報酬來自風險、能力，還是運氣？', 'micro': '從彈性、選擇到廠商與政策：先講作用機制，再判斷受益者。', 'macro': '從 GDP 到 IS–LM 與通膨：分清需求、供給和預期。', 'money': '央行操作、信用創造與銀行風險：資金價格和金融穩定如何相連？', 'programming': '資料結構、金融模擬與樣本外驗證：把概念變成可檢查的流程。', 'current': '截至 2026/11/04 的近期官方事件：事實、預測與個人分析分開練習。'})
 body=hero+'<main class="study-main"><div class="home-grid">'+''.join(f'<section class="course-card"><div class="eyebrow">{counts[c]:02d} 個完整口述回答</div><h2>{t}</h2><p>{desc[c]}</p><a class="primary" href="{c}/interview.html">開始面試速讀 →</a><a href="{c}/index.html">筆記／詳解</a></section>' for c,t in COURSES.items())+'</div><section class="reading-path"><h2>如果面試就在眼前</h2><p>台大財金丙組先讀：<a href="ntuc/interview.html#q01">長壽風險與新型年金</a> → <a href="ntuc/interview.html#q04">FIA 機制</a> → <a href="ntuc/interview.html#q17">風險趨避與保險需求</a> → <a href="ntuc/interview.html#q10">大數法則與相關性</a> → <a href="ntuc/interview.html#q19">GMMB 的 B–S 定價</a>。</p><p>保險職缺先讀：<a href="insurance/interview.html#q02">公司如何運作</a> → <a href="insurance/interview.html#q04">IFRS 17 與 ICS</a> → <a href="insurance/interview.html#q01">升息影響</a> → <a href="insurance/interview.html#q08">ALM 與避險</a>。</p><p>再補工具：<a href="risk/interview.html#q03">VaR／CTE</a> → <a href="derivatives/interview.html#q02">無套利</a> → <a href="regression/interview.html#q10">波動率預測</a>。這些工具回答同一件事：怎麼看見風險、衡量風險，再決定怎麼處理。</p></section></main>'
 (ROOT/'index.html').write_text(shell('跨課程面試準備',body,home=True))
 # A self-contained print source, no network calls or dynamic fetching.
