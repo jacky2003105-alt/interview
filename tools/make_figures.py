@@ -19,7 +19,7 @@ plt.rcParams.update({
     'svg.fonttype': 'none', 'font.size': 11, 'axes.edgecolor': GREY, 'axes.labelcolor': INK,
     'xtick.color': INK, 'ytick.color': INK, 'axes.spines.top': False, 'axes.spines.right': False,
     'axes.titlesize': 12, 'axes.titleweight': 'bold', 'axes.titlecolor': INK, 'text.color': INK,
-    'axes.unicode_minus': False,
+    'axes.unicode_minus': False, 'svg.hashsalt': 'interview-figures',
 })
 
 def save(fig, name):
@@ -410,7 +410,248 @@ def iv_solve():
     ax.set_xlabel('放進公式的波動率（%）'); ax.set_ylabel('算出來的買權價格'); ax.legend(frameon=False, fontsize=9, loc='upper left')
     save(fig, 'iv_solve')
 
+# 25. 平穩 vs 隨機漫步（同一組衝擊）
+def ts_stationary():
+    r = np.random.default_rng(3); e = r.normal(size=200)
+    ar = np.zeros(200); rw = np.zeros(200)
+    for t in range(1, 200):
+        ar[t] = .6 * ar[t - 1] + e[t]; rw[t] = rw[t - 1] + e[t]
+    fig, axs = plt.subplots(1, 2, figsize=(8, 3.1), sharey=True)
+    axs[0].plot(ar, color=GREEN, lw=1.2); axs[0].axhline(0, color=INK, lw=1, ls='--')
+    axs[0].set_title('平穩：今天＝0.6×昨天＋新衝擊', loc='left')
+    axs[0].text(5, 11, '偏離後總會被拉回平均（虛線）\n例：每月理賠率和正常水準的差距', fontsize=9.5, color=GREEN)
+    axs[1].plot(rw, color=RED, lw=1.2); axs[1].axhline(0, color=INK, lw=1, ls='--')
+    axs[1].set_title('隨機漫步：今天＝昨天＋新衝擊', loc='left')
+    axs[1].text(5, 11, '沒有平均可以回去，走到哪算哪\n例：股價、利率水準', fontsize=9.5, color=RED)
+    for ax in axs: ax.set_xlabel('時間（期）'); ax.set_ylim(-14, 15)
+    save(fig, 'ts_stationary')
+
+# 26. 一次衝擊會留多久
+def shock_decay():
+    h = np.arange(0, 16)
+    fig, ax = plt.subplots(figsize=(7.2, 3.1))
+    for phi, col, lab in [(.5, GREEN, '每期保留 50%：3 期後只剩 1/8'), (.9, GOLD, '每期保留 90%：10 期後還剩 35%'), (1, RED, '每期保留 100%（單根）：永遠不消失')]:
+        ax.plot(h, phi ** h, marker='o', ms=3.5, color=col, lw=1.6, label=lab)
+    ax.set_xlabel('衝擊發生後經過幾期'); ax.set_ylabel('衝擊還剩多少'); ax.set_ylim(0, 1.12)
+    ax.legend(frameon=False, fontsize=9.5, loc='center right')
+    save(fig, 'shock_decay')
+
+# 27. 虛假回歸
+def spurious():
+    r = np.random.default_rng(10)
+    a = np.cumsum(r.normal(size=120)); b = np.cumsum(r.normal(size=120))
+    R2 = np.corrcoef(a, b)[0, 1] ** 2; d2 = np.corrcoef(np.diff(a), np.diff(b))[0, 1] ** 2
+    fig, axs = plt.subplots(1, 2, figsize=(8, 3.1))
+    axs[0].plot(a, color=BLUE, lw=1.4, label='數列甲（亂走）'); axs[0].plot(b, color=GOLD, lw=1.4, label='數列乙（另外亂走）')
+    axs[0].set_title('兩條各自產生、毫無關係的隨機漫步', loc='left'); axs[0].legend(frameon=False, fontsize=9); axs[0].set_xlabel('時間')
+    axs[1].scatter(a, b, s=8, color=INK, alpha=.6)
+    k, c = np.polyfit(a, b, 1); xx = np.linspace(a.min(), a.max(), 10); axs[1].plot(xx, k * xx + c, color=RED, lw=1.6)
+    axs[1].set_title('直接回歸：看起來關係很強', loc='left'); axs[1].set_xlabel('甲'); axs[1].set_ylabel('乙', rotation=0, labelpad=10)
+    axs[1].text(.04, .80, f'R² ≈ {R2:.2f}（假的）\n改用每期變動量回歸：R² ≈ {d2:.2f}', transform=axs[1].transAxes, fontsize=9.5, color=RED)
+    save(fig, 'spurious')
+
+# 28. ACF / PACF 判斷表
+def acf_pacf():
+    L = np.arange(1, 9); phi, th = .7, .6
+    ar_acf = phi ** L; ar_pacf = np.r_[phi, np.zeros(7)]
+    ma_acf = np.r_[th / (1 + th ** 2), np.zeros(7)]
+    ma_pacf = np.array([-(-th) ** k * (1 - th ** 2) / (1 - th ** (2 * (k + 1))) for k in L])
+    fig, axs = plt.subplots(2, 2, figsize=(7.8, 4.6), sharey=True)
+    data = [(ar_acf, 'AR(1) 的 ACF：慢慢變小', GREEN), (ar_pacf, 'AR(1) 的 PACF：第 1 期後歸零', GREEN),
+            (ma_acf, 'MA(1) 的 ACF：第 1 期後歸零', BLUE), (ma_pacf, 'MA(1) 的 PACF：慢慢變小', BLUE)]
+    for ax, (y, t, c) in zip(axs.flat, data):
+        ax.bar(L, y, color=c, width=.5); ax.axhline(0, color=GREY, lw=.8); ax.set_title(t, loc='left', fontsize=10.5)
+        ax.set_xticks(L); ax.set_ylim(-.35, .8)
+    axs[1, 0].set_xlabel('和幾期前比（落後期）'); axs[1, 1].set_xlabel('和幾期前比（落後期）')
+    axs[0, 0].set_ylabel('相關係數'); axs[1, 0].set_ylabel('相關係數')
+    fig.tight_layout()
+    save(fig, 'acf_pacf')
+
+# 29. 帶趨勢的隨機漫步：預測區間越來越寬（死亡率指數）
+def rw_drift_fan():
+    r = np.random.default_rng(7); n = 40
+    k = np.cumsum(-1.5 + 1.2 * r.normal(size=n)) + 20
+    h = np.arange(1, 31); mean = k[-1] - 1.5 * h; sd = 1.2 * np.sqrt(h)
+    fig, ax = plt.subplots(figsize=(7.4, 3.2))
+    x0 = np.arange(n); ax.plot(x0, k, color=INK, lw=1.6, label='過去 40 年的死亡率指數')
+    xf = n - 1 + h
+    ax.fill_between(xf, mean - 1.96 * sd, mean + 1.96 * sd, color=LIGHT_GOLD, label='95% 預測區間')
+    ax.plot(xf, mean, color=GOLD, lw=1.6, ls='--', label='預測：每年平均下降 1.5')
+    ax.annotate('越遠越寬：25 年後的\n不確定是 1 年後的 5 倍', (n - 1 + 25, mean[24] - 1.96 * sd[24]), (12, -105), fontsize=9.5, color=GOLD,
+                arrowprops=dict(arrowstyle='->', color=GOLD))
+    ax.set_xlabel('年'); ax.set_ylabel('死亡率指數 k（越低越長壽）'); ax.legend(frameon=False, fontsize=9, loc='upper right')
+    save(fig, 'rw_drift_fan')
+
+# 30. 共整合：現貨與期貨
+def coint():
+    r = np.random.default_rng(5); n = 200
+    spot = 100 + np.cumsum(r.normal(size=n)); gap = np.zeros(n)
+    for t in range(1, n): gap[t] = .7 * gap[t - 1] + .8 * r.normal()
+    fut = spot + 1 + gap
+    fig, axs = plt.subplots(2, 1, figsize=(7.4, 4.2), sharex=True, gridspec_kw=dict(height_ratios=[1.6, 1]))
+    axs[0].plot(spot, color=BLUE, lw=1.3, label='現貨（亂走）'); axs[0].plot(fut, color=GOLD, lw=1.3, label='期貨（也亂走）')
+    axs[0].set_title('各自都是隨機漫步，但兩條線綁在一起', loc='left'); axs[0].legend(frameon=False, fontsize=9)
+    axs[1].plot(fut - spot, color=GREEN, lw=1.2); axs[1].axhline(1, color=INK, ls='--', lw=1)
+    axs[1].set_title('兩者的差距（價差）是平穩的：偏離後會被套利拉回', loc='left', fontsize=10.5); axs[1].set_xlabel('時間')
+    fig.tight_layout()
+    save(fig, 'coint')
+
+# 31. 波動群聚與 GARCH
+def garch_cluster():
+    r = np.random.default_rng(11); n = 750; w, a, b = .05, .1, .85
+    h = np.ones(n); e = np.zeros(n)
+    for t in range(1, n):
+        h[t] = w + a * e[t - 1] ** 2 + b * h[t - 1]; e[t] = np.sqrt(h[t]) * r.normal()
+    fig, ax = plt.subplots(figsize=(7.8, 3.2))
+    ax.plot(e, color=GREY, lw=.7, label='每日報酬（%，模擬）')
+    ax.plot(2 * np.sqrt(h), color=RED, lw=1.3, label='GARCH 預測的 ±2 倍波動')
+    ax.plot(-2 * np.sqrt(h), color=RED, lw=1.3)
+    ax.set_xlabel('交易日'); ax.set_ylabel('報酬（%）'); ax.legend(frameon=False, fontsize=9, loc='lower left', ncol=2)
+    i = int(np.argmax(h)); j = int(np.argmin(h[100:]) + 100)
+    ax.annotate('大波動之後常接大波動\n紅線跟著變寬', (i, 2 * np.sqrt(h[i])), (i - 330 if i > 400 else i + 60, 2 * np.sqrt(h[i]) + .5), fontsize=9.5, color=RED,
+                arrowprops=dict(arrowstyle='->', color=RED))
+    ax.set_ylim(-3.4 * np.sqrt(h.max()), 3.4 * np.sqrt(h.max()))
+    save(fig, 'garch_cluster')
+
+# 32. 往前走的驗證（walk-forward）
+def walk_forward():
+    fig, ax = plt.subplots(figsize=(7.6, 3.0))
+    yrs = list(range(2016, 2026))
+    for row, last in enumerate([2019, 2020, 2021, 2022]):
+        y = 3 - row
+        for yr in yrs:
+            if yr <= last: c = LIGHT_GREEN
+            elif yr == last + 1: c = GOLD
+            else: c = '#eeeeee'
+            ax.add_patch(plt.Rectangle((yr - 2016, y), .92, .7, color=c))
+        ax.text(-0.2, y + .35, f'第 {row + 1} 輪', ha='right', va='center', fontsize=9.5)
+    y = -1.2
+    rr = np.random.default_rng(2); test = set(rr.choice(10, 3, replace=False))
+    for i in range(10):
+        ax.add_patch(plt.Rectangle((i, y), .92, .7, color=RED if i in test else LIGHT_GREEN))
+    ax.text(-0.2, y + .35, '錯誤做法', ha='right', va='center', fontsize=9.5, color=RED)
+    ax.text(10.1, y + .35, '隨機抽測試年：\n用未來預測過去', va='center', fontsize=9, color=RED)
+    ax.text(10.1, 2.4, '綠：訓練\n金：預測這一年\n灰：還沒發生', va='center', fontsize=9)
+    ax.set_xlim(-1.6, 12.6); ax.set_ylim(-1.5, 4)
+    ax.set_xticks([i + .46 for i in range(10)]); ax.set_xticklabels([str(y)[2:] for y in yrs]); ax.set_xlabel('年（20xx）')
+    ax.set_yticks([]); ax.spines['left'].set_visible(False)
+    save(fig, 'walk_forward')
+
+# 33. Logistic 的 S 形
+def logit():
+    x = np.linspace(-2, 6, 300); p = 1 / (1 + np.exp(-(-3 + .8 * x)))
+    lin = .047 + .055 * x
+    fig, ax = plt.subplots(figsize=(7.2, 3.2))
+    ax.plot(x, p * 100, color=GREEN, lw=2, label='Logistic：機率永遠在 0%～100%')
+    ax.plot(x, lin * 100, color=RED, lw=1.4, ls='--', label='一般直線回歸：可能低於 0%')
+    for g in [0, 1, 3]:
+        pv = 1 / (1 + np.exp(-(-3 + .8 * g))); ax.scatter([g], [pv * 100], color=GREEN, zorder=5)
+        ax.text(g + .1, pv * 100 - 7, f'{pv:.0%}', color=GREEN, fontsize=9.5)
+    ax.axhline(0, color=GREY, lw=.8); ax.axhline(100, color=GREY, lw=.8, ls=':')
+    ax.set_xlabel('市場利率比保單利率高幾個百分點'); ax.set_ylabel('解約機率（%）'); ax.legend(frameon=False, fontsize=9, loc='upper left')
+    save(fig, 'logit')
+
+# 34. 殖利率曲線的三種動法
+def yield_pca():
+    m = np.array([1, 2, 3, 5, 7, 10, 15, 20, 30]); base = 1.5 + 1.6 * (1 - np.exp(-m / 6))
+    shapes = [('第一主成分：水準\n整條一起上下移', np.full_like(m, .5, dtype=float)),
+              ('第二主成分：斜率\n短端、長端反向動', -.35 + .7 * (m - 1) / 29),
+              ('第三主成分：曲度\n中間和兩端反向動', .45 * np.exp(-((np.log(m) - np.log(5)) ** 2) / .5) - .2)]
+    fig, axs = plt.subplots(2, 3, figsize=(8.2, 4.6), sharey='row', gridspec_kw=dict(height_ratios=[1.5, 1]))
+    for k, (t, d) in enumerate(shapes):
+        ax = axs[0, k]
+        ax.plot(m, base, color=GREY, lw=1.5, label='原本')
+        ax.plot(m, base + d, color=BLUE, lw=1.8, label='變動後')
+        ax.set_title(t, loc='left', fontsize=10); ax.set_xticks([1, 10, 20, 30])
+        b = axs[1, k]; b.bar(range(len(m)), d, color=[GREEN if v >= 0 else RED for v in d], width=.6); b.axhline(0, color=GREY, lw=.8)
+        b.set_xticks(range(len(m))); b.set_xticklabels([str(v) for v in m], fontsize=8); b.set_xlabel('期限（年）')
+    axs[0, 0].set_ylabel('殖利率（%）'); axs[1, 0].set_ylabel('各期限變多少')
+    axs[0, 0].legend(frameon=False, fontsize=8.5, loc='lower right')
+    fig.tight_layout()
+    save(fig, 'yield_pca')
+
+# 35. 異質變異與自我相關
+def hetero_auto():
+    r = np.random.default_rng(4)
+    x = r.uniform(10, 200, 220); y = .6 * x + r.normal(size=220) * (.18 * x)
+    e = np.zeros(60)
+    for t in range(1, 60): e[t] = .8 * e[t - 1] + r.normal()
+    fig, axs = plt.subplots(1, 2, figsize=(8, 3.1))
+    axs[0].scatter(x, y, s=7, color=INK, alpha=.55); axs[0].plot([10, 200], [6, 120], color=RED, lw=1.5)
+    axs[0].set_title('異質變異：保額越高，理賠差距越大', loc='left', fontsize=10.5)
+    axs[0].set_xlabel('保額（萬）'); axs[0].set_ylabel('理賠（萬）')
+    axs[0].text(15, 150, '散開成喇叭形', color=RED, fontsize=9.5)
+    c = [GREEN if v >= 0 else RED for v in e]
+    axs[1].bar(range(60), e, color=c, width=.8); axs[1].axhline(0, color=GREY, lw=.8)
+    axs[1].set_title('自我相關：誤差一段正、一段負', loc='left', fontsize=10.5); axs[1].set_xlabel('時間（月）'); axs[1].set_ylabel('殘差')
+    save(fig, 'hetero_auto')
+
+# 36. OLS：殘差與極端值
+def ols_fit():
+    age = np.array([25, 30, 34, 38, 42, 47, 51, 55, 60, 64]); cl = np.array([1.2, 1.5, 1.4, 2.0, 2.1, 2.6, 2.4, 3.1, 3.3, 3.6])
+    fig, axs = plt.subplots(1, 2, figsize=(8, 3.2), sharey=True)
+    k, c = np.polyfit(age, cl, 1); xx = np.array([22, 67])
+    ax = axs[0]; ax.scatter(age, cl, color=INK, zorder=3)
+    for a, y in zip(age, cl): ax.plot([a, a], [y, k * a + c], color=RED, lw=1)
+    ax.plot(xx, k * xx + c, color=GREEN, lw=2)
+    ax.set_title('OLS：讓紅色線段的平方加總最小', loc='left', fontsize=10.5); ax.set_xlabel('保戶年齡'); ax.set_ylabel('年理賠（萬）')
+    cl2 = cl.copy(); cl2[1] = 9.0; k2, c2 = np.polyfit(age, cl2, 1)
+    ax = axs[1]; ax.scatter(age, cl2, color=INK, zorder=3); ax.scatter([age[1]], [cl2[1]], color=RED, s=60, zorder=4)
+    ax.plot(xx, k * xx + c, color=GREEN, lw=1.5, ls='--', label='原本的線')
+    ax.plot(xx, k2 * xx + c2, color=RED, lw=2, label='多一筆大額理賠後')
+    ax.annotate('一位 30 歲保戶\n理賠 9 萬', (age[1], cl2[1]), (40, 8), fontsize=9.5, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    ax.set_title('一筆極端值就能把線拉歪', loc='left', fontsize=10.5); ax.set_xlabel('保戶年齡'); ax.legend(frameon=False, fontsize=9, loc='center right')
+    save(fig, 'ols_fit')
+
+# 37. p 值是什麼
+def pvalue():
+    x = np.linspace(-4, 4, 500); y = norm.pdf(x); t0 = 2.1
+    fig, ax = plt.subplots(figsize=(7.4, 3.0))
+    ax.plot(x, y, color=INK, lw=1.8)
+    ax.fill_between(x, y, where=x >= t0, color=LIGHT_RED); ax.fill_between(x, y, where=x <= -t0, color=LIGHT_RED)
+    ax.axvline(t0, color=RED, lw=1.4)
+    ax.annotate(f'你算出的 t 值 = {t0}', (t0, .25), (2.3, .3), color=RED, fontsize=9.5, arrowprops=dict(arrowstyle='->', color=RED))
+    ax.text(2.6, .06, f'兩邊紅色面積合計\n≈ {2 * (1 - norm.cdf(t0)):.1%}＝p 值', color=RED, fontsize=9.5)
+    ax.text(-3.9, .33, '假設「其實沒有效果」時，\nt 值會落在哪裡的分配', fontsize=9.5)
+    ax.set_yticks([]); ax.set_xlabel('t 值')
+    save(fig, 'pvalue')
+
+# 38. 工具變數的因果圖
+def iv_dag():
+    fig, ax = plt.subplots(figsize=(7.4, 2.8)); ax.axis('off'); ax.set_xlim(0, 10); ax.set_ylim(0, 4)
+    box = dict(boxstyle='round,pad=.5', fc='#ffffff', ec=INK, lw=1.3)
+    ax.text(1, 1.2, '工具 Z\n（離家距離）', ha='center', va='center', bbox=box, fontsize=10)
+    ax.text(5, 1.2, '解釋變數 X\n（教育年數）', ha='center', va='center', bbox=box, fontsize=10)
+    ax.text(9, 1.2, '結果 Y\n（薪水）', ha='center', va='center', bbox=dict(boxstyle='round,pad=.5', fc='#ffffff', ec=INK, lw=1.3), fontsize=10)
+    ax.text(7, 3.4, '看不到的 U（能力）', ha='center', va='center', bbox=dict(boxstyle='round,pad=.5', fc=LIGHT_RED, ec=RED, lw=1.3), fontsize=10, color=RED)
+    kw = dict(arrowstyle='-|>', color=INK, lw=1.6, mutation_scale=14)
+    ax.annotate('', (3.7, 1.2), (2.3, 1.2), arrowprops=kw); ax.annotate('', (7.9, 1.2), (6.3, 1.2), arrowprops=kw)
+    kr = dict(arrowstyle='-|>', color=RED, lw=1.4, mutation_scale=14, ls='--')
+    ax.annotate('', (5.3, 1.75), (6.6, 3.0), arrowprops=kr); ax.annotate('', (8.7, 1.75), (7.4, 3.0), arrowprops=kr)
+    ax.text(3, 1.5, '① 帶得動 X', ha='center', fontsize=9, color=GREEN)
+    ax.text(5, 0.2, '② Z 只透過 X 影響 Y，和 U 無關', ha='center', fontsize=9, color=GREEN)
+    ax.text(5.5, 2.6, 'U 同時影響 X 和 Y：\n直接回歸會混在一起', fontsize=9, color=RED, ha='right')
+    save(fig, 'iv_dag')
+
+# 39. Chow 檢定
+def chow():
+    r = np.random.default_rng(8)
+    x1 = np.linspace(0, 1, 40); y1 = .5 + .4 * x1 + r.normal(scale=.12, size=40)
+    x2 = np.linspace(1, 2, 40); y2 = -.3 + 1.2 * x2 + r.normal(scale=.12, size=40)
+    X = np.r_[x1, x2]; Y = np.r_[y1, y2]
+    fig, ax = plt.subplots(figsize=(7.4, 3.1))
+    ax.scatter(x1, y1, s=10, color=BLUE, label='2022 年以前'); ax.scatter(x2, y2, s=10, color=GOLD, label='2022 年以後')
+    k, c = np.polyfit(X, Y, 1); ax.plot([0, 2], [c, 2 * k + c], color=GREY, lw=1.6, ls='--', label='受限：兩段共用一條線')
+    for xs, ys, col in [(x1, y1, BLUE), (x2, y2, GOLD)]:
+        kk, cc = np.polyfit(xs, ys, 1); ax.plot([xs[0], xs[-1]], [kk * xs[0] + cc, kk * xs[-1] + cc], color=col, lw=2)
+    ax.axvline(1, color=RED, lw=1, ls=':'); ax.text(1.02, .35, '事先指定的斷點', color=RED, fontsize=9)
+    ax.set_xticks([]); ax.set_yticks([]); ax.set_xlabel('時間'); ax.set_ylabel('被解釋變數 Y')
+    ax.legend(frameon=False, fontsize=9, loc='upper left')
+    save(fig, 'chow')
+
 if __name__ == '__main__':
     for f in [tail_var_cte, return_vs_loss, normal_vs_t, var_subadd, cte_same, payoff_basic, payoff_strategies, binomial,
-              fia, gmxb, delta_gamma, pooling, duration_gap, survival, reins_layers, copula, kupiec, utility, clt, smile, swap, price_yield, bs_nd, iv_solve]:
+              fia, gmxb, delta_gamma, pooling, duration_gap, survival, reins_layers, copula, kupiec, utility, clt, smile, swap, price_yield, bs_nd, iv_solve,
+              ts_stationary, shock_decay, spurious, acf_pacf, rw_drift_fan, coint, garch_cluster, walk_forward, logit, yield_pca, hetero_auto,
+              ols_fit, pvalue, iv_dag, chow]:
         f()

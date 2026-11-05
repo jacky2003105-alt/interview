@@ -2,7 +2,7 @@
 <p><strong>結論：</strong>簡單報酬是期間損益除以期初價格，適合跨資產加權成投資組合報酬；對數報酬是 $\ln(P_t/P_{t-1})$，可以跨期相加，適合時間序列與連續時間模型。<span class="term" tabindex="0" data-t="t000">標準差</span>衡量報酬圍繞平均的波動，<span class="term" tabindex="0" data-t="t184">樣本</span>標準差除以 $n-1$。日波動乘 $\sqrt{252}$ 年化，前提是各日報酬<span class="term" tabindex="0" data-t="t245">不相關</span>、<span class="term" tabindex="0" data-t="t001">變異數</span>相同。</p>
 <ol>
 <li><strong>為什麼不能混用：</strong>漲 10% 再跌 10%，簡單報酬相加是 0，實際倍數是 $1.1\times0.9=0.99$，虧 1%；對數報酬相加則正確反映這件事。</li>
-<li><strong>年化的條件：</strong>變異數可加需要<span class="term" tabindex="0" data-t="t002">共變異數</span>為零；有<span class="term" tabindex="0" data-t="t227">自我相關</span>或波動群聚時，根號時間法則只是近似。</li>
+<li><strong>年化的條件：</strong>變異數可加需要<span class="term" tabindex="0" data-t="t002">共變異數</span>為零；有<span class="term" tabindex="0" data-t="t227">自我相關</span>或<span class="term" tabindex="0" data-t="t253">波動群聚</span>時，根號時間法則只是近似。</li>
 <li><strong>除以 $n-1$：</strong>估計平均用掉一個<span class="term" tabindex="0" data-t="t194">自由度</span>，這樣樣本變異數才<span class="term" tabindex="0" data-t="t198">不偏</span>。</li>
 </ol>
 <p>所以我會說清楚資料頻率、用哪種報酬，以及年化的假設。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>用例子看簡單報酬和對數報酬的差別：</strong></p>
@@ -15,7 +15,7 @@
 <p><strong>什麼時候用哪個：</strong>多個資產組成投資組合時，組合報酬＝各資產簡單報酬的加權平均，用簡單報酬；同一個資產跨很多期，用對數報酬。</p>
 <p><strong>標準差怎麼算（例子）：</strong>報酬 2%、－1%、4%、－3%，平均 0.5%。各期離平均的差平方：2.25、2.25、12.25、12.25，加總 29，除以 $n-1=3$ 得 9.67，開根號約 3.1%。除以 $n-1$ 而不是 $n$，是因為已經用資料算了平均，少了一個自由變動的數字，這樣估出來的變異數才不會偏小。</p>
 <p><strong>年化為什麼乘 $\sqrt{252}$：</strong>一年約 252 個交易日。如果每天的報酬彼此獨立、波動一樣，一年的變異數＝每天變異數 × 252，所以標準差 × $\sqrt{252}$。例：每天波動 1%，年化約 $1\%\times15.9=15.9\%$。</p>
-<p><strong>這個換算什麼時候不準：</strong>如果今天漲、明天也容易漲（有自我相關），或波動忽大忽小（波動群聚），變異數就不能直接相加，根號時間只是近似。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 8 個名詞</summary><dl><div class="term-row"><dt>標準差</dt><dd>結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。<span class="term-why">為什麼用：最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。</span><span class="term-eg">例：報酬一半 +10%、一半 −10%，平均 0，標準差 10%。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>共變異數</dt><dd>兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。<span class="term-why">為什麼用：組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。</span></dd></div><div class="term-row"><dt>自我相關</dt><dd>同一個序列不同時間的值彼此相關，例如今天的誤差和昨天有關。<span class="term-why">為什麼用：時間序列常見，會讓傳統標準誤錯誤。</span></dd></div><div class="term-row"><dt>自由度</dt><dd>可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。<span class="term-why">為什麼用：決定 t、卡方分配的形狀。</span></dd></div><div class="term-row"><dt>不偏</dt><dd>重複抽樣很多次，估計值的平均剛好等於真值。<span class="term-why">為什麼用：表示沒有系統性高估或低估；但單次估計仍可能差很多。</span></dd></div></dl></details></article><article class="answer-card" id="q01"><div class="card-heading"><span class="question-number">風險管理 · 02</span><h2>有學過哪些風險？用什麼指標？有實際算過嗎？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道風險有哪幾種、每一種要用什麼數字去量、為什麼用那個數字。被問「有沒有實際算過」時，能誠實又能當場示範。</p>
+<p><strong>這個換算什麼時候不準：</strong>如果今天漲、明天也容易漲（有自我相關），或波動忽大忽小（波動群聚），變異數就不能直接相加，根號時間只是近似。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>標準差</dt><dd>結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。<span class="term-why">為什麼用：最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。</span><span class="term-eg">例：報酬一半 +10%、一半 −10%，平均 0，標準差 10%。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>變異數</dt><dd>標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。<span class="term-why">為什麼用：變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。</span></dd></div><div class="term-row"><dt>共變異數</dt><dd>兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。<span class="term-why">為什麼用：組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。</span></dd></div><div class="term-row"><dt>自我相關</dt><dd>同一個數列不同時間的值彼此相關，例如這期的誤差和上期有關。<span class="term-why">為什麼用：時間數列常見；誤差有自我相關時，傳統標準誤通常太小，讓人對結論太有信心。</span><span class="term-eg">例：景氣好的那幾年，模型誤差連續偏正。</span> <a class="term-see" href="../regression/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>波動群聚</dt><dd>大波動之後常接大波動、平靜之後常接平靜。<span class="term-why">為什麼用：固定波動率的 VaR 在危機時會低估風險，所以要用 GARCH 這類會隨時調整的模型。</span><span class="term-eg">例：2020 年 3 月疫情爆發時，連續好幾週每天大漲或大跌。</span> <a class="term-see" href="../regression/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>自由度</dt><dd>可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。<span class="term-why">為什麼用：決定 t、卡方分配的形狀。</span></dd></div><div class="term-row"><dt>不偏</dt><dd>重複抽樣很多次，估計值的平均剛好等於真值。<span class="term-why">為什麼用：表示沒有系統性高估或低估；但單次估計仍可能差很多。</span></dd></div></dl></details></article><article class="answer-card" id="q01"><div class="card-heading"><span class="question-number">風險管理 · 02</span><h2>有學過哪些風險？用什麼指標？有實際算過嗎？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道風險有哪幾種、每一種要用什麼數字去量、為什麼用那個數字。被問「有沒有實際算過」時，能誠實又能當場示範。</p>
 <p><strong>結論：</strong>我會先講最常用的三個風險指標：<span class="term" tabindex="0" data-t="t000">標準差</span>（波動多大）、<span class="term" tabindex="0" data-t="t008">VaR</span>（壞日子的損失門檻）、<span class="term" tabindex="0" data-t="t009">CTE</span>（真的出事時平均賠多少）。再依風險種類換工具：<span class="term" tabindex="0" data-t="t022">市場風險</span>用 VaR、CTE 和利率敏感度 <span class="term" tabindex="0" data-t="t164">DV01</span>；<span class="term" tabindex="0" data-t="t023">信用風險</span>用「<span class="term" tabindex="0" data-t="t030">違約機率</span> × 違約後損失比例 × 暴險金額」算<span class="term" tabindex="0" data-t="t028">預期損失</span>；<span class="term" tabindex="0" data-t="t024">流動性風險</span>看「該付的錢」和「拿得出來的現金」差多少；<span class="term" tabindex="0" data-t="t026">保險風險</span>看實際理賠和假設差多少。<span class="term" tabindex="0" data-t="t038">Sharpe 比率</span>也很常見，但它是評估「賺得值不值得」的績效指標，不是量風險大小的指標。</p>
 <ol>
 <li><strong>為什麼要分種類：</strong>每種風險的「壞事」不一樣。市場風險是價格跌、信用風險是對方不還錢、流動性風險是要付錢時沒現金、保險風險是理賠比預期多，所以要用不同的數字去量。</li>
@@ -81,8 +81,8 @@
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f28-figure_1">
-  <g id="f28-patch_1">
+ <g id="f43-figure_1">
+  <g id="f43-patch_1">
    <path d="M 0 221.856 
 L 469.136326 221.856 
 L 469.136326 0 
@@ -90,8 +90,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f28-axes_1">
-   <g id="f28-patch_2">
+  <g id="f43-axes_1">
+   <g id="f43-patch_2">
     <path d="M 19.475663 183.096 
 L 212.239299 183.096 
 L 212.239299 22.32 
@@ -99,9 +99,9 @@ L 19.475663 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f28-FillBetweenPolyCollection_1">
+   <g id="f43-FillBetweenPolyCollection_1">
     <defs>
-     <path id="f28-mc2972eff32" d="M 28.237647 -46.068 
+     <path id="f43-m2462657472" d="M 28.237647 -46.068 
 L 28.237647 -46.387732 
 L 28.588828 -46.403789 
 L 28.94001 -46.420582 
@@ -372,32 +372,32 @@ L 28.237647 -46.068
 z
 " style="stroke: #f2d6cc"/>
     </defs>
-    <g clip-path="url(#f28-paa66cfec3a)">
-     <use xlink:href="#f28-mc2972eff32" x="0" y="221.856" style="fill: #f2d6cc; stroke: #f2d6cc"/>
+    <g clip-path="url(#f43-p432f75da50)">
+     <use xlink:href="#f43-m2462657472" x="0" y="221.856" style="fill: #f2d6cc; stroke: #f2d6cc"/>
     </g>
    </g>
-   <g id="f28-matplotlib.axis_1">
-    <g id="f28-xtick_1">
-     <g id="f28-line2d_1">
+   <g id="f43-matplotlib.axis_1">
+    <g id="f43-xtick_1">
+     <g id="f43-line2d_1">
       <defs>
-       <path id="f28-mee042a0de4" d="M 0 0 
+       <path id="f43-m45f85e3aec" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f28-mee042a0de4" x="115.857481" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f43-m45f85e3aec" x="115.857481" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f28-text_1">
+     <g id="f43-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="115.857481" y="199.776" transform="rotate(-0 115.857481 199.776)">0</text>
      </g>
     </g>
-    <g id="f28-text_2">
+    <g id="f43-text_2">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="115.857481" y="214.776" transform="rotate(-0 115.857481 214.776)">報酬（往右賺越多）</text>
     </g>
    </g>
-   <g id="f28-matplotlib.axis_2"/>
-   <g id="f28-line2d_2">
+   <g id="f43-matplotlib.axis_2"/>
+   <g id="f43-line2d_2">
     <path d="M 28.237647 175.468268 
 L 33.856554 175.104064 
 L 38.070734 174.617611 
@@ -470,32 +470,32 @@ L 193.99541 174.667641
 L 198.20959 175.134844 
 L 203.477316 175.468268 
 L 203.477316 175.468268 
-" clip-path="url(#f28-paa66cfec3a)" style="fill: none; stroke: #173b3b; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f43-p432f75da50)" style="fill: none; stroke: #173b3b; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f28-line2d_3">
+   <g id="f43-line2d_3">
     <path d="M 74.679823 183.096 
 L 74.679823 22.32 
-" clip-path="url(#f28-paa66cfec3a)" style="fill: none; stroke: #b5543c; stroke-width: 1.4; stroke-linecap: square"/>
+" clip-path="url(#f43-p432f75da50)" style="fill: none; stroke: #b5543c; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
-   <g id="f28-patch_3">
+   <g id="f43-patch_3">
     <path d="M 19.475663 183.096 
 L 19.475663 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f28-patch_4">
+   <g id="f43-patch_4">
     <path d="M 19.475663 183.096 
 L 212.239299 183.096 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f28-text_3">
+   <g id="f43-text_3">
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #b5543c" x="70.924688" y="65.87466" transform="rotate(-0 70.924688 65.87466)">取 5% 分位數</text>
    </g>
-   <g id="f28-text_4">
+   <g id="f43-text_4">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="19.475663" y="16.32" transform="rotate(-0 19.475663 16.32)">用「報酬」畫：壞結果在左尾</text>
    </g>
   </g>
-  <g id="f28-axes_2">
-   <g id="f28-patch_5">
+  <g id="f43-axes_2">
+   <g id="f43-patch_5">
     <path d="M 250.792027 183.096 
 L 443.555663 183.096 
 L 443.555663 22.32 
@@ -503,9 +503,9 @@ L 250.792027 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f28-FillBetweenPolyCollection_2">
+   <g id="f43-FillBetweenPolyCollection_2">
     <defs>
-     <path id="f28-m27a000c226" d="M 388.437695 -46.068 
+     <path id="f43-mf37ee7e405" d="M 388.437695 -46.068 
 L 388.437695 -83.640999 
 L 388.788877 -82.778576 
 L 389.140058 -81.928891 
@@ -776,27 +776,27 @@ L 388.437695 -46.068
 z
 " style="stroke: #f2d6cc"/>
     </defs>
-    <g clip-path="url(#f28-p6777ea65d1)">
-     <use xlink:href="#f28-m27a000c226" x="0" y="221.856" style="fill: #f2d6cc; stroke: #f2d6cc"/>
+    <g clip-path="url(#f43-p97e6b5906d)">
+     <use xlink:href="#f43-mf37ee7e405" x="0" y="221.856" style="fill: #f2d6cc; stroke: #f2d6cc"/>
     </g>
    </g>
-   <g id="f28-matplotlib.axis_3">
-    <g id="f28-xtick_2">
-     <g id="f28-line2d_4">
+   <g id="f43-matplotlib.axis_3">
+    <g id="f43-xtick_2">
+     <g id="f43-line2d_4">
       <g>
-       <use xlink:href="#f28-mee042a0de4" x="347.173845" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f43-m45f85e3aec" x="347.173845" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f28-text_5">
+     <g id="f43-text_5">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="347.173845" y="199.776" transform="rotate(-0 347.173845 199.776)">0</text>
      </g>
     </g>
-    <g id="f28-text_6">
+    <g id="f43-text_6">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="347.173845" y="214.776" transform="rotate(-0 347.173845 214.776)">損失（往右賠越多）</text>
     </g>
    </g>
-   <g id="f28-matplotlib.axis_4"/>
-   <g id="f28-line2d_5">
+   <g id="f43-matplotlib.axis_4"/>
+   <g id="f43-line2d_5">
     <path d="M 259.55401 175.468268 
 L 265.172917 175.104064 
 L 269.387098 174.617611 
@@ -869,36 +869,36 @@ L 425.311774 174.667641
 L 429.525954 175.134844 
 L 434.79368 175.468268 
 L 434.79368 175.468268 
-" clip-path="url(#f28-p6777ea65d1)" style="fill: none; stroke: #173b3b; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f43-p97e6b5906d)" style="fill: none; stroke: #173b3b; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f28-line2d_6">
+   <g id="f43-line2d_6">
     <path d="M 388.351503 183.096 
 L 388.351503 22.32 
-" clip-path="url(#f28-p6777ea65d1)" style="fill: none; stroke: #b5543c; stroke-width: 1.4; stroke-linecap: square"/>
+" clip-path="url(#f43-p97e6b5906d)" style="fill: none; stroke: #b5543c; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
-   <g id="f28-patch_6">
+   <g id="f43-patch_6">
     <path d="M 250.792027 183.096 
 L 250.792027 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f28-patch_7">
+   <g id="f43-patch_7">
     <path d="M 250.792027 183.096 
 L 443.555663 183.096 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f28-text_7">
+   <g id="f43-text_7">
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="392.106639" y="65.87466" transform="rotate(-0 392.106639 65.87466)">取 95% 分位數</text>
    </g>
-   <g id="f28-text_8">
+   <g id="f43-text_8">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="250.792027" y="16.32" transform="rotate(-0 250.792027 16.32)">用「損失＝－報酬」畫：壞結果在右尾</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f28-paa66cfec3a">
+  <clipPath id="f43-p432f75da50">
    <rect x="19.475663" y="22.32" width="192.763636" height="160.776"/>
   </clipPath>
-  <clipPath id="f28-p6777ea65d1">
+  <clipPath id="f43-p97e6b5906d">
    <rect x="250.792027" y="22.32" width="192.763636" height="160.776"/>
   </clipPath>
  </defs>
@@ -953,8 +953,8 @@ L 443.555663 183.096
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f29-figure_1">
-  <g id="f29-patch_1">
+ <g id="f44-figure_1">
+  <g id="f44-patch_1">
    <path d="M 0 227.472 
 L 478.421082 227.472 
 L 478.421082 0 
@@ -962,8 +962,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f29-axes_1">
-   <g id="f29-patch_2">
+  <g id="f44-axes_1">
+   <g id="f44-patch_2">
     <path d="M 20.76 188.712 
 L 433.68 188.712 
 L 433.68 5.76 
@@ -971,9 +971,9 @@ L 20.76 5.76
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f29-FillBetweenPolyCollection_1">
+   <g id="f44-FillBetweenPolyCollection_1">
     <defs>
-     <path id="f29-m2fd7bde2a3" d="M 39.529091 -47.076 
+     <path id="f44-m7773083328" d="M 39.529091 -47.076 
 L 39.529091 -47.43983 
 L 40.155772 -47.456099 
 L 40.782453 -47.473033 
@@ -1800,13 +1800,13 @@ L 39.529091 -47.076
 z
 " style="stroke: #d6e9dc; stroke-opacity: 0.9"/>
     </defs>
-    <g clip-path="url(#f29-pa7d6c924b1)">
-     <use xlink:href="#f29-m2fd7bde2a3" x="0" y="227.472" style="fill: #d6e9dc; fill-opacity: 0.9; stroke: #d6e9dc; stroke-opacity: 0.9"/>
+    <g clip-path="url(#f44-p19eea44b32)">
+     <use xlink:href="#f44-m7773083328" x="0" y="227.472" style="fill: #d6e9dc; fill-opacity: 0.9; stroke: #d6e9dc; stroke-opacity: 0.9"/>
     </g>
    </g>
-   <g id="f29-FillBetweenPolyCollection_2">
+   <g id="f44-FillBetweenPolyCollection_2">
     <defs>
-     <path id="f29-m89fda7253e" d="M 297.094913 -47.076 
+     <path id="f44-m64337f5f4e" d="M 297.094913 -47.076 
 L 297.094913 -89.987777 
 L 297.721594 -89.109109 
 L 298.348274 -88.241978 
@@ -2189,46 +2189,46 @@ L 297.094913 -47.076
 z
 " style="stroke: #f2d6cc"/>
     </defs>
-    <g clip-path="url(#f29-pa7d6c924b1)">
-     <use xlink:href="#f29-m89fda7253e" x="0" y="227.472" style="fill: #f2d6cc; stroke: #f2d6cc"/>
+    <g clip-path="url(#f44-p19eea44b32)">
+     <use xlink:href="#f44-m64337f5f4e" x="0" y="227.472" style="fill: #f2d6cc; stroke: #f2d6cc"/>
     </g>
    </g>
-   <g id="f29-matplotlib.axis_1">
-    <g id="f29-xtick_1">
-     <g id="f29-line2d_1">
+   <g id="f44-matplotlib.axis_1">
+    <g id="f44-xtick_1">
+     <g id="f44-line2d_1">
       <defs>
-       <path id="f29-m676d026e29" d="M 0 0 
+       <path id="f44-m45f85e3aec" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f29-m676d026e29" x="214.707273" y="188.712" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f44-m45f85e3aec" x="214.707273" y="188.712" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_1">
+     <g id="f44-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="214.707273" y="205.392" transform="rotate(-0 214.707273 205.392)">平均損失</text>
      </g>
     </g>
-    <g id="f29-xtick_2">
-     <g id="f29-line2d_2">
+    <g id="f44-xtick_2">
+     <g id="f44-line2d_2">
       <g>
-       <use xlink:href="#f29-m676d026e29" x="297.033692" y="188.712" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f44-m45f85e3aec" x="297.033692" y="188.712" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f29-text_2">
+     <g id="f44-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="297.033692" y="205.392" transform="rotate(-0 297.033692 205.392)">VaR</text>
      </g>
     </g>
-    <g id="f29-text_3">
+    <g id="f44-text_3">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="227.22" y="220.392" transform="rotate(-0 227.22 220.392)">損失（往右越嚴重）</text>
     </g>
    </g>
-   <g id="f29-matplotlib.axis_2">
-    <g id="f29-text_4">
+   <g id="f44-matplotlib.axis_2">
+    <g id="f44-text_4">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="97.236" transform="rotate(-90 15.44 97.236)">機率</text>
     </g>
    </g>
-   <g id="f29-line2d_3">
+   <g id="f44-line2d_3">
     <path d="M 39.529091 180.03217 
 L 50.182665 179.646786 
 L 58.329516 179.133525 
@@ -2320,29 +2320,29 @@ L 393.603761 180.116246
 L 408.644101 180.304651 
 L 414.910909 180.340205 
 L 414.910909 180.340205 
-" clip-path="url(#f29-pa7d6c924b1)" style="fill: none; stroke: #173b3b; stroke-width: 1.8; stroke-linecap: square"/>
+" clip-path="url(#f44-p19eea44b32)" style="fill: none; stroke: #173b3b; stroke-width: 1.8; stroke-linecap: square"/>
    </g>
-   <g id="f29-line2d_4">
+   <g id="f44-line2d_4">
     <path d="M 297.033692 188.712 
 L 297.033692 5.76 
-" clip-path="url(#f29-pa7d6c924b1)" style="fill: none; stroke: #b5543c; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#f44-p19eea44b32)" style="fill: none; stroke: #b5543c; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="f29-line2d_5">
+   <g id="f44-line2d_5">
     <path d="M 317.947924 188.712 
 L 317.947924 5.76 
-" clip-path="url(#f29-pa7d6c924b1)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #98652c; stroke-width: 1.6"/>
+" clip-path="url(#f44-p19eea44b32)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #98652c; stroke-width: 1.6"/>
    </g>
-   <g id="f29-patch_3">
+   <g id="f44-patch_3">
     <path d="M 20.76 188.712 
 L 20.76 5.76 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f29-patch_4">
+   <g id="f44-patch_4">
     <path d="M 20.76 188.712 
 L 433.68 188.712 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f29-patch_5">
+   <g id="f44-patch_5">
     <path d="M 218.784797 44.9498 
 Q 256.918238 50.005094 293.943342 54.913457 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
@@ -2351,11 +2351,11 @@ L 293.943342 54.913457
 L 289.292383 56.516134 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
    </g>
-   <g id="f29-text_5">
+   <g id="f44-text_5">
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(44.534182 31.815855)">95% VaR：門檻</text>
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(44.534182 42.815855)">「有 95% 的日子損失不超過這裡」</text>
    </g>
-   <g id="f29-patch_6">
+   <g id="f44-patch_6">
     <path d="M 385.59182 93.348569 
 Q 352.507869 123.688218 320.247924 153.272212 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -2364,20 +2364,20 @@ L 320.247924 153.272212
 L 322.00385 148.676918 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f29-text_6">
+   <g id="f44-text_6">
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(329.824364 77.675903)">95% CTE：最差 5% 那些日子</text>
     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(329.824364 88.675903)">損失的平均，一定比 VaR 大</text>
    </g>
-   <g id="f29-text_7">
+   <g id="f44-text_7">
     <text style="font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #4b8770" x="199.692" y="130.366856" transform="rotate(-0 199.692 130.366856)">正常的 95%</text>
    </g>
-   <g id="f29-text_8">
+   <g id="f44-text_8">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="309.546419" y="175.393086" transform="rotate(-0 309.546419 175.393086)">最差的 5%</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f29-pa7d6c924b1">
+  <clipPath id="f44-p19eea44b32">
    <rect x="20.76" y="5.76" width="412.92" height="182.952"/>
   </clipPath>
  </defs>
@@ -2395,8 +2395,8 @@ L 322.00385 148.676918
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f30-figure_1">
-  <g id="f30-patch_1">
+ <g id="f45-figure_1">
+  <g id="f45-patch_1">
    <path d="M 0 221.856 
 L 476.750312 221.856 
 L 476.750312 0 
@@ -2404,8 +2404,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f30-axes_1">
-   <g id="f30-patch_2">
+  <g id="f45-axes_1">
+   <g id="f45-patch_2">
     <path d="M 46.910313 183.096 
 L 239.673949 183.096 
 L 239.673949 22.32 
@@ -2413,148 +2413,148 @@ L 46.910313 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f30-patch_3">
+   <g id="f45-patch_3">
     <path d="M 55.672296 183.096 
 L 117.854114 183.096 
 L 117.854114 29.976 
 L 55.672296 29.976 
 z
-" clip-path="url(#f30-p072656f150)" style="fill: #4b8770"/>
+" clip-path="url(#f45-p95926398fb)" style="fill: #4b8770"/>
    </g>
-   <g id="f30-patch_4">
+   <g id="f45-patch_4">
     <path d="M 168.730147 183.096 
 L 230.911965 183.096 
 L 230.911965 176.716 
 L 168.730147 176.716 
 z
-" clip-path="url(#f30-p072656f150)" style="fill: #b5543c"/>
+" clip-path="url(#f45-p95926398fb)" style="fill: #b5543c"/>
    </g>
-   <g id="f30-matplotlib.axis_1">
-    <g id="f30-xtick_1">
-     <g id="f30-line2d_1">
+   <g id="f45-matplotlib.axis_1">
+    <g id="f45-xtick_1">
+     <g id="f45-line2d_1">
       <defs>
-       <path id="f30-ma3981f479a" d="M 0 0 
+       <path id="f45-m45f85e3aec" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f30-ma3981f479a" x="86.763205" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-m45f85e3aec" x="86.763205" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_1">
+     <g id="f45-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="86.763205" y="199.776" transform="rotate(-0 86.763205 199.776)">0</text>
      </g>
     </g>
-    <g id="f30-xtick_2">
-     <g id="f30-line2d_2">
+    <g id="f45-xtick_2">
+     <g id="f45-line2d_2">
       <g>
-       <use xlink:href="#f30-ma3981f479a" x="199.821056" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-m45f85e3aec" x="199.821056" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_2">
+     <g id="f45-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="199.821056" y="199.776" transform="rotate(-0 199.821056 199.776)">100</text>
      </g>
     </g>
-    <g id="f30-text_3">
+    <g id="f45-text_3">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="143.292131" y="214.776" transform="rotate(-0 143.292131 214.776)">損失金額</text>
     </g>
    </g>
-   <g id="f30-matplotlib.axis_2">
-    <g id="f30-ytick_1">
-     <g id="f30-line2d_3">
+   <g id="f45-matplotlib.axis_2">
+    <g id="f45-ytick_1">
+     <g id="f45-line2d_3">
       <defs>
-       <path id="f30-mc125476953" d="M 0 0 
+       <path id="f45-mcd0139bef4" d="M 0 0 
 L -3.5 0 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f30-mc125476953" x="46.910313" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="46.910313" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_4">
+     <g id="f45-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="187.936" transform="rotate(-0 39.910313 187.936)">0</text>
      </g>
     </g>
-    <g id="f30-ytick_2">
-     <g id="f30-line2d_4">
+    <g id="f45-ytick_2">
+     <g id="f45-line2d_4">
       <g>
-       <use xlink:href="#f30-mc125476953" x="46.910313" y="151.196" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="46.910313" y="151.196" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_5">
+     <g id="f45-text_5">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="156.036" transform="rotate(-0 39.910313 156.036)">20</text>
      </g>
     </g>
-    <g id="f30-ytick_3">
-     <g id="f30-line2d_5">
+    <g id="f45-ytick_3">
+     <g id="f45-line2d_5">
       <g>
-       <use xlink:href="#f30-mc125476953" x="46.910313" y="119.296" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="46.910313" y="119.296" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_6">
+     <g id="f45-text_6">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="124.136" transform="rotate(-0 39.910313 124.136)">40</text>
      </g>
     </g>
-    <g id="f30-ytick_4">
-     <g id="f30-line2d_6">
+    <g id="f45-ytick_4">
+     <g id="f45-line2d_6">
       <g>
-       <use xlink:href="#f30-mc125476953" x="46.910313" y="87.396" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="46.910313" y="87.396" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_7">
+     <g id="f45-text_7">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="92.236" transform="rotate(-0 39.910313 92.236)">60</text>
      </g>
     </g>
-    <g id="f30-ytick_5">
-     <g id="f30-line2d_7">
+    <g id="f45-ytick_5">
+     <g id="f45-line2d_7">
       <g>
-       <use xlink:href="#f30-mc125476953" x="46.910313" y="55.496" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="46.910313" y="55.496" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_8">
+     <g id="f45-text_8">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="60.336" transform="rotate(-0 39.910313 60.336)">80</text>
      </g>
     </g>
-    <g id="f30-ytick_6">
-     <g id="f30-line2d_8">
+    <g id="f45-ytick_6">
+     <g id="f45-line2d_8">
       <g>
-       <use xlink:href="#f30-mc125476953" x="46.910313" y="23.596" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="46.910313" y="23.596" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_9">
+     <g id="f45-text_9">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.910313" y="28.436" transform="rotate(-0 39.910313 28.436)">100</text>
      </g>
     </g>
-    <g id="f30-text_10">
+    <g id="f45-text_10">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="102.708" transform="rotate(-90 15.44 102.708)">機率 (%)</text>
     </g>
    </g>
-   <g id="f30-patch_5">
+   <g id="f45-patch_5">
     <path d="M 46.910313 183.096 
 L 46.910313 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f30-patch_6">
+   <g id="f45-patch_6">
     <path d="M 46.910313 183.096 
 L 239.673949 183.096 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f30-text_11">
+   <g id="f45-text_11">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="86.763205" y="27.5835" transform="rotate(-0 86.763205 27.5835)">96%</text>
    </g>
-   <g id="f30-text_12">
+   <g id="f45-text_12">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="199.821056" y="174.3235" transform="rotate(-0 199.821056 174.3235)">4%</text>
    </g>
-   <g id="f30-text_13">
+   <g id="f45-text_13">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(158.925744 101.321)">虧損機率 4% &lt; 5%</text>
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(165.895275 111.321)">→ 95% VaR = 0</text>
    </g>
-   <g id="f30-text_14">
+   <g id="f45-text_14">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="46.910313" y="16.32" transform="rotate(-0 46.910313 16.32)">只有一筆放款</text>
    </g>
   </g>
-  <g id="f30-axes_2">
-   <g id="f30-patch_7">
+  <g id="f45-axes_2">
+   <g id="f45-patch_7">
     <path d="M 278.226676 183.096 
 L 470.990312 183.096 
 L 470.990312 22.32 
@@ -2562,142 +2562,142 @@ L 278.226676 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f30-patch_8">
+   <g id="f45-patch_8">
     <path d="M 286.98866 183.096 
 L 324.785451 183.096 
 L 324.785451 36.1008 
 L 286.98866 36.1008 
 z
-" clip-path="url(#f30-pc3a71777cc)" style="fill: #4b8770"/>
+" clip-path="url(#f45-pbf4b4cf32d)" style="fill: #4b8770"/>
    </g>
-   <g id="f30-patch_9">
+   <g id="f45-patch_9">
     <path d="M 355.710099 183.096 
 L 393.50689 183.096 
 L 393.50689 170.8464 
 L 355.710099 170.8464 
 z
-" clip-path="url(#f30-pc3a71777cc)" style="fill: #b5543c"/>
+" clip-path="url(#f45-pbf4b4cf32d)" style="fill: #b5543c"/>
    </g>
-   <g id="f30-patch_10">
+   <g id="f45-patch_10">
     <path d="M 424.431538 183.096 
 L 462.228329 183.096 
 L 462.228329 182.8408 
 L 424.431538 182.8408 
 z
-" clip-path="url(#f30-pc3a71777cc)" style="fill: #b5543c"/>
+" clip-path="url(#f45-pbf4b4cf32d)" style="fill: #b5543c"/>
    </g>
-   <g id="f30-matplotlib.axis_3">
-    <g id="f30-xtick_3">
-     <g id="f30-line2d_9">
+   <g id="f45-matplotlib.axis_3">
+    <g id="f45-xtick_3">
+     <g id="f45-line2d_9">
       <g>
-       <use xlink:href="#f30-ma3981f479a" x="305.887055" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-m45f85e3aec" x="305.887055" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_15">
+     <g id="f45-text_15">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="305.887055" y="199.776" transform="rotate(-0 305.887055 199.776)">0</text>
      </g>
     </g>
-    <g id="f30-xtick_4">
-     <g id="f30-line2d_10">
+    <g id="f45-xtick_4">
+     <g id="f45-line2d_10">
       <g>
-       <use xlink:href="#f30-ma3981f479a" x="374.608494" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-m45f85e3aec" x="374.608494" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_16">
+     <g id="f45-text_16">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="374.608494" y="199.776" transform="rotate(-0 374.608494 199.776)">100</text>
      </g>
     </g>
-    <g id="f30-xtick_5">
-     <g id="f30-line2d_11">
+    <g id="f45-xtick_5">
+     <g id="f45-line2d_11">
       <g>
-       <use xlink:href="#f30-ma3981f479a" x="443.329933" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-m45f85e3aec" x="443.329933" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f30-text_17">
+     <g id="f45-text_17">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="443.329933" y="199.776" transform="rotate(-0 443.329933 199.776)">200</text>
      </g>
     </g>
-    <g id="f30-text_18">
+    <g id="f45-text_18">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="374.608494" y="214.776" transform="rotate(-0 374.608494 214.776)">損失金額</text>
     </g>
    </g>
-   <g id="f30-matplotlib.axis_4">
-    <g id="f30-ytick_7">
-     <g id="f30-line2d_12">
+   <g id="f45-matplotlib.axis_4">
+    <g id="f45-ytick_7">
+     <g id="f45-line2d_12">
       <g>
-       <use xlink:href="#f30-mc125476953" x="278.226676" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="278.226676" y="183.096" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f30-ytick_8">
-     <g id="f30-line2d_13">
+    <g id="f45-ytick_8">
+     <g id="f45-line2d_13">
       <g>
-       <use xlink:href="#f30-mc125476953" x="278.226676" y="151.196" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="278.226676" y="151.196" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f30-ytick_9">
-     <g id="f30-line2d_14">
+    <g id="f45-ytick_9">
+     <g id="f45-line2d_14">
       <g>
-       <use xlink:href="#f30-mc125476953" x="278.226676" y="119.296" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="278.226676" y="119.296" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f30-ytick_10">
-     <g id="f30-line2d_15">
+    <g id="f45-ytick_10">
+     <g id="f45-line2d_15">
       <g>
-       <use xlink:href="#f30-mc125476953" x="278.226676" y="87.396" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="278.226676" y="87.396" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f30-ytick_11">
-     <g id="f30-line2d_16">
+    <g id="f45-ytick_11">
+     <g id="f45-line2d_16">
       <g>
-       <use xlink:href="#f30-mc125476953" x="278.226676" y="55.496" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="278.226676" y="55.496" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f30-ytick_12">
-     <g id="f30-line2d_17">
+    <g id="f45-ytick_12">
+     <g id="f45-line2d_17">
       <g>
-       <use xlink:href="#f30-mc125476953" x="278.226676" y="23.596" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f45-mcd0139bef4" x="278.226676" y="23.596" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
    </g>
-   <g id="f30-patch_11">
+   <g id="f45-patch_11">
     <path d="M 278.226676 183.096 
 L 278.226676 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f30-patch_12">
+   <g id="f45-patch_12">
     <path d="M 278.226676 183.096 
 L 470.990312 183.096 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f30-text_19">
+   <g id="f45-text_19">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="305.887055" y="33.7083" transform="rotate(-0 305.887055 33.7083)">92.16%</text>
    </g>
-   <g id="f30-text_20">
+   <g id="f45-text_20">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="374.608494" y="168.4539" transform="rotate(-0 374.608494 168.4539)">7.68%</text>
    </g>
-   <g id="f30-text_21">
+   <g id="f45-text_21">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="443.329933" y="180.4483" transform="rotate(-0 443.329933 180.4483)">0.16%</text>
    </g>
-   <g id="f30-text_22">
+   <g id="f45-text_22">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(349.261914 101.321)">至少虧一筆 7.84% &gt; 5%</text>
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #b5543c" transform="translate(362.621289 111.321)">→ 95% VaR = 100</text>
    </g>
-   <g id="f30-text_23">
+   <g id="f45-text_23">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="278.226676" y="16.32" transform="rotate(-0 278.226676 16.32)">兩筆獨立放款合起來</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f30-p072656f150">
+  <clipPath id="f45-p95926398fb">
    <rect x="46.910313" y="22.32" width="192.763636" height="160.776"/>
   </clipPath>
-  <clipPath id="f30-pc3a71777cc">
+  <clipPath id="f45-pbf4b4cf32d">
    <rect x="278.226676" y="22.32" width="192.763636" height="160.776"/>
   </clipPath>
  </defs>
@@ -2722,8 +2722,8 @@ L 470.990312 183.096
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f31-figure_1">
-  <g id="f31-patch_1">
+ <g id="f46-figure_1">
+  <g id="f46-patch_1">
    <path d="M 0 216.312 
 L 470.645312 216.312 
 L 470.645312 0 
@@ -2731,8 +2731,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f31-axes_1">
-   <g id="f31-patch_2">
+  <g id="f46-axes_1">
+   <g id="f46-patch_2">
     <path d="M 40.805312 177.552 
 L 233.568949 177.552 
 L 233.568949 22.32 
@@ -2740,134 +2740,134 @@ L 40.805312 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f31-patch_3">
+   <g id="f46-patch_3">
     <path d="M 49.567296 177.552 
 L 111.749114 177.552 
 L 111.749114 29.712 
 L 49.567296 29.712 
 z
-" clip-path="url(#f31-p540fd92a99)" style="fill: #4b8770"/>
+" clip-path="url(#f46-p143d4a4244)" style="fill: #4b8770"/>
    </g>
-   <g id="f31-patch_4">
+   <g id="f46-patch_4">
     <path d="M 162.625147 177.552 
 L 224.806965 177.552 
 L 224.806965 169.770947 
 L 162.625147 169.770947 
 z
-" clip-path="url(#f31-p540fd92a99)" style="fill: #b5543c"/>
+" clip-path="url(#f46-p143d4a4244)" style="fill: #b5543c"/>
    </g>
-   <g id="f31-matplotlib.axis_1">
-    <g id="f31-xtick_1">
-     <g id="f31-line2d_1">
+   <g id="f46-matplotlib.axis_1">
+    <g id="f46-xtick_1">
+     <g id="f46-line2d_1">
       <defs>
-       <path id="f31-md295cc573f" d="M 0 0 
+       <path id="f46-m45f85e3aec" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f31-md295cc573f" x="80.658205" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-m45f85e3aec" x="80.658205" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_1">
+     <g id="f46-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="80.658205" y="194.232" transform="rotate(-0 80.658205 194.232)">0</text>
      </g>
     </g>
-    <g id="f31-xtick_2">
-     <g id="f31-line2d_2">
+    <g id="f46-xtick_2">
+     <g id="f46-line2d_2">
       <g>
-       <use xlink:href="#f31-md295cc573f" x="193.716056" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-m45f85e3aec" x="193.716056" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_2">
+     <g id="f46-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="193.716056" y="194.232" transform="rotate(-0 193.716056 194.232)">100</text>
      </g>
     </g>
-    <g id="f31-text_3">
+    <g id="f46-text_3">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="137.187131" y="209.232" transform="rotate(-0 137.187131 209.232)">損失</text>
     </g>
    </g>
-   <g id="f31-matplotlib.axis_2">
-    <g id="f31-ytick_1">
-     <g id="f31-line2d_3">
+   <g id="f46-matplotlib.axis_2">
+    <g id="f46-ytick_1">
+     <g id="f46-line2d_3">
       <defs>
-       <path id="f31-m3091427b03" d="M 0 0 
+       <path id="f46-mcd0139bef4" d="M 0 0 
 L -3.5 0 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f31-m3091427b03" x="40.805312" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="40.805312" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_4">
+     <g id="f46-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="182.392" transform="rotate(-0 33.805312 182.392)">0</text>
      </g>
     </g>
-    <g id="f31-ytick_2">
-     <g id="f31-line2d_4">
+    <g id="f46-ytick_2">
+     <g id="f46-line2d_4">
       <g>
-       <use xlink:href="#f31-m3091427b03" x="40.805312" y="146.427789" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="40.805312" y="146.427789" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_5">
+     <g id="f46-text_5">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="151.267789" transform="rotate(-0 33.805312 151.267789)">20</text>
      </g>
     </g>
-    <g id="f31-ytick_3">
-     <g id="f31-line2d_5">
+    <g id="f46-ytick_3">
+     <g id="f46-line2d_5">
       <g>
-       <use xlink:href="#f31-m3091427b03" x="40.805312" y="115.303579" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="40.805312" y="115.303579" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_6">
+     <g id="f46-text_6">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="120.143579" transform="rotate(-0 33.805312 120.143579)">40</text>
      </g>
     </g>
-    <g id="f31-ytick_4">
-     <g id="f31-line2d_6">
+    <g id="f46-ytick_4">
+     <g id="f46-line2d_6">
       <g>
-       <use xlink:href="#f31-m3091427b03" x="40.805312" y="84.179368" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="40.805312" y="84.179368" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_7">
+     <g id="f46-text_7">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="89.019368" transform="rotate(-0 33.805312 89.019368)">60</text>
      </g>
     </g>
-    <g id="f31-ytick_5">
-     <g id="f31-line2d_7">
+    <g id="f46-ytick_5">
+     <g id="f46-line2d_7">
       <g>
-       <use xlink:href="#f31-m3091427b03" x="40.805312" y="53.055158" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="40.805312" y="53.055158" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_8">
+     <g id="f46-text_8">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="33.805312" y="57.895158" transform="rotate(-0 33.805312 57.895158)">80</text>
      </g>
     </g>
-    <g id="f31-text_9">
+    <g id="f46-text_9">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="99.936" transform="rotate(-90 15.44 99.936)">機率 (%)</text>
     </g>
    </g>
-   <g id="f31-patch_5">
+   <g id="f46-patch_5">
     <path d="M 40.805312 177.552 
 L 40.805312 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f31-patch_6">
+   <g id="f46-patch_6">
     <path d="M 40.805312 177.552 
 L 233.568949 177.552 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f31-text_10">
+   <g id="f46-text_10">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="80.658205" y="27.377684" transform="rotate(-0 80.658205 27.377684)">95%</text>
    </g>
-   <g id="f31-text_11">
+   <g id="f46-text_11">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="193.716056" y="167.436632" transform="rotate(-0 193.716056 167.436632)">5%</text>
    </g>
-   <g id="f31-text_12">
+   <g id="f46-text_12">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="40.805312" y="16.32" transform="rotate(-0 40.805312 16.32)">方案 A：最多賠 100</text>
    </g>
   </g>
-  <g id="f31-axes_2">
-   <g id="f31-patch_7">
+  <g id="f46-axes_2">
+   <g id="f46-patch_7">
     <path d="M 272.121676 177.552 
 L 464.885312 177.552 
 L 464.885312 22.32 
@@ -2875,136 +2875,136 @@ L 272.121676 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f31-patch_8">
+   <g id="f46-patch_8">
     <path d="M 280.88366 177.552 
 L 318.680451 177.552 
 L 318.680451 29.712 
 L 280.88366 29.712 
 z
-" clip-path="url(#f31-p6726b8abc0)" style="fill: #4b8770"/>
+" clip-path="url(#f46-p772fa74a5e)" style="fill: #4b8770"/>
    </g>
-   <g id="f31-patch_9">
+   <g id="f46-patch_9">
     <path d="M 349.605099 177.552 
 L 387.40189 177.552 
 L 387.40189 171.327158 
 L 349.605099 171.327158 
 z
-" clip-path="url(#f31-p6726b8abc0)" style="fill: #98652c"/>
+" clip-path="url(#f46-p772fa74a5e)" style="fill: #98652c"/>
    </g>
-   <g id="f31-patch_10">
+   <g id="f46-patch_10">
     <path d="M 418.326538 177.552 
 L 456.123329 177.552 
 L 456.123329 175.995789 
 L 418.326538 175.995789 
 z
-" clip-path="url(#f31-p6726b8abc0)" style="fill: #b5543c"/>
+" clip-path="url(#f46-p772fa74a5e)" style="fill: #b5543c"/>
    </g>
-   <g id="f31-matplotlib.axis_3">
-    <g id="f31-xtick_3">
-     <g id="f31-line2d_8">
+   <g id="f46-matplotlib.axis_3">
+    <g id="f46-xtick_3">
+     <g id="f46-line2d_8">
       <g>
-       <use xlink:href="#f31-md295cc573f" x="299.782055" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-m45f85e3aec" x="299.782055" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_13">
+     <g id="f46-text_13">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="299.782055" y="194.232" transform="rotate(-0 299.782055 194.232)">0</text>
      </g>
     </g>
-    <g id="f31-xtick_4">
-     <g id="f31-line2d_9">
+    <g id="f46-xtick_4">
+     <g id="f46-line2d_9">
       <g>
-       <use xlink:href="#f31-md295cc573f" x="368.503494" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-m45f85e3aec" x="368.503494" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_14">
+     <g id="f46-text_14">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="368.503494" y="194.232" transform="rotate(-0 368.503494 194.232)">50</text>
      </g>
     </g>
-    <g id="f31-xtick_5">
-     <g id="f31-line2d_10">
+    <g id="f46-xtick_5">
+     <g id="f46-line2d_10">
       <g>
-       <use xlink:href="#f31-md295cc573f" x="437.224933" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-m45f85e3aec" x="437.224933" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f31-text_15">
+     <g id="f46-text_15">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="437.224933" y="194.232" transform="rotate(-0 437.224933 194.232)">300</text>
      </g>
     </g>
-    <g id="f31-text_16">
+    <g id="f46-text_16">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="368.503494" y="209.232" transform="rotate(-0 368.503494 209.232)">損失</text>
     </g>
    </g>
-   <g id="f31-matplotlib.axis_4">
-    <g id="f31-ytick_6">
-     <g id="f31-line2d_11">
+   <g id="f46-matplotlib.axis_4">
+    <g id="f46-ytick_6">
+     <g id="f46-line2d_11">
       <g>
-       <use xlink:href="#f31-m3091427b03" x="272.121676" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="272.121676" y="177.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f31-ytick_7">
-     <g id="f31-line2d_12">
+    <g id="f46-ytick_7">
+     <g id="f46-line2d_12">
       <g>
-       <use xlink:href="#f31-m3091427b03" x="272.121676" y="146.427789" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="272.121676" y="146.427789" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f31-ytick_8">
-     <g id="f31-line2d_13">
+    <g id="f46-ytick_8">
+     <g id="f46-line2d_13">
       <g>
-       <use xlink:href="#f31-m3091427b03" x="272.121676" y="115.303579" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="272.121676" y="115.303579" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f31-ytick_9">
-     <g id="f31-line2d_14">
+    <g id="f46-ytick_9">
+     <g id="f46-line2d_14">
       <g>
-       <use xlink:href="#f31-m3091427b03" x="272.121676" y="84.179368" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="272.121676" y="84.179368" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
-    <g id="f31-ytick_10">
-     <g id="f31-line2d_15">
+    <g id="f46-ytick_10">
+     <g id="f46-line2d_15">
       <g>
-       <use xlink:href="#f31-m3091427b03" x="272.121676" y="53.055158" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f46-mcd0139bef4" x="272.121676" y="53.055158" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
     </g>
    </g>
-   <g id="f31-patch_11">
+   <g id="f46-patch_11">
     <path d="M 272.121676 177.552 
 L 272.121676 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f31-patch_12">
+   <g id="f46-patch_12">
     <path d="M 272.121676 177.552 
 L 464.885312 177.552 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f31-text_17">
+   <g id="f46-text_17">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="299.782055" y="27.377684" transform="rotate(-0 299.782055 27.377684)">95%</text>
    </g>
-   <g id="f31-text_18">
+   <g id="f46-text_18">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="368.503494" y="168.992842" transform="rotate(-0 368.503494 168.992842)">4%</text>
    </g>
-   <g id="f31-text_19">
+   <g id="f46-text_19">
     <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="437.224933" y="173.661474" transform="rotate(-0 437.224933 173.661474)">1%</text>
    </g>
-   <g id="f31-text_20">
+   <g id="f46-text_20">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(381.597061 87.80112)">最差 5% 平均</text>
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(368.801006 97.30112)">=(4×50+1×300)/5</text>
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(375.174912 107.522526)">=100，和 A 一樣</text>
    </g>
-   <g id="f31-text_21">
+   <g id="f46-text_21">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="272.121676" y="16.32" transform="rotate(-0 272.121676 16.32)">方案 B：有 1% 會賠 300</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f31-p540fd92a99">
+  <clipPath id="f46-p143d4a4244">
    <rect x="40.805312" y="22.32" width="192.763636" height="155.232"/>
   </clipPath>
-  <clipPath id="f31-p6726b8abc0">
+  <clipPath id="f46-p772fa74a5e">
    <rect x="272.121676" y="22.32" width="192.763636" height="155.232"/>
   </clipPath>
  </defs>
@@ -3117,8 +3117,8 @@ Sortino 分母是相對目標的下方偏差，通常包含所有期數中零貢
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f32-figure_1">
-  <g id="f32-patch_1">
+ <g id="f47-figure_1">
+  <g id="f47-patch_1">
    <path d="M 0 271.752 
 L 458.65 271.752 
 L 458.65 0 
@@ -3126,8 +3126,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f32-axes_1">
-   <g id="f32-patch_2">
+  <g id="f47-axes_1">
+   <g id="f47-patch_2">
     <path d="M 39.97 232.992 
 L 452.89 232.992 
 L 452.89 22.32 
@@ -3135,137 +3135,137 @@ L 39.97 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f32-matplotlib.axis_1">
-    <g id="f32-xtick_1">
-     <g id="f32-line2d_1">
+   <g id="f47-matplotlib.axis_1">
+    <g id="f47-xtick_1">
+     <g id="f47-line2d_1">
       <defs>
-       <path id="f32-m387600431e" d="M 0 0 
+       <path id="f47-m45f85e3aec" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f32-m387600431e" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-m45f85e3aec" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_1">
+     <g id="f47-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="98.252967" y="249.672" transform="rotate(-0 98.252967 249.672)">100</text>
      </g>
     </g>
-    <g id="f32-xtick_2">
-     <g id="f32-line2d_2">
+    <g id="f47-xtick_2">
+     <g id="f47-line2d_2">
       <g>
-       <use xlink:href="#f32-m387600431e" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-m45f85e3aec" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_2">
+     <g id="f47-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="221.733828" y="249.672" transform="rotate(-0 221.733828 249.672)">225</text>
      </g>
     </g>
-    <g id="f32-xtick_3">
-     <g id="f32-line2d_3">
+    <g id="f47-xtick_3">
+     <g id="f47-line2d_3">
       <g>
-       <use xlink:href="#f32-m387600431e" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-m45f85e3aec" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_3">
+     <g id="f47-text_3">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="249.672" transform="rotate(-0 246.43 249.672)">250</text>
      </g>
     </g>
-    <g id="f32-xtick_4">
-     <g id="f32-line2d_4">
+    <g id="f47-xtick_4">
+     <g id="f47-line2d_4">
       <g>
-       <use xlink:href="#f32-m387600431e" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-m45f85e3aec" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_4">
+     <g id="f47-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="394.607033" y="249.672" transform="rotate(-0 394.607033 249.672)">400</text>
      </g>
     </g>
-    <g id="f32-text_5">
+    <g id="f47-text_5">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="264.672" transform="rotate(-0 246.43 264.672)">財富（賭局：各一半機率拿到 100 或 400，平均 250）</text>
     </g>
    </g>
-   <g id="f32-matplotlib.axis_2">
-    <g id="f32-ytick_1">
-     <g id="f32-line2d_5">
+   <g id="f47-matplotlib.axis_2">
+    <g id="f47-ytick_1">
+     <g id="f47-line2d_5">
       <defs>
-       <path id="f32-m28809a4f5e" d="M 0 0 
+       <path id="f47-mcd0139bef4" d="M 0 0 
 L -3.5 0 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f32-m28809a4f5e" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-mcd0139bef4" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_6">
+     <g id="f47-text_6">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="237.832" transform="rotate(-0 32.97 237.832)">8</text>
      </g>
     </g>
-    <g id="f32-ytick_2">
-     <g id="f32-line2d_6">
+    <g id="f47-ytick_2">
+     <g id="f47-line2d_6">
       <g>
-       <use xlink:href="#f32-m28809a4f5e" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-mcd0139bef4" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_7">
+     <g id="f47-text_7">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="205.420923" transform="rotate(-0 32.97 205.420923)">10</text>
      </g>
     </g>
-    <g id="f32-ytick_3">
-     <g id="f32-line2d_7">
+    <g id="f47-ytick_3">
+     <g id="f47-line2d_7">
       <g>
-       <use xlink:href="#f32-m28809a4f5e" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-mcd0139bef4" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_8">
+     <g id="f47-text_8">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="173.009846" transform="rotate(-0 32.97 173.009846)">12</text>
      </g>
     </g>
-    <g id="f32-ytick_4">
-     <g id="f32-line2d_8">
+    <g id="f47-ytick_4">
+     <g id="f47-line2d_8">
       <g>
-       <use xlink:href="#f32-m28809a4f5e" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-mcd0139bef4" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_9">
+     <g id="f47-text_9">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="140.598769" transform="rotate(-0 32.97 140.598769)">14</text>
      </g>
     </g>
-    <g id="f32-ytick_5">
-     <g id="f32-line2d_9">
+    <g id="f47-ytick_5">
+     <g id="f47-line2d_9">
       <g>
-       <use xlink:href="#f32-m28809a4f5e" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-mcd0139bef4" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_10">
+     <g id="f47-text_10">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="108.187692" transform="rotate(-0 32.97 108.187692)">16</text>
      </g>
     </g>
-    <g id="f32-ytick_6">
-     <g id="f32-line2d_10">
+    <g id="f47-ytick_6">
+     <g id="f47-line2d_10">
       <g>
-       <use xlink:href="#f32-m28809a4f5e" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-mcd0139bef4" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_11">
+     <g id="f47-text_11">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="75.776615" transform="rotate(-0 32.97 75.776615)">18</text>
      </g>
     </g>
-    <g id="f32-ytick_7">
-     <g id="f32-line2d_11">
+    <g id="f47-ytick_7">
+     <g id="f47-line2d_11">
       <g>
-       <use xlink:href="#f32-m28809a4f5e" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f47-mcd0139bef4" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f32-text_12">
+     <g id="f47-text_12">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="43.365538" transform="rotate(-0 32.97 43.365538)">20</text>
      </g>
     </g>
-    <g id="f32-text_13">
+    <g id="f47-text_13">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="127.656" transform="rotate(-90 15.44 127.656)">效用（滿意度）</text>
     </g>
    </g>
-   <g id="f32-line2d_12">
+   <g id="f47-line2d_12">
     <path d="M 58.739091 237.108747 
 L 65.016379 230.628777 
 L 71.293667 224.452345 
@@ -3297,34 +3297,34 @@ L 406.500842 33.683782
 L 429.099079 24.67549 
 L 434.120909 22.706065 
 L 434.120909 22.706065 
-" clip-path="url(#f32-pf1d616b678)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#f47-p2397a75f67)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
    </g>
-   <g id="f32-line2d_13">
+   <g id="f47-line2d_13">
     <path d="M 98.252967 200.580923 
 L 394.607033 38.525538 
-" clip-path="url(#f32-pf1d616b678)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
+" clip-path="url(#f47-p2397a75f67)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
    </g>
-   <g id="f32-line2d_14">
+   <g id="f47-line2d_14">
     <path d="M 221.733828 232.992 
 L 221.733828 119.553231 
-" clip-path="url(#f32-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
+" clip-path="url(#f47-p2397a75f67)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
    </g>
-   <g id="f32-line2d_15">
+   <g id="f47-line2d_15">
     <path d="M 246.43 232.992 
 L 246.43 119.553231 
-" clip-path="url(#f32-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
+" clip-path="url(#f47-p2397a75f67)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
    </g>
-   <g id="f32-patch_3">
+   <g id="f47-patch_3">
     <path d="M 39.97 232.992 
 L 39.97 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f32-patch_4">
+   <g id="f47-patch_4">
     <path d="M 39.97 232.992 
 L 452.89 232.992 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f32-patch_5">
+   <g id="f47-patch_5">
     <path d="M 315.61289 137.852712 
 Q 281.986306 128.958186 249.440585 120.349557 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
@@ -3333,10 +3333,10 @@ L 249.440585 120.349557
 L 253.600101 119.484442 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
    </g>
-   <g id="f32-text_14">
+   <g id="f47-text_14">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="295.822344" y="148.7232" transform="rotate(-0 295.822344 148.7232)">A 賭局的期望效用 = 15</text>
    </g>
-   <g id="f32-patch_6">
+   <g id="f47-patch_6">
     <path d="M 200.594487 65.682568 
 Q 222.763892 85.378548 244.097477 104.331961 
 " style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
@@ -3345,10 +3345,10 @@ L 244.097477 104.331961
 L 239.994747 103.228506 
 " style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
    </g>
-   <g id="f32-text_15">
+   <g id="f47-text_15">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #4b8770" x="108.131435" y="61.213292" transform="rotate(-0 108.131435 61.213292)">B 確定拿 250 的效用 = 15.81（比 A 高）</text>
    </g>
-   <g id="f32-patch_7">
+   <g id="f47-patch_7">
     <path d="M 198.774455 113.481489 
 Q 209.288626 116.262024 218.72192 118.756714 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -3357,11 +3357,11 @@ L 218.72192 118.756714
 L 214.562447 119.622034 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f32-text_16">
+   <g id="f47-text_16">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 100.329908)">C 確定等值 225：確定拿 225</text>
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 109.829908)">和參加賭局一樣滿意</text>
    </g>
-   <g id="f32-patch_8">
+   <g id="f47-patch_8">
     <path d="M 243.31324 216.786462 
 Q 234.081383 216.786462 224.849525 216.786462 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -3374,15 +3374,15 @@ L 224.849525 216.786462
 L 229.249525 214.586462 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f32-text_17">
+   <g id="f47-text_17">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #98652c" x="258.284163" y="220.027569" transform="rotate(-0 258.284163 220.027569)">風險貼水＝250−225＝25</text>
    </g>
-   <g id="f32-text_18">
+   <g id="f47-text_18">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="39.97" y="16.32" transform="rotate(-0 39.97 16.32)">效用 u(w)=√w：凹函數，越往右越平</text>
    </g>
-   <g id="f32-PathCollection_1">
+   <g id="f47-PathCollection_1">
     <defs>
-     <path id="f32-mb69cbd439f" d="M 0 3 
+     <path id="f47-m661131f87e" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -3394,14 +3394,14 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #173b3b"/>
     </defs>
-    <g clip-path="url(#f32-pf1d616b678)">
-     <use xlink:href="#f32-mb69cbd439f" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
-     <use xlink:href="#f32-mb69cbd439f" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
+    <g clip-path="url(#f47-p2397a75f67)">
+     <use xlink:href="#f47-m661131f87e" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
+     <use xlink:href="#f47-m661131f87e" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
     </g>
    </g>
-   <g id="f32-PathCollection_2">
+   <g id="f47-PathCollection_2">
     <defs>
-     <path id="f32-m7a0b3e3efd" d="M 0 3 
+     <path id="f47-md2a515949b" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -3413,13 +3413,13 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #b5543c"/>
     </defs>
-    <g clip-path="url(#f32-pf1d616b678)">
-     <use xlink:href="#f32-m7a0b3e3efd" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
+    <g clip-path="url(#f47-p2397a75f67)">
+     <use xlink:href="#f47-md2a515949b" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
     </g>
    </g>
-   <g id="f32-PathCollection_3">
+   <g id="f47-PathCollection_3">
     <defs>
-     <path id="f32-m386a7f77c6" d="M 0 3 
+     <path id="f47-mddc95fa81f" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -3431,13 +3431,13 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #4b8770"/>
     </defs>
-    <g clip-path="url(#f32-pf1d616b678)">
-     <use xlink:href="#f32-m386a7f77c6" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
+    <g clip-path="url(#f47-p2397a75f67)">
+     <use xlink:href="#f47-mddc95fa81f" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
     </g>
    </g>
-   <g id="f32-PathCollection_4">
+   <g id="f47-PathCollection_4">
     <defs>
-     <path id="f32-m1fead54a8c" d="M 0 3 
+     <path id="f47-m516ce088c0" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -3449,14 +3449,14 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #98652c"/>
     </defs>
-    <g clip-path="url(#f32-pf1d616b678)">
-     <use xlink:href="#f32-m1fead54a8c" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
+    <g clip-path="url(#f47-p2397a75f67)">
+     <use xlink:href="#f47-m516ce088c0" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f32-pf1d616b678">
+  <clipPath id="f47-p2397a75f67">
    <rect x="39.97" y="22.32" width="412.92" height="210.672"/>
   </clipPath>
  </defs>
@@ -3482,8 +3482,8 @@ z
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f33-figure_1">
-  <g id="f33-patch_1">
+ <g id="f48-figure_1">
+  <g id="f48-patch_1">
    <path d="M 0 271.752 
 L 458.65 271.752 
 L 458.65 0 
@@ -3491,8 +3491,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f33-axes_1">
-   <g id="f33-patch_2">
+  <g id="f48-axes_1">
+   <g id="f48-patch_2">
     <path d="M 39.97 232.992 
 L 452.89 232.992 
 L 452.89 22.32 
@@ -3500,137 +3500,137 @@ L 39.97 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f33-matplotlib.axis_1">
-    <g id="f33-xtick_1">
-     <g id="f33-line2d_1">
+   <g id="f48-matplotlib.axis_1">
+    <g id="f48-xtick_1">
+     <g id="f48-line2d_1">
       <defs>
-       <path id="f33-m387600431e" d="M 0 0 
+       <path id="f48-m45f85e3aec" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f33-m387600431e" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-m45f85e3aec" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_1">
+     <g id="f48-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="98.252967" y="249.672" transform="rotate(-0 98.252967 249.672)">100</text>
      </g>
     </g>
-    <g id="f33-xtick_2">
-     <g id="f33-line2d_2">
+    <g id="f48-xtick_2">
+     <g id="f48-line2d_2">
       <g>
-       <use xlink:href="#f33-m387600431e" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-m45f85e3aec" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_2">
+     <g id="f48-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="221.733828" y="249.672" transform="rotate(-0 221.733828 249.672)">225</text>
      </g>
     </g>
-    <g id="f33-xtick_3">
-     <g id="f33-line2d_3">
+    <g id="f48-xtick_3">
+     <g id="f48-line2d_3">
       <g>
-       <use xlink:href="#f33-m387600431e" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-m45f85e3aec" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_3">
+     <g id="f48-text_3">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="249.672" transform="rotate(-0 246.43 249.672)">250</text>
      </g>
     </g>
-    <g id="f33-xtick_4">
-     <g id="f33-line2d_4">
+    <g id="f48-xtick_4">
+     <g id="f48-line2d_4">
       <g>
-       <use xlink:href="#f33-m387600431e" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-m45f85e3aec" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_4">
+     <g id="f48-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="394.607033" y="249.672" transform="rotate(-0 394.607033 249.672)">400</text>
      </g>
     </g>
-    <g id="f33-text_5">
+    <g id="f48-text_5">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="264.672" transform="rotate(-0 246.43 264.672)">財富（賭局：各一半機率拿到 100 或 400，平均 250）</text>
     </g>
    </g>
-   <g id="f33-matplotlib.axis_2">
-    <g id="f33-ytick_1">
-     <g id="f33-line2d_5">
+   <g id="f48-matplotlib.axis_2">
+    <g id="f48-ytick_1">
+     <g id="f48-line2d_5">
       <defs>
-       <path id="f33-m28809a4f5e" d="M 0 0 
+       <path id="f48-mcd0139bef4" d="M 0 0 
 L -3.5 0 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f33-m28809a4f5e" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-mcd0139bef4" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_6">
+     <g id="f48-text_6">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="237.832" transform="rotate(-0 32.97 237.832)">8</text>
      </g>
     </g>
-    <g id="f33-ytick_2">
-     <g id="f33-line2d_6">
+    <g id="f48-ytick_2">
+     <g id="f48-line2d_6">
       <g>
-       <use xlink:href="#f33-m28809a4f5e" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-mcd0139bef4" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_7">
+     <g id="f48-text_7">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="205.420923" transform="rotate(-0 32.97 205.420923)">10</text>
      </g>
     </g>
-    <g id="f33-ytick_3">
-     <g id="f33-line2d_7">
+    <g id="f48-ytick_3">
+     <g id="f48-line2d_7">
       <g>
-       <use xlink:href="#f33-m28809a4f5e" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-mcd0139bef4" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_8">
+     <g id="f48-text_8">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="173.009846" transform="rotate(-0 32.97 173.009846)">12</text>
      </g>
     </g>
-    <g id="f33-ytick_4">
-     <g id="f33-line2d_8">
+    <g id="f48-ytick_4">
+     <g id="f48-line2d_8">
       <g>
-       <use xlink:href="#f33-m28809a4f5e" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-mcd0139bef4" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_9">
+     <g id="f48-text_9">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="140.598769" transform="rotate(-0 32.97 140.598769)">14</text>
      </g>
     </g>
-    <g id="f33-ytick_5">
-     <g id="f33-line2d_9">
+    <g id="f48-ytick_5">
+     <g id="f48-line2d_9">
       <g>
-       <use xlink:href="#f33-m28809a4f5e" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-mcd0139bef4" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_10">
+     <g id="f48-text_10">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="108.187692" transform="rotate(-0 32.97 108.187692)">16</text>
      </g>
     </g>
-    <g id="f33-ytick_6">
-     <g id="f33-line2d_10">
+    <g id="f48-ytick_6">
+     <g id="f48-line2d_10">
       <g>
-       <use xlink:href="#f33-m28809a4f5e" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-mcd0139bef4" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_11">
+     <g id="f48-text_11">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="75.776615" transform="rotate(-0 32.97 75.776615)">18</text>
      </g>
     </g>
-    <g id="f33-ytick_7">
-     <g id="f33-line2d_11">
+    <g id="f48-ytick_7">
+     <g id="f48-line2d_11">
       <g>
-       <use xlink:href="#f33-m28809a4f5e" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f48-mcd0139bef4" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f33-text_12">
+     <g id="f48-text_12">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="43.365538" transform="rotate(-0 32.97 43.365538)">20</text>
      </g>
     </g>
-    <g id="f33-text_13">
+    <g id="f48-text_13">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="127.656" transform="rotate(-90 15.44 127.656)">效用（滿意度）</text>
     </g>
    </g>
-   <g id="f33-line2d_12">
+   <g id="f48-line2d_12">
     <path d="M 58.739091 237.108747 
 L 65.016379 230.628777 
 L 71.293667 224.452345 
@@ -3662,34 +3662,34 @@ L 406.500842 33.683782
 L 429.099079 24.67549 
 L 434.120909 22.706065 
 L 434.120909 22.706065 
-" clip-path="url(#f33-pf1d616b678)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#f48-p2397a75f67)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
    </g>
-   <g id="f33-line2d_13">
+   <g id="f48-line2d_13">
     <path d="M 98.252967 200.580923 
 L 394.607033 38.525538 
-" clip-path="url(#f33-pf1d616b678)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
+" clip-path="url(#f48-p2397a75f67)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
    </g>
-   <g id="f33-line2d_14">
+   <g id="f48-line2d_14">
     <path d="M 221.733828 232.992 
 L 221.733828 119.553231 
-" clip-path="url(#f33-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
+" clip-path="url(#f48-p2397a75f67)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
    </g>
-   <g id="f33-line2d_15">
+   <g id="f48-line2d_15">
     <path d="M 246.43 232.992 
 L 246.43 119.553231 
-" clip-path="url(#f33-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
+" clip-path="url(#f48-p2397a75f67)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
    </g>
-   <g id="f33-patch_3">
+   <g id="f48-patch_3">
     <path d="M 39.97 232.992 
 L 39.97 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f33-patch_4">
+   <g id="f48-patch_4">
     <path d="M 39.97 232.992 
 L 452.89 232.992 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f33-patch_5">
+   <g id="f48-patch_5">
     <path d="M 315.61289 137.852712 
 Q 281.986306 128.958186 249.440585 120.349557 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
@@ -3698,10 +3698,10 @@ L 249.440585 120.349557
 L 253.600101 119.484442 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
    </g>
-   <g id="f33-text_14">
+   <g id="f48-text_14">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="295.822344" y="148.7232" transform="rotate(-0 295.822344 148.7232)">A 賭局的期望效用 = 15</text>
    </g>
-   <g id="f33-patch_6">
+   <g id="f48-patch_6">
     <path d="M 200.594487 65.682568 
 Q 222.763892 85.378548 244.097477 104.331961 
 " style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
@@ -3710,10 +3710,10 @@ L 244.097477 104.331961
 L 239.994747 103.228506 
 " style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
    </g>
-   <g id="f33-text_15">
+   <g id="f48-text_15">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #4b8770" x="108.131435" y="61.213292" transform="rotate(-0 108.131435 61.213292)">B 確定拿 250 的效用 = 15.81（比 A 高）</text>
    </g>
-   <g id="f33-patch_7">
+   <g id="f48-patch_7">
     <path d="M 198.774455 113.481489 
 Q 209.288626 116.262024 218.72192 118.756714 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -3722,11 +3722,11 @@ L 218.72192 118.756714
 L 214.562447 119.622034 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f33-text_16">
+   <g id="f48-text_16">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 100.329908)">C 確定等值 225：確定拿 225</text>
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 109.829908)">和參加賭局一樣滿意</text>
    </g>
-   <g id="f33-patch_8">
+   <g id="f48-patch_8">
     <path d="M 243.31324 216.786462 
 Q 234.081383 216.786462 224.849525 216.786462 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -3739,15 +3739,15 @@ L 224.849525 216.786462
 L 229.249525 214.586462 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f33-text_17">
+   <g id="f48-text_17">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #98652c" x="258.284163" y="220.027569" transform="rotate(-0 258.284163 220.027569)">風險貼水＝250−225＝25</text>
    </g>
-   <g id="f33-text_18">
+   <g id="f48-text_18">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="39.97" y="16.32" transform="rotate(-0 39.97 16.32)">效用 u(w)=√w：凹函數，越往右越平</text>
    </g>
-   <g id="f33-PathCollection_1">
+   <g id="f48-PathCollection_1">
     <defs>
-     <path id="f33-mb69cbd439f" d="M 0 3 
+     <path id="f48-m661131f87e" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -3759,14 +3759,14 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #173b3b"/>
     </defs>
-    <g clip-path="url(#f33-pf1d616b678)">
-     <use xlink:href="#f33-mb69cbd439f" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
-     <use xlink:href="#f33-mb69cbd439f" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
+    <g clip-path="url(#f48-p2397a75f67)">
+     <use xlink:href="#f48-m661131f87e" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
+     <use xlink:href="#f48-m661131f87e" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
     </g>
    </g>
-   <g id="f33-PathCollection_2">
+   <g id="f48-PathCollection_2">
     <defs>
-     <path id="f33-m7a0b3e3efd" d="M 0 3 
+     <path id="f48-md2a515949b" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -3778,13 +3778,13 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #b5543c"/>
     </defs>
-    <g clip-path="url(#f33-pf1d616b678)">
-     <use xlink:href="#f33-m7a0b3e3efd" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
+    <g clip-path="url(#f48-p2397a75f67)">
+     <use xlink:href="#f48-md2a515949b" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
     </g>
    </g>
-   <g id="f33-PathCollection_3">
+   <g id="f48-PathCollection_3">
     <defs>
-     <path id="f33-m386a7f77c6" d="M 0 3 
+     <path id="f48-mddc95fa81f" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -3796,13 +3796,13 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #4b8770"/>
     </defs>
-    <g clip-path="url(#f33-pf1d616b678)">
-     <use xlink:href="#f33-m386a7f77c6" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
+    <g clip-path="url(#f48-p2397a75f67)">
+     <use xlink:href="#f48-mddc95fa81f" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
     </g>
    </g>
-   <g id="f33-PathCollection_4">
+   <g id="f48-PathCollection_4">
     <defs>
-     <path id="f33-m1fead54a8c" d="M 0 3 
+     <path id="f48-m516ce088c0" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -3814,14 +3814,14 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #98652c"/>
     </defs>
-    <g clip-path="url(#f33-pf1d616b678)">
-     <use xlink:href="#f33-m1fead54a8c" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
+    <g clip-path="url(#f48-p2397a75f67)">
+     <use xlink:href="#f48-m516ce088c0" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f33-pf1d616b678">
+  <clipPath id="f48-p2397a75f67">
    <rect x="39.97" y="22.32" width="412.92" height="210.672"/>
   </clipPath>
  </defs>
@@ -3841,8 +3841,8 @@ z
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f34-figure_1">
-  <g id="f34-patch_1">
+ <g id="f49-figure_1">
+  <g id="f49-patch_1">
    <path d="M 0 271.752 
 L 458.65 271.752 
 L 458.65 0 
@@ -3850,8 +3850,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f34-axes_1">
-   <g id="f34-patch_2">
+  <g id="f49-axes_1">
+   <g id="f49-patch_2">
     <path d="M 39.97 232.992 
 L 452.89 232.992 
 L 452.89 22.32 
@@ -3859,137 +3859,137 @@ L 39.97 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f34-matplotlib.axis_1">
-    <g id="f34-xtick_1">
-     <g id="f34-line2d_1">
+   <g id="f49-matplotlib.axis_1">
+    <g id="f49-xtick_1">
+     <g id="f49-line2d_1">
       <defs>
-       <path id="f34-m387600431e" d="M 0 0 
+       <path id="f49-m45f85e3aec" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f34-m387600431e" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-m45f85e3aec" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_1">
+     <g id="f49-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="98.252967" y="249.672" transform="rotate(-0 98.252967 249.672)">100</text>
      </g>
     </g>
-    <g id="f34-xtick_2">
-     <g id="f34-line2d_2">
+    <g id="f49-xtick_2">
+     <g id="f49-line2d_2">
       <g>
-       <use xlink:href="#f34-m387600431e" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-m45f85e3aec" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_2">
+     <g id="f49-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="221.733828" y="249.672" transform="rotate(-0 221.733828 249.672)">225</text>
      </g>
     </g>
-    <g id="f34-xtick_3">
-     <g id="f34-line2d_3">
+    <g id="f49-xtick_3">
+     <g id="f49-line2d_3">
       <g>
-       <use xlink:href="#f34-m387600431e" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-m45f85e3aec" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_3">
+     <g id="f49-text_3">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="249.672" transform="rotate(-0 246.43 249.672)">250</text>
      </g>
     </g>
-    <g id="f34-xtick_4">
-     <g id="f34-line2d_4">
+    <g id="f49-xtick_4">
+     <g id="f49-line2d_4">
       <g>
-       <use xlink:href="#f34-m387600431e" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-m45f85e3aec" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_4">
+     <g id="f49-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="394.607033" y="249.672" transform="rotate(-0 394.607033 249.672)">400</text>
      </g>
     </g>
-    <g id="f34-text_5">
+    <g id="f49-text_5">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="264.672" transform="rotate(-0 246.43 264.672)">財富（賭局：各一半機率拿到 100 或 400，平均 250）</text>
     </g>
    </g>
-   <g id="f34-matplotlib.axis_2">
-    <g id="f34-ytick_1">
-     <g id="f34-line2d_5">
+   <g id="f49-matplotlib.axis_2">
+    <g id="f49-ytick_1">
+     <g id="f49-line2d_5">
       <defs>
-       <path id="f34-m28809a4f5e" d="M 0 0 
+       <path id="f49-mcd0139bef4" d="M 0 0 
 L -3.5 0 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-mcd0139bef4" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_6">
+     <g id="f49-text_6">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="237.832" transform="rotate(-0 32.97 237.832)">8</text>
      </g>
     </g>
-    <g id="f34-ytick_2">
-     <g id="f34-line2d_6">
+    <g id="f49-ytick_2">
+     <g id="f49-line2d_6">
       <g>
-       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-mcd0139bef4" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_7">
+     <g id="f49-text_7">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="205.420923" transform="rotate(-0 32.97 205.420923)">10</text>
      </g>
     </g>
-    <g id="f34-ytick_3">
-     <g id="f34-line2d_7">
+    <g id="f49-ytick_3">
+     <g id="f49-line2d_7">
       <g>
-       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-mcd0139bef4" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_8">
+     <g id="f49-text_8">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="173.009846" transform="rotate(-0 32.97 173.009846)">12</text>
      </g>
     </g>
-    <g id="f34-ytick_4">
-     <g id="f34-line2d_8">
+    <g id="f49-ytick_4">
+     <g id="f49-line2d_8">
       <g>
-       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-mcd0139bef4" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_9">
+     <g id="f49-text_9">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="140.598769" transform="rotate(-0 32.97 140.598769)">14</text>
      </g>
     </g>
-    <g id="f34-ytick_5">
-     <g id="f34-line2d_9">
+    <g id="f49-ytick_5">
+     <g id="f49-line2d_9">
       <g>
-       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-mcd0139bef4" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_10">
+     <g id="f49-text_10">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="108.187692" transform="rotate(-0 32.97 108.187692)">16</text>
      </g>
     </g>
-    <g id="f34-ytick_6">
-     <g id="f34-line2d_10">
+    <g id="f49-ytick_6">
+     <g id="f49-line2d_10">
       <g>
-       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-mcd0139bef4" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_11">
+     <g id="f49-text_11">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="75.776615" transform="rotate(-0 32.97 75.776615)">18</text>
      </g>
     </g>
-    <g id="f34-ytick_7">
-     <g id="f34-line2d_11">
+    <g id="f49-ytick_7">
+     <g id="f49-line2d_11">
       <g>
-       <use xlink:href="#f34-m28809a4f5e" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f49-mcd0139bef4" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f34-text_12">
+     <g id="f49-text_12">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="43.365538" transform="rotate(-0 32.97 43.365538)">20</text>
      </g>
     </g>
-    <g id="f34-text_13">
+    <g id="f49-text_13">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="127.656" transform="rotate(-90 15.44 127.656)">效用（滿意度）</text>
     </g>
    </g>
-   <g id="f34-line2d_12">
+   <g id="f49-line2d_12">
     <path d="M 58.739091 237.108747 
 L 65.016379 230.628777 
 L 71.293667 224.452345 
@@ -4021,34 +4021,34 @@ L 406.500842 33.683782
 L 429.099079 24.67549 
 L 434.120909 22.706065 
 L 434.120909 22.706065 
-" clip-path="url(#f34-pf1d616b678)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#f49-p2397a75f67)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
    </g>
-   <g id="f34-line2d_13">
+   <g id="f49-line2d_13">
     <path d="M 98.252967 200.580923 
 L 394.607033 38.525538 
-" clip-path="url(#f34-pf1d616b678)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
+" clip-path="url(#f49-p2397a75f67)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
    </g>
-   <g id="f34-line2d_14">
+   <g id="f49-line2d_14">
     <path d="M 221.733828 232.992 
 L 221.733828 119.553231 
-" clip-path="url(#f34-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
+" clip-path="url(#f49-p2397a75f67)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
    </g>
-   <g id="f34-line2d_15">
+   <g id="f49-line2d_15">
     <path d="M 246.43 232.992 
 L 246.43 119.553231 
-" clip-path="url(#f34-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
+" clip-path="url(#f49-p2397a75f67)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
    </g>
-   <g id="f34-patch_3">
+   <g id="f49-patch_3">
     <path d="M 39.97 232.992 
 L 39.97 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f34-patch_4">
+   <g id="f49-patch_4">
     <path d="M 39.97 232.992 
 L 452.89 232.992 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f34-patch_5">
+   <g id="f49-patch_5">
     <path d="M 315.61289 137.852712 
 Q 281.986306 128.958186 249.440585 120.349557 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
@@ -4057,10 +4057,10 @@ L 249.440585 120.349557
 L 253.600101 119.484442 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
    </g>
-   <g id="f34-text_14">
+   <g id="f49-text_14">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="295.822344" y="148.7232" transform="rotate(-0 295.822344 148.7232)">A 賭局的期望效用 = 15</text>
    </g>
-   <g id="f34-patch_6">
+   <g id="f49-patch_6">
     <path d="M 200.594487 65.682568 
 Q 222.763892 85.378548 244.097477 104.331961 
 " style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
@@ -4069,10 +4069,10 @@ L 244.097477 104.331961
 L 239.994747 103.228506 
 " style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
    </g>
-   <g id="f34-text_15">
+   <g id="f49-text_15">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #4b8770" x="108.131435" y="61.213292" transform="rotate(-0 108.131435 61.213292)">B 確定拿 250 的效用 = 15.81（比 A 高）</text>
    </g>
-   <g id="f34-patch_7">
+   <g id="f49-patch_7">
     <path d="M 198.774455 113.481489 
 Q 209.288626 116.262024 218.72192 118.756714 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -4081,11 +4081,11 @@ L 218.72192 118.756714
 L 214.562447 119.622034 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f34-text_16">
+   <g id="f49-text_16">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 100.329908)">C 確定等值 225：確定拿 225</text>
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 109.829908)">和參加賭局一樣滿意</text>
    </g>
-   <g id="f34-patch_8">
+   <g id="f49-patch_8">
     <path d="M 243.31324 216.786462 
 Q 234.081383 216.786462 224.849525 216.786462 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -4098,15 +4098,15 @@ L 224.849525 216.786462
 L 229.249525 214.586462 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f34-text_17">
+   <g id="f49-text_17">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #98652c" x="258.284163" y="220.027569" transform="rotate(-0 258.284163 220.027569)">風險貼水＝250−225＝25</text>
    </g>
-   <g id="f34-text_18">
+   <g id="f49-text_18">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="39.97" y="16.32" transform="rotate(-0 39.97 16.32)">效用 u(w)=√w：凹函數，越往右越平</text>
    </g>
-   <g id="f34-PathCollection_1">
+   <g id="f49-PathCollection_1">
     <defs>
-     <path id="f34-mb69cbd439f" d="M 0 3 
+     <path id="f49-m661131f87e" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -4118,14 +4118,14 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #173b3b"/>
     </defs>
-    <g clip-path="url(#f34-pf1d616b678)">
-     <use xlink:href="#f34-mb69cbd439f" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
-     <use xlink:href="#f34-mb69cbd439f" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
+    <g clip-path="url(#f49-p2397a75f67)">
+     <use xlink:href="#f49-m661131f87e" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
+     <use xlink:href="#f49-m661131f87e" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
     </g>
    </g>
-   <g id="f34-PathCollection_2">
+   <g id="f49-PathCollection_2">
     <defs>
-     <path id="f34-m7a0b3e3efd" d="M 0 3 
+     <path id="f49-md2a515949b" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -4137,13 +4137,13 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #b5543c"/>
     </defs>
-    <g clip-path="url(#f34-pf1d616b678)">
-     <use xlink:href="#f34-m7a0b3e3efd" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
+    <g clip-path="url(#f49-p2397a75f67)">
+     <use xlink:href="#f49-md2a515949b" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
     </g>
    </g>
-   <g id="f34-PathCollection_3">
+   <g id="f49-PathCollection_3">
     <defs>
-     <path id="f34-m386a7f77c6" d="M 0 3 
+     <path id="f49-mddc95fa81f" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -4155,13 +4155,13 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #4b8770"/>
     </defs>
-    <g clip-path="url(#f34-pf1d616b678)">
-     <use xlink:href="#f34-m386a7f77c6" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
+    <g clip-path="url(#f49-p2397a75f67)">
+     <use xlink:href="#f49-mddc95fa81f" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
     </g>
    </g>
-   <g id="f34-PathCollection_4">
+   <g id="f49-PathCollection_4">
     <defs>
-     <path id="f34-m1fead54a8c" d="M 0 3 
+     <path id="f49-m516ce088c0" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -4173,14 +4173,14 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #98652c"/>
     </defs>
-    <g clip-path="url(#f34-pf1d616b678)">
-     <use xlink:href="#f34-m1fead54a8c" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
+    <g clip-path="url(#f49-p2397a75f67)">
+     <use xlink:href="#f49-m516ce088c0" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f34-pf1d616b678">
+  <clipPath id="f49-p2397a75f67">
    <rect x="39.97" y="22.32" width="412.92" height="210.672"/>
   </clipPath>
  </defs>
@@ -4235,8 +4235,8 @@ z
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="f35-figure_1">
-  <g id="f35-patch_1">
+ <g id="f50-figure_1">
+  <g id="f50-patch_1">
    <path d="M 0 271.752 
 L 458.65 271.752 
 L 458.65 0 
@@ -4244,8 +4244,8 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="f35-axes_1">
-   <g id="f35-patch_2">
+  <g id="f50-axes_1">
+   <g id="f50-patch_2">
     <path d="M 39.97 232.992 
 L 452.89 232.992 
 L 452.89 22.32 
@@ -4253,137 +4253,137 @@ L 39.97 22.32
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="f35-matplotlib.axis_1">
-    <g id="f35-xtick_1">
-     <g id="f35-line2d_1">
+   <g id="f50-matplotlib.axis_1">
+    <g id="f50-xtick_1">
+     <g id="f50-line2d_1">
       <defs>
-       <path id="f35-m387600431e" d="M 0 0 
+       <path id="f50-m45f85e3aec" d="M 0 0 
 L 0 3.5 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f35-m387600431e" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-m45f85e3aec" x="98.252967" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_1">
+     <g id="f50-text_1">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="98.252967" y="249.672" transform="rotate(-0 98.252967 249.672)">100</text>
      </g>
     </g>
-    <g id="f35-xtick_2">
-     <g id="f35-line2d_2">
+    <g id="f50-xtick_2">
+     <g id="f50-line2d_2">
       <g>
-       <use xlink:href="#f35-m387600431e" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-m45f85e3aec" x="221.733828" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_2">
+     <g id="f50-text_2">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="221.733828" y="249.672" transform="rotate(-0 221.733828 249.672)">225</text>
      </g>
     </g>
-    <g id="f35-xtick_3">
-     <g id="f35-line2d_3">
+    <g id="f50-xtick_3">
+     <g id="f50-line2d_3">
       <g>
-       <use xlink:href="#f35-m387600431e" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-m45f85e3aec" x="246.43" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_3">
+     <g id="f50-text_3">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="249.672" transform="rotate(-0 246.43 249.672)">250</text>
      </g>
     </g>
-    <g id="f35-xtick_4">
-     <g id="f35-line2d_4">
+    <g id="f50-xtick_4">
+     <g id="f50-line2d_4">
       <g>
-       <use xlink:href="#f35-m387600431e" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-m45f85e3aec" x="394.607033" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_4">
+     <g id="f50-text_4">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="394.607033" y="249.672" transform="rotate(-0 394.607033 249.672)">400</text>
      </g>
     </g>
-    <g id="f35-text_5">
+    <g id="f50-text_5">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="246.43" y="264.672" transform="rotate(-0 246.43 264.672)">財富（賭局：各一半機率拿到 100 或 400，平均 250）</text>
     </g>
    </g>
-   <g id="f35-matplotlib.axis_2">
-    <g id="f35-ytick_1">
-     <g id="f35-line2d_5">
+   <g id="f50-matplotlib.axis_2">
+    <g id="f50-ytick_1">
+     <g id="f50-line2d_5">
       <defs>
-       <path id="f35-m28809a4f5e" d="M 0 0 
+       <path id="f50-mcd0139bef4" d="M 0 0 
 L -3.5 0 
 " style="stroke: #173b3b; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-mcd0139bef4" x="39.97" y="232.992" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_6">
+     <g id="f50-text_6">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="237.832" transform="rotate(-0 32.97 237.832)">8</text>
      </g>
     </g>
-    <g id="f35-ytick_2">
-     <g id="f35-line2d_6">
+    <g id="f50-ytick_2">
+     <g id="f50-line2d_6">
       <g>
-       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-mcd0139bef4" x="39.97" y="200.580923" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_7">
+     <g id="f50-text_7">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="205.420923" transform="rotate(-0 32.97 205.420923)">10</text>
      </g>
     </g>
-    <g id="f35-ytick_3">
-     <g id="f35-line2d_7">
+    <g id="f50-ytick_3">
+     <g id="f50-line2d_7">
       <g>
-       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-mcd0139bef4" x="39.97" y="168.169846" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_8">
+     <g id="f50-text_8">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="173.009846" transform="rotate(-0 32.97 173.009846)">12</text>
      </g>
     </g>
-    <g id="f35-ytick_4">
-     <g id="f35-line2d_8">
+    <g id="f50-ytick_4">
+     <g id="f50-line2d_8">
       <g>
-       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-mcd0139bef4" x="39.97" y="135.758769" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_9">
+     <g id="f50-text_9">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="140.598769" transform="rotate(-0 32.97 140.598769)">14</text>
      </g>
     </g>
-    <g id="f35-ytick_5">
-     <g id="f35-line2d_9">
+    <g id="f50-ytick_5">
+     <g id="f50-line2d_9">
       <g>
-       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-mcd0139bef4" x="39.97" y="103.347692" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_10">
+     <g id="f50-text_10">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="108.187692" transform="rotate(-0 32.97 108.187692)">16</text>
      </g>
     </g>
-    <g id="f35-ytick_6">
-     <g id="f35-line2d_10">
+    <g id="f50-ytick_6">
+     <g id="f50-line2d_10">
       <g>
-       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-mcd0139bef4" x="39.97" y="70.936615" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_11">
+     <g id="f50-text_11">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="75.776615" transform="rotate(-0 32.97 75.776615)">18</text>
      </g>
     </g>
-    <g id="f35-ytick_7">
-     <g id="f35-line2d_11">
+    <g id="f50-ytick_7">
+     <g id="f50-line2d_11">
       <g>
-       <use xlink:href="#f35-m28809a4f5e" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+       <use xlink:href="#f50-mcd0139bef4" x="39.97" y="38.525538" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="f35-text_12">
+     <g id="f50-text_12">
       <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="32.97" y="43.365538" transform="rotate(-0 32.97 43.365538)">20</text>
      </g>
     </g>
-    <g id="f35-text_13">
+    <g id="f50-text_13">
      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="127.656" transform="rotate(-90 15.44 127.656)">效用（滿意度）</text>
     </g>
    </g>
-   <g id="f35-line2d_12">
+   <g id="f50-line2d_12">
     <path d="M 58.739091 237.108747 
 L 65.016379 230.628777 
 L 71.293667 224.452345 
@@ -4415,34 +4415,34 @@ L 406.500842 33.683782
 L 429.099079 24.67549 
 L 434.120909 22.706065 
 L 434.120909 22.706065 
-" clip-path="url(#f35-pf1d616b678)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#f50-p2397a75f67)" style="fill: none; stroke: #173b3b; stroke-width: 2; stroke-linecap: square"/>
    </g>
-   <g id="f35-line2d_13">
+   <g id="f50-line2d_13">
     <path d="M 98.252967 200.580923 
 L 394.607033 38.525538 
-" clip-path="url(#f35-pf1d616b678)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
+" clip-path="url(#f50-p2397a75f67)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a9a96; stroke-width: 1.2"/>
    </g>
-   <g id="f35-line2d_14">
+   <g id="f50-line2d_14">
     <path d="M 221.733828 232.992 
 L 221.733828 119.553231 
-" clip-path="url(#f35-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
+" clip-path="url(#f50-p2397a75f67)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #98652c"/>
    </g>
-   <g id="f35-line2d_15">
+   <g id="f50-line2d_15">
     <path d="M 246.43 232.992 
 L 246.43 119.553231 
-" clip-path="url(#f35-pf1d616b678)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
+" clip-path="url(#f50-p2397a75f67)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b5543c"/>
    </g>
-   <g id="f35-patch_3">
+   <g id="f50-patch_3">
     <path d="M 39.97 232.992 
 L 39.97 22.32 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f35-patch_4">
+   <g id="f50-patch_4">
     <path d="M 39.97 232.992 
 L 452.89 232.992 
 " style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="f35-patch_5">
+   <g id="f50-patch_5">
     <path d="M 315.61289 137.852712 
 Q 281.986306 128.958186 249.440585 120.349557 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
@@ -4451,10 +4451,10 @@ L 249.440585 120.349557
 L 253.600101 119.484442 
 " style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
    </g>
-   <g id="f35-text_14">
+   <g id="f50-text_14">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="295.822344" y="148.7232" transform="rotate(-0 295.822344 148.7232)">A 賭局的期望效用 = 15</text>
    </g>
-   <g id="f35-patch_6">
+   <g id="f50-patch_6">
     <path d="M 200.594487 65.682568 
 Q 222.763892 85.378548 244.097477 104.331961 
 " style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
@@ -4463,10 +4463,10 @@ L 244.097477 104.331961
 L 239.994747 103.228506 
 " style="fill: none; stroke: #4b8770; stroke-linecap: round"/>
    </g>
-   <g id="f35-text_15">
+   <g id="f50-text_15">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #4b8770" x="108.131435" y="61.213292" transform="rotate(-0 108.131435 61.213292)">B 確定拿 250 的效用 = 15.81（比 A 高）</text>
    </g>
-   <g id="f35-patch_7">
+   <g id="f50-patch_7">
     <path d="M 198.774455 113.481489 
 Q 209.288626 116.262024 218.72192 118.756714 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -4475,11 +4475,11 @@ L 218.72192 118.756714
 L 214.562447 119.622034 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f35-text_16">
+   <g id="f50-text_16">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 100.329908)">C 確定等值 225：確定拿 225</text>
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #98652c" transform="translate(93.313732 109.829908)">和參加賭局一樣滿意</text>
    </g>
-   <g id="f35-patch_8">
+   <g id="f50-patch_8">
     <path d="M 243.31324 216.786462 
 Q 234.081383 216.786462 224.849525 216.786462 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
@@ -4492,15 +4492,15 @@ L 224.849525 216.786462
 L 229.249525 214.586462 
 " style="fill: none; stroke: #98652c; stroke-linecap: round"/>
    </g>
-   <g id="f35-text_17">
+   <g id="f50-text_17">
     <text style="font-size: 9.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #98652c" x="258.284163" y="220.027569" transform="rotate(-0 258.284163 220.027569)">風險貼水＝250−225＝25</text>
    </g>
-   <g id="f35-text_18">
+   <g id="f50-text_18">
     <text style="font-weight: 700; font-size: 12px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="39.97" y="16.32" transform="rotate(-0 39.97 16.32)">效用 u(w)=√w：凹函數，越往右越平</text>
    </g>
-   <g id="f35-PathCollection_1">
+   <g id="f50-PathCollection_1">
     <defs>
-     <path id="f35-mb69cbd439f" d="M 0 3 
+     <path id="f50-m661131f87e" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -4512,14 +4512,14 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #173b3b"/>
     </defs>
-    <g clip-path="url(#f35-pf1d616b678)">
-     <use xlink:href="#f35-mb69cbd439f" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
-     <use xlink:href="#f35-mb69cbd439f" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
+    <g clip-path="url(#f50-p2397a75f67)">
+     <use xlink:href="#f50-m661131f87e" x="98.252967" y="200.580923" style="fill: #173b3b; stroke: #173b3b"/>
+     <use xlink:href="#f50-m661131f87e" x="394.607033" y="38.525538" style="fill: #173b3b; stroke: #173b3b"/>
     </g>
    </g>
-   <g id="f35-PathCollection_2">
+   <g id="f50-PathCollection_2">
     <defs>
-     <path id="f35-m7a0b3e3efd" d="M 0 3 
+     <path id="f50-md2a515949b" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -4531,13 +4531,13 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #b5543c"/>
     </defs>
-    <g clip-path="url(#f35-pf1d616b678)">
-     <use xlink:href="#f35-m7a0b3e3efd" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
+    <g clip-path="url(#f50-p2397a75f67)">
+     <use xlink:href="#f50-md2a515949b" x="246.43" y="119.553231" style="fill: #b5543c; stroke: #b5543c"/>
     </g>
    </g>
-   <g id="f35-PathCollection_3">
+   <g id="f50-PathCollection_3">
     <defs>
-     <path id="f35-m386a7f77c6" d="M 0 3 
+     <path id="f50-mddc95fa81f" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -4549,13 +4549,13 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #4b8770"/>
     </defs>
-    <g clip-path="url(#f35-pf1d616b678)">
-     <use xlink:href="#f35-m386a7f77c6" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
+    <g clip-path="url(#f50-p2397a75f67)">
+     <use xlink:href="#f50-mddc95fa81f" x="246.43" y="106.404246" style="fill: #4b8770; stroke: #4b8770"/>
     </g>
    </g>
-   <g id="f35-PathCollection_4">
+   <g id="f50-PathCollection_4">
     <defs>
-     <path id="f35-m1fead54a8c" d="M 0 3 
+     <path id="f50-m516ce088c0" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
 C 2.683901 1.55874 3 0.795609 3 0 
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
@@ -4567,14 +4567,14 @@ C -1.55874 2.683901 -0.795609 3 0 3
 z
 " style="stroke: #98652c"/>
     </defs>
-    <g clip-path="url(#f35-pf1d616b678)">
-     <use xlink:href="#f35-m1fead54a8c" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
+    <g clip-path="url(#f50-p2397a75f67)">
+     <use xlink:href="#f50-m516ce088c0" x="221.733828" y="119.553231" style="fill: #98652c; stroke: #98652c"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="f35-pf1d616b678">
+  <clipPath id="f50-p2397a75f67">
    <rect x="39.97" y="22.32" width="412.92" height="210.672"/>
   </clipPath>
  </defs>
@@ -4590,4 +4590,4 @@ z
 <li><strong>管理流程：</strong>投資前做信用分析與評等限制，持有中監控降評與利差變化，違約時處理擔保與回收；會計上依 IFRS 9 提列預期信用損失。</li>
 </ol>
 <p>保戶不繳續期保費不是信用風險，而是<span class="term" tabindex="0" data-t="t105">解約</span>與失效風險，要放在<span class="term" tabindex="0" data-t="t026">保險風險</span>和現金流裡分析。</p></div><details><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p>假設 EAD 固定為 1 億、年度 PD 1%、違約時預期 LGD 60%，則 $EL=10^8\times0.01\times0.6=60$ 萬。更一般是 $E[\mathbf1_{\{\mathrm{default}\}}\,LGD\,EAD]$，不能在相關性存在時任意拆成三個無條件平均數。景氣差時 PD 上升、回收率下降，損失可能一起放大。</p>
-<p>IFRS 9 的預期信用損失另涉及十二個月或<span class="term" tabindex="0" data-t="t163">存續期間</span>、前瞻情境與折現，不等於所有資產都直接乘一次固定係數。投資前分析現金流和償債能力，持有中監控信用惡化和限額，違約時處理回收；再以壓力測試及資本補充平均損失以外的風險。<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/">IFRS 9 官方概要</a></p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 11 個名詞</summary><dl><div class="term-row"><dt>信用風險</dt><dd>借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。<span class="term-why">為什麼用：保險公司持有大量公司債，信用風險直接影響資產價值。</span> <a class="term-see" href="../risk/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>再保險</dt><dd>保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。<span class="term-why">為什麼用：限制大損失、穩定盈餘、增加承保能量、降低資本需求。</span> <a class="term-see" href="../insurance/interview.html#q15">完整說明 →</a></dd></div><div class="term-row"><dt>PD</dt><dd>Probability of Default，一定期間內對方違約的機率。<span class="term-why">為什麼用：信用風險三要素之一，通常從信用評等或模型估計。</span></dd></div><div class="term-row"><dt>LGD</dt><dd>Loss Given Default，違約後扣掉可以收回的部分，實際損失的比例。回收率 40% 時 LGD = 60%。<span class="term-why">為什麼用：同樣違約，有擔保品的貸款損失比較小。</span></dd></div><div class="term-row"><dt>EAD</dt><dd>Exposure at Default，違約發生當下，對方還欠你多少錢。<span class="term-why">為什麼用：暴險越大，違約時損失越多。</span></dd></div><div class="term-row"><dt>預期損失</dt><dd>平均會損失多少。信用風險中 EL = PD × LGD × EAD。<span class="term-why">為什麼用：預期損失應該算進定價（利率或保費）；超過平均的部分才要用資本準備。</span><span class="term-eg">例：PD 2%、LGD 60%、EAD 100 萬，EL = 1.2 萬。</span></dd></div><div class="term-row"><dt>非預期損失</dt><dd>實際損失超過平均（預期損失）的那一部分，平常不會發生、壞年才會出現。<span class="term-why">為什麼用：資本就是用來承接非預期損失的。</span></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div><div class="term-row"><dt>解約權</dt><dd>保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。<span class="term-why">為什麼用：升息時解約增加，公司可能被迫賣跌價的債券付錢。</span></dd></div><div class="term-row"><dt>保險風險</dt><dd>死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。<span class="term-why">為什麼用：這是保險公司本業承擔的風險，用 A/E 比率追蹤。</span></dd></div><div class="term-row"><dt>Duration</dt><dd>兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。<span class="term-why">為什麼用：衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。</span> <a class="term-see" href="../insurance/interview.html#q07">完整說明 →</a></dd></div></dl></details></article></main><script type="application/json" id="glossary-data">{"t000": {"n": "標準差", "w": "結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。", "y": "最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。", "e": "報酬一半 +10%、一半 −10%，平均 0，標準差 10%。", "s": ""}, "t001": {"n": "變異數", "w": "標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。", "y": "變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。", "e": "", "s": ""}, "t002": {"n": "共變異數", "w": "兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。", "y": "組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。", "e": "", "s": ""}, "t003": {"n": "相關係數", "w": "把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。", "y": "直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。", "e": "", "s": ""}, "t004": {"n": "波動率", "w": "報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。", "y": "選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。", "e": "年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。", "s": ""}, "t005": {"n": "分位數", "w": "把所有可能的結果由小排到大，第 95% 位置的那個值就是 95% 分位數。", "y": "VaR 就是損失分配的分位數，所以要先懂分位數才懂 VaR。", "e": "100 個情境排好，第 95 小的損失就是 95% 分位數。", "s": ""}, "t006": {"n": "損失分配", "w": "把「未來可能損失多少」和「各自的機率」畫成一張圖，橫軸是損失金額，縱軸是機率。", "y": "VaR、CTE、標準差都是從這張圖上讀出來的不同數字。", "e": "", "s": ""}, "t007": {"n": "信賴水準", "w": "VaR、CTE 設定的「有多保守」，例如 95%、99%、99.5%。越高代表看越罕見的壞情境。", "y": "保險監理常用一年 99.5%，意思是兩百年一遇的壞年。", "e": "", "s": ""}, "t008": {"n": "VaR", "w": "在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。", "y": "一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。", "e": "缺點是只說門檻、不說超過門檻後會賠多少。", "s": "../risk/interview.html#q03"}, "t009": {"n": "CTE", "w": "最差那一段情境的「平均損失」。95% CTE 就是最差 5% 的情境平均賠多少。ES（Expected Shortfall）、TVaR 是同一個概念的其他名字。", "y": "VaR 只告訴你門檻，CTE 告訴你「真的出事時平均多慘」，而且分散投資時一定不會變大（滿足次可加性）。", "e": "最差 5% 的損失是 10、20、30、40、50，CTE = 30。", "s": "../risk/interview.html#q03"}, "t010": {"n": "尾部", "w": "分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。", "y": "風險管理最在意的就是尾部，因為大災難都在那裡。", "e": "", "s": ""}, "t011": {"n": "厚尾", "w": "極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。", "y": "用常態假設會低估 99.5% 這種高分位數，資本就算少了。", "e": "", "s": "../ntuc/interview.html#q13"}, "t012": {"n": "偏態", "w": "分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。", "y": "右偏的損失，平均數會被少數大值拉高，用常態近似會失準。", "e": "", "s": ""}, "t014": {"n": "次可加性", "w": "兩個部位合起來的風險，不應該大於各自風險的加總，也就是「分散不會增加風險」。", "y": "好的風險指標要獎勵分散。VaR 有時違反這點，CTE 一定滿足，所以 CTE 被稱為一致性風險量測。", "e": "", "s": "../risk/interview.html#q03"}, "t016": {"n": "壓力測試", "w": "直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。", "y": "歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。", "e": "", "s": ""}, "t017": {"n": "情境分析", "w": "設定幾種可能的未來（基本、樂觀、悲觀），各自計算結果。", "y": "比單一數字更能看出結果對假設多敏感。", "e": "", "s": ""}, "t018": {"n": "回測", "w": "拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。", "y": "檢查模型是不是在低估風險。", "e": "", "s": "../ntuc/interview.html#q14"}, "t019": {"n": "歷史模擬法", "w": "直接把過去每一天的市場變動，套到今天的部位上，得到一堆「如果重演」的損益，再排序找 VaR。", "y": "不用假設分配，簡單直觀。缺點是過去沒發生的災難就看不到。", "e": "", "s": ""}, "t020": {"n": "參數法", "w": "假設損失服從某種分配（通常是常態），只要估平均和標準差就能算 VaR，例如 VaR ≈ 平均 + 2.33 × 標準差（99%）。", "y": "最快；但如果真實分配厚尾，會低估。", "e": "", "s": ""}, "t021": {"n": "蒙地卡羅", "w": "用電腦隨機產生成千上萬條「可能的未來」，每條都算結果，再看結果的分配或平均。", "y": "商品太複雜、公式算不出來時（例如保證商品、路徑相依），只能用模擬。", "e": "誤差大約與模擬次數的平方根成反比，要誤差減半需要四倍次數。", "s": ""}, "t022": {"n": "市場風險", "w": "利率、匯率、股價、信用利差等市場價格變動造成的損失。", "y": "保險公司資產大多是債券與股票，壽險負債又對利率敏感，是最大的風險來源之一。", "e": "", "s": ""}, "t023": {"n": "信用風險", "w": "借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。", "y": "保險公司持有大量公司債，信用風險直接影響資產價值。", "e": "", "s": "../risk/interview.html#q14"}, "t024": {"n": "流動性風險", "w": "需要付錢時，手上沒有足夠現金，只好賤賣資產或借不到錢。", "y": "大量解約、巨災理賠時最容易出現，公司可能「有資產但沒現金」。", "e": "", "s": ""}, "t025": {"n": "作業風險", "w": "人員、系統、流程出錯或外部事件（駭客、詐欺）造成的損失。", "y": "資料少、難量化，常用事件損失紀錄與情境分析估計。", "e": "", "s": ""}, "t026": {"n": "保險風險", "w": "死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。", "y": "這是保險公司本業承擔的風險，用 A/E 比率追蹤。", "e": "", "s": ""}, "t027": {"n": "A/E 比率", "w": "實際發生數（Actual）除以依假設預期的數（Expected）。例如實際死亡 90 人、生命表預期 100 人，A/E = 90%。", "y": "一眼看出經驗比假設好還是壞；長期偏離就要調整定價或準備金。", "e": "", "s": ""}, "t028": {"n": "預期損失", "w": "平均會損失多少。信用風險中 EL = PD × LGD × EAD。", "y": "預期損失應該算進定價（利率或保費）；超過平均的部分才要用資本準備。", "e": "PD 2%、LGD 60%、EAD 100 萬，EL = 1.2 萬。", "s": ""}, "t029": {"n": "非預期損失", "w": "實際損失超過平均（預期損失）的那一部分，平常不會發生、壞年才會出現。", "y": "資本就是用來承接非預期損失的。", "e": "", "s": ""}, "t030": {"n": "PD", "w": "Probability of Default，一定期間內對方違約的機率。", "y": "信用風險三要素之一，通常從信用評等或模型估計。", "e": "", "s": ""}, "t031": {"n": "LGD", "w": "Loss Given Default，違約後扣掉可以收回的部分，實際損失的比例。回收率 40% 時 LGD = 60%。", "y": "同樣違約，有擔保品的貸款損失比較小。", "e": "", "s": ""}, "t032": {"n": "EAD", "w": "Exposure at Default，違約發生當下，對方還欠你多少錢。", "y": "暴險越大，違約時損失越多。", "e": "", "s": ""}, "t033": {"n": "系統性風險", "w": "整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。", "y": "CAPM 說只有系統性風險會被市場補償報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t034": {"n": "非系統性風險", "w": "個別公司或個別保戶自己的風險，持有夠多不同資產就能互相抵銷。", "y": "保險能運作，就是因為個別保戶的風險可以分散。", "e": "", "s": ""}, "t035": {"n": "分散", "w": "持有多種不完全同步的資產或保單，讓個別的好壞互相抵銷。", "y": "在不降低平均報酬的情況下降低風險。相關係數越低，分散效果越大。", "e": "", "s": ""}, "t036": {"n": "Beta", "w": "資產對市場的敏感度。beta = 1.5 表示市場漲 1%，這個資產平均漲 1.5%。", "y": "衡量系統性風險，CAPM 用它算要求報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t037": {"n": "CAPM", "w": "要求報酬 = 無風險利率 + beta × 市場風險溢酬。只有市場風險有補償。", "y": "算資金成本、評估績效的基準。", "e": "無風險 2%、市場預期 8%、beta 1.5 → 要求報酬 11%。", "s": ""}, "t038": {"n": "Sharpe 比率", "w": "超額報酬除以標準差，也就是「每承擔一單位總波動，多賺多少」。", "y": "最常用的「風險調整後績效」。注意它是評估績效的指標，不是衡量風險大小的指標。", "e": "報酬 8%、無風險 2%、標準差 12%，Sharpe = 0.5。", "s": "../risk/interview.html#q12"}, "t039": {"n": "Sortino 比率", "w": "和 Sharpe 一樣，但分母只算「低於目標報酬」的下方波動。", "y": "投資人通常只討厭下跌，不討厭上漲。", "e": "", "s": ""}, "t041": {"n": "Jensen alpha", "w": "實際報酬減掉 CAPM 認為該拿的報酬。正的代表表現超過該承擔風險應得的。", "y": "判斷經理人有沒有超額能力；但可能只是運氣或漏掉其他風險。", "e": "", "s": ""}, "t042": {"n": "效率前緣", "w": "所有投資組合中，同樣風險下預期報酬最高的那一條線。", "y": "理性投資人只會選線上的組合。", "e": "", "s": ""}, "t043": {"n": "效用函數", "w": "把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。", "y": "用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。", "e": "", "s": "../risk/interview.html#q06"}, "t044": {"n": "期望效用", "w": "先把每個結果換成效用，再按機率平均。", "y": "風險趨避的人比較的是期望效用，所以會願意付錢買保險。", "e": "各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。", "s": ""}, "t045": {"n": "邊際效用", "w": "多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。", "y": "邊際效用遞減（越來越小）就是風險趨避的來源。", "e": "", "s": ""}, "t046": {"n": "凹函數", "w": "圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。", "y": "凹效用＝風險趨避。數學上二階導數小於零。", "e": "", "s": ""}, "t047": {"n": "風險趨避", "w": "同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。", "y": "這是人願意買保險、願意付風險貼水的原因。", "e": "", "s": "../ntuc/interview.html#q17"}, "t048": {"n": "確定等值", "w": "一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。", "y": "用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。", "e": "各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。", "s": "../risk/interview.html#q05"}, "t049": {"n": "風險貼水", "w": "期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。", "y": "風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。", "e": "平均 250、確定等值 225，風險貼水 = 25。", "s": "../risk/interview.html#q05"}, "t050": {"n": "Arrow–Pratt 係數", "w": "衡量風險趨避強弱的公式，絕對風險趨避 = −u''/u'（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。", "y": "除以 u' 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。", "e": "", "s": "../risk/interview.html#q07"}, "t051": {"n": "Jensen 不等式", "w": "對凹函數，「先平均再代入」大於等於「先代入再平均」：u(E[W]) ≥ E[u(W)]。", "y": "這一行就是「風險趨避者偏好確定平均值」的數學證明。", "e": "", "s": ""}, "t052": {"n": "均值保持擴散", "w": "平均不變，但把結果往兩邊拉得更散。", "y": "所有風險趨避者都會討厭均值保持擴散，可以不靠特定效用函數比較風險。", "e": "", "s": ""}, "t053": {"n": "Mossin 定理", "w": "保費如果比期望損失貴（有附加費用），風險趨避者最適的選擇是「部分保險」，不會買全額。", "y": "解釋為什麼現實中人會選自負額、共保。", "e": "", "s": "../ntuc/interview.html#q17"}, "t054": {"n": "選擇權", "w": "一種「權利但不是義務」的契約：在約定日期，可以用約定價格買（買權）或賣（賣權）某個資產。買方先付權利金。", "y": "保險的很多保證（保本、最低給付）本質上就是選擇權，要用選擇權的方法定價。", "e": "", "s": ""}, "t060": {"n": "價內與價外", "w": "價內是「現在履約就有錢賺」（買權 S>K），價外是「現在履約沒價值」（買權 S<K）。", "y": "價外選擇權便宜、像保險；深度價內的選擇權很像直接持有標的。", "e": "", "s": ""}, "t075": {"n": "Martingale", "w": "在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。", "y": "在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。", "e": "", "s": "../derivatives/interview.html#q03"}, "t105": {"n": "解約權", "w": "保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。", "y": "升息時解約增加，公司可能被迫賣跌價的債券付錢。", "e": "", "s": ""}, "t142": {"n": "再保險", "w": "保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。", "y": "限制大損失、穩定盈餘、增加承保能量、降低資本需求。", "e": "", "s": "../insurance/interview.html#q15"}, "t151": {"n": "篩選", "w": "資訊少的一方（保險公司）設計不同方案，讓對方用選擇透露自己的風險類型。", "y": "例如高自負額低保費 vs 低自負額高保費，低風險的人會選前者。", "e": "", "s": ""}, "t153": {"n": "自負額", "w": "損失中先由保戶自己負擔的固定金額，超過的部分才由保險賠。", "y": "保留保戶的防損誘因（對付道德風險），也能做成選單篩選風險類型。", "e": "", "s": ""}, "t163": {"n": "Duration", "w": "兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。", "y": "衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。", "e": "", "s": "../insurance/interview.html#q07"}, "t164": {"n": "DV01", "w": "利率變動 1 個基點（0.01%）時，價值變動多少「錢」。DV01 = 價值 × 修正 duration × 0.0001。", "y": "duration 是百分比，DV01 是金額，資產和負債的 DV01 相減就是公司真正的利率暴險。", "e": "1 億元、duration 8 的債券，DV01 = 8 萬元。", "s": "../insurance/interview.html#q08"}, "t178": {"n": "安全附加", "w": "在純保費之外多收的部分，用來支付費用、利潤，以及「實際理賠高於平均」的風險。", "y": "靠中央極限定理可以算出要附加多少，保戶越多，每人需要的附加越少。", "e": "", "s": "../ntuc/interview.html#q10"}, "t184": {"n": "樣本", "w": "實際觀察到的一部分資料。", "y": "用樣本算出的數字（估計量）來推估母體。", "e": "", "s": ""}, "t187": {"n": "標準誤", "w": "估計量的標準差。樣本平均的標準誤是 σ/√n。", "y": "告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。", "e": "個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。", "s": ""}, "t194": {"n": "自由度", "w": "可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。", "y": "決定 t、卡方分配的形狀。", "e": "", "s": ""}, "t198": {"n": "不偏", "w": "重複抽樣很多次，估計值的平均剛好等於真值。", "y": "表示沒有系統性高估或低估；但單次估計仍可能差很多。", "e": "", "s": ""}, "t207": {"n": "樣本外", "w": "模型用一段資料估計（樣本內），再拿沒用過的資料檢驗（樣本外）。", "y": "避免模型只是記住了樣本的雜訊（過度配適）。", "e": "", "s": ""}, "t210": {"n": "貝氏", "w": "先有一個看法（先驗），看到資料後更新成新的看法（後驗）。", "y": "資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。", "e": "", "s": ""}, "t218": {"n": "因果推論", "w": "分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。", "y": "例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。", "e": "", "s": "../ntuc/interview.html#q09"}, "t227": {"n": "自我相關", "w": "同一個序列不同時間的值彼此相關，例如今天的誤差和昨天有關。", "y": "時間序列常見，會讓傳統標準誤錯誤。", "e": "", "s": ""}, "t245": {"n": "獨立與不相關", "w": "獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。", "y": "保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。", "e": "", "s": ""}}</script><footer class="study-footer">參考擬答與教學試算。實際經歷請依自己完成的課程或專案回答。制度與時事查核日：2026/11/04。</footer></body></html>
+<p>IFRS 9 的預期信用損失另涉及十二個月或<span class="term" tabindex="0" data-t="t163">存續期間</span>、前瞻情境與折現，不等於所有資產都直接乘一次固定係數。投資前分析現金流和償債能力，持有中監控信用惡化和限額，違約時處理回收；再以壓力測試及資本補充平均損失以外的風險。<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/">IFRS 9 官方概要</a></p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 11 個名詞</summary><dl><div class="term-row"><dt>信用風險</dt><dd>借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。<span class="term-why">為什麼用：保險公司持有大量公司債，信用風險直接影響資產價值。</span> <a class="term-see" href="../risk/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>再保險</dt><dd>保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。<span class="term-why">為什麼用：限制大損失、穩定盈餘、增加承保能量、降低資本需求。</span> <a class="term-see" href="../insurance/interview.html#q15">完整說明 →</a></dd></div><div class="term-row"><dt>PD</dt><dd>Probability of Default，一定期間內對方違約的機率。<span class="term-why">為什麼用：信用風險三要素之一，通常從信用評等或模型估計。</span></dd></div><div class="term-row"><dt>LGD</dt><dd>Loss Given Default，違約後扣掉可以收回的部分，實際損失的比例。回收率 40% 時 LGD = 60%。<span class="term-why">為什麼用：同樣違約，有擔保品的貸款損失比較小。</span></dd></div><div class="term-row"><dt>EAD</dt><dd>Exposure at Default，違約發生當下，對方還欠你多少錢。<span class="term-why">為什麼用：暴險越大，違約時損失越多。</span></dd></div><div class="term-row"><dt>預期損失</dt><dd>平均會損失多少。信用風險中 EL = PD × LGD × EAD。<span class="term-why">為什麼用：預期損失應該算進定價（利率或保費）；超過平均的部分才要用資本準備。</span><span class="term-eg">例：PD 2%、LGD 60%、EAD 100 萬，EL = 1.2 萬。</span></dd></div><div class="term-row"><dt>非預期損失</dt><dd>實際損失超過平均（預期損失）的那一部分，平常不會發生、壞年才會出現。<span class="term-why">為什麼用：資本就是用來承接非預期損失的。</span></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div><div class="term-row"><dt>解約權</dt><dd>保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。<span class="term-why">為什麼用：升息時解約增加，公司可能被迫賣跌價的債券付錢。</span></dd></div><div class="term-row"><dt>保險風險</dt><dd>死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。<span class="term-why">為什麼用：這是保險公司本業承擔的風險，用 A/E 比率追蹤。</span></dd></div><div class="term-row"><dt>Duration</dt><dd>兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。<span class="term-why">為什麼用：衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。</span> <a class="term-see" href="../insurance/interview.html#q07">完整說明 →</a></dd></div></dl></details></article></main><script type="application/json" id="glossary-data">{"t000": {"n": "標準差", "w": "結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。", "y": "最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。", "e": "報酬一半 +10%、一半 −10%，平均 0，標準差 10%。", "s": ""}, "t001": {"n": "變異數", "w": "標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。", "y": "變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。", "e": "", "s": ""}, "t002": {"n": "共變異數", "w": "兩個變數是不是一起往同方向動。正的代表一起漲跌，負的代表一個漲另一個跌。", "y": "組合風險取決於資產之間的共變異數，這是分散能降低風險的原因。", "e": "", "s": ""}, "t003": {"n": "相關係數", "w": "把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。", "y": "直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。", "e": "", "s": ""}, "t004": {"n": "波動率", "w": "報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。", "y": "選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。", "e": "年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。", "s": ""}, "t005": {"n": "分位數", "w": "把所有可能的結果由小排到大，第 95% 位置的那個值就是 95% 分位數。", "y": "VaR 就是損失分配的分位數，所以要先懂分位數才懂 VaR。", "e": "100 個情境排好，第 95 小的損失就是 95% 分位數。", "s": ""}, "t006": {"n": "損失分配", "w": "把「未來可能損失多少」和「各自的機率」畫成一張圖，橫軸是損失金額，縱軸是機率。", "y": "VaR、CTE、標準差都是從這張圖上讀出來的不同數字。", "e": "", "s": ""}, "t007": {"n": "信賴水準", "w": "VaR、CTE 設定的「有多保守」，例如 95%、99%、99.5%。越高代表看越罕見的壞情境。", "y": "保險監理常用一年 99.5%，意思是兩百年一遇的壞年。", "e": "", "s": ""}, "t008": {"n": "VaR", "w": "在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。", "y": "一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。", "e": "缺點是只說門檻、不說超過門檻後會賠多少。", "s": "../risk/interview.html#q03"}, "t009": {"n": "CTE", "w": "最差那一段情境的「平均損失」。95% CTE 就是最差 5% 的情境平均賠多少。ES（Expected Shortfall）、TVaR 是同一個概念的其他名字。", "y": "VaR 只告訴你門檻，CTE 告訴你「真的出事時平均多慘」，而且分散投資時一定不會變大（滿足次可加性）。", "e": "最差 5% 的損失是 10、20、30、40、50，CTE = 30。", "s": "../risk/interview.html#q03"}, "t010": {"n": "尾部", "w": "分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。", "y": "風險管理最在意的就是尾部，因為大災難都在那裡。", "e": "", "s": ""}, "t011": {"n": "厚尾", "w": "極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。", "y": "用常態假設會低估 99.5% 這種高分位數，資本就算少了。", "e": "", "s": "../ntuc/interview.html#q13"}, "t012": {"n": "偏態", "w": "分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。", "y": "右偏的損失，平均數會被少數大值拉高，用常態近似會失準。", "e": "", "s": ""}, "t014": {"n": "次可加性", "w": "兩個部位合起來的風險，不應該大於各自風險的加總，也就是「分散不會增加風險」。", "y": "好的風險指標要獎勵分散。VaR 有時違反這點，CTE 一定滿足，所以 CTE 被稱為一致性風險量測。", "e": "", "s": "../risk/interview.html#q03"}, "t016": {"n": "壓力測試", "w": "直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。", "y": "歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。", "e": "", "s": ""}, "t017": {"n": "情境分析", "w": "設定幾種可能的未來（基本、樂觀、悲觀），各自計算結果。", "y": "比單一數字更能看出結果對假設多敏感。", "e": "", "s": ""}, "t018": {"n": "回測", "w": "拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。", "y": "檢查模型是不是在低估風險。", "e": "", "s": "../ntuc/interview.html#q14"}, "t019": {"n": "歷史模擬法", "w": "直接把過去每一天的市場變動，套到今天的部位上，得到一堆「如果重演」的損益，再排序找 VaR。", "y": "不用假設分配，簡單直觀。缺點是過去沒發生的災難就看不到。", "e": "", "s": ""}, "t020": {"n": "參數法", "w": "假設損失服從某種分配（通常是常態），只要估平均和標準差就能算 VaR，例如 VaR ≈ 平均 + 2.33 × 標準差（99%）。", "y": "最快；但如果真實分配厚尾，會低估。", "e": "", "s": ""}, "t021": {"n": "蒙地卡羅", "w": "用電腦隨機產生成千上萬條「可能的未來」，每條都算結果，再看結果的分配或平均。", "y": "商品太複雜、公式算不出來時（例如保證商品、路徑相依），只能用模擬。", "e": "誤差大約與模擬次數的平方根成反比，要誤差減半需要四倍次數。", "s": ""}, "t022": {"n": "市場風險", "w": "利率、匯率、股價、信用利差等市場價格變動造成的損失。", "y": "保險公司資產大多是債券與股票，壽險負債又對利率敏感，是最大的風險來源之一。", "e": "", "s": ""}, "t023": {"n": "信用風險", "w": "借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。", "y": "保險公司持有大量公司債，信用風險直接影響資產價值。", "e": "", "s": "../risk/interview.html#q14"}, "t024": {"n": "流動性風險", "w": "需要付錢時，手上沒有足夠現金，只好賤賣資產或借不到錢。", "y": "大量解約、巨災理賠時最容易出現，公司可能「有資產但沒現金」。", "e": "", "s": ""}, "t025": {"n": "作業風險", "w": "人員、系統、流程出錯或外部事件（駭客、詐欺）造成的損失。", "y": "資料少、難量化，常用事件損失紀錄與情境分析估計。", "e": "", "s": ""}, "t026": {"n": "保險風險", "w": "死亡、長壽、疾病、理賠、解約等實際結果偏離定價假設的風險。", "y": "這是保險公司本業承擔的風險，用 A/E 比率追蹤。", "e": "", "s": ""}, "t027": {"n": "A/E 比率", "w": "實際發生數（Actual）除以依假設預期的數（Expected）。例如實際死亡 90 人、生命表預期 100 人，A/E = 90%。", "y": "一眼看出經驗比假設好還是壞；長期偏離就要調整定價或準備金。", "e": "", "s": ""}, "t028": {"n": "預期損失", "w": "平均會損失多少。信用風險中 EL = PD × LGD × EAD。", "y": "預期損失應該算進定價（利率或保費）；超過平均的部分才要用資本準備。", "e": "PD 2%、LGD 60%、EAD 100 萬，EL = 1.2 萬。", "s": ""}, "t029": {"n": "非預期損失", "w": "實際損失超過平均（預期損失）的那一部分，平常不會發生、壞年才會出現。", "y": "資本就是用來承接非預期損失的。", "e": "", "s": ""}, "t030": {"n": "PD", "w": "Probability of Default，一定期間內對方違約的機率。", "y": "信用風險三要素之一，通常從信用評等或模型估計。", "e": "", "s": ""}, "t031": {"n": "LGD", "w": "Loss Given Default，違約後扣掉可以收回的部分，實際損失的比例。回收率 40% 時 LGD = 60%。", "y": "同樣違約，有擔保品的貸款損失比較小。", "e": "", "s": ""}, "t032": {"n": "EAD", "w": "Exposure at Default，違約發生當下，對方還欠你多少錢。", "y": "暴險越大，違約時損失越多。", "e": "", "s": ""}, "t033": {"n": "系統性風險", "w": "整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。", "y": "CAPM 說只有系統性風險會被市場補償報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t034": {"n": "非系統性風險", "w": "個別公司或個別保戶自己的風險，持有夠多不同資產就能互相抵銷。", "y": "保險能運作，就是因為個別保戶的風險可以分散。", "e": "", "s": ""}, "t035": {"n": "分散", "w": "持有多種不完全同步的資產或保單，讓個別的好壞互相抵銷。", "y": "在不降低平均報酬的情況下降低風險。相關係數越低，分散效果越大。", "e": "", "s": ""}, "t036": {"n": "Beta", "w": "資產對市場的敏感度。beta = 1.5 表示市場漲 1%，這個資產平均漲 1.5%。", "y": "衡量系統性風險，CAPM 用它算要求報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t037": {"n": "CAPM", "w": "要求報酬 = 無風險利率 + beta × 市場風險溢酬。只有市場風險有補償。", "y": "算資金成本、評估績效的基準。", "e": "無風險 2%、市場預期 8%、beta 1.5 → 要求報酬 11%。", "s": ""}, "t038": {"n": "Sharpe 比率", "w": "超額報酬除以標準差，也就是「每承擔一單位總波動，多賺多少」。", "y": "最常用的「風險調整後績效」。注意它是評估績效的指標，不是衡量風險大小的指標。", "e": "報酬 8%、無風險 2%、標準差 12%，Sharpe = 0.5。", "s": "../risk/interview.html#q12"}, "t039": {"n": "Sortino 比率", "w": "和 Sharpe 一樣，但分母只算「低於目標報酬」的下方波動。", "y": "投資人通常只討厭下跌，不討厭上漲。", "e": "", "s": ""}, "t041": {"n": "Jensen alpha", "w": "實際報酬減掉 CAPM 認為該拿的報酬。正的代表表現超過該承擔風險應得的。", "y": "判斷經理人有沒有超額能力；但可能只是運氣或漏掉其他風險。", "e": "", "s": ""}, "t042": {"n": "效率前緣", "w": "所有投資組合中，同樣風險下預期報酬最高的那一條線。", "y": "理性投資人只會選線上的組合。", "e": "", "s": ""}, "t043": {"n": "效用函數", "w": "把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。", "y": "用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。", "e": "", "s": "../risk/interview.html#q06"}, "t044": {"n": "期望效用", "w": "先把每個結果換成效用，再按機率平均。", "y": "風險趨避的人比較的是期望效用，所以會願意付錢買保險。", "e": "各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。", "s": ""}, "t045": {"n": "邊際效用", "w": "多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。", "y": "邊際效用遞減（越來越小）就是風險趨避的來源。", "e": "", "s": ""}, "t046": {"n": "凹函數", "w": "圖形往下彎的函數，越往右越平。效用函數是凹的，表示錢越多，多一塊錢越不值錢。", "y": "凹效用＝風險趨避。數學上二階導數小於零。", "e": "", "s": ""}, "t047": {"n": "風險趨避", "w": "同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。", "y": "這是人願意買保險、願意付風險貼水的原因。", "e": "", "s": "../ntuc/interview.html#q17"}, "t048": {"n": "確定等值", "w": "一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。", "y": "用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。", "e": "各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。", "s": "../risk/interview.html#q05"}, "t049": {"n": "風險貼水", "w": "期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。", "y": "風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。", "e": "平均 250、確定等值 225，風險貼水 = 25。", "s": "../risk/interview.html#q05"}, "t050": {"n": "Arrow–Pratt 係數", "w": "衡量風險趨避強弱的公式，絕對風險趨避 = −u''/u'（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。", "y": "除以 u' 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。", "e": "", "s": "../risk/interview.html#q07"}, "t051": {"n": "Jensen 不等式", "w": "對凹函數，「先平均再代入」大於等於「先代入再平均」：u(E[W]) ≥ E[u(W)]。", "y": "這一行就是「風險趨避者偏好確定平均值」的數學證明。", "e": "", "s": ""}, "t052": {"n": "均值保持擴散", "w": "平均不變，但把結果往兩邊拉得更散。", "y": "所有風險趨避者都會討厭均值保持擴散，可以不靠特定效用函數比較風險。", "e": "", "s": ""}, "t053": {"n": "Mossin 定理", "w": "保費如果比期望損失貴（有附加費用），風險趨避者最適的選擇是「部分保險」，不會買全額。", "y": "解釋為什麼現實中人會選自負額、共保。", "e": "", "s": "../ntuc/interview.html#q17"}, "t054": {"n": "選擇權", "w": "一種「權利但不是義務」的契約：在約定日期，可以用約定價格買（買權）或賣（賣權）某個資產。買方先付權利金。", "y": "保險的很多保證（保本、最低給付）本質上就是選擇權，要用選擇權的方法定價。", "e": "", "s": ""}, "t060": {"n": "價內與價外", "w": "價內是「現在履約就有錢賺」（買權 S>K），價外是「現在履約沒價值」（買權 S<K）。", "y": "價外選擇權便宜、像保險；深度價內的選擇權很像直接持有標的。", "e": "", "s": ""}, "t075": {"n": "Martingale", "w": "在已知目前資訊下，未來的平均值等於現在的值。白話說是「平均而言猜不到下一步往哪走」。", "y": "在風險中立機率下，折現後的資產價格是 martingale，這是定價的核心性質。", "e": "", "s": "../derivatives/interview.html#q03"}, "t105": {"n": "解約權", "w": "保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。", "y": "升息時解約增加，公司可能被迫賣跌價的債券付錢。", "e": "", "s": ""}, "t142": {"n": "再保險", "w": "保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。", "y": "限制大損失、穩定盈餘、增加承保能量、降低資本需求。", "e": "", "s": "../insurance/interview.html#q15"}, "t151": {"n": "篩選", "w": "資訊少的一方（保險公司）設計不同方案，讓對方用選擇透露自己的風險類型。", "y": "例如高自負額低保費 vs 低自負額高保費，低風險的人會選前者。", "e": "", "s": ""}, "t153": {"n": "自負額", "w": "損失中先由保戶自己負擔的固定金額，超過的部分才由保險賠。", "y": "保留保戶的防損誘因（對付道德風險），也能做成選單篩選風險類型。", "e": "", "s": ""}, "t163": {"n": "Duration", "w": "兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。", "y": "衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。", "e": "", "s": "../insurance/interview.html#q07"}, "t164": {"n": "DV01", "w": "利率變動 1 個基點（0.01%）時，價值變動多少「錢」。DV01 = 價值 × 修正 duration × 0.0001。", "y": "duration 是百分比，DV01 是金額，資產和負債的 DV01 相減就是公司真正的利率暴險。", "e": "1 億元、duration 8 的債券，DV01 = 8 萬元。", "s": "../insurance/interview.html#q08"}, "t178": {"n": "安全附加", "w": "在純保費之外多收的部分，用來支付費用、利潤，以及「實際理賠高於平均」的風險。", "y": "靠中央極限定理可以算出要附加多少，保戶越多，每人需要的附加越少。", "e": "", "s": "../ntuc/interview.html#q10"}, "t184": {"n": "樣本", "w": "實際觀察到的一部分資料。", "y": "用樣本算出的數字（估計量）來推估母體。", "e": "", "s": ""}, "t187": {"n": "標準誤", "w": "估計量的標準差。樣本平均的標準誤是 σ/√n。", "y": "告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。", "e": "個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。", "s": ""}, "t194": {"n": "自由度", "w": "可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。", "y": "決定 t、卡方分配的形狀。", "e": "", "s": ""}, "t198": {"n": "不偏", "w": "重複抽樣很多次，估計值的平均剛好等於真值。", "y": "表示沒有系統性高估或低估；但單次估計仍可能差很多。", "e": "", "s": ""}, "t207": {"n": "樣本外", "w": "模型用一段資料估計（樣本內），再拿沒用過的資料檢驗（樣本外）。", "y": "避免模型只是記住了樣本的雜訊（過度配適）。", "e": "", "s": ""}, "t210": {"n": "貝氏", "w": "先有一個看法（先驗），看到資料後更新成新的看法（後驗）。", "y": "資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。", "e": "", "s": ""}, "t218": {"n": "因果推論", "w": "分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。", "y": "例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。", "e": "", "s": "../ntuc/interview.html#q09"}, "t227": {"n": "自我相關", "w": "同一個數列不同時間的值彼此相關，例如這期的誤差和上期有關。", "y": "時間數列常見；誤差有自我相關時，傳統標準誤通常太小，讓人對結論太有信心。", "e": "景氣好的那幾年，模型誤差連續偏正。", "s": "../regression/interview.html#q04"}, "t245": {"n": "獨立與不相關", "w": "獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。", "y": "保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。", "e": "", "s": ""}, "t253": {"n": "波動群聚", "w": "大波動之後常接大波動、平靜之後常接平靜。", "y": "固定波動率的 VaR 在危機時會低估風險，所以要用 GARCH 這類會隨時調整的模型。", "e": "2020 年 3 月疫情爆發時，連續好幾週每天大漲或大跌。", "s": "../regression/interview.html#q10"}}</script><footer class="study-footer">參考擬答與教學試算。實際經歷請依自己完成的課程或專案回答。制度與時事查核日：2026/11/04。</footer></body></html>
