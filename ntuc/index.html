@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>台大財金丙組：風管×保險×統計擬答詳解｜面試學習筆記</title><link rel="stylesheet" href="../shared/interview.css"><link rel="stylesheet" href="../derivatives/assets/katex/katex.min.css"><script defer src="../derivatives/assets/katex/katex.min.js"></script><script defer src="../derivatives/assets/katex/auto-render.min.js"></script><script defer src="../shared/interview.js"></script></head><body class="interview-page"><nav class="site-nav" aria-label="課程與閱讀模式"><a class="brand" href="../index.html">面試學習筆記</a><a href="../question-bank.html">題庫導覽</a><label for="course-select">課程<select id="course-select"><option value="../ntuc/index.html" selected>台大財金丙組：風管×保險×統計</option><option value="../statistics/index.html">統計學</option><option value="../regression/index.html">回歸與時間數列</option><option value="../investments/index.html">投資學</option><option value="../corporate/index.html">財務管理</option><option value="../international/index.html">國際金融</option><option value="../derivatives/index.html">衍生性金融商品</option><option value="../risk/index.html">風險管理</option><option value="../insurance/index.html">IFRS 17／保險經營</option><option value="../micro/index.html">個體經濟</option><option value="../macro/index.html">總體經濟</option><option value="../money/index.html">貨幣銀行學</option><option value="../programming/index.html">程式設計與金融實作</option><option value="../current/index.html">近期財經時事</option></select></label><div class="mode-links"><a href="interview.html">面試速讀</a><a href="index.html" aria-current="page">展開詳解</a></div></nav><header class="study-hero"><div class="eyebrow">INTERVIEW EXPLANATIONS</div><h1>台大財金丙組：風管×保險×統計：擬答與詳解</h1><p>依概念順序展開全部推理與例子。這裡是面試題詳解，可切回速讀練習口述。</p></header><div class="study-toolbar"><label class="sr-label" for="question-select">章節</label><select id="question-select"><option value="all">全部章節</option><option value="q01">01 長壽風險是什麼？保險公司要推什麼商品、自己又怎麼接住這個風險？</option><option value="q02">02 GMxB 是什麼？為什麼說附保證變額年金是保險公司「賣出一個賣權」？</option><option value="q03">03 GMWB／GLWB 怎麼定價與避險？保險公司最怕什麼？</option><option value="q04">04 FIA 為什麼能保本又有上檔？參與率、cap 由什麼決定？</option><option value="q05">05 傳統、利變、變額、指數連結年金：誰承擔投資風險？各適合誰？</option><option value="q06">06 長壽風險為什麼不能靠大數法則分散？怎麼建模（Lee–Carter）與移轉？</option><option value="q07">07 年金化謎題：終身年金能保長壽，為什麼很少人買？延壽年金、強化年金在解決什麼？</option><option value="q08">08 長照險怎麼定價？為什麼理賠認定與道德風險特別重要？</option><option value="q09">09 外溢保單真的讓人更健康嗎？要怎麼用統計證明？</option><option value="q30">10 統計和風險管理具體有什麼關聯？</option><option value="q27">11 什麼是大數法則？它說了什麼、沒說什麼？</option><option value="q28">12 Risk pool（風險集合）是什麼？為什麼把風險集合起來會變小？</option><option value="q10">13 保險為什麼能運作？大數法則、中央極限定理和相關性告訴我們什麼？</option><option value="q11">14 理賠資料怎麼建模？頻率×幅度、GLM 為什麼比 OLS 合適？</option><option value="q12">15 資料很少的團體或新商品怎麼定價？信賴度理論與貝氏更新</option><option value="q13">16 損失分配有厚尾時怎麼辦？常態假設為什麼會低估 VaR？</option><option value="q14">17 VaR 模型怎麼回測？例外次數太多代表什麼？</option><option value="q15">18 相關係數夠不夠描述共同風險？copula、尾部相依與風險彙總</option><option value="q16">19 死亡率怎麼估計？生命表、死亡力與最大概似</option><option value="q29">20 什麼是大數據？什麼是小數據？保險和風險管理怎麼用？</option><option value="q17">21 有附加保費時，風險趨避者為什麼不會買全額保險？如何衡量風險趨避程度？</option><option value="q18">22 逆選擇和道德風險能不能用資料區分？要怎麼解決逆選擇？</option><option value="q19">23 GMMB 怎麼用 Black–Scholes 定價？利率與波動率為什麼會讓保證變貴？</option><option value="q20">24 Delta 避險為什麼不完美？保險公司動態避險的誤差從哪來？</option><option value="q21">25 為什麼台灣住宅地震險投保率只有約四成？巨災風險要怎麼分散？</option><option value="q23">26 南山人壽 2022 年為什麼淨值變負？後來有沒有改善？</option><option value="q24">27 台新新光、玉山三商美邦合併：在 IFRS 17 與 TW-ICS 下有什麼影響？</option><option value="q25">28 防疫保單出了什麼問題？和車體險的理賠有什麼不一樣？</option><option value="q26">29 新台幣走貶、外價金新制與 AC 債券攤銷：對壽險業是利多嗎？</option><option value="q22">30 如果進丙組，你想研究什麼？統計與衍生性的背景怎麼用上？</option></select></div><main class="study-main"><article class="answer-card" id="q01"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 01</span><h2>長壽風險是什麼？保險公司要推什麼商品、自己又怎麼接住這個風險？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你分不分得清「個人的<span class="term" tabindex="0" data-t="t133">長壽風險</span>」和「保險公司的長壽風險」，以及能不能把它接到具體商品與管理工具，而不是只說「人越活越久」。</p>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>台大財金丙組：風管×保險×統計擬答詳解｜面試學習筆記</title><link rel="stylesheet" href="../shared/interview.css"><link rel="stylesheet" href="../derivatives/assets/katex/katex.min.css"><script defer src="../derivatives/assets/katex/katex.min.js"></script><script defer src="../derivatives/assets/katex/auto-render.min.js"></script><script defer src="../shared/interview.js"></script></head><body class="interview-page"><nav class="site-nav" aria-label="課程與閱讀模式"><a class="brand" href="../index.html">面試學習筆記</a><a href="../question-bank.html">題庫導覽</a><label for="course-select">課程<select id="course-select"><option value="../ntuc/index.html" selected>台大財金丙組：風管×保險×統計</option><option value="../statistics/index.html">統計學</option><option value="../regression/index.html">回歸與時間數列</option><option value="../investments/index.html">投資學</option><option value="../corporate/index.html">財務管理</option><option value="../international/index.html">國際金融</option><option value="../derivatives/index.html">衍生性金融商品</option><option value="../risk/index.html">風險管理</option><option value="../insurance/index.html">IFRS 17／保險經營</option><option value="../micro/index.html">個體經濟</option><option value="../macro/index.html">總體經濟</option><option value="../money/index.html">貨幣銀行學</option><option value="../programming/index.html">程式設計與金融實作</option><option value="../current/index.html">近期財經時事</option></select></label><div class="mode-links"><a href="interview.html">面試速讀</a><a href="index.html" aria-current="page">展開詳解</a></div></nav><header class="study-hero"><div class="eyebrow">INTERVIEW EXPLANATIONS</div><h1>台大財金丙組：風管×保險×統計：擬答與詳解</h1><p>依概念順序展開全部推理與例子。這裡是面試題詳解，可切回速讀練習口述。</p></header><div class="study-toolbar"><label class="sr-label" for="question-select">章節</label><select id="question-select"><option value="all">全部章節</option><option value="q01">01 長壽風險是什麼？保險公司要推什麼商品、自己又怎麼接住這個風險？</option><option value="q02">02 GMxB 是什麼？為什麼說附保證變額年金是保險公司「賣出一個賣權」？</option><option value="q03">03 GMWB／GLWB 怎麼定價與避險？保險公司最怕什麼？</option><option value="q04">04 FIA 為什麼能保本又有上檔？參與率、cap 由什麼決定？</option><option value="q05">05 傳統、利變、變額、指數連結年金：誰承擔投資風險？各適合誰？</option><option value="q06">06 長壽風險為什麼不能靠大數法則分散？怎麼建模（Lee–Carter）與移轉？</option><option value="q07">07 年金化謎題：終身年金能保長壽，為什麼很少人買？延壽年金、強化年金在解決什麼？</option><option value="q08">08 長照險怎麼定價？為什麼理賠認定與道德風險特別重要？</option><option value="q09">09 外溢保單真的讓人更健康嗎？要怎麼用統計證明？</option><option value="q30">10 統計和風險管理具體有什麼關聯？</option><option value="q27">11 什麼是大數法則？它說了什麼、沒說什麼？</option><option value="q28">12 Risk pool（風險集合）是什麼？為什麼把風險集合起來會變小？</option><option value="q10">13 保險為什麼能運作？大數法則、中央極限定理和相關性告訴我們什麼？</option><option value="q11">14 理賠資料怎麼建模？頻率×幅度、GLM 為什麼比 OLS 合適？</option><option value="q12">15 資料很少的團體或新商品怎麼定價？信賴度理論與貝氏更新</option><option value="q13">16 損失分配有厚尾時怎麼辦？常態假設為什麼會低估 VaR？</option><option value="q14">17 VaR 模型怎麼回測？例外次數太多代表什麼？</option><option value="q15">18 相關係數夠不夠描述共同風險？copula、尾部相依與風險彙總</option><option value="q16">19 死亡率怎麼估計？生命表、死亡力與最大概似</option><option value="q29">20 什麼是大數據？什麼是小數據？保險和風險管理怎麼用？</option><option value="q17">21 有附加保費時，風險趨避者為什麼不會買全額保險？如何衡量風險趨避程度？</option><option value="q18">22 逆選擇和道德風險能不能用資料區分？要怎麼解決逆選擇？</option><option value="q19">23 GMMB 怎麼用 Black–Scholes 定價？利率與波動率為什麼會讓保證變貴？</option><option value="q20">24 Delta 避險為什麼不完美？保險公司動態避險的誤差從哪來？</option><option value="q21">25 為什麼台灣住宅地震險投保率只有約四成？巨災風險要怎麼分散？</option><option value="q23">26 南山人壽 2022 年為什麼淨值變負？後來有沒有改善？</option><option value="q24">27 台新新光、玉山三商美邦合併：在 IFRS 17 與 TW-ICS 下有什麼影響？</option><option value="q25">28 防疫保單出了什麼問題？和車體險的理賠有什麼不一樣？</option><option value="q26">29 新台幣走貶、外價金新制與 AC 債券攤銷：對壽險業是利多嗎？</option><option value="q31">30 2026 年 10～11 月市場大震盪：油價、升息、AI 拋售、選舉怎麼串在一起？對保險業有什麼影響？</option><option value="q32">31 AI 訂單滿手，股價為什麼卻崩跌？台股為什麼跌得比美股兇？對保險公司代表什麼？</option><option value="q33">32 新台幣為什麼急貶到接近 33？對壽險業、保戶和央行各代表什麼？</option><option value="q34">33 美國期中選舉民主黨拿下兩院：對利率、美元、關稅、AI 和台灣保險業有什麼影響？</option><option value="q35">34 油價、升息與債券：為什麼 2026 年 9 月壽險獲利少了近八成，淨值卻創新高？</option><option value="q22">35 如果進丙組，你想研究什麼？統計與衍生性的背景怎麼用上？</option></select></div><main class="study-main"><article class="answer-card" id="q01"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 01</span><h2>長壽風險是什麼？保險公司要推什麼商品、自己又怎麼接住這個風險？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你分不分得清「個人的<span class="term" tabindex="0" data-t="t133">長壽風險</span>」和「保險公司的長壽風險」，以及能不能把它接到具體商品與管理工具，而不是只說「人越活越久」。</p>
 <p><strong>結論：</strong>對個人，長壽風險是錢比命短；解法是把一部分退休資產換成「活著就有收入」的終身給付。對保險公司，風險在於整群保戶的<span class="term" tabindex="0" data-t="t134">死亡率改善</span>比定價假設快，這是<span class="term" tabindex="0" data-t="t033">系統性風險</span>，不能靠多賣保單分散，要靠保守定價、<span class="term" tabindex="0" data-t="t162">資產負債管理</span>、移轉與商品設計來接。</p>
 <ol>
 <li><strong>商品這一側，依「誰承擔投資風險」排成一條光譜。</strong><span class="term" tabindex="0" data-t="t110">傳統終身年金</span>由公司保證給付；<span class="term" tabindex="0" data-t="t111">利變年金</span>依<span class="term" tabindex="0" data-t="t112">宣告利率</span>累積，公司與保戶共擔；<span class="term" tabindex="0" data-t="t115">變額年金</span>的帳戶隨投資表現，保戶自擔，國外再加上 <span class="term" tabindex="0" data-t="t123">GMWB</span>／<span class="term" tabindex="0" data-t="t124">GLWB</span> 這類「活多久就能領多久」的保證；<span class="term" tabindex="0" data-t="t125">指數連結年金</span> FIA 則是<span class="term" tabindex="0" data-t="t132">保本</span>加有限的上檔參與，國外常再附終身收入附約。另外，<span class="term" tabindex="0" data-t="t108">延壽年金</span>把起領年齡延到 80、85 歲，專門保高齡的<span class="term" tabindex="0" data-t="t010">尾端</span>；<span class="term" tabindex="0" data-t="t109">強化年金</span>讓健康較差的人拿較高<span class="term" tabindex="0" data-t="t106">年金</span>率。</li>
@@ -379,7 +379,7 @@ z
 每一期先乘「那一期還活著」的機率再折現。死亡率改善讓每個 ${}_tp_x$ 變大，現值就上升。</p>
 <p><strong>追問一：死亡率下降對壽險公司是好是壞？</strong>要按商品看。定期壽險的理賠減少，有利；年金與長期照護的給付變多、變久，不利。所以「自然避險」是讓兩種商品的死亡率敏感度方向相反，但年齡層、金額與期間不同，只能部分抵銷。</p>
 <p><strong>追問二：為什麼台灣只准 <span class="term" tabindex="0" data-t="t120">GMDB</span>？</strong>監理的考量是生存型保證（保本、保證提領）的避險成本高、風險移轉給公司，過去也有承諾過頭的商品。2020 年保險局就提出「附保證給付不得超出身故保證類型、<span class="term" tabindex="0" data-t="t096">保證金</span>額不得超過總繳保費」等規範，現行條文維持這個方向。面試時說「台灣監理只允許有限的身故保證，生存保證在國外才普遍」就夠精確。</p>
-<p>資料：<a href="https://law.lia-roc.org.tw/Law/Article?lsid=FL040352&amp;lawno=151-1">人身保險商品審查應注意事項第 151-1 條</a>、<a href="https://www.cna.com.tw/news/afe/202605190378.aspx">中央社：金管會稱指數型保險商品尚待定案（2026/05/19）</a>、<a href="https://www.oecd.org/en/publications/mortality-assumptions-and-longevity-risk_9789264222748-en.html">OECD：死亡率假設與長壽風險</a>。串聯：<a href="#q02">GMxB 是賣出賣權</a>、<a href="#q04">FIA 的機制</a>、<a href="#q06">長壽風險怎麼建模</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 30 個名詞</summary><dl><div class="term-row"><dt>長壽風險</dt><dd>對個人是「錢比命短」；對保險公司是整群年金保戶活得比定價假設久，要多付很多年。<span class="term-why">為什麼用：個別差異可以靠人數分散，但整體死亡率改善估錯是系統性風險，不會因人數多而消失。</span> <a class="term-see" href="../ntuc/interview.html#q01">完整說明 →</a></dd></div><div class="term-row"><dt>死亡率改善</dt><dd>同年齡的人，死亡率一年比一年低，平均壽命一直延長。<span class="term-why">為什麼用：年金定價若低估改善速度，就會多付；年金生命表會預留改善。</span></dd></div><div class="term-row"><dt>系統性風險</dt><dd>整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。<span class="term-why">為什麼用：CAPM 說只有系統性風險會被市場補償報酬。</span> <a class="term-see" href="../risk/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>ALM</dt><dd>同時管理資產和負債，讓利率、匯率變動時兩邊的價值變動互相抵銷。<span class="term-why">為什麼用：保險公司的負債期限很長，資產沒配好，利率一動淨值就大幅變動。</span> <a class="term-see" href="../insurance/interview.html#q08">完整說明 →</a></dd></div><div class="term-row"><dt>傳統年金</dt><dd>依「預定利率」計算的年金，買的時候就知道未來領多少。<span class="term-why">為什麼用：給付確定，但投資風險全在公司；利率低時保費很貴。</span></dd></div><div class="term-row"><dt>利變年金</dt><dd>保單價值依「宣告利率」累積的年金，宣告利率會隨公司投資收益與市場利率調整，但有最低保證。<span class="term-why">為什麼用：台灣最主要的年金商品，公司與保戶共同承擔投資風險。</span></dd></div><div class="term-row"><dt>宣告利率</dt><dd>利變型商品每月或每年公布、用來累積保單價值的利率。<span class="term-why">為什麼用：讓保單收益能跟著市場利率調整；監理規定不得高於區隔資產近 24 個月平均報酬率加 2 碼。</span></dd></div><div class="term-row"><dt>變額年金</dt><dd>保費放在分離帳戶投資基金，帳戶價值和年金金額跟著投資表現變動，投資風險由保戶承擔。<span class="term-why">為什麼用：報酬潛力高；國外常加 GMxB 保證，讓保戶不怕大跌。</span></dd></div><div class="term-row"><dt>GMWB</dt><dd>在約定期間內，每期保證可以提領一定金額，直到領完保證總額，即使帳戶已經用完。<span class="term-why">為什麼用：讓保戶退休時有穩定現金流。</span></dd></div><div class="term-row"><dt>GLWB</dt><dd>GMWB 的終身版：活多久就保證能提領多久，帳戶用完後由公司繼續付。<span class="term-why">為什麼用：直接處理長壽風險，但同時把市場風險和長壽風險丟給公司，最難避險。</span> <a class="term-see" href="../ntuc/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>FIA</dt><dd>保本的年金，利息依股價指數的漲幅計算（打折或設上限），指數跌時利息為 0、本金不會減少。錢放在公司的一般帳戶。<span class="term-why">為什麼用：給怕虧本又想參與市場的人；公司用「債券＋買權」做出來。台灣金管會研議中、尚未開放。</span> <a class="term-see" href="../ntuc/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>保本</dt><dd>最差情況下也能拿回本金。FIA 靠買「到期剛好長回本金」的債券做到。<span class="term-why">為什麼用：吸引怕虧損的退休族群；金管會研議 FIA 的條件之一就是必須保本。</span></dd></div><div class="term-row"><dt>延壽年金</dt><dd>現在買，但要到很高的年齡（例如 80 或 85 歲）才開始領。<span class="term-why">為什麼用：很多人活不到起領年齡，所以保費很便宜，專門保高齡的尾端風險。</span> <a class="term-see" href="../ntuc/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>尾部</dt><dd>分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。<span class="term-why">為什麼用：風險管理最在意的就是尾部，因為大災難都在那裡。</span></dd></div><div class="term-row"><dt>強化年金</dt><dd>健康較差（例如吸菸、慢性病）的人可以拿到較高年金率的年金。<span class="term-why">為什麼用：對年金公司來說預期壽命短是「好風險」，用核保讓價格更貼近個人風險。</span> <a class="term-see" href="../ntuc/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>年金</dt><dd>用一筆或分期的保費，換取未來定期的給付。終身年金是「活著就一直領」。<span class="term-why">為什麼用：處理「活太久、錢用完」的長壽風險。</span></dd></div><div class="term-row"><dt>投資型保單</dt><dd>保障加上分離帳戶的投資，帳戶價值隨保戶選的標的變動。<span class="term-why">為什麼用：保戶承擔投資風險，公司收保險成本與管理費。</span> <a class="term-see" href="../insurance/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>GMxB</dt><dd>在投資型保單或變額年金上加的「最低給付保證」的總稱，x 代表不同種類（D 身故、A 累積、I 年金化、W 提領、LW 終身提領）。<span class="term-why">為什麼用：讓保戶可以參與市場、又不怕大跌；對公司來說是賣出賣權，要定價和避險。台灣現在只能新設計 GMDB。</span> <a class="term-see" href="../ntuc/interview.html#q02">完整說明 →</a></dd></div><div class="term-row"><dt>生命表</dt><dd>列出各年齡一年內死亡機率（q_x）的表。年金用的生命表死亡率比壽險用的低。<span class="term-why">為什麼用：所有壽險、年金定價與準備金的基礎。</span></dd></div><div class="term-row"><dt>利率交換</dt><dd>雙方交換利息：一方付固定利率，一方付浮動利率，本金不交換。<span class="term-why">為什麼用：收固定、付浮動會增加資產的利率敏感度（拉長 duration），壽險公司用來補 duration 缺口。</span></dd></div><div class="term-row"><dt>Duration</dt><dd>兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。<span class="term-why">為什麼用：衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。</span> <a class="term-see" href="../insurance/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>再保險</dt><dd>保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。<span class="term-why">為什麼用：限制大損失、穩定盈餘、增加承保能量、降低資本需求。</span> <a class="term-see" href="../insurance/interview.html#q15">完整說明 →</a></dd></div><div class="term-row"><dt>長壽交換</dt><dd>保險公司付「預期的年金給付」，換對方付「實際的年金給付」。保戶活得比預期久時，對方補差額。<span class="term-why">為什麼用：把長壽風險移轉給再保人或資本市場。</span></dd></div><div class="term-row"><dt>自然避險</dt><dd>公司內兩種業務的風險方向相反，互相抵銷。例如死亡率下降時壽險理賠減少、年金給付增加。<span class="term-why">為什麼用：不用額外成本就能降低部分風險；但兩邊年齡、金額不同，只能部分抵銷。</span></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>死亡率貼水</dt><dd>年金池中先過世的人沒領完的錢，分給還活著的人，讓活著的人拿到比自己投資更高的報酬。<span class="term-why">為什麼用：解釋為什麼年金能用較少的錢保障長壽；年紀越大，這份貼水越大。</span><span class="term-eg">例：85 歲一年死亡率 12%、利率 3%，存活者報酬約 1.03/0.88−1 ≈ 17%。</span></dd></div><div class="term-row"><dt>Gompertz</dt><dd>假設死亡力隨年齡呈指數成長的模型：μ_x = B·c^x。<span class="term-why">為什麼用：取對數後是一條直線，可以平滑生命表並外推高齡。</span></dd></div><div class="term-row"><dt>終身年金</dt><dd>開始給付後，只要被保險人活著就持續給付到過世。立即年金是買了馬上開始領。<span class="term-why">為什麼用：唯一能直接保證「活多久領多久」的商品。</span></dd></div><div class="term-row"><dt>GMDB</dt><dd>Guaranteed Minimum Death Benefit，身故時至少給付保證金額（例如所繳保費），即使帳戶已經跌到更低。<span class="term-why">為什麼用：保障家人；台灣目前附保證給付只能設計這一種，且不得高於所繳保費。</span></dd></div><div class="term-row"><dt>保證金</dt><dd>交易期貨或衍生品時存放、用來擔保履約的錢或資產。<span class="term-why">為什麼用：市場大動時要追繳，避險部位也可能造成現金需求。</span></dd></div></dl></details></article><article class="answer-card" id="q02"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 02</span><h2>GMxB 是什麼？為什麼說附保證變額年金是保險公司「賣出一個賣權」？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能不能把保險條款翻譯成<span class="term" tabindex="0" data-t="t054">選擇權</span>的 payoff，看出公司承擔的是市場下跌風險，而且這個風險要用衍生性商品的方法定價。</p>
+<p>資料：<a href="https://law.lia-roc.org.tw/Law/Article?lsid=FL040352&amp;lawno=151-1">人身保險商品審查應注意事項第 151-1 條</a>、<a href="https://www.cna.com.tw/news/afe/202605190378.aspx">中央社：金管會稱指數型保險商品尚待定案（2026/05/19）</a>、<a href="https://www.oecd.org/en/publications/mortality-assumptions-and-longevity-risk_9789264222748-en.html">OECD：死亡率假設與長壽風險</a>。串聯：<a href="#q02">GMxB 是賣出賣權</a>、<a href="#q04">FIA 的機制</a>、<a href="#q06">長壽風險怎麼建模</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 30 個名詞</summary><dl><div class="term-row"><dt>長壽風險</dt><dd>對個人是「錢比命短」；對保險公司是整群年金保戶活得比定價假設久，要多付很多年。<span class="term-why">為什麼用：個別差異可以靠人數分散，但整體死亡率改善估錯是系統性風險，不會因人數多而消失。</span> <a class="term-see" href="../ntuc/interview.html#q01">完整說明 →</a></dd></div><div class="term-row"><dt>死亡率改善</dt><dd>同年齡的人，死亡率一年比一年低，平均壽命一直延長。<span class="term-why">為什麼用：年金定價若低估改善速度，就會多付；年金生命表會預留改善。</span></dd></div><div class="term-row"><dt>系統性風險</dt><dd>整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。<span class="term-why">為什麼用：CAPM 說只有系統性風險會被市場補償報酬。</span> <a class="term-see" href="../risk/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>ALM</dt><dd>同時管理資產和負債，讓利率、匯率變動時兩邊的價值變動互相抵銷。<span class="term-why">為什麼用：保險公司的負債期限很長，資產沒配好，利率一動淨值就大幅變動。</span> <a class="term-see" href="../insurance/interview.html#q08">完整說明 →</a></dd></div><div class="term-row"><dt>傳統年金</dt><dd>依「預定利率」計算的年金，買的時候就知道未來領多少。<span class="term-why">為什麼用：給付確定，但投資風險全在公司；利率低時保費很貴。</span></dd></div><div class="term-row"><dt>利變年金</dt><dd>保單價值依「宣告利率」累積的年金，宣告利率會隨公司投資收益與市場利率調整，但有最低保證。<span class="term-why">為什麼用：台灣最主要的年金商品，公司與保戶共同承擔投資風險。</span></dd></div><div class="term-row"><dt>宣告利率</dt><dd>利變型商品每月或每年公布、用來累積保單價值的利率。<span class="term-why">為什麼用：讓保單收益能跟著市場利率調整；監理規定不得高於區隔資產近 24 個月平均報酬率加 2 碼。</span></dd></div><div class="term-row"><dt>變額年金</dt><dd>保費放在分離帳戶投資基金，帳戶價值和年金金額跟著投資表現變動，投資風險由保戶承擔。<span class="term-why">為什麼用：報酬潛力高；國外常加 GMxB 保證，讓保戶不怕大跌。</span></dd></div><div class="term-row"><dt>GMWB</dt><dd>在約定期間內，每期保證可以提領一定金額，直到領完保證總額，即使帳戶已經用完。<span class="term-why">為什麼用：讓保戶退休時有穩定現金流。</span></dd></div><div class="term-row"><dt>GLWB</dt><dd>GMWB 的終身版：活多久就保證能提領多久，帳戶用完後由公司繼續付。<span class="term-why">為什麼用：直接處理長壽風險，但同時把市場風險和長壽風險丟給公司，最難避險。</span> <a class="term-see" href="../ntuc/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>FIA</dt><dd>保本的年金，利息依股價指數的漲幅計算（打折或設上限），指數跌時利息為 0、本金不會減少。錢放在公司的一般帳戶。<span class="term-why">為什麼用：給怕虧本又想參與市場的人；公司用「債券＋買權」做出來。台灣金管會研議中、尚未開放。</span> <a class="term-see" href="../ntuc/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>保本</dt><dd>最差情況下也能拿回本金。FIA 靠買「到期剛好長回本金」的債券做到。<span class="term-why">為什麼用：吸引怕虧損的退休族群；金管會研議 FIA 的條件之一就是必須保本。</span></dd></div><div class="term-row"><dt>延壽年金</dt><dd>現在買，但要到很高的年齡（例如 80 或 85 歲）才開始領。<span class="term-why">為什麼用：很多人活不到起領年齡，所以保費很便宜，專門保高齡的尾端風險。</span> <a class="term-see" href="../ntuc/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>尾部</dt><dd>分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。<span class="term-why">為什麼用：風險管理最在意的就是尾部，因為大災難都在那裡。</span></dd></div><div class="term-row"><dt>強化年金</dt><dd>健康較差（例如吸菸、慢性病）的人可以拿到較高年金率的年金。<span class="term-why">為什麼用：對年金公司來說預期壽命短是「好風險」，用核保讓價格更貼近個人風險。</span> <a class="term-see" href="../ntuc/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>年金</dt><dd>用一筆或分期的保費，換取未來定期的給付。終身年金是「活著就一直領」。<span class="term-why">為什麼用：處理「活太久、錢用完」的長壽風險。</span></dd></div><div class="term-row"><dt>投資型保單</dt><dd>保障加上分離帳戶的投資，帳戶價值隨保戶選的標的變動。<span class="term-why">為什麼用：保戶承擔投資風險，公司收保險成本與管理費。</span> <a class="term-see" href="../insurance/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>GMxB</dt><dd>在投資型保單或變額年金上加的「最低給付保證」的總稱，x 代表不同種類（D 身故、A 累積、I 年金化、W 提領、LW 終身提領）。<span class="term-why">為什麼用：讓保戶可以參與市場、又不怕大跌；對公司來說是賣出賣權，要定價和避險。台灣現在只能新設計 GMDB。</span> <a class="term-see" href="../ntuc/interview.html#q02">完整說明 →</a></dd></div><div class="term-row"><dt>生命表</dt><dd>列出各年齡一年內死亡機率（q_x）的表。年金用的生命表死亡率比壽險用的低。<span class="term-why">為什麼用：所有壽險、年金定價與準備金的基礎。</span></dd></div><div class="term-row"><dt>利率交換</dt><dd>雙方交換利息：一方付固定利率，一方付浮動利率，本金不交換。<span class="term-why">為什麼用：收固定、付浮動會增加資產的利率敏感度（拉長 duration），壽險公司用來補 duration 缺口。</span></dd></div><div class="term-row"><dt>Duration</dt><dd>兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。<span class="term-why">為什麼用：衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。</span> <a class="term-see" href="../insurance/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>再保險</dt><dd>保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。<span class="term-why">為什麼用：限制大損失、穩定盈餘、增加承保能量、降低資本需求。</span> <a class="term-see" href="../insurance/interview.html#q15">完整說明 →</a></dd></div><div class="term-row"><dt>長壽交換</dt><dd>保險公司付「預期的年金給付」，換對方付「實際的年金給付」。保戶活得比預期久時，對方補差額。<span class="term-why">為什麼用：把長壽風險移轉給再保人或資本市場。</span></dd></div><div class="term-row"><dt>自然避險</dt><dd>兩種風險的方向相反，互相抵銷，不用額外成本。例如死亡率下降時壽險理賠減少、年金給付增加；外資撤出時台股跌、台幣貶，壽險公司的股票損失和匯兌利益互相抵銷。<span class="term-why">為什麼用：可以降低部分風險；但抵銷靠的是相關性，相關性會變，所以只能部分依賴，壓力測試要放兩邊一起虧的情境。</span> <a class="term-see" href="../ntuc/interview.html#q33">完整說明 →</a></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>死亡率貼水</dt><dd>年金池中先過世的人沒領完的錢，分給還活著的人，讓活著的人拿到比自己投資更高的報酬。<span class="term-why">為什麼用：解釋為什麼年金能用較少的錢保障長壽；年紀越大，這份貼水越大。</span><span class="term-eg">例：85 歲一年死亡率 12%、利率 3%，存活者報酬約 1.03/0.88−1 ≈ 17%。</span></dd></div><div class="term-row"><dt>Gompertz</dt><dd>假設死亡力隨年齡呈指數成長的模型：μ_x = B·c^x。<span class="term-why">為什麼用：取對數後是一條直線，可以平滑生命表並外推高齡。</span></dd></div><div class="term-row"><dt>終身年金</dt><dd>開始給付後，只要被保險人活著就持續給付到過世。立即年金是買了馬上開始領。<span class="term-why">為什麼用：唯一能直接保證「活多久領多久」的商品。</span></dd></div><div class="term-row"><dt>GMDB</dt><dd>Guaranteed Minimum Death Benefit，身故時至少給付保證金額（例如所繳保費），即使帳戶已經跌到更低。<span class="term-why">為什麼用：保障家人；台灣目前附保證給付只能設計這一種，且不得高於所繳保費。</span></dd></div><div class="term-row"><dt>保證金</dt><dd>交易期貨或衍生品時存放、用來擔保履約的錢或資產。<span class="term-why">為什麼用：市場大動時要追繳，避險部位也可能造成現金需求。</span></dd></div></dl></details></article><article class="answer-card" id="q02"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 02</span><h2>GMxB 是什麼？為什麼說附保證變額年金是保險公司「賣出一個賣權」？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你能不能把保險條款翻譯成<span class="term" tabindex="0" data-t="t054">選擇權</span>的 payoff，看出公司承擔的是市場下跌風險，而且這個風險要用衍生性商品的方法定價。</p>
 <p><strong>結論：</strong><span class="term" tabindex="0" data-t="t119">GMxB</span> 是在<span class="term" tabindex="0" data-t="t115">變額年金</span>的投資帳戶上加一個最低給付保證。帳戶價值 $A_T$ 跌破<span class="term" tabindex="0" data-t="t096">保證金</span>額 $G$ 時，公司要補 $\max(G-A_T,0)$，這正是以帳戶為標的、<span class="term" tabindex="0" data-t="t057">履約價</span> $G$ 的<span class="term" tabindex="0" data-t="t056">賣權</span>。保戶付的保證費就是<span class="term" tabindex="0" data-t="t058">權利金</span>，公司是賣方。</p>
 <ol>
 <li><strong>五種保證差在「什麼事件、什麼時點」觸發。</strong><span class="term" tabindex="0" data-t="t120">GMDB</span> 是身故時至少給付保證額；<span class="term" tabindex="0" data-t="t121">GMAB</span>／GMMB 是累積期滿時至少有保證額；<span class="term" tabindex="0" data-t="t122">GMIB</span> 是<span class="term" tabindex="0" data-t="t106">年金</span>化時保證可轉換的年金金額；<span class="term" tabindex="0" data-t="t123">GMWB</span> 是在提領期間每期保證可領一定金額；<span class="term" tabindex="0" data-t="t124">GLWB</span> 是 GMWB 的終身版，活多久就能領多久。</li>
@@ -2091,7 +2091,7 @@ L 313.041719 36.97
 <p><strong>長壽交換用例子講：</strong>公司每年付給再保公司「依假設該付的年金」，例如 1 億；再保公司付給公司「實際付出的年金」。如果保戶活得比預期久，實際要付 1.1 億，再保公司就補 1.1 億，公司只付了約定的 1 億。這樣「活太久」的風險就移出去了。</p>
 <p><strong>移轉後還剩什麼：</strong>用全國死亡率指數做的避險，和自家保戶的死亡率不完全一樣（基差風險）；對手也可能違約。</p>
 <p><strong>追問：<span class="term" tabindex="0" data-t="t173">TW-ICS</span> 怎麼看長壽風險？</strong>用「死亡率突然下降一定比例」的<span class="term" tabindex="0" data-t="t016">壓力情境</span>，算公司淨值減少多少，作為要求的資本。年金業務越多，資本需求越高；移轉出去的部分可以降低資本需求。</p>
-<p>串聯：<a href="../regression/interview.html#q13">PCA 與殖利率曲線</a>、<a href="../derivatives/interview.html#q14">隨機漫步</a>、<a href="#q16">死亡率怎麼估計</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 19 個名詞</summary><dl><div class="term-row"><dt>長壽風險</dt><dd>對個人是「錢比命短」；對保險公司是整群年金保戶活得比定價假設久，要多付很多年。<span class="term-why">為什麼用：個別差異可以靠人數分散，但整體死亡率改善估錯是系統性風險，不會因人數多而消失。</span> <a class="term-see" href="../ntuc/interview.html#q01">完整說明 →</a></dd></div><div class="term-row"><dt>死亡率改善</dt><dd>同年齡的人，死亡率一年比一年低，平均壽命一直延長。<span class="term-why">為什麼用：年金定價若低估改善速度，就會多付；年金生命表會預留改善。</span></dd></div><div class="term-row"><dt>系統性風險</dt><dd>整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。<span class="term-why">為什麼用：CAPM 說只有系統性風險會被市場補償報酬。</span> <a class="term-see" href="../risk/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>長壽交換</dt><dd>保險公司付「預期的年金給付」，換對方付「實際的年金給付」。保戶活得比預期久時，對方補差額。<span class="term-why">為什麼用：把長壽風險移轉給再保人或資本市場。</span></dd></div><div class="term-row"><dt>再保險</dt><dd>保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。<span class="term-why">為什麼用：限制大損失、穩定盈餘、增加承保能量、降低資本需求。</span> <a class="term-see" href="../insurance/interview.html#q15">完整說明 →</a></dd></div><div class="term-row"><dt>大數法則</dt><dd>同樣的隨機事件重複很多次、彼此獨立時，平均會越來越接近期望值。它保證比例穩定，不保證次數會扳回來。<span class="term-why">為什麼用：保戶夠多時，每人平均理賠會接近期望值，所以公司可以用期望損失定價。前提是風險彼此獨立、期望值存在且不一直改變。</span><span class="term-eg">例：丟 10 次硬幣正面比例可能在 20%～80%；丟 1 萬次幾乎都在 49%～51%。</span> <a class="term-see" href="../ntuc/interview.html#q27">完整說明 →</a></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>Lee–Carter</dt><dd>預測死亡率的模型：把各年齡、各年度的對數死亡率拆成「年齡平均水準 + 年齡敏感度 × 時間指數 k_t」，再預測 k_t 怎麼往下走。<span class="term-why">為什麼用：能算出未來死亡率的機率分配，量化長壽風險。估計方法和 PCA 一樣，預測 k_t 用隨機漫步。</span> <a class="term-see" href="../ntuc/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>漂移</dt><dd>股價模型中「平均會往哪個方向走」的部分，也就是預期報酬率 μ。<span class="term-why">為什麼用：B–S 的推導中，持有適量股票避險後，漂移項會抵銷，所以選擇權價格和預期報酬無關。</span> <a class="term-see" href="../derivatives/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>隨機漫步</dt><dd>每一步隨機往前或往後，累加起來。今天的位置＝昨天＋隨機一步。<span class="term-why">為什麼用：最簡單的價格模型；Lee–Carter 的死亡率指數也用帶趨勢的隨機漫步預測。</span></dd></div><div class="term-row"><dt>利率交換</dt><dd>雙方交換利息：一方付固定利率，一方付浮動利率，本金不交換。<span class="term-why">為什麼用：收固定、付浮動會增加資產的利率敏感度（拉長 duration），壽險公司用來補 duration 缺口。</span></dd></div><div class="term-row"><dt>年金</dt><dd>用一筆或分期的保費，換取未來定期的給付。終身年金是「活著就一直領」。<span class="term-why">為什麼用：處理「活太久、錢用完」的長壽風險。</span></dd></div><div class="term-row"><dt>遠期</dt><dd>和期貨一樣約定未來價格，但是雙方私下訂的客製契約，到期才結算。<span class="term-why">為什麼用：外匯避險最常用（遠期外匯）。</span></dd></div><div class="term-row"><dt>自然避險</dt><dd>公司內兩種業務的風險方向相反，互相抵銷。例如死亡率下降時壽險理賠減少、年金給付增加。<span class="term-why">為什麼用：不用額外成本就能降低部分風險；但兩邊年齡、金額不同，只能部分抵銷。</span></dd></div><div class="term-row"><dt>基差</dt><dd>避險工具和真正要避險的東西沒有完全一起動的差距。<span class="term-why">為什麼用：例如用 S&amp;P 500 期貨避保戶投資的基金、用全國死亡率避自家保戶死亡率，都會剩下基差。</span></dd></div><div class="term-row"><dt>信用風險</dt><dd>借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。<span class="term-why">為什麼用：保險公司持有大量公司債，信用風險直接影響資產價值。</span> <a class="term-see" href="../risk/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>PCA</dt><dd>把很多個彼此相關的變數，濃縮成少數幾個互不相關的「綜合指標」，第一個抓住最多的變動。<span class="term-why">為什麼用：殖利率曲線的前三個主成分是水準、斜率、曲度；Lee–Carter 也用同樣的方法估計死亡率。</span><span class="term-eg">例：30 個期限的利率變動，大部分可以用「整條移動、變陡、中間凸起」三個數字描述。</span> <a class="term-see" href="../regression/interview.html#q13">完整說明 →</a></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div></dl></details></article><article class="answer-card" id="q07"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 07</span><h2>年金化謎題：終身年金能保長壽，為什麼很少人買？延壽年金、強化年金在解決什麼？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道理論（Yaari：沒有遺贈動機時應全部<span class="term" tabindex="0" data-t="t106">年金</span>化）和現實不同，並能說出原因與對應的商品設計。</p>
+<p>串聯：<a href="../regression/interview.html#q13">PCA 與殖利率曲線</a>、<a href="../derivatives/interview.html#q14">隨機漫步</a>、<a href="#q16">死亡率怎麼估計</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 19 個名詞</summary><dl><div class="term-row"><dt>長壽風險</dt><dd>對個人是「錢比命短」；對保險公司是整群年金保戶活得比定價假設久，要多付很多年。<span class="term-why">為什麼用：個別差異可以靠人數分散，但整體死亡率改善估錯是系統性風險，不會因人數多而消失。</span> <a class="term-see" href="../ntuc/interview.html#q01">完整說明 →</a></dd></div><div class="term-row"><dt>死亡率改善</dt><dd>同年齡的人，死亡率一年比一年低，平均壽命一直延長。<span class="term-why">為什麼用：年金定價若低估改善速度，就會多付；年金生命表會預留改善。</span></dd></div><div class="term-row"><dt>系統性風險</dt><dd>整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。<span class="term-why">為什麼用：CAPM 說只有系統性風險會被市場補償報酬。</span> <a class="term-see" href="../risk/interview.html#q10">完整說明 →</a></dd></div><div class="term-row"><dt>長壽交換</dt><dd>保險公司付「預期的年金給付」，換對方付「實際的年金給付」。保戶活得比預期久時，對方補差額。<span class="term-why">為什麼用：把長壽風險移轉給再保人或資本市場。</span></dd></div><div class="term-row"><dt>再保險</dt><dd>保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。<span class="term-why">為什麼用：限制大損失、穩定盈餘、增加承保能量、降低資本需求。</span> <a class="term-see" href="../insurance/interview.html#q15">完整說明 →</a></dd></div><div class="term-row"><dt>大數法則</dt><dd>同樣的隨機事件重複很多次、彼此獨立時，平均會越來越接近期望值。它保證比例穩定，不保證次數會扳回來。<span class="term-why">為什麼用：保戶夠多時，每人平均理賠會接近期望值，所以公司可以用期望損失定價。前提是風險彼此獨立、期望值存在且不一直改變。</span><span class="term-eg">例：丟 10 次硬幣正面比例可能在 20%～80%；丟 1 萬次幾乎都在 49%～51%。</span> <a class="term-see" href="../ntuc/interview.html#q27">完整說明 →</a></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>Lee–Carter</dt><dd>預測死亡率的模型：把各年齡、各年度的對數死亡率拆成「年齡平均水準 + 年齡敏感度 × 時間指數 k_t」，再預測 k_t 怎麼往下走。<span class="term-why">為什麼用：能算出未來死亡率的機率分配，量化長壽風險。估計方法和 PCA 一樣，預測 k_t 用隨機漫步。</span> <a class="term-see" href="../ntuc/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>漂移</dt><dd>股價模型中「平均會往哪個方向走」的部分，也就是預期報酬率 μ。<span class="term-why">為什麼用：B–S 的推導中，持有適量股票避險後，漂移項會抵銷，所以選擇權價格和預期報酬無關。</span> <a class="term-see" href="../derivatives/interview.html#q05">完整說明 →</a></dd></div><div class="term-row"><dt>隨機漫步</dt><dd>每一步隨機往前或往後，累加起來。今天的位置＝昨天＋隨機一步。<span class="term-why">為什麼用：最簡單的價格模型；Lee–Carter 的死亡率指數也用帶趨勢的隨機漫步預測。</span></dd></div><div class="term-row"><dt>利率交換</dt><dd>雙方交換利息：一方付固定利率，一方付浮動利率，本金不交換。<span class="term-why">為什麼用：收固定、付浮動會增加資產的利率敏感度（拉長 duration），壽險公司用來補 duration 缺口。</span></dd></div><div class="term-row"><dt>年金</dt><dd>用一筆或分期的保費，換取未來定期的給付。終身年金是「活著就一直領」。<span class="term-why">為什麼用：處理「活太久、錢用完」的長壽風險。</span></dd></div><div class="term-row"><dt>遠期</dt><dd>和期貨一樣約定未來價格，但是雙方私下訂的客製契約，到期才結算。<span class="term-why">為什麼用：外匯避險最常用（遠期外匯）。</span></dd></div><div class="term-row"><dt>自然避險</dt><dd>兩種風險的方向相反，互相抵銷，不用額外成本。例如死亡率下降時壽險理賠減少、年金給付增加；外資撤出時台股跌、台幣貶，壽險公司的股票損失和匯兌利益互相抵銷。<span class="term-why">為什麼用：可以降低部分風險；但抵銷靠的是相關性，相關性會變，所以只能部分依賴，壓力測試要放兩邊一起虧的情境。</span> <a class="term-see" href="../ntuc/interview.html#q33">完整說明 →</a></dd></div><div class="term-row"><dt>基差</dt><dd>避險工具和真正要避險的東西沒有完全一起動的差距。<span class="term-why">為什麼用：例如用 S&amp;P 500 期貨避保戶投資的基金、用全國死亡率避自家保戶死亡率，都會剩下基差。</span></dd></div><div class="term-row"><dt>信用風險</dt><dd>借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。<span class="term-why">為什麼用：保險公司持有大量公司債，信用風險直接影響資產價值。</span> <a class="term-see" href="../risk/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>PCA</dt><dd>把很多個彼此相關的變數，濃縮成少數幾個互不相關的「綜合指標」，第一個抓住最多的變動。<span class="term-why">為什麼用：殖利率曲線的前三個主成分是水準、斜率、曲度；Lee–Carter 也用同樣的方法估計死亡率。</span><span class="term-eg">例：30 個期限的利率變動，大部分可以用「整條移動、變陡、中間凸起」三個數字描述。</span> <a class="term-see" href="../regression/interview.html#q13">完整說明 →</a></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div></dl></details></article><article class="answer-card" id="q07"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 07</span><h2>年金化謎題：終身年金能保長壽，為什麼很少人買？延壽年金、強化年金在解決什麼？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你知道理論（Yaari：沒有遺贈動機時應全部<span class="term" tabindex="0" data-t="t106">年金</span>化）和現實不同，並能說出原因與對應的商品設計。</p>
 <p><strong>結論：</strong><span class="term" tabindex="0" data-t="t107">終身年金</span>在理論上最有效率，但現實中有遺產動機、流動性需求、對健康衝擊的擔心、價格被<span class="term" tabindex="0" data-t="t148">逆選擇</span>墊高、已有社會保險年金，以及「早死就虧」的心理框架，所以自願購買的人少。<span class="term" tabindex="0" data-t="t108">延壽年金</span>、保證期間、部分年金化和<span class="term" tabindex="0" data-t="t109">強化年金</span>，就是針對這些障礙設計的。</p>
 <ol>
 <li><strong>遺贈與流動性：</strong>年金化後本金不能留給子女，也不能應付突然的大筆醫療或長照支出。解法是只把一部分資產年金化，或加保證期間、身故退還未領餘額。</li>
@@ -11769,7 +11769,7 @@ L 66.07 32.13
 <p><strong>一句話：</strong>2022 年的負淨值，主要是「資產按市價、負債按舊利率」兩邊量法不一致造成的。南山先用資產重分類止血；2026 年 <span class="term" tabindex="0" data-t="t168">IFRS 17</span> 讓負債也按現時利率衡量，才從制度上改善。但高利率舊保單的成本沒有消失，只是換一種方式被看見。</p>
 <p><strong>面試時這樣說：</strong></p>
 <ol>
-<li><strong>發生什麼：</strong>2022 年美國快速升息，債券大跌。南山的債券很多分類在「透過其他綜合損益按公允價值衡量」（FVOCI），跌價直接扣淨值；保單負債卻還是用當年的<span class="term" tabindex="0" data-t="t113">預定利率</span>，帳上不動。9 月底淨值比一度變成負的（公司後來揭露約 −0.83%）。</li>
+<li><strong>發生什麼：</strong>2022 年美國快速升息，債券大跌。南山的債券很多分類在「透過<span class="term" tabindex="0" data-t="t278">其他綜合損益</span>按公允價值衡量」（FVOCI），跌價直接扣淨值；保單負債卻還是用當年的<span class="term" tabindex="0" data-t="t113">預定利率</span>，帳上不動。9 月底淨值比一度變成負的（公司後來揭露約 −0.83%）。</li>
 <li><strong>為什麼說是量法問題：</strong>升息後，未來要付給保戶的錢用比較高的利率折現，價值其實也下降了。只看資產跌、不看負債跌，淨值看起來比經濟上更差。</li>
 <li><strong>當時怎麼止血：</strong>2022 年 10 月 1 日，南山依 IFRS 9 改變經營模式，把受影響的債券重分類成按攤銷後成本衡量（AC），不再跟著市價波動。淨值回升約 3,265 億元，淨值比從 −0.83% 回到 5.47%。</li>
 <li><strong>2026 年之後：</strong>IFRS 17 讓負債也按現時利率衡量。轉換時，6% 以上的高利率舊保單改用市場利率重估，淨值少了約 691 億；但帳上多了約 3,748 億的 <span class="term" tabindex="0" data-t="t169">CSM</span>（還沒認列的未來利潤）。加回稅後 CSM 的「調整後淨值」約 5,932 億，淨值比約 11.3%。2026 年上半年股東權益約 5,630 億，比年初多約 92%，原因是國內股市上漲，加上負債的折現率上升。</li>
@@ -12101,7 +12101,7 @@ L 498.58 209.496
 <li><strong>「淨值比 11.3% 和 2022 年的 5.47% 可以直接比」：</strong>不行，口徑不同（前者加回了稅後 CSM）。</li>
 </ul>
 <p><strong>總結：</strong>南山的故事剛好是 IFRS 17 的教科書案例。舊制下升息讓資產負債量法不一致，淨值看起來崩潰；過渡期用重分類止血；新制讓負債也按現時利率衡量，把高利率舊保單的虧損和未來利潤（CSM）都攤在陽光下。改善是真的，但它也提醒我們：會計數字變好看，不代表利差損和匯率風險消失了。</p>
-<p>資料：<a href="https://www.cna.com.tw/news/afe/202212220358.aspx">中央社：南山資產重分類讓淨值回升 3265 億（2022/12/22）</a>、<a href="https://www.gvm.com.tw/article/94838">遠見：7 家壽險淨值比低於 3%（2022/10）</a>、<a href="https://technews.tw/?p=937830">TechNews／今周刊：南山淨值敏感度（2022/8）</a>、<a href="https://finance.ettoday.net/news/3151178">ETtoday：南山調整後淨值 5,932 億（2026/4）</a>、<a href="https://news.pchome.com.tw/finance/cna/20260826/index-17877516906950118003.html">中央社：南山上半年股東權益 5,630 億（2026/8/26）</a>。串聯：<a href="../insurance/interview.html#q04">IFRS 17 與 TW-ICS</a>、<a href="../insurance/interview.html#q08">存續期間缺口</a>、<a href="#q24">金控併壽險</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 8 個名詞</summary><dl><div class="term-row"><dt>IFRS 17</dt><dd>保險合約的國際會計準則，台灣 2026 年起實施。用現時假設衡量保險負債，未賺的利潤放在 CSM 逐年認列。<span class="term-why">為什麼用：讓保險公司的獲利來源與負債價值更透明、可比較。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>預定利率</dt><dd>定價時假設保費可以賺到的利率，用來把未來給付折現算保費。<span class="term-why">為什麼用：預定利率越高，保費越便宜，但公司越可能面臨利差損。</span></dd></div><div class="term-row"><dt>CSM</dt><dd>Contractual Service Margin，保單預期會賺、但還沒提供服務所以還不能認列的利潤，放在負債裡，隨著服務期間逐年釋放成利潤。<span class="term-why">為什麼用：避免簽約當天就認列全部利潤；新契約 CSM 也是衡量商品價值的指標。</span></dd></div><div class="term-row"><dt>三差</dt><dd>保險公司三種利潤來源：死差（實際理賠比假設少）、費差（實際費用比假設少）、利差（投資報酬比保單成本高）。利差損就是投資報酬不夠付保單保證的利率。<span class="term-why">為什麼用：分析保險公司賺錢或虧錢來自哪裡。台灣過去高預定利率的保單在低利率時期造成利差損。</span></dd></div><div class="term-row"><dt>資本適足率</dt><dd>合格資本除以要求資本，衡量公司「承受壓力的能力」夠不夠。<span class="term-why">為什麼用：監理依比率高低採取不同措施。</span></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>最小變異避險比率</dt><dd>讓避險後波動最小的避險數量，等於現貨與期貨的共變異數除以期貨變異數。<span class="term-why">為什麼用：現貨和期貨不完全一樣，所以通常不是一比一。</span></dd></div><div class="term-row"><dt>解約權</dt><dd>保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。<span class="term-why">為什麼用：升息時解約增加，公司可能被迫賣跌價的債券付錢。</span></dd></div></dl></details></article><article class="answer-card" id="q24"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 27</span><h2>台新新光、玉山三商美邦合併：在 IFRS 17 與 TW-ICS 下有什麼影響？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>這題在問什麼：</strong>為什麼 2025～2026 年壽險公司的合併特別多？新制對「買一家壽險公司值多少錢、要補多少資本、帳要怎麼記」有什麼影響？</p>
+<p>資料：<a href="https://www.cna.com.tw/news/afe/202212220358.aspx">中央社：南山資產重分類讓淨值回升 3265 億（2022/12/22）</a>、<a href="https://www.gvm.com.tw/article/94838">遠見：7 家壽險淨值比低於 3%（2022/10）</a>、<a href="https://technews.tw/?p=937830">TechNews／今周刊：南山淨值敏感度（2022/8）</a>、<a href="https://finance.ettoday.net/news/3151178">ETtoday：南山調整後淨值 5,932 億（2026/4）</a>、<a href="https://news.pchome.com.tw/finance/cna/20260826/index-17877516906950118003.html">中央社：南山上半年股東權益 5,630 億（2026/8/26）</a>。串聯：<a href="../insurance/interview.html#q04">IFRS 17 與 TW-ICS</a>、<a href="../insurance/interview.html#q08">存續期間缺口</a>、<a href="#q24">金控併壽險</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>IFRS 17</dt><dd>保險合約的國際會計準則，台灣 2026 年起實施。用現時假設衡量保險負債，未賺的利潤放在 CSM 逐年認列。<span class="term-why">為什麼用：讓保險公司的獲利來源與負債價值更透明、可比較。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>金融資產分類</dt><dd>IFRS 9 把金融資產分成三類：AC（按攤銷後成本，市價波動不進帳）、FVOCI（按公允價值，波動進其他綜合損益、影響淨值不影響損益）、FVTPL（按公允價值，波動直接進損益）。<span class="term-why">為什麼用：同樣的市場波動，分在不同類別會出現在不同地方，所以看保險公司要同時看損益和淨值。</span><span class="term-eg">例：2026 年 9 月殖利率上升，FVTPL 債券跌價讓壽險獲利月減 79%，但淨值反而創新高。</span> <a class="term-see" href="../ntuc/interview.html#q35">完整說明 →</a></dd></div><div class="term-row"><dt>預定利率</dt><dd>定價時假設保費可以賺到的利率，用來把未來給付折現算保費。<span class="term-why">為什麼用：預定利率越高，保費越便宜，但公司越可能面臨利差損。</span></dd></div><div class="term-row"><dt>CSM</dt><dd>Contractual Service Margin，保單預期會賺、但還沒提供服務所以還不能認列的利潤，放在負債裡，隨著服務期間逐年釋放成利潤。<span class="term-why">為什麼用：避免簽約當天就認列全部利潤；新契約 CSM 也是衡量商品價值的指標。</span></dd></div><div class="term-row"><dt>三差</dt><dd>保險公司三種利潤來源：死差（實際理賠比假設少）、費差（實際費用比假設少）、利差（投資報酬比保單成本高）。利差損就是投資報酬不夠付保單保證的利率。<span class="term-why">為什麼用：分析保險公司賺錢或虧錢來自哪裡。台灣過去高預定利率的保單在低利率時期造成利差損。</span></dd></div><div class="term-row"><dt>資本適足率</dt><dd>合格資本除以要求資本，衡量公司「承受壓力的能力」夠不夠。<span class="term-why">為什麼用：監理依比率高低採取不同措施。</span></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>最小變異避險比率</dt><dd>讓避險後波動最小的避險數量，等於現貨與期貨的共變異數除以期貨變異數。<span class="term-why">為什麼用：現貨和期貨不完全一樣，所以通常不是一比一。</span></dd></div><div class="term-row"><dt>解約權</dt><dd>保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。<span class="term-why">為什麼用：升息時解約增加，公司可能被迫賣跌價的債券付錢。</span></dd></div></dl></details></article><article class="answer-card" id="q24"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 27</span><h2>台新新光、玉山三商美邦合併：在 IFRS 17 與 TW-ICS 下有什麼影響？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>這題在問什麼：</strong>為什麼 2025～2026 年壽險公司的合併特別多？新制對「買一家壽險公司值多少錢、要補多少資本、帳要怎麼記」有什麼影響？</p>
 <p><strong>一句話：</strong><span class="term" tabindex="0" data-t="t173">TW-ICS</span> 讓資本缺口變得看得見、而且一定要補；體質比較弱的壽險公司自己補很吃力，併入大集團是補資本的方法之一。<span class="term" tabindex="0" data-t="t168">IFRS 17</span> 則讓買方可以用 <span class="term" tabindex="0" data-t="t169">CSM</span>（未來利潤存量）和虧損性合約，看清楚一家壽險公司的保單到底賺不賺錢。合併不會讓高利率舊保單消失，只是讓更大的資本來承擔，並帶來<span class="term" tabindex="0" data-t="t035">風險分散</span>和重新配置資產的機會。</p>
 <p><strong>面試時這樣說：</strong></p>
 <ol>
@@ -13565,13 +13565,1766 @@ L 497.53 209.496
 <p><strong>台幣貶 1 角，壽險業賺多少？（粗估）</strong>2026 年 3 月底淨外匯曝險約 8.6 兆、避險比率約 45%，沒避險的部位約 4.7 兆。台幣從 32.0 貶到 32.1 約是 0.31%，換算約 150 億。而且其中 AC 債券的部分要分年攤銷，不會全部在當期出現。</p>
 <p><strong>常見誤解（網路上的說法要小心）：</strong></p>
 <ol>
-<li><strong>「<span class="term" tabindex="0" data-t="t168">IFRS 17</span> 要求資產負債全面改用公允價值」：</strong>不精確。IFRS 17 的負債是現時估計（未來現金流折現）加上風險調整和 <span class="term" tabindex="0" data-t="t169">CSM</span>，不是公允價值；資產依 IFRS 9 分成 AC、FVOCI、FVTPL。真正用市價概念同時評價資產和負債的是 TW-ICS。</li>
+<li><strong>「<span class="term" tabindex="0" data-t="t168">IFRS 17</span> 要求資產負債全面改用公允價值」：</strong>不精確。IFRS 17 的負債是現時估計（未來現金流折現）加上風險調整和 <span class="term" tabindex="0" data-t="t169">CSM</span>，不是公允價值；資產依 IFRS 9 分成 AC、<span class="term" tabindex="0" data-t="t278">FVOCI</span>、FVTPL。真正用市價概念同時評價資產和負債的是 TW-ICS。</li>
 <li><strong>「財報看市價，政府看另一套平滑的帳」：</strong>不對。AC 債券的匯差攤銷是寫進《保險業財務報告編製準則》，對外公布的財報本身就是攤銷後的數字。另外的「監理帳」是 TW-ICS（資本）和外價金規定（準備金）。</li>
 <li><strong>「Y 直接變成資本，不花一毛錢就完成增資」：</strong>誇大了。Y 原則上只能盈餘轉增資；2026 年 Q 和 Y 不計入資本，要符合三個條件並經金管會同意，才有部分可以算進 TIS 資本。</li>
 <li><strong>「台幣貶值是純利多」：</strong>短期帳面是，但避險比率降低代表承擔更多匯率風險。新台幣若因出口強勁等因素急升，損失仍然真實存在。</li>
 </ol>
 <p><strong>總結：</strong>新制的邏輯是：壽險的海外投資是超長期的，不應該被短期的匯率跳動綁架。所以用「分年攤銷」讓財報不再大起大落，用「四桶金」讓業者自己準備防火牆，再規定省下的避險成本要留下來。台幣貶值讓這個水庫加速蓄水，是利多；但水庫能擋多大的洪水（約 10%～12% 的升值），以及避險變少後承擔的風險，才是面試時要補上的重點。</p>
-<p>資料：<a href="https://udn.com/news/story/7239/9327550">經濟日報：AC 債券匯差改依剩餘年限攤銷、轉資本三門檻（2026/2/13）</a>、<a href="https://udn.com/news/story/7239/9327000">經濟日報：外價金新制六大重點</a>、<a href="https://www.cna.com.tw/news/afe/202602120336.aspx">中央社：金管會設計四桶金（2026/2/12）</a>、<a href="https://news.cnyes.com/news/id/6435712">鉅亨網：外價金 9,111 億、可抵升值 10.6%</a>、<a href="https://money.udn.com/money/story/5613/9228333">經濟日報：修正保險業財報準則的匯率差額規定（2025/12/26）</a>。串聯：<a href="../insurance/interview.html#q09">壽險為什麼投資海外</a>、<a href="../insurance/interview.html#q20">最近的保險時事</a>、<a href="#q23">南山與 IFRS 17</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 8 個名詞</summary><dl><div class="term-row"><dt>準備金</dt><dd>保險公司為了未來要付給保戶的錢，現在先在帳上提列的負債。<span class="term-why">為什麼用：保費收進來不等於賺到，大部分要留著準備未來給付。</span></dd></div><div class="term-row"><dt>最小變異避險比率</dt><dd>讓避險後波動最小的避險數量，等於現貨與期貨的共變異數除以期貨變異數。<span class="term-why">為什麼用：現貨和期貨不完全一樣，所以通常不是一比一。</span></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>換匯</dt><dd>今天用 A 貨幣換 B 貨幣，約定未來再換回來；換匯換利還會交換期間利息。<span class="term-why">為什麼用：壽險公司用來避美元資產的匯率風險。</span></dd></div><div class="term-row"><dt>遠期</dt><dd>和期貨一樣約定未來價格，但是雙方私下訂的客製契約，到期才結算。<span class="term-why">為什麼用：外匯避險最常用（遠期外匯）。</span></dd></div><div class="term-row"><dt>差分</dt><dd>用「這期減上期」的變動量取代原本的數值。<span class="term-why">為什麼用：讓有單根的數列變平穩。</span><span class="term-eg">例：用每天的報酬率取代股價；用每年死亡率指數下降多少取代指數本身。</span></dd></div><div class="term-row"><dt>IFRS 17</dt><dd>保險合約的國際會計準則，台灣 2026 年起實施。用現時假設衡量保險負債，未賺的利潤放在 CSM 逐年認列。<span class="term-why">為什麼用：讓保險公司的獲利來源與負債價值更透明、可比較。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>CSM</dt><dd>Contractual Service Margin，保單預期會賺、但還沒提供服務所以還不能認列的利潤，放在負債裡，隨著服務期間逐年釋放成利潤。<span class="term-why">為什麼用：避免簽約當天就認列全部利潤；新契約 CSM 也是衡量商品價值的指標。</span></dd></div></dl></details></article><article class="answer-card" id="q22"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 30</span><h2>如果進丙組，你想研究什麼？統計與衍生性的背景怎麼用上？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你的興趣是不是具體到可以變成一個研究問題，以及你知道要用什麼資料與方法。空泛的「我對保險有興趣」最扣分。</p>
+<p>資料：<a href="https://udn.com/news/story/7239/9327550">經濟日報：AC 債券匯差改依剩餘年限攤銷、轉資本三門檻（2026/2/13）</a>、<a href="https://udn.com/news/story/7239/9327000">經濟日報：外價金新制六大重點</a>、<a href="https://www.cna.com.tw/news/afe/202602120336.aspx">中央社：金管會設計四桶金（2026/2/12）</a>、<a href="https://news.cnyes.com/news/id/6435712">鉅亨網：外價金 9,111 億、可抵升值 10.6%</a>、<a href="https://money.udn.com/money/story/5613/9228333">經濟日報：修正保險業財報準則的匯率差額規定（2025/12/26）</a>。串聯：<a href="../insurance/interview.html#q09">壽險為什麼投資海外</a>、<a href="../insurance/interview.html#q20">最近的保險時事</a>、<a href="#q23">南山與 IFRS 17</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>準備金</dt><dd>保險公司為了未來要付給保戶的錢，現在先在帳上提列的負債。<span class="term-why">為什麼用：保費收進來不等於賺到，大部分要留著準備未來給付。</span></dd></div><div class="term-row"><dt>最小變異避險比率</dt><dd>讓避險後波動最小的避險數量，等於現貨與期貨的共變異數除以期貨變異數。<span class="term-why">為什麼用：現貨和期貨不完全一樣，所以通常不是一比一。</span></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>換匯</dt><dd>今天用 A 貨幣換 B 貨幣，約定未來再換回來；換匯換利還會交換期間利息。<span class="term-why">為什麼用：壽險公司用來避美元資產的匯率風險。</span></dd></div><div class="term-row"><dt>遠期</dt><dd>和期貨一樣約定未來價格，但是雙方私下訂的客製契約，到期才結算。<span class="term-why">為什麼用：外匯避險最常用（遠期外匯）。</span></dd></div><div class="term-row"><dt>差分</dt><dd>用「這期減上期」的變動量取代原本的數值。<span class="term-why">為什麼用：讓有單根的數列變平穩。</span><span class="term-eg">例：用每天的報酬率取代股價；用每年死亡率指數下降多少取代指數本身。</span></dd></div><div class="term-row"><dt>IFRS 17</dt><dd>保險合約的國際會計準則，台灣 2026 年起實施。用現時假設衡量保險負債，未賺的利潤放在 CSM 逐年認列。<span class="term-why">為什麼用：讓保險公司的獲利來源與負債價值更透明、可比較。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>CSM</dt><dd>Contractual Service Margin，保單預期會賺、但還沒提供服務所以還不能認列的利潤，放在負債裡，隨著服務期間逐年釋放成利潤。<span class="term-why">為什麼用：避免簽約當天就認列全部利潤；新契約 CSM 也是衡量商品價值的指標。</span></dd></div><div class="term-row"><dt>金融資產分類</dt><dd>IFRS 9 把金融資產分成三類：AC（按攤銷後成本，市價波動不進帳）、FVOCI（按公允價值，波動進其他綜合損益、影響淨值不影響損益）、FVTPL（按公允價值，波動直接進損益）。<span class="term-why">為什麼用：同樣的市場波動，分在不同類別會出現在不同地方，所以看保險公司要同時看損益和淨值。</span><span class="term-eg">例：2026 年 9 月殖利率上升，FVTPL 債券跌價讓壽險獲利月減 79%，但淨值反而創新高。</span> <a class="term-see" href="../ntuc/interview.html#q35">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q31"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 30</span><h2>2026 年 10～11 月市場大震盪：油價、升息、AI 拋售、選舉怎麼串在一起？對保險業有什麼影響？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>這題在問什麼：</strong>口試可能會問「最近市場怎麼了？對保險業有什麼影響？」考官要的不是新聞標題，而是你能不能把幾件事串成一條<span class="term" tabindex="0" data-t="t218">因果</span>鏈，再落到保險公司的資產、負債和資本上。</p>
+<p><strong>一句話：</strong>這一波是兩條線同時出問題。第一條是「通膨與利率」：中東戰事推高油價，通膨升溫，Fed 9 月升息，美債殖利率上升，債券跌價。第二條是「AI 估值」：市場開始懷疑 AI 的巨額資本支出何時回本，Intel 財報觸發拋售；台股漲多、外資獲利了結並匯出，造成<span class="term" tabindex="0" data-t="t279">股匯雙殺</span>。期中選舉民主黨拿下兩院後，油價、殖利率和美元回落，但資料中心可能被加強監管的疑慮讓晶片股續跌。</p>
+<p><strong>面試時這樣說：</strong></p>
+<ol>
+<li><strong>油價與利率：</strong>2026 年美國、以色列和伊朗的戰事延續，10 月波斯灣油輪遇襲，布蘭特原油 10 月漲約 13.6%、一度超過每桶 110 美元。通膨壓力讓 Fed 在 9 月升息到 3.75%～4%（2023 年以來首次升息），10 月 28 日維持不變，但有兩位委員主張再升；10 年期美債殖利率 10 月一度到 5.36%。</li>
+<li><strong>AI 拋售：</strong>10 月 30 日 Intel 財測不如預期，股價跌近 29%，費城半導體指數單日跌 7.2%；那斯達克 10 月跌近 7%，是 2025 年 4 月關稅風暴以來最差的月份。背後是對 AI 資本支出規模、現金流和借錢成本的疑慮。</li>
+<li><strong>台股與台幣：</strong>台股 10 月 6 日創高後，到 10 月 30 日盤中從高點跌超過一成；外資 10 月賣超近 1 兆元，11 月初連 5 天賣超逾 5,100 億並匯出。11 月 5 日加權指數收 41,574 點、單日跌 1,374 點；新台幣盤中貶到 32.9 以上，是一年半以來最弱。</li>
+<li><strong>選舉：</strong>民主黨拿下參眾兩院。市場預期國會會對伊朗衝突施壓、財政擴張受限，所以油價、殖利率和美元回落；但也擔心資料中心的電力與用水監管，晶片股繼續被賣。</li>
+<li><strong>對保險業（四條管道）：</strong>債券跌價讓 9 月壽險獲利月減 79%；台股大跌傷到股票部位與資本；台幣貶值讓沒避險的美元資產有匯兌利益，但<span class="term" tabindex="0" data-t="t098">避險比率</span>已降到 40.95% 的歷史低點；升息也會影響保單的<span class="term" tabindex="0" data-t="t112">宣告利率</span>和<span class="term" tabindex="0" data-t="t105">解約</span>行為。</li>
+</ol>
+<p><strong>被追問時：</strong>這是危機嗎？目前比較像「市場修正」：沒有看到銀行擠兌或信用市場凍結。但有幾個風險<span class="term" tabindex="0" data-t="t152">訊號</span>值得注意：企業違約保護的成本上升、有人為了補股票的<span class="term" tabindex="0" data-t="t096">保證金</span>而被迫賣黃金、加密貨幣交易所傳出大規模駭客事件。對保險公司來說，重點是集中度、流動性和<span class="term" tabindex="0" data-t="t016">壓力測試</span>，而不是預測明天漲跌。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><figure class="fig"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480.24 233.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f21-figure_1">
+  <g id="f21-patch_1">
+   <path d="M 0 233.28 
+L 480.24 233.28 
+L 480.24 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f21-axes_1">
+   <g id="f21-patch_2">
+    <path d="M 12.7908 53.4384 
+L 101.8476 53.4384 
+L 101.8476 20.1744 
+L 12.7908 20.1744 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #f2d6cc; stroke: #b5543c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-patch_3">
+    <path d="M 125.2836 53.4384 
+L 214.3404 53.4384 
+L 214.3404 20.1744 
+L 125.2836 20.1744 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #f2d6cc; stroke: #b5543c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-patch_4">
+    <path d="M 242.4636 53.4384 
+L 331.5204 53.4384 
+L 331.5204 20.1744 
+L 242.4636 20.1744 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #f2d6cc; stroke: #b5543c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-patch_5">
+    <path d="M 357.3 53.4384 
+L 460.4184 53.4384 
+L 460.4184 20.1744 
+L 357.3 20.1744 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #f1e2c8; stroke: #98652c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-patch_6">
+    <path d="M 12.7908 128.8368 
+L 101.8476 128.8368 
+L 101.8476 95.5728 
+L 12.7908 95.5728 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #f2d6cc; stroke: #b5543c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-patch_7">
+    <path d="M 125.2836 128.8368 
+L 214.3404 128.8368 
+L 214.3404 95.5728 
+L 125.2836 95.5728 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #f2d6cc; stroke: #b5543c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-patch_8">
+    <path d="M 242.4636 128.8368 
+L 331.5204 128.8368 
+L 331.5204 95.5728 
+L 242.4636 95.5728 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #f2d6cc; stroke: #b5543c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-patch_9">
+    <path d="M 357.3 128.8368 
+L 460.4184 128.8368 
+L 460.4184 95.5728 
+L 357.3 95.5728 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #f1e2c8; stroke: #98652c; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-patch_10">
+    <path d="M 125.2836 204.2352 
+L 214.3404 204.2352 
+L 214.3404 170.9712 
+L 125.2836 170.9712 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #d5e3ef; stroke: #3d6f96; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-patch_11">
+    <path d="M 244.8072 204.2352 
+L 366.6744 204.2352 
+L 366.6744 170.9712 
+L 244.8072 170.9712 
+z
+" clip-path="url(#f21-pc07ac51cdb)" style="fill: #d5e3ef; stroke: #3d6f96; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="f21-text_1">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(39.7192 35.7504)">中東戰事</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(19.17945 44.5504)">油價一度 &gt;110 美元</text>
+   </g>
+   <g id="f21-text_2">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(152.212 35.7504)">通膨升溫</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(144.669438 44.5504)">Fed 9 月升息</text>
+   </g>
+   <g id="f21-text_3">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(256.192 35.7504)">美債殖利率上升</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(249.935063 44.5504)">10 年期一度 5.36%</text>
+   </g>
+   <g id="f21-text_4">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(391.2592 35.7504)">債券跌價</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(364.709325 44.5504)">9 月壽險獲利月減 79%</text>
+   </g>
+   <g id="f21-text_5">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(25.9692 111.1488)">AI 資本支出疑慮</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(16.279575 119.9488)">Intel 財報、借錢成本</text>
+   </g>
+   <g id="f21-text_6">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(151.662 111.1488)">AI 股拋售</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(138.624938 119.9488)">費半單日 −7.2%</text>
+   </g>
+   <g id="f21-text_7">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(264.992 110.8408)">外資賣台股</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(257.401313 119.6408)">5 天逾 5,100 億</text>
+   </g>
+   <g id="f21-text_8">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(391.2592 111.1488)">股匯雙殺</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(385.389325 119.9488)">台幣逼近 33</text>
+   </g>
+   <g id="f21-text_9">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(152.212 186.5472)">期中選舉</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(139.012 195.3472)">民主黨拿下兩院</text>
+   </g>
+   <g id="f21-text_10">
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(257.3408 186.5472)">油價、殖利率、美元回落</text>
+    <text style="font-size: 8.8px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(266.1408 195.3472)">但資料中心監管疑慮</text>
+   </g>
+   <g id="f21-patch_12">
+    <path d="M 103.847327 36.8064 
+Q 113.564563 36.8064 122.051962 36.8064 
+" style="fill: none; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 117.651962 34.6064 
+L 122.051962 36.8064 
+L 117.651962 39.0064 
+z
+" style="fill: #173b3b; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f21-patch_13">
+    <path d="M 216.341844 36.8064 
+Q 228.403067 36.8064 239.234453 36.8064 
+" style="fill: none; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 234.834453 34.6064 
+L 239.234453 36.8064 
+L 234.834453 39.0064 
+z
+" style="fill: #173b3b; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f21-patch_14">
+    <path d="M 333.518697 36.8064 
+Q 344.409268 36.8064 354.070002 36.8064 
+" style="fill: none; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 349.670002 34.6064 
+L 354.070002 36.8064 
+L 349.670002 39.0064 
+z
+" style="fill: #173b3b; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f21-patch_15">
+    <path d="M 103.847327 112.2048 
+Q 113.564563 112.2048 122.051962 112.2048 
+" style="fill: none; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 117.651962 110.0048 
+L 122.051962 112.2048 
+L 117.651962 114.4048 
+z
+" style="fill: #173b3b; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f21-patch_16">
+    <path d="M 216.341844 112.2048 
+Q 228.403067 112.2048 239.234453 112.2048 
+" style="fill: none; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 234.834453 110.0048 
+L 239.234453 112.2048 
+L 234.834453 114.4048 
+z
+" style="fill: #173b3b; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f21-patch_17">
+    <path d="M 333.518697 112.2048 
+Q 344.409268 112.2048 354.070002 112.2048 
+" style="fill: none; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 349.670002 110.0048 
+L 354.070002 112.2048 
+L 349.670002 114.4048 
+z
+" style="fill: #173b3b; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f21-patch_18">
+    <path d="M 216.337552 187.6032 
+Q 229.573228 187.6032 241.579066 187.6032 
+" style="fill: none; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 237.179066 185.4032 
+L 241.579066 187.6032 
+L 237.179066 189.8032 
+z
+" style="fill: #173b3b; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f21-patch_19">
+    <path d="M 285.15062 54.440083 
+Q 237.776863 74.505404 191.535551 94.091074 
+" style="fill: none; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 196.44514 94.400802 
+L 191.535551 94.091074 
+L 194.729087 90.349239 
+z
+" style="fill: #173b3b; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f21-patch_20">
+    <path d="M 303.856222 170.078935 
+Q 247.14972 149.903616 191.601904 130.140539 
+" style="fill: none; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 195.009905 133.688148 
+L 191.601904 130.140539 
+L 196.484792 129.542704 
+z
+" style="fill: #173b3b; stroke: #173b3b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f21-text_11">
+    <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="235.4328" y="70.0704" transform="rotate(-0 235.4328 70.0704)">折現率上升，成長股估值被壓</text>
+   </g>
+   <g id="f21-text_12">
+    <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #3d6f96" x="254.1816" y="149.904" transform="rotate(-0 254.1816 149.904)">晶片股續跌</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f21-pc07ac51cdb">
+   <rect x="5.76" y="5.76" width="468.72" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>上排是「油價→通膨→升息→殖利率→債券」這條線；中排是「AI 疑慮→拋售→外資賣台股→股匯雙殺」這條線；兩條線在「折現率上升，成長股估值被壓」交會。下排是選舉的影響。</figcaption></figure>
+<p><strong>時間線（數字來自當時的新聞報導）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>時間</th>
+<th>發生什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026 年 9 月</td>
+<td>Fed 升息 1 碼到 3.75%～4%，2023 年以來首次升息；美債殖利率上升</td>
+</tr>
+<tr>
+<td>10 月 6 日</td>
+<td>台股創歷史新高</td>
+</tr>
+<tr>
+<td>10 月</td>
+<td>波斯灣油輪遇襲，布蘭特原油月漲約 13.6%；10 年期美債一度 5.36%；外資賣超台股近 1 兆元</td>
+</tr>
+<tr>
+<td>10 月 28 日</td>
+<td>Fed 維持利率不變，兩位委員主張升息</td>
+</tr>
+<tr>
+<td>10 月 30 日</td>
+<td>Intel 財測不如預期，股價跌近 29%；費半單日跌 7.2%；黃金跌破每盎司 4,000 美元</td>
+</tr>
+<tr>
+<td>11 月 2 日</td>
+<td>新台幣收 32.592，盤中 32.714，2025 年 4 月以來最弱</td>
+</tr>
+<tr>
+<td>11 月 3 日</td>
+<td>美國期中選舉；台股重挫逾 1,600 點</td>
+</tr>
+<tr>
+<td>11 月 4 日</td>
+<td>民主黨確定拿下兩院；外資單日賣超約 1,499 億（史上第 5 大）；新台幣收 32.821；國際油價大跌</td>
+</tr>
+<tr>
+<td>11 月 5 日</td>
+<td>台股收 41,574 點、跌 1,374 點；新台幣盤中逼近 33</td>
+</tr>
+</tbody>
+</table>
+<p><strong>四條管道一次看：</strong></p>
+<table>
+<thead>
+<tr>
+<th>管道</th>
+<th>發生什麼</th>
+<th>對壽險業</th>
+<th>風管怎麼做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>利率</td>
+<td>殖利率上升、債券跌價</td>
+<td>按市價衡量的債券損失進損益；<span class="term" tabindex="0" data-t="t168">IFRS 17</span> 負債折現率也上升，淨值不一定變差</td>
+<td>資產負債<span class="term" tabindex="0" data-t="t163">存續期間</span>配對、看淨值而不只看損益</td>
+</tr>
+<tr>
+<td>股票</td>
+<td>AI 權值股大跌</td>
+<td>股票部位損失（進損益或<span class="term" tabindex="0" data-t="t278">其他綜合損益</span>），<span class="term" tabindex="0" data-t="t173">TW-ICS</span> 的股票<span class="term" tabindex="0" data-t="t174">風險資本</span>變大</td>
+<td>集中度上限、壓力測試（台股 −20%）</td>
+</tr>
+<tr>
+<td>匯率</td>
+<td>新台幣貶</td>
+<td>沒避險的美元資產有利益，外價金累積更快</td>
+<td>避險比率動態調整、四桶金的承受力</td>
+</tr>
+<tr>
+<td>保戶行為</td>
+<td>利率上升、市場波動</td>
+<td>宣告利率要調整、可能出現解約</td>
+<td>流動性準備、解約壓力測試</td>
+</tr>
+</tbody>
+</table>
+<p><strong>風險管理觀念在這一波裡的樣子：</strong></p>
+<ol>
+<li><strong>危機時相關性會上升：</strong>黃金本來被當成避險資產，10 月卻和股票一起跌，部分原因是投資人要補保證金，只好賣掉還有獲利的資產。平常算出來的<span class="term" tabindex="0" data-t="t003">相關係數</span>，在危機時不一定可靠（見 <a href="#q15">copula 與尾部相依</a>）。</li>
+<li><strong>波動會群聚：</strong>台股前幾個月<span class="term" tabindex="0" data-t="t231">平穩</span>上漲，11 月初連續出現單日上千點的跌幅，用固定<span class="term" tabindex="0" data-t="t004">波動率</span>算的 <span class="term" tabindex="0" data-t="t008">VaR</span> 會一下子被突破好幾次（見 <a href="../regression/interview.html#q10">GARCH</a>）。</li>
+<li><strong>集中度風險：</strong>台股的漲跌高度集中在 AI 與半導體，持有台股的保險公司實際上是在押同一個主題。</li>
+<li><strong>作業與網路風險：</strong>加密貨幣交易所傳出大規模駭客事件，暫停存提。這類風險沒辦法用市場價格量，要靠<span class="term" tabindex="0" data-t="t017">情境分析</span>和損失事件資料，也是網路保險的需求來源。</li>
+</ol>
+<p><strong>總結：</strong>面試時先講兩條線（利率、AI），再講它們怎麼在台股和台幣交會，最後落到保險公司的四條管道。這樣考官會知道你不是背新聞，而是能用風險管理的框架拆解事件。</p>
+<p>資料：<a href="https://news.pts.org.tw/article/833863">公視：新台幣貶至 32.592、外資賣超（2026/11/2）</a>、<a href="https://finance.yahoo.com/markets/stocks/articles/asia-shares-bend-under-ai-004046810.html">Reuters／Yahoo：AI 拋售拖累全球股市（2026/11/2）</a>、<a href="https://www.cna.com.tw/news/afe/202611040268.aspx">中央社：新台幣收 32.821、外資匯出（2026/11/4）</a>、<a href="https://inews.setn.com/news/1934029">三立：台股收 41,574 點（2026/11/5）</a>、<a href="https://www.tochieye.com/en/global/fomc-hold-dissent-hike-october-2026-us-mortgage-2026-11/">Tochieye：10 月 FOMC 維持利率、兩人主張升息</a>、<a href="https://www.ctee.com.tw/news/20261028700075-430305">工商時報：保險業前三季與 9 月獲利</a>。串聯：<a href="#q32">AI 資金流與股市大跌</a>、<a href="#q33">新台幣急貶</a>、<a href="#q34">期中選舉</a>、<a href="#q35">升息與 9 月壽險獲利</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 18 個名詞</summary><dl><div class="term-row"><dt>因果推論</dt><dd>分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。<span class="term-why">為什麼用：例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。</span> <a class="term-see" href="../ntuc/interview.html#q09">完整說明 →</a></dd></div><div class="term-row"><dt>股匯雙殺</dt><dd>股市和本國貨幣同時下跌，通常是外資賣股後把錢匯出造成的。<span class="term-why">為什麼用：對外資與本地投資人都是雙重損失；對持有大量未避險外幣資產的壽險公司，匯兌利益會抵銷一部分股票損失。</span><span class="term-eg">例：2026 年 11 月初外資 5 天賣超台股逾 5,100 億，新台幣貶到 32.9 以上。</span> <a class="term-see" href="../ntuc/interview.html#q33">完整說明 →</a></dd></div><div class="term-row"><dt>最小變異避險比率</dt><dd>讓避險後波動最小的避險數量，等於現貨與期貨的共變異數除以期貨變異數。<span class="term-why">為什麼用：現貨和期貨不完全一樣，所以通常不是一比一。</span></dd></div><div class="term-row"><dt>宣告利率</dt><dd>利變型商品每月或每年公布、用來累積保單價值的利率。<span class="term-why">為什麼用：讓保單收益能跟著市場利率調整；監理規定不得高於區隔資產近 24 個月平均報酬率加 2 碼。</span></dd></div><div class="term-row"><dt>解約權</dt><dd>保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。<span class="term-why">為什麼用：升息時解約增加，公司可能被迫賣跌價的債券付錢。</span></dd></div><div class="term-row"><dt>訊號</dt><dd>資訊多的一方（保戶）主動提供可信的資訊證明自己是低風險，例如體檢報告、良好駕駛紀錄。<span class="term-why">為什麼用：解決逆選擇的另一種方式，和篩選方向相反。</span></dd></div><div class="term-row"><dt>保證金</dt><dd>交易期貨或衍生品時存放、用來擔保履約的錢或資產。<span class="term-why">為什麼用：市場大動時要追繳，避險部位也可能造成現金需求。</span></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div><div class="term-row"><dt>IFRS 17</dt><dd>保險合約的國際會計準則，台灣 2026 年起實施。用現時假設衡量保險負債，未賺的利潤放在 CSM 逐年認列。<span class="term-why">為什麼用：讓保險公司的獲利來源與負債價值更透明、可比較。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>Duration</dt><dd>兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。<span class="term-why">為什麼用：衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。</span> <a class="term-see" href="../insurance/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>金融資產分類</dt><dd>IFRS 9 把金融資產分成三類：AC（按攤銷後成本，市價波動不進帳）、FVOCI（按公允價值，波動進其他綜合損益、影響淨值不影響損益）、FVTPL（按公允價值，波動直接進損益）。<span class="term-why">為什麼用：同樣的市場波動，分在不同類別會出現在不同地方，所以看保險公司要同時看損益和淨值。</span><span class="term-eg">例：2026 年 9 月殖利率上升，FVTPL 債券跌價讓壽險獲利月減 79%，但淨值反而創新高。</span> <a class="term-see" href="../ntuc/interview.html#q35">完整說明 →</a></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>RBC</dt><dd>舊制的資本適足率，自有資本 ÷ 風險資本，風險資本用「暴險 × 係數」計算，門檻 200%。<span class="term-why">為什麼用：TW-ICS 實施前的監理標準，和新制不能直接比。</span> <a class="term-see" href="../insurance/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>相關係數</dt><dd>把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。<span class="term-why">為什麼用：直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。</span></dd></div><div class="term-row"><dt>平穩</dt><dd>資料的平均、波動大小、「今天和昨天有多相關」都不隨時間改變。偏離後會被拉回平均。<span class="term-why">為什麼用：用過去估計未來，規律就不能一直變；不平穩的資料直接回歸可能得到假關係。</span><span class="term-eg">例：每月理賠率和正常水準的差距是平穩的；股價不是。</span> <a class="term-see" href="../regression/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>波動率</dt><dd>報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。<span class="term-why">為什麼用：選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。</span><span class="term-eg">例：年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。</span></dd></div><div class="term-row"><dt>VaR</dt><dd>在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。<span class="term-why">為什麼用：一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。</span><span class="term-eg">例：缺點是只說門檻、不說超過門檻後會賠多少。</span> <a class="term-see" href="../risk/interview.html#q03">完整說明 →</a></dd></div><div class="term-row"><dt>情境分析</dt><dd>設定幾種可能的未來（基本、樂觀、悲觀），各自計算結果。<span class="term-why">為什麼用：比單一數字更能看出結果對假設多敏感。</span></dd></div></dl></details></article><article class="answer-card" id="q32"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 31</span><h2>AI 訂單滿手，股價為什麼卻崩跌？台股為什麼跌得比美股兇？對保險公司代表什麼？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>這題在問什麼：</strong>為什麼基本面看起來很好，股價卻大跌？考官想知道你懂不懂「股價反映的是對未來的預期與資金成本」，以及集中度、外資和匯率怎麼放大台股的跌幅。</p>
+<p><strong>一句話：</strong>股價是「未來現金流的折現值」，不是今天的訂單。當市場開始問 AI 的巨額資本支出什麼時候回本、借錢成本又因為升息變高時，未來的獲利就被打折計算；成長股的價值大部分在遙遠的未來，所以對利率特別敏感。台股又高度集中在 AI 供應鏈、今年漲幅大、外資持股多，外資一賣就<span class="term" tabindex="0" data-t="t279">股匯雙殺</span>，跌得比美股兇。</p>
+<p><strong>面試時這樣說：</strong></p>
+<ol>
+<li><strong>訂單好，為什麼股價跌：</strong>股價早就反映了「訂單會很好」。如果市場原本預期成長 40%、實際只有 30%，或開始懷疑後面幾年的成長，股價就會跌。好消息如果不如預期，對股價就是壞消息。</li>
+<li><strong>三個觸發因素：</strong><ul>
+<li><strong>資本支出太大：</strong>高盛估計大型雲端業者今年資本支出接近 8,000 億美元、明年約 1.2 兆。市場擔心現金流轉負、要靠借錢，企業違約保護的成本因此上升。</li>
+<li><strong>利率：</strong>10 年期美債 10 月一度 5.36%，折現率上升，遙遠未來的獲利現在值得比較少。</li>
+<li><strong>事件：</strong>10 月 30 日 Intel 財測不如預期，股價跌近 29%，費半單日跌 7.2%；期中選舉後，市場擔心資料中心的電力、用水監管讓資本支出延後。</li>
+</ul>
+</li>
+<li><strong>為什麼台股更慘：</strong><ul>
+<li><strong>集中度：</strong>台股的漲跌高度集中在 AI 與半導體權值股。</li>
+<li><strong>漲多了：</strong>台股從年初約 3 萬點漲到 10 月高點，外資帳上獲利很大，獲利了結的壓力也大。</li>
+<li><strong>外資與匯率的循環：</strong>外資 10 月賣超近 1 兆元，11 月 4 日單日賣超約 1,499 億；賣股後換成美元匯出，台幣貶值，外資用美元算的報酬更差，又更想賣。</li>
+</ul>
+</li>
+<li><strong>美股和台股的分歧：</strong>資本支出延後，對花錢的雲端業者（微軟、亞馬遜）的自由現金流是好事，對賣晶片的供應鏈（輝達、台積電）是壞事。所以有一天美股大漲、台股卻大跌。</li>
+</ol>
+<p><strong>被追問時：</strong>對保險公司代表什麼？壽險業持有大量台股，今年前三季富邦、國泰各實現了超過 1,100 億元的股票處分利益，等於在高點先落袋一部分。大跌時，分類在「透過<span class="term" tabindex="0" data-t="t278">其他綜合損益</span>按公允價值衡量」（FVOCI）的股票跌價進淨值，不進損益；分類在「透過損益按公允價值衡量」（FVTPL）的直接進損益；兩者都會讓 <span class="term" tabindex="0" data-t="t173">TW-ICS</span> 的資本變少。所以要設集中度上限、做「台股跌 20%」的<span class="term" tabindex="0" data-t="t016">壓力測試</span>。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><figure class="fig"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 464.755 221.928" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f22-figure_1">
+  <g id="f22-patch_1">
+   <path d="M 0 221.928 
+L 464.755 221.928 
+L 464.755 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f22-axes_1">
+   <g id="f22-patch_2">
+    <path d="M 46.075 183.168 
+L 458.995 183.168 
+L 458.995 5.76 
+L 46.075 5.76 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f22-matplotlib.axis_1">
+    <g id="f22-xtick_1">
+     <g id="f22-line2d_1">
+      <defs>
+       <path id="f22-m45f85e3aec" d="M 0 0 
+L 0 3.5 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f22-m45f85e3aec" x="64.844091" y="183.168" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_1">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="64.844091" y="199.848" transform="rotate(-0 64.844091 199.848)">6</text>
+     </g>
+    </g>
+    <g id="f22-xtick_2">
+     <g id="f22-line2d_2">
+      <g>
+       <use xlink:href="#f22-m45f85e3aec" x="127.407727" y="183.168" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_2">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="127.407727" y="199.848" transform="rotate(-0 127.407727 199.848)">7</text>
+     </g>
+    </g>
+    <g id="f22-xtick_3">
+     <g id="f22-line2d_3">
+      <g>
+       <use xlink:href="#f22-m45f85e3aec" x="189.971364" y="183.168" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_3">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="189.971364" y="199.848" transform="rotate(-0 189.971364 199.848)">8</text>
+     </g>
+    </g>
+    <g id="f22-xtick_4">
+     <g id="f22-line2d_4">
+      <g>
+       <use xlink:href="#f22-m45f85e3aec" x="252.535" y="183.168" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_4">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="252.535" y="199.848" transform="rotate(-0 252.535 199.848)">9</text>
+     </g>
+    </g>
+    <g id="f22-xtick_5">
+     <g id="f22-line2d_5">
+      <g>
+       <use xlink:href="#f22-m45f85e3aec" x="315.098636" y="183.168" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_5">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="315.098636" y="199.848" transform="rotate(-0 315.098636 199.848)">10</text>
+     </g>
+    </g>
+    <g id="f22-xtick_6">
+     <g id="f22-line2d_6">
+      <g>
+       <use xlink:href="#f22-m45f85e3aec" x="377.662273" y="183.168" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_6">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="377.662273" y="199.848" transform="rotate(-0 377.662273 199.848)">11</text>
+     </g>
+    </g>
+    <g id="f22-xtick_7">
+     <g id="f22-line2d_7">
+      <g>
+       <use xlink:href="#f22-m45f85e3aec" x="440.225909" y="183.168" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_7">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="440.225909" y="199.848" transform="rotate(-0 440.225909 199.848)">12</text>
+     </g>
+    </g>
+    <g id="f22-text_8">
+     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="252.535" y="214.848" transform="rotate(-0 252.535 214.848)">折現率（%）</text>
+    </g>
+   </g>
+   <g id="f22-matplotlib.axis_2">
+    <g id="f22-ytick_1">
+     <g id="f22-line2d_8">
+      <defs>
+       <path id="f22-mcd0139bef4" d="M 0 0 
+L -3.5 0 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f22-mcd0139bef4" x="46.075" y="159.881425" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_9">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.075" y="164.721425" transform="rotate(-0 39.075 164.721425)">60</text>
+     </g>
+    </g>
+    <g id="f22-ytick_2">
+     <g id="f22-line2d_9">
+      <g>
+       <use xlink:href="#f22-mcd0139bef4" x="46.075" y="135.947946" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_10">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.075" y="140.787946" transform="rotate(-0 39.075 140.787946)">80</text>
+     </g>
+    </g>
+    <g id="f22-ytick_3">
+     <g id="f22-line2d_10">
+      <g>
+       <use xlink:href="#f22-mcd0139bef4" x="46.075" y="112.014466" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_11">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.075" y="116.854466" transform="rotate(-0 39.075 116.854466)">100</text>
+     </g>
+    </g>
+    <g id="f22-ytick_4">
+     <g id="f22-line2d_11">
+      <g>
+       <use xlink:href="#f22-mcd0139bef4" x="46.075" y="88.080987" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_12">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.075" y="92.920987" transform="rotate(-0 39.075 92.920987)">120</text>
+     </g>
+    </g>
+    <g id="f22-ytick_5">
+     <g id="f22-line2d_12">
+      <g>
+       <use xlink:href="#f22-mcd0139bef4" x="46.075" y="64.147507" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_13">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.075" y="68.987507" transform="rotate(-0 39.075 68.987507)">140</text>
+     </g>
+    </g>
+    <g id="f22-ytick_6">
+     <g id="f22-line2d_13">
+      <g>
+       <use xlink:href="#f22-mcd0139bef4" x="46.075" y="40.214028" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_14">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.075" y="45.054028" transform="rotate(-0 39.075 45.054028)">160</text>
+     </g>
+    </g>
+    <g id="f22-ytick_7">
+     <g id="f22-line2d_14">
+      <g>
+       <use xlink:href="#f22-mcd0139bef4" x="46.075" y="16.280548" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f22-text_15">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.075" y="21.120548" transform="rotate(-0 39.075 21.120548)">180</text>
+     </g>
+    </g>
+    <g id="f22-text_16">
+     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="94.464" transform="rotate(-90 15.44 94.464)">股價（折現率 8% 時＝100）</text>
+    </g>
+   </g>
+   <g id="f22-line2d_15">
+    <path d="M 64.844091 72.125338 
+L 71.100455 74.741017 
+L 77.356818 77.272321 
+L 83.613182 79.723265 
+L 89.869545 82.097618 
+L 96.125909 84.398914 
+L 102.382273 86.630473 
+L 108.638636 88.795419 
+L 114.895 90.89669 
+L 121.151364 92.937055 
+L 127.407727 94.919124 
+L 133.664091 96.84536 
+L 139.920455 98.718089 
+L 146.176818 100.53951 
+L 152.433182 102.311704 
+L 158.689545 104.03664 
+L 164.945909 105.716182 
+L 171.202273 107.3521 
+L 177.458636 108.946071 
+L 183.715 110.499689 
+L 189.971364 112.014466 
+L 196.227727 113.491841 
+L 202.484091 114.933183 
+L 208.740455 116.339794 
+L 214.996818 117.712914 
+L 221.253182 119.053725 
+L 227.509545 120.363354 
+L 233.765909 121.642877 
+L 240.022273 122.89332 
+L 246.278636 124.115664 
+L 252.535 125.310844 
+L 258.791364 126.479756 
+L 265.047727 127.623257 
+L 271.304091 128.742167 
+L 277.560455 129.83727 
+L 283.816818 130.909318 
+L 290.073182 131.959032 
+L 296.329545 132.987103 
+L 302.585909 133.994192 
+L 308.842273 134.980936 
+L 315.098636 135.947946 
+L 321.355 136.895806 
+L 327.611364 137.825081 
+L 333.867727 138.736312 
+L 340.124091 139.630019 
+L 346.380455 140.506704 
+L 352.636818 141.366847 
+L 358.893182 142.210912 
+L 365.149545 143.039347 
+L 371.405909 143.852581 
+L 377.662273 144.651029 
+L 383.918636 145.435091 
+L 390.175 146.205151 
+L 396.431364 146.961582 
+L 402.687727 147.704743 
+L 408.944091 148.434978 
+L 415.200455 149.152624 
+L 421.456818 149.858002 
+L 427.713182 150.551425 
+L 433.969545 151.233193 
+L 440.225909 151.903599 
+" clip-path="url(#f22-pa3eef73574)" style="fill: none; stroke: #3d6f96; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="f22-line2d_16">
+    <path d="M 64.844091 13.824 
+L 71.100455 21.799132 
+L 77.356818 29.271412 
+L 83.613182 36.28599 
+L 89.869545 42.882853 
+L 96.125909 49.097527 
+L 102.382273 54.961671 
+L 108.638636 60.503579 
+L 114.895 65.748611 
+L 121.151364 70.719556 
+L 127.407727 75.436945 
+L 133.664091 79.919326 
+L 139.920455 84.18349 
+L 146.176818 88.244675 
+L 152.433182 92.116741 
+L 158.689545 95.81232 
+L 164.945909 99.34295 
+L 171.202273 102.719186 
+L 177.458636 105.950709 
+L 183.715 109.046409 
+L 189.971364 112.014466 
+L 196.227727 114.862418 
+L 202.484091 117.597225 
+L 208.740455 120.22532 
+L 214.996818 122.75266 
+L 221.253182 125.184771 
+L 227.509545 127.526781 
+L 233.765909 129.78346 
+L 240.022273 131.959247 
+L 246.278636 134.058283 
+L 252.535 136.084429 
+L 258.791364 138.041296 
+L 265.047727 139.932259 
+L 271.304091 141.760481 
+L 277.560455 143.528924 
+L 283.816818 145.240371 
+L 290.073182 146.897434 
+L 296.329545 148.50257 
+L 302.585909 150.058089 
+L 308.842273 151.56617 
+L 315.098636 153.028866 
+L 321.355 154.448112 
+L 327.611364 155.825739 
+L 333.867727 157.163476 
+L 340.124091 158.462957 
+L 346.380455 159.725731 
+L 352.636818 160.953263 
+L 358.893182 162.146943 
+L 365.149545 163.30809 
+L 371.405909 164.437956 
+L 377.662273 165.537728 
+L 383.918636 166.608538 
+L 390.175 167.651459 
+L 396.431364 168.667514 
+L 402.687727 169.657678 
+L 408.944091 170.622878 
+L 415.200455 171.563998 
+L 421.456818 172.481883 
+L 427.713182 173.377338 
+L 433.969545 174.251132 
+L 440.225909 175.104 
+" clip-path="url(#f22-pa3eef73574)" style="fill: none; stroke: #b5543c; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="f22-line2d_17">
+    <path d="M 189.971364 183.168 
+L 189.971364 5.76 
+" clip-path="url(#f22-pa3eef73574)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #8a9a96"/>
+   </g>
+   <g id="f22-line2d_18">
+    <path d="M 252.535 183.168 
+L 252.535 5.76 
+" clip-path="url(#f22-pa3eef73574)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #8a9a96"/>
+   </g>
+   <g id="f22-patch_3">
+    <path d="M 46.075 183.168 
+L 46.075 5.76 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f22-patch_4">
+    <path d="M 46.075 183.168 
+L 458.995 183.168 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f22-patch_5">
+    <path d="M 286.145817 116.243969 
+Q 270.306637 120.51049 255.547013 124.486216 
+" style="fill: none; stroke: #3d6f96; stroke-linecap: round"/>
+    <path d="M 259.491282 125.287926 
+L 255.547013 124.486216 
+L 258.554942 121.811827 
+" style="fill: none; stroke: #3d6f96; stroke-linecap: round"/>
+   </g>
+   <g id="f22-text_17">
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #3d6f96" transform="translate(290.073182 105.407814)">折現率 8%→9%</text>
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #3d6f96" transform="translate(290.073182 114.407814)">成熟股 −11%</text>
+   </g>
+   <g id="f22-patch_6">
+    <path d="M 286.081839 139.246041 
+Q 270.30557 137.751303 255.64235 136.362022 
+" style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
+    <path d="M 259.056517 138.493561 
+L 255.64235 136.362022 
+L 259.396082 134.909612 
+" style="fill: none; stroke: #b5543c; stroke-linecap: round"/>
+   </g>
+   <g id="f22-text_18">
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #b5543c" x="290.073182" y="145.521337" transform="rotate(-0 290.073182 145.521337)">成長股 −20%</text>
+   </g>
+   <g id="f22-legend_1">
+    <g id="f22-line2d_19">
+     <path d="M 271.57 18.63 
+L 280.57 18.63 
+L 289.57 18.63 
+" style="fill: none; stroke: #3d6f96; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="f22-text_19">
+     <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="296.77" y="21.78" transform="rotate(-0 296.77 21.78)">成熟公司：每年穩定配 10</text>
+    </g>
+    <g id="f22-line2d_20">
+     <path d="M 271.57 32.13 
+L 280.57 32.13 
+L 289.57 32.13 
+" style="fill: none; stroke: #b5543c; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="f22-text_20">
+     <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="296.77" y="35.28" transform="rotate(-0 296.77 35.28)">AI 成長股：現在賺很少，未來快速成長</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f22-pa3eef73574">
+   <rect x="46.075" y="5.76" width="412.92" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>兩支在折現率 8% 時都定為 100 的股票。折現率升到 9%，成熟公司跌約 11%，AI 成長股跌約 20%，因為它的價值大部分來自遙遠的未來。</figcaption></figure>
+<p><strong>一步一步看「利率為什麼特別傷成長股」：</strong></p>
+<ol>
+<li><strong>股價＝未來每年賺的錢，折回今天的價值加總。</strong></li>
+<li><strong>成熟公司：</strong>每年穩定賺 10、一直賺下去，折現率 8% 時價值 125，9% 時 111，跌約 11%。</li>
+<li><strong>AI 成長股：</strong>現在只賺 2，未來十年每年成長 25%，之後每年成長 3%。折現率 8% 時價值約 181，9% 時約 145，跌約 20%。</li>
+<li><strong>原因：</strong>成長股的錢大多在很久以後才拿到，折現的年數越多，利率的影響越大。這和債券一樣：期限越長，對利率越敏感。所以成長股常被說成「長天期資產」。</li>
+</ol>
+<p><strong>外資、股市、匯率的循環（為什麼會越跌越兇）：</strong></p>
+<ol>
+<li>外資賣台股，拿到新台幣。</li>
+<li>換成美元匯出，新台幣貶值。</li>
+<li>對還沒賣的外資來說，用美元算的報酬變差，停損壓力更大，又繼續賣。</li>
+<li>出口商趁台幣弱勢拋售美元、央行適度調節，才讓這個循環不至於失控。</li>
+</ol>
+<p><strong>保險公司持有股票的會計分類（被追問時）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>分類</th>
+<th>跌價時</th>
+<th>處分時</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FVTPL（透過損益按公允價值）</td>
+<td>直接進當期損益</td>
+<td>已經反映在損益</td>
+</tr>
+<tr>
+<td>FVOCI（透過其他綜合損益按公允價值，股票）</td>
+<td>進其他綜合損益，淨值變少，不進損益</td>
+<td>累積的利益直接轉入保留盈餘，不會回到損益</td>
+</tr>
+</tbody>
+</table>
+<p>所以壽險公司在漲多時賣出 FVOCI 股票，利益會增加保留盈餘（可以強化資本），但不會出現在損益表的獲利裡。這也是為什麼看保險公司要同時看損益和淨值。</p>
+<p><strong>風險管理的三個教訓：</strong></p>
+<ol>
+<li><strong>集中度：</strong>持有一個高度集中的指數，等於押注單一主題；分散要看「風險來源」，不是看持有幾檔。</li>
+<li><strong>流動性：</strong>外資一天賣超 1,500 億，市場的承接能力有限；保險公司要評估在壓力下能多快、用什麼價格賣出資產。</li>
+<li><strong>不要把預期當基本面：</strong>「AI 一定會成長」和「AI 股價一定會漲」是兩件事，後者還要看價格已經反映了多少。</li>
+</ol>
+<p><strong>總結：</strong>這一波 AI 拋售不是「AI 沒前途」，而是市場重新計算「要花多少錢、什麼時候回本、用多高的利率折現」。台股因為集中、漲多、外資比重高，又和匯率形成循環，所以跌得特別兇。對保險公司，重點是集中度、會計分類對損益和淨值的不同影響，以及壓力測試。</p>
+<p>資料：<a href="https://finance.yahoo.com/markets/stocks/articles/asia-shares-bend-under-ai-004046810.html">Reuters／Yahoo：AI 資本支出疑慮、Intel 跌近 29%、那斯達克 10 月跌近 7%</a>、<a href="https://www.mirrormedia.mg/story/20261103-182mon-162602">鏡週刊：AI 訂單滿手卻崩跌（2026/11/3）</a>、<a href="https://inews.setn.com/news/1931582">三立：台股高點跌逾一成（2026/11/1）</a>、<a href="https://inews.setn.com/news/1934029">三立：美股漲台股卻跌 1,374 點（2026/11/5）</a>、<a href="https://www.ctee.com.tw/news/20261016700059-439901">工商時報：六大壽險前三季股票處分利益（2026/10/16）</a>。串聯：<a href="../regression/interview.html#q10">GARCH 與波動群聚</a>、<a href="#q15">copula</a>、<a href="../risk/interview.html#q11">分散與相關性</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 4 個名詞</summary><dl><div class="term-row"><dt>股匯雙殺</dt><dd>股市和本國貨幣同時下跌，通常是外資賣股後把錢匯出造成的。<span class="term-why">為什麼用：對外資與本地投資人都是雙重損失；對持有大量未避險外幣資產的壽險公司，匯兌利益會抵銷一部分股票損失。</span><span class="term-eg">例：2026 年 11 月初外資 5 天賣超台股逾 5,100 億，新台幣貶到 32.9 以上。</span> <a class="term-see" href="../ntuc/interview.html#q33">完整說明 →</a></dd></div><div class="term-row"><dt>金融資產分類</dt><dd>IFRS 9 把金融資產分成三類：AC（按攤銷後成本，市價波動不進帳）、FVOCI（按公允價值，波動進其他綜合損益、影響淨值不影響損益）、FVTPL（按公允價值，波動直接進損益）。<span class="term-why">為什麼用：同樣的市場波動，分在不同類別會出現在不同地方，所以看保險公司要同時看損益和淨值。</span><span class="term-eg">例：2026 年 9 月殖利率上升，FVTPL 債券跌價讓壽險獲利月減 79%，但淨值反而創新高。</span> <a class="term-see" href="../ntuc/interview.html#q35">完整說明 →</a></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div></dl></details></article><article class="answer-card" id="q33"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 32</span><h2>新台幣為什麼急貶到接近 33？對壽險業、保戶和央行各代表什麼？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>這題在問什麼：</strong>匯率是台灣壽險業最大的風險之一。考官想知道你能不能說出這一波貶值的原因，以及它怎麼透過<span class="term" tabindex="0" data-t="t098">避險比率</span>、外價金和美元保單影響保險業。</p>
+<p><strong>一句話：</strong>主因是外資賣台股後把錢匯出，加上美元因升息預期維持強勢；出口商趁高拋匯、央行適度調節，讓貶值不至失序。對壽險業，貶值讓沒避險的美元資產換回台幣變多、外價金累積更快，是短期利多；但避險比率已降到 40.95% 的歷史低點，等於把更多匯率風險留在自己身上，萬一反轉升值，損失也會更大。</p>
+<p><strong>面試時這樣說：</strong></p>
+<ol>
+<li><strong>數字：</strong>11 月 2 日收 32.592，盤中 32.714，是 2025 年 4 月以來最弱；11 月 4 日收 32.821、盤中 32.9，逾一年半新低；11 月 5 日盤中一度到 32.96～32.99，逼近 33。央行統計，新台幣 10 月是亞洲最弱的貨幣。</li>
+<li><strong>原因：</strong><ul>
+<li><strong>外資匯出：</strong>外資 10 月賣超台股近 1 兆元，11 月初連 5 天賣超逾 5,100 億，賣股後換美元匯出。</li>
+<li><strong>美元強：</strong>Fed 9 月升息，市場還預期 12 月再升，美元維持高檔。</li>
+<li><strong>選舉與 AI：</strong>選舉後對 AI 產業監管的疑慮，讓外資繼續賣台灣的 AI 股。</li>
+</ul>
+</li>
+<li><strong>誰在撐：</strong>出口商趁台幣弱勢大量拋售美元；央行適度調節。央行總裁楊金龍 10 月 28 日在立法院表示沒有 32.5 的防線，匯率可以依供需調整，只要不失序。</li>
+<li><strong>對壽險業：</strong>9 月底淨外匯曝險約 9 兆 3,286 億、避險比率 40.95%（歷史低點）。四桶金合計約 1 兆 1,109 億，在全部曝險都換回台幣的極端情況下，可以承受台幣升值約 11.9%（約 3.8 元，從 31.852 升到約 28.05）。台幣貶值時，匯兌利益先進波動<span class="term" tabindex="0" data-t="t147">準備金</span>（P）；AC 債券的匯<span class="term" tabindex="0" data-t="t233">差分</span>年攤銷。</li>
+<li><strong>對保戶：</strong>美元保單用台幣繳的保費變貴，領回的保險金換成台幣變多；外幣保單的匯率風險由保戶自己承擔。</li>
+</ol>
+<p><strong>被追問時：</strong>壽險業少避險，會不會讓台幣更弱？會有影響：少做<span class="term" tabindex="0" data-t="t102">換匯</span>和 NDF、改在現貨市場操作，會增加美元的需求。央行年初也表示壽險業新制下的美元買盤是推動貶值的力道之一，但影響可控。這一波的主因仍是外資匯出。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><figure class="fig"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520.337656 222.817688" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f23-figure_1">
+  <g id="f23-patch_1">
+   <path d="M 0 222.817688 
+L 520.337656 222.817688 
+L 520.337656 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f23-axes_1">
+   <g id="f23-patch_2">
+    <path d="M 49.132656 198.408 
+L 462.052656 198.408 
+L 462.052656 21 
+L 49.132656 21 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f23-patch_3">
+    <path d="M 165.441905 198.408 
+L 206.822578 198.408 
+L 206.822578 82.953408 
+L 165.441905 82.953408 
+z
+" clip-path="url(#f23-pf60ce66329)" style="fill: #d6e9dc"/>
+   </g>
+   <g id="f23-patch_4">
+    <path d="M 283.672399 198.408 
+L 325.053071 198.408 
+L 325.053071 63.476544 
+L 283.672399 63.476544 
+z
+" clip-path="url(#f23-pf60ce66329)" style="fill: #d6e9dc"/>
+   </g>
+   <g id="f23-patch_5">
+    <path d="M 401.902892 198.408 
+L 443.283565 198.408 
+L 443.283565 57.634752 
+L 401.902892 57.634752 
+z
+" clip-path="url(#f23-pf60ce66329)" style="fill: #d6e9dc"/>
+   </g>
+   <g id="f23-matplotlib.axis_1">
+    <g id="f23-ytick_1">
+     <g id="f23-line2d_1">
+      <defs>
+       <path id="f23-m58e1648567" d="M 0 0 
+L 3.5 0 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f23-m58e1648567" x="462.052656" y="198.408" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_1">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="469.052656" y="203.248" transform="rotate(-0 469.052656 203.248)">0</text>
+     </g>
+    </g>
+    <g id="f23-ytick_2">
+     <g id="f23-line2d_2">
+      <g>
+       <use xlink:href="#f23-m58e1648567" x="462.052656" y="173.064" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_2">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="469.052656" y="177.904" transform="rotate(-0 469.052656 177.904)">2000</text>
+     </g>
+    </g>
+    <g id="f23-ytick_3">
+     <g id="f23-line2d_3">
+      <g>
+       <use xlink:href="#f23-m58e1648567" x="462.052656" y="147.72" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_3">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="469.052656" y="152.56" transform="rotate(-0 469.052656 152.56)">4000</text>
+     </g>
+    </g>
+    <g id="f23-ytick_4">
+     <g id="f23-line2d_4">
+      <g>
+       <use xlink:href="#f23-m58e1648567" x="462.052656" y="122.376" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_4">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="469.052656" y="127.216" transform="rotate(-0 469.052656 127.216)">6000</text>
+     </g>
+    </g>
+    <g id="f23-ytick_5">
+     <g id="f23-line2d_5">
+      <g>
+       <use xlink:href="#f23-m58e1648567" x="462.052656" y="97.032" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_5">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="469.052656" y="101.872" transform="rotate(-0 469.052656 101.872)">8000</text>
+     </g>
+    </g>
+    <g id="f23-ytick_6">
+     <g id="f23-line2d_6">
+      <g>
+       <use xlink:href="#f23-m58e1648567" x="462.052656" y="71.688" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_6">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="469.052656" y="76.528" transform="rotate(-0 469.052656 76.528)">10000</text>
+     </g>
+    </g>
+    <g id="f23-ytick_7">
+     <g id="f23-line2d_7">
+      <g>
+       <use xlink:href="#f23-m58e1648567" x="462.052656" y="46.344" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_7">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="469.052656" y="51.184" transform="rotate(-0 469.052656 51.184)">12000</text>
+     </g>
+    </g>
+    <g id="f23-ytick_8">
+     <g id="f23-line2d_8">
+      <g>
+       <use xlink:href="#f23-m58e1648567" x="462.052656" y="21" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_8">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="469.052656" y="25.84" transform="rotate(-0 469.052656 25.84)">14000</text>
+     </g>
+    </g>
+    <g id="f23-text_9">
+     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="513.257656" y="109.704" transform="rotate(-90 513.257656 109.704)">四桶金（億元）</text>
+    </g>
+   </g>
+   <g id="f23-patch_6">
+    <path d="M 49.132656 198.408 
+L 49.132656 21 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f23-patch_7">
+    <path d="M 462.052656 198.408 
+L 462.052656 21 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f23-patch_8">
+    <path d="M 49.132656 198.408 
+L 462.052656 198.408 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f23-text_10">
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #4b8770" x="186.132241" y="81.052608" transform="rotate(-0 186.132241 81.052608)">9,111</text>
+   </g>
+   <g id="f23-text_11">
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #4b8770" x="304.362735" y="61.575744" transform="rotate(-0 304.362735 61.575744)">10,648</text>
+   </g>
+   <g id="f23-text_12">
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #4b8770" x="422.593229" y="55.733952" transform="rotate(-0 422.593229 55.733952)">11,109</text>
+   </g>
+  </g>
+  <g id="f23-axes_2">
+   <g id="f23-matplotlib.axis_2">
+    <g id="f23-xtick_1">
+     <g id="f23-line2d_9">
+      <defs>
+       <path id="f23-m45f85e3aec" d="M 0 0 
+L 0 3.5 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f23-m45f85e3aec" x="67.901747" y="198.408" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_13">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="67.901747" y="215.088" transform="rotate(-0 67.901747 215.088)">2025 年底</text>
+     </g>
+    </g>
+    <g id="f23-xtick_2">
+     <g id="f23-line2d_10">
+      <g>
+       <use xlink:href="#f23-m45f85e3aec" x="186.132241" y="198.408" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_14">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="186.132241" y="215.088" transform="rotate(-0 186.132241 215.088)">2026/3</text>
+     </g>
+    </g>
+    <g id="f23-xtick_3">
+     <g id="f23-line2d_11">
+      <g>
+       <use xlink:href="#f23-m45f85e3aec" x="304.362735" y="198.408" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_15">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="304.362735" y="215.088" transform="rotate(-0 304.362735 215.088)">2026/6</text>
+     </g>
+    </g>
+    <g id="f23-xtick_4">
+     <g id="f23-line2d_12">
+      <g>
+       <use xlink:href="#f23-m45f85e3aec" x="422.593229" y="198.408" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_16">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="422.593229" y="215.088" transform="rotate(-0 422.593229 215.088)">2026/9</text>
+     </g>
+    </g>
+   </g>
+   <g id="f23-matplotlib.axis_3">
+    <g id="f23-ytick_9">
+     <g id="f23-line2d_13">
+      <defs>
+       <path id="f23-mcd0139bef4" d="M 0 0 
+L -3.5 0 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f23-mcd0139bef4" x="49.132656" y="198.408" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_17">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="42.132656" y="203.248" transform="rotate(-0 42.132656 203.248)">35.0</text>
+     </g>
+    </g>
+    <g id="f23-ytick_10">
+     <g id="f23-line2d_14">
+      <g>
+       <use xlink:href="#f23-mcd0139bef4" x="49.132656" y="176.232" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_18">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="42.132656" y="181.072" transform="rotate(-0 42.132656 181.072)">37.5</text>
+     </g>
+    </g>
+    <g id="f23-ytick_11">
+     <g id="f23-line2d_15">
+      <g>
+       <use xlink:href="#f23-mcd0139bef4" x="49.132656" y="154.056" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_19">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="42.132656" y="158.896" transform="rotate(-0 42.132656 158.896)">40.0</text>
+     </g>
+    </g>
+    <g id="f23-ytick_12">
+     <g id="f23-line2d_16">
+      <g>
+       <use xlink:href="#f23-mcd0139bef4" x="49.132656" y="131.88" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_20">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="42.132656" y="136.72" transform="rotate(-0 42.132656 136.72)">42.5</text>
+     </g>
+    </g>
+    <g id="f23-ytick_13">
+     <g id="f23-line2d_17">
+      <g>
+       <use xlink:href="#f23-mcd0139bef4" x="49.132656" y="109.704" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_21">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="42.132656" y="114.544" transform="rotate(-0 42.132656 114.544)">45.0</text>
+     </g>
+    </g>
+    <g id="f23-ytick_14">
+     <g id="f23-line2d_18">
+      <g>
+       <use xlink:href="#f23-mcd0139bef4" x="49.132656" y="87.528" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_22">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="42.132656" y="92.368" transform="rotate(-0 42.132656 92.368)">47.5</text>
+     </g>
+    </g>
+    <g id="f23-ytick_15">
+     <g id="f23-line2d_19">
+      <g>
+       <use xlink:href="#f23-mcd0139bef4" x="49.132656" y="65.352" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_23">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="42.132656" y="70.192" transform="rotate(-0 42.132656 70.192)">50.0</text>
+     </g>
+    </g>
+    <g id="f23-ytick_16">
+     <g id="f23-line2d_20">
+      <g>
+       <use xlink:href="#f23-mcd0139bef4" x="49.132656" y="43.176" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_24">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="42.132656" y="48.016" transform="rotate(-0 42.132656 48.016)">52.5</text>
+     </g>
+    </g>
+    <g id="f23-ytick_17">
+     <g id="f23-line2d_21">
+      <g>
+       <use xlink:href="#f23-mcd0139bef4" x="49.132656" y="21" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f23-text_25">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="42.132656" y="25.84" transform="rotate(-0 42.132656 25.84)">55.0</text>
+     </g>
+    </g>
+    <g id="f23-text_26">
+     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="109.704" transform="rotate(-90 15.44 109.704)">避險比率（%）</text>
+    </g>
+   </g>
+   <g id="f23-line2d_22">
+    <path d="M 67.901747 65.352 
+L 186.132241 108.37344 
+L 304.362735 128.420544 
+L 422.593229 145.62912 
+" clip-path="url(#f23-pf60ce66329)" style="fill: none; stroke: #b5543c; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="f23-md2a515949b" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #b5543c"/>
+    </defs>
+    <g clip-path="url(#f23-pf60ce66329)">
+     <use xlink:href="#f23-md2a515949b" x="67.901747" y="65.352" style="fill: #b5543c; stroke: #b5543c"/>
+     <use xlink:href="#f23-md2a515949b" x="186.132241" y="108.37344" style="fill: #b5543c; stroke: #b5543c"/>
+     <use xlink:href="#f23-md2a515949b" x="304.362735" y="128.420544" style="fill: #b5543c; stroke: #b5543c"/>
+     <use xlink:href="#f23-md2a515949b" x="422.593229" y="145.62912" style="fill: #b5543c; stroke: #b5543c"/>
+    </g>
+   </g>
+   <g id="f23-patch_9">
+    <path d="M 49.132656 198.408 
+L 49.132656 21 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f23-patch_10">
+    <path d="M 49.132656 198.408 
+L 462.052656 198.408 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f23-text_27">
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #b5543c" x="67.901747" y="60.02976" transform="rotate(-0 67.901747 60.02976)">50%</text>
+   </g>
+   <g id="f23-text_28">
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #b5543c" x="186.132241" y="103.0512" transform="rotate(-0 186.132241 103.0512)">45.15%</text>
+   </g>
+   <g id="f23-text_29">
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #b5543c" x="304.362735" y="123.098304" transform="rotate(-0 304.362735 123.098304)">42.89%</text>
+   </g>
+   <g id="f23-text_30">
+    <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #b5543c" x="422.593229" y="140.30688" transform="rotate(-0 422.593229 140.30688)">40.95%</text>
+   </g>
+   <g id="f23-text_31">
+    <text style="font-weight: 700; font-size: 10.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="49.132656" y="15" transform="rotate(-0 49.132656 15)">避險越來越少，防火牆越來越厚</text>
+   </g>
+   <g id="f23-legend_1">
+    <g id="f23-line2d_23">
+     <path d="M 57.232656 172.578 
+L 66.232656 172.578 
+L 75.232656 172.578 
+" style="fill: none; stroke: #b5543c; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#f23-md2a515949b" x="66.232656" y="172.578" style="fill: #b5543c; stroke: #b5543c"/>
+     </g>
+    </g>
+    <g id="f23-text_32">
+     <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="82.432656" y="175.728" transform="rotate(-0 82.432656 175.728)">外匯避險比率（%，左軸）</text>
+    </g>
+    <g id="f23-patch_11">
+     <path d="M 57.232656 189.228 
+L 75.232656 189.228 
+L 75.232656 182.928 
+L 57.232656 182.928 
+z
+" style="fill: #d6e9dc"/>
+    </g>
+    <g id="f23-text_33">
+     <text style="font-size: 9px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="82.432656" y="189.228" transform="rotate(-0 82.432656 189.228)">四桶金合計（億，右軸）</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f23-pf60ce66329">
+   <rect x="49.132656" y="21" width="412.92" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>壽險業的外匯避險比率從 2025 年底約五成，一路降到 2026 年 9 月底的 40.95%；同時四桶金從 3 月底的 9,111 億增加到 9 月底的 1 兆 1,109 億。</figcaption></figure>
+<p><strong>一步一步看：四桶金能擋多大的升值？</strong></p>
+<ol>
+<li><strong>全部換回台幣的極端情況：</strong>9 月底淨外匯曝險約 9.33 兆。台幣每升值 1%，換算損失約 933 億。</li>
+<li><strong>四桶金合計約 1.11 兆：</strong>1.11 兆 ÷ 9.33 兆≈11.9%。所以金管會說，可以承受台幣升值約 11.9%。</li>
+<li><strong>實際上避險比率約四成：</strong>真正暴露在匯率下的大約是 59%，約 5.5 兆。台幣升值 5% 時，未避險部分的損失約 2,750 億，四桶金擋得住；升值 15% 時約 8,250 億，就會吃掉大部分的水庫。</li>
+<li><strong>現在台幣在貶：</strong>從 9 月底的 31.852 貶到 32.9 左右，約 3.3%，未避險部分反而有利益，水庫會繼續變多。</li>
+</ol>
+<p><strong>為什麼「台幣貶」和「台股跌」常常一起發生：</strong>外資是同一批人。外資撤出時，賣股（台股跌）和匯出（台幣貶）同時發生；外資湧入時則相反。</p>
+<figure class="fig"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 499.005 222.624" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f24-figure_1">
+  <g id="f24-patch_1">
+   <path d="M 0 222.624 
+L 499.005 222.624 
+L 499.005 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f24-axes_1">
+   <g id="f24-patch_2">
+    <path d="M 46.845 192.864 
+L 249.754091 192.864 
+L 249.754091 21 
+L 46.845 21 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f24-patch_3">
+    <path d="M 56.06814 106.932 
+L 95.854237 106.932 
+L 95.854237 168.312 
+L 56.06814 168.312 
+z
+" clip-path="url(#f24-p713c62563f)" style="fill: #b5543c"/>
+   </g>
+   <g id="f24-patch_4">
+    <path d="M 128.406497 106.932 
+L 168.192594 106.932 
+L 168.192594 42.483 
+L 128.406497 42.483 
+z
+" clip-path="url(#f24-p713c62563f)" style="fill: #4b8770"/>
+   </g>
+   <g id="f24-patch_5">
+    <path d="M 200.744854 106.932 
+L 240.53095 106.932 
+L 240.53095 103.863 
+L 200.744854 103.863 
+z
+" clip-path="url(#f24-p713c62563f)" style="fill: #4b8770"/>
+   </g>
+   <g id="f24-matplotlib.axis_1">
+    <g id="f24-xtick_1">
+     <g id="f24-line2d_1">
+      <defs>
+       <path id="f24-m45f85e3aec" d="M 0 0 
+L 0 3.5 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f24-m45f85e3aec" x="75.961189" y="192.864" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_1">
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(58.961189 207.344)">台股部位</text>
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(45.612204 215.844)">（10，±10%）</text>
+     </g>
+    </g>
+    <g id="f24-xtick_2">
+     <g id="f24-line2d_2">
+      <g>
+       <use xlink:href="#f24-m45f85e3aec" x="148.299545" y="192.864" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_2">
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(118.549545 207.344)">未避險美元資產</text>
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(110.857045 215.844)">（35，台幣 ±3%）</text>
+     </g>
+    </g>
+    <g id="f24-xtick_3">
+     <g id="f24-line2d_3">
+      <g>
+       <use xlink:href="#f24-m45f85e3aec" x="220.637902" y="192.864" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_3">
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="220.637902" y="207.344" transform="rotate(-0 220.637902 207.344)">合計</text>
+     </g>
+    </g>
+   </g>
+   <g id="f24-matplotlib.axis_2">
+    <g id="f24-ytick_1">
+     <g id="f24-line2d_4">
+      <defs>
+       <path id="f24-mcd0139bef4" d="M 0 0 
+L -3.5 0 
+" style="stroke: #173b3b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="46.845" y="168.312" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_4">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.845" y="173.152" transform="rotate(-0 39.845 173.152)">-1.0</text>
+     </g>
+    </g>
+    <g id="f24-ytick_2">
+     <g id="f24-line2d_5">
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="46.845" y="137.622" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_5">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.845" y="142.462" transform="rotate(-0 39.845 142.462)">-0.5</text>
+     </g>
+    </g>
+    <g id="f24-ytick_3">
+     <g id="f24-line2d_6">
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="46.845" y="106.932" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_6">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.845" y="111.772" transform="rotate(-0 39.845 111.772)">0.0</text>
+     </g>
+    </g>
+    <g id="f24-ytick_4">
+     <g id="f24-line2d_7">
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="46.845" y="76.242" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_7">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.845" y="81.082" transform="rotate(-0 39.845 81.082)">0.5</text>
+     </g>
+    </g>
+    <g id="f24-ytick_5">
+     <g id="f24-line2d_8">
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="46.845" y="45.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_8">
+      <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: end; fill: #173b3b" x="39.845" y="50.392" transform="rotate(-0 39.845 50.392)">1.0</text>
+     </g>
+    </g>
+    <g id="f24-text_9">
+     <text style="font-size: 11px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="15.44" y="106.932" transform="rotate(-90 15.44 106.932)">損益（資產 100 的公司）</text>
+    </g>
+   </g>
+   <g id="f24-line2d_9">
+    <path d="M 46.845 106.932 
+L 249.754091 106.932 
+" clip-path="url(#f24-p713c62563f)" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="f24-patch_6">
+    <path d="M 46.845 192.864 
+L 46.845 21 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f24-patch_7">
+    <path d="M 46.845 192.864 
+L 249.754091 192.864 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f24-text_10">
+    <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="75.961189" y="176.9052" transform="rotate(-0 75.961189 176.9052)">-1.00</text>
+   </g>
+   <g id="f24-text_11">
+    <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="148.299545" y="38.8002" transform="rotate(-0 148.299545 38.8002)">+1.05</text>
+   </g>
+   <g id="f24-text_12">
+    <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="220.637902" y="100.1802" transform="rotate(-0 220.637902 100.1802)">+0.05</text>
+   </g>
+   <g id="f24-text_13">
+    <text style="font-weight: 700; font-size: 10.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="46.845" y="15" transform="rotate(-0 46.845 15)">外資撤出：台股跌、台幣貶</text>
+   </g>
+  </g>
+  <g id="f24-axes_2">
+   <g id="f24-patch_8">
+    <path d="M 290.335909 192.864 
+L 493.245 192.864 
+L 493.245 21 
+L 290.335909 21 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f24-patch_9">
+    <path d="M 299.55905 106.932 
+L 339.345146 106.932 
+L 339.345146 45.552 
+L 299.55905 45.552 
+z
+" clip-path="url(#f24-p48d80ffa58)" style="fill: #4b8770"/>
+   </g>
+   <g id="f24-patch_10">
+    <path d="M 371.897406 106.932 
+L 411.683503 106.932 
+L 411.683503 171.381 
+L 371.897406 171.381 
+z
+" clip-path="url(#f24-p48d80ffa58)" style="fill: #b5543c"/>
+   </g>
+   <g id="f24-patch_11">
+    <path d="M 444.235763 106.932 
+L 484.02186 106.932 
+L 484.02186 110.001 
+L 444.235763 110.001 
+z
+" clip-path="url(#f24-p48d80ffa58)" style="fill: #b5543c"/>
+   </g>
+   <g id="f24-matplotlib.axis_3">
+    <g id="f24-xtick_4">
+     <g id="f24-line2d_10">
+      <g>
+       <use xlink:href="#f24-m45f85e3aec" x="319.452098" y="192.864" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_14">
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(302.452098 207.344)">台股部位</text>
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(289.103113 215.844)">（10，±10%）</text>
+     </g>
+    </g>
+    <g id="f24-xtick_5">
+     <g id="f24-line2d_11">
+      <g>
+       <use xlink:href="#f24-m45f85e3aec" x="391.790455" y="192.864" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_15">
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(362.040455 207.344)">未避險美元資產</text>
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; fill: #173b3b" transform="translate(354.347955 215.844)">（35，台幣 ±3%）</text>
+     </g>
+    </g>
+    <g id="f24-xtick_6">
+     <g id="f24-line2d_12">
+      <g>
+       <use xlink:href="#f24-m45f85e3aec" x="464.128811" y="192.864" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="f24-text_16">
+      <text style="font-size: 8.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="464.128811" y="207.344" transform="rotate(-0 464.128811 207.344)">合計</text>
+     </g>
+    </g>
+   </g>
+   <g id="f24-matplotlib.axis_4">
+    <g id="f24-ytick_6">
+     <g id="f24-line2d_13">
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="290.335909" y="168.312" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="f24-ytick_7">
+     <g id="f24-line2d_14">
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="290.335909" y="137.622" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="f24-ytick_8">
+     <g id="f24-line2d_15">
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="290.335909" y="106.932" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="f24-ytick_9">
+     <g id="f24-line2d_16">
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="290.335909" y="76.242" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="f24-ytick_10">
+     <g id="f24-line2d_17">
+      <g>
+       <use xlink:href="#f24-mcd0139bef4" x="290.335909" y="45.552" style="fill: #173b3b; stroke: #173b3b; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="f24-line2d_18">
+    <path d="M 290.335909 106.932 
+L 493.245 106.932 
+" clip-path="url(#f24-p48d80ffa58)" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="f24-patch_12">
+    <path d="M 290.335909 192.864 
+L 290.335909 21 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f24-patch_13">
+    <path d="M 290.335909 192.864 
+L 493.245 192.864 
+" style="fill: none; stroke: #8a9a96; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f24-text_17">
+    <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="319.452098" y="41.8692" transform="rotate(-0 319.452098 41.8692)">+1.00</text>
+   </g>
+   <g id="f24-text_18">
+    <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="391.790455" y="179.9742" transform="rotate(-0 391.790455 179.9742)">-1.05</text>
+   </g>
+   <g id="f24-text_19">
+    <text style="font-size: 10px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: middle; fill: #173b3b" x="464.128811" y="118.5942" transform="rotate(-0 464.128811 118.5942)">-0.05</text>
+   </g>
+   <g id="f24-text_20">
+    <text style="font-weight: 700; font-size: 10.5px; font-family:'Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; text-anchor: start; fill: #173b3b" x="290.335909" y="15" transform="rotate(-0 290.335909 15)">外資湧入：台股漲、台幣升</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f24-p713c62563f">
+   <rect x="46.845" y="21" width="202.909091" height="171.864"/>
+  </clipPath>
+  <clipPath id="f24-p48d80ffa58">
+   <rect x="290.335909" y="21" width="202.909091" height="171.864"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>示意：一家資產 100 的壽險公司，持有台股 10、未避險美元資產 35。外資撤出時，台股跌 10% 損失 1.00，台幣貶 3% 的匯兌利益 1.05，兩者大致抵銷；外資湧入時則反過來。</figcaption></figure>
+<p>這叫「<span class="term" tabindex="0" data-t="t141">自然避險</span>」：當同一個力量推動股市和匯率，股票和匯率的損益會互相抵銷一部分。但它不穩定：如果台幣升值是因為出口強勁或美元走弱，而台股同時下跌，兩邊就會一起虧。所以<span class="term" tabindex="0" data-t="t016">壓力測試</span>要放「台股跌、台幣升」的組合，不能假設相關性永遠不變。</p>
+<p><strong>前三季的匯兌結果：</strong>前 9 個月，匯兌、避險成本和外價金淨變動合計約 −2,046 億，9 月單月約 −273 億，9 月的避險成本約 95 億。也就是說，雖然台幣今年整體小貶（前 9 月約 1.3%），避險成本和其他匯率影響仍然是一筆不小的支出。</p>
+<p><strong>對保戶的白話：</strong></p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>繳美元保單的保費</th>
+<th>領美元保險金</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>台幣貶值</td>
+<td>換成美元要花更多台幣，變貴</td>
+<td>換回台幣變多，划算</td>
+</tr>
+<tr>
+<td>台幣升值</td>
+<td>變便宜</td>
+<td>換回台幣變少</td>
+</tr>
+</tbody>
+</table>
+<p><strong>總結：</strong>這一波台幣急貶的主因是外資匯出與強勢美元。對壽險業短期是利多（未避險部位有利益、水庫變厚），但更重要的是：避險比率降到歷史低點後，壽險業等於主動承擔更多匯率風險，要靠四桶金和資本撐住反轉升值的情境。</p>
+<p>資料：<a href="https://www.ctee.com.tw/news/20261103700042-439901">工商時報：外資匯出、美元強，新台幣貶勢未完（2026/11/3）</a>、<a href="https://www.cna.com.tw/news/afe/202611040268.aspx">中央社：新台幣收 32.821（2026/11/4）</a>、<a href="https://www.moneyweekly.com.tw/ArticleData/Info/Article/260192">理財周刊：外資 5 天提款逾 5,100 億、楊金龍柳樹理論</a>、<a href="https://n.yam.com/Article/20261105362426">蕃新聞：新台幣盤中逼近 33（2026/11/5）</a>、<a href="https://www.cna.com.tw/news/afe/202610270307.aspx">中央社：保險業前 9 月、避險比率 40.95%（2026/10/27）</a>。串聯：<a href="#q26">外價金四桶金與 AC 債券攤銷</a>、<a href="#q31">市場大震盪總覽</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 6 個名詞</summary><dl><div class="term-row"><dt>最小變異避險比率</dt><dd>讓避險後波動最小的避險數量，等於現貨與期貨的共變異數除以期貨變異數。<span class="term-why">為什麼用：現貨和期貨不完全一樣，所以通常不是一比一。</span></dd></div><div class="term-row"><dt>準備金</dt><dd>保險公司為了未來要付給保戶的錢，現在先在帳上提列的負債。<span class="term-why">為什麼用：保費收進來不等於賺到，大部分要留著準備未來給付。</span></dd></div><div class="term-row"><dt>差分</dt><dd>用「這期減上期」的變動量取代原本的數值。<span class="term-why">為什麼用：讓有單根的數列變平穩。</span><span class="term-eg">例：用每天的報酬率取代股價；用每年死亡率指數下降多少取代指數本身。</span></dd></div><div class="term-row"><dt>換匯</dt><dd>今天用 A 貨幣換 B 貨幣，約定未來再換回來；換匯換利還會交換期間利息。<span class="term-why">為什麼用：壽險公司用來避美元資產的匯率風險。</span></dd></div><div class="term-row"><dt>自然避險</dt><dd>兩種風險的方向相反，互相抵銷，不用額外成本。例如死亡率下降時壽險理賠減少、年金給付增加；外資撤出時台股跌、台幣貶，壽險公司的股票損失和匯兌利益互相抵銷。<span class="term-why">為什麼用：可以降低部分風險；但抵銷靠的是相關性，相關性會變，所以只能部分依賴，壓力測試要放兩邊一起虧的情境。</span> <a class="term-see" href="../ntuc/interview.html#q33">完整說明 →</a></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div></dl></details></article><article class="answer-card" id="q34"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 33</span><h2>美國期中選舉民主黨拿下兩院：對利率、美元、關稅、AI 和台灣保險業有什麼影響？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>這題在問什麼：</strong>政治事件怎麼影響金融市場與保險業？考官想知道你能不能分清「直接會變的」和「不會直接變的」，並用<span class="term" tabindex="0" data-t="t017">情境分析</span>而不是猜測。</p>
+<p><strong>一句話：</strong>民主黨拿下參眾兩院，川普接下來兩年要面對國會的牽制。關稅這類行政措施不會因此直接取消（總統可以否決國會的法案），但國會可以用預算、聽證和調查施壓。市場的立即反應是：預期對伊朗衝突施壓、財政擴張受限，所以油價、美債殖利率和美元回落；但也擔心資料中心被加強監管，晶片股續跌。</p>
+<p><strong>面試時這樣說：</strong></p>
+<ol>
+<li><strong>結果：</strong>依美聯社，民主黨拿下參眾兩院。參議院約 54 席對 44 席（含兩位和民主黨同一黨團的<span class="term" tabindex="0" data-t="t245">獨立</span>議員，另有兩席尚未確定），眾議院也過半，部分選區仍在計票；新國會 2027 年 1 月 3 日就任。</li>
+<li><strong>為什麼：</strong>伊朗戰事與油價是主要議題，選前民調約七成民眾覺得油價難以負擔，川普支持度約三成。</li>
+<li><strong>對市場：</strong><ul>
+<li><strong>油價：</strong>市場押注衝突會加快結束，11 月 4 日國際油價大跌。</li>
+<li><strong>利率與美元：</strong>預期財政擴張受限、通膨壓力降低，美債殖利率回落，10 年期約 4.9%；美元走弱。</li>
+<li><strong>AI：</strong>擔心資料中心的電力、用水監管讓資本支出延後，晶片供應鏈被賣。</li>
+</ul>
+</li>
+<li><strong>對台灣：</strong>半導體的 232 關稅、301 強迫勞動關稅（台灣部分商品 10%，半導體暫時豁免）不會因選舉直接改變；但國會監督會變強，政策的不確定性仍在。</li>
+<li><strong>對保險業：</strong>美債殖利率與美元直接影響壽險業的資產價值與匯率損益；油價與通膨影響 Fed，進而影響<span class="term" tabindex="0" data-t="t112">宣告利率</span>與<span class="term" tabindex="0" data-t="t105">解約</span>；政治不確定性要放進情境分析。</li>
+</ol>
+<p><strong>被追問時：</strong>常聽到「期中選舉後股市通常會漲」，可以信嗎？有統計說 1950 年以來 19 次期中選舉後的 12 個月，S&amp;P 500 都上漲、平均約 16.6%。但<span class="term" tabindex="0" data-t="t184">樣本</span>只有 19 次，每次的經濟環境都不同，這是描述過去，不是預測，用統計的角度要非常保守。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>先分清「會直接變」和「不會直接變」：</strong></p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>會不會因選舉直接改變</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>現有關稅（232、301）</td>
+<td>不會</td>
+<td>是依現有法律的行政措施；國會通過廢除，總統可以否決，推翻否決需要三分之二</td>
+</tr>
+<tr>
+<td>新的支出與減稅</td>
+<td>比較難</td>
+<td>預算要國會通過，<span class="term" tabindex="0" data-t="t280">分裂政府</span>下擴張受限</td>
+</tr>
+<tr>
+<td>對行政部門的調查與聽證</td>
+<td>會增加</td>
+<td>眾議院委員會由民主黨主導</td>
+</tr>
+<tr>
+<td>中東政策</td>
+<td>間接</td>
+<td>國會可以用預算與決議施壓</td>
+</tr>
+<tr>
+<td>AI 資料中心監管</td>
+<td>可能</td>
+<td>市場擔心電力、用水與環境規範變嚴</td>
+</tr>
+</tbody>
+</table>
+<p><strong>選舉怎麼傳到保險業（情境分析）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>情境</th>
+<th>市場</th>
+<th>對壽險業</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>國會施壓，中東衝突降溫</td>
+<td>油價跌、通膨降、殖利率降</td>
+<td>債券評價回升；但新錢投資的收益率下降</td>
+</tr>
+<tr>
+<td>衝突沒有結束、油價再漲</td>
+<td>通膨高、Fed 再升息</td>
+<td>債券再跌、宣告利率上調壓力、解約風險上升</td>
+</tr>
+<tr>
+<td>資料中心監管變嚴</td>
+<td>AI 供應鏈股價受壓</td>
+<td>台股部位損失、<span class="term" tabindex="0" data-t="t173">TW-ICS</span> 股票風險上升</td>
+</tr>
+<tr>
+<td>美元走弱</td>
+<td>新台幣可能回升</td>
+<td>未避險美元資產出現匯損，靠四桶金承接</td>
+</tr>
+</tbody>
+</table>
+<p>這就是風險管理處理政治事件的方式：不猜誰會贏、市場會怎樣，而是列出幾個情境，算每個情境下公司會損失多少、資本撐不撐得住。</p>
+<p><strong>為什麼「期中選舉後股市都漲」要小心：</strong></p>
+<ol>
+<li><strong>樣本太少：</strong>19 次的平均 16.6%，<span class="term" tabindex="0" data-t="t187">標準誤</span>很大，而且每次的利率、估值、戰爭背景都不一樣。</li>
+<li><strong>倖存者與選擇：</strong>看的是美國股市這個「事後最成功」的市場。</li>
+<li><strong><span class="term" tabindex="0" data-t="t218">因果</span>不清楚：</strong>選舉後上漲，可能只是因為那段時間剛好景氣循環向上，不是選舉造成的。</li>
+</ol>
+<p><strong>總結：</strong>選舉改變的是「誰有權力牽制誰」，不是一夜之間改掉政策。對保險公司，重點是把油價、利率、美元、AI 監管這幾條管道放進情境分析，而不是押注政治結果。</p>
+<p>資料：<a href="https://www.bnext.com.tw/article/92878/us-midterm-elections-2026-result-taiwan-tariff">數位時代：期中選舉結果與對台灣關稅的影響（2026/11/5）</a>、<a href="https://www.managertoday.com.tw/articles/view/73155">經理人：2026 期中選舉總整理（2026/11/4）</a>、<a href="https://news.pts.org.tw/article/833863">公視：專家分析美國選舉後有望止穩（2026/11/2）</a>、<a href="https://inews.setn.com/news/1934029">三立：選舉後資料中心監管疑慮（2026/11/5）</a>。串聯：<a href="#q31">市場大震盪總覽</a>、<a href="../insurance/interview.html#q06">壓力測試與資本</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 9 個名詞</summary><dl><div class="term-row"><dt>情境分析</dt><dd>設定幾種可能的未來（基本、樂觀、悲觀），各自計算結果。<span class="term-why">為什麼用：比單一數字更能看出結果對假設多敏感。</span></dd></div><div class="term-row"><dt>獨立與不相關</dt><dd>獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。<span class="term-why">為什麼用：保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。</span></dd></div><div class="term-row"><dt>宣告利率</dt><dd>利變型商品每月或每年公布、用來累積保單價值的利率。<span class="term-why">為什麼用：讓保單收益能跟著市場利率調整；監理規定不得高於區隔資產近 24 個月平均報酬率加 2 碼。</span></dd></div><div class="term-row"><dt>解約權</dt><dd>保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。<span class="term-why">為什麼用：升息時解約增加，公司可能被迫賣跌價的債券付錢。</span></dd></div><div class="term-row"><dt>樣本</dt><dd>實際觀察到的一部分資料。<span class="term-why">為什麼用：用樣本算出的數字（估計量）來推估母體。</span></dd></div><div class="term-row"><dt>分裂政府</dt><dd>總統和國會（至少一院）由不同政黨掌握。<span class="term-why">為什麼用：政策要兩黨妥協，新的支出與法律比較難通過；現有的行政措施（例如關稅）不會因此直接取消。</span><span class="term-eg">例：2026 年期中選舉後，民主黨掌握參眾兩院，總統是共和黨的川普。</span> <a class="term-see" href="../ntuc/interview.html#q34">完整說明 →</a></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>標準誤</dt><dd>估計量的標準差。樣本平均的標準誤是 σ/√n。<span class="term-why">為什麼用：告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。</span><span class="term-eg">例：個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。</span></dd></div><div class="term-row"><dt>因果推論</dt><dd>分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。<span class="term-why">為什麼用：例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。</span> <a class="term-see" href="../ntuc/interview.html#q09">完整說明 →</a></dd></div></dl></details></article><article class="answer-card" id="q35"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 34</span><h2>油價、升息與債券：為什麼 2026 年 9 月壽險獲利少了近八成，淨值卻創新高？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>這題在問什麼：</strong>同一個月，壽險業獲利大減、淨值卻創新高，看起來矛盾。考官想知道你懂不懂利率怎麼同時影響資產和負債，以及會計分類為什麼讓損益和淨值走不同方向。</p>
+<p><strong>一句話：</strong>中東戰事讓油價上漲、通膨升溫，Fed 9 月升息，美債殖利率上升，壽險公司按市價衡量、跌價直接進損益的債券出現評價損失，所以 9 月壽險稅前獲利只有 129 億、比 8 月少 79%。但同時台幣與美元利率上升讓 <span class="term" tabindex="0" data-t="t168">IFRS 17</span> 的保險負債變小，加上股票評價利益和增資，淨值反而增加到 4 兆 4,428 億的新高。獲利看的是一部分，淨值看的是資產和負債一起動的結果。</p>
+<p><strong>面試時這樣說：</strong></p>
+<ol>
+<li><strong>傳導鏈：</strong>油價上漲 → 通膨升溫 → Fed 9 月升息到 3.75%～4% → 美債殖利率上升 → 債券價格下跌。</li>
+<li><strong>9 月獲利：</strong>壽險業 9 月稅前獲利 129 億，8 月是 617 億，月減 79%；其中財務收益只剩 38 億，原因是美債殖利率上升拖累債券評價，加上現金股息減少。</li>
+<li><strong>淨值創新高：</strong>9 月底壽險業淨值 4 兆 4,428 億，比 8 月多 440 億。來源是：<span class="term" tabindex="0" data-t="t278">其他綜合損益</span>增加 158 億（台幣債券殖利率上升，讓保險負債的評價下降）、單月獲利 129 億、三商美邦人壽增資 160 億。</li>
+<li><strong>為什麼方向相反：</strong>有些債券分類在 FVTPL，跌價直接進損益；保險負債的折現率變動很多放在其他綜合損益；所以利率上升時，損益表看到的是資產端的損失，淨值看到的是資產和負債一起的結果。</li>
+<li><strong>前三季全貌：</strong>保險業前 9 月稅前獲利 3,977 億（壽險 3,523 億、產險 454 億），但和去年會計基礎不同，不能直接比較。</li>
+</ol>
+<p><strong>被追問時：</strong>這和 2022 年南山負淨值有什麼不同？2022 年負債用舊利率、不會動，升息只看到資產跌，淨值才崩；2026 年 IFRS 17 讓負債也按現時利率衡量，升息時負債一起變小，所以淨值反而上升。這正是新制想解決的問題（見<a href="#q23">南山與 IFRS 17</a>）。</p></div><details open><summary>理解這個答案：定義、推理、例子與追問</summary><div class="reasoning"><p><strong>一步一步看：利率上升 0.5 個百分點，一家壽險公司會怎樣（示意數字）。</strong></p>
+<p>假設資產中有 1 兆元債券，平均<span class="term" tabindex="0" data-t="t163">存續期間</span> 10 年；其中 3,000 億分類為 FVTPL、7,000 億分類為 AC。保險負債 1.2 兆，存續期間 14 年。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>利率 +0.5% 的變化（用存續期間近似）</th>
+<th>記在哪裡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FVTPL 債券 3,000 億</td>
+<td>約 −5%，−150 億</td>
+<td>當期損益</td>
+</tr>
+<tr>
+<td>AC 債券 7,000 億</td>
+<td>市價也跌，但帳上不動</td>
+<td>不影響帳面</td>
+</tr>
+<tr>
+<td>保險負債 1.2 兆</td>
+<td>約 −7%，−840 億（負債變小是好事）</td>
+<td>多數記在其他綜合損益</td>
+</tr>
+</tbody>
+</table>
+<p>結果：損益表看到 −150 億，「獲利大減」；淨值看到 −150＋840＝＋690 億，「淨值變多」。這就是 9 月壽險業「獲利縮水、淨值創新高」的道理。</p>
+<p><strong>油價為什麼會一路傳到保險公司：</strong></p>
+<ol>
+<li><strong>油價 → 通膨：</strong>油是幾乎所有商品和運輸的成本。</li>
+<li><strong>通膨 → 央行：</strong>Fed 9 月升息、10 月有兩位委員主張再升，市場還預期 12 月再升。</li>
+<li><strong>利率 → 保險：</strong>債券價格、負債折現率、<span class="term" tabindex="0" data-t="t112">宣告利率</span>、保戶<span class="term" tabindex="0" data-t="t105">解約</span>的誘因都跟著變。</li>
+<li><strong>另外：</strong>波斯灣油輪遇襲，也直接讓海上保險的<span class="term" tabindex="0" data-t="t281">戰爭險</span>風險上升。</li>
+</ol>
+<p><strong>其他近期和風險管理有關的事件：</strong></p>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>發生什麼</th>
+<th>風險管理觀念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>黃金跌破 4,000 美元</td>
+<td>10 月 30 日跌到三個月低點，部分投資人賣黃金補股票的<span class="term" tabindex="0" data-t="t096">保證金</span></td>
+<td>危機時避險資產也會被賣，相關性上升、<span class="term" tabindex="0" data-t="t024">流動性風險</span></td>
+</tr>
+<tr>
+<td>加密貨幣交易所被駭</td>
+<td>報導指 Binance 遭大規模駭客攻擊、暫停存提，比特幣跌破 7.7 萬美元</td>
+<td>作業與網路風險、交易對手風險，也是網路保險的需求來源</td>
+</tr>
+<tr>
+<td>企業違約保護成本上升</td>
+<td>AI 業者大舉借錢，信用違約保護的價格上升</td>
+<td><span class="term" tabindex="0" data-t="t023">信用風險</span>與集中度（見<a href="../risk/interview.html#q14">信用風險</a>）</td>
+</tr>
+<tr>
+<td>新台幣急貶、台股大跌</td>
+<td>外資匯出、<span class="term" tabindex="0" data-t="t279">股匯雙殺</span></td>
+<td>匯率與股票的相關性、<span class="term" tabindex="0" data-t="t141">自然避險</span>不穩定（見<a href="#q33">上一題</a>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong><span class="term" tabindex="0" data-t="t016">壓力測試</span>怎麼設計（把這一波變成情境）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>情境</th>
+<th>設定</th>
+<th>看什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>油價衝擊</td>
+<td>油價 120 美元、10 年期美債 +100bp</td>
+<td>債券評價、負債、宣告利率、解約</td>
+</tr>
+<tr>
+<td>AI 泡沫破裂</td>
+<td>台股 −25%、美股科技股 −30%</td>
+<td>股票損失、<span class="term" tabindex="0" data-t="t173">TW-ICS</span> <span class="term" tabindex="0" data-t="t175">資本適足率</span></td>
+</tr>
+<tr>
+<td>匯率反轉</td>
+<td>台幣升值 10%</td>
+<td>未避險部位損失 vs 四桶金</td>
+</tr>
+<tr>
+<td>組合情境</td>
+<td>台股跌、台幣升、殖利率降</td>
+<td>最壞的組合：自然避險失效</td>
+</tr>
+</tbody>
+</table>
+<p><strong>總結：</strong>同一個利率變動，會同時打到資產和負債；會計分類決定它出現在損益還是淨值。看保險公司不能只看月獲利，要看淨值、資本適足率和壓力情境。這一波的市場事件，正好可以當作面試時說明「為什麼 IFRS 17 和 TW-ICS 要資產負債一起衡量」的現成例子。</p>
+<p>資料：<a href="https://www.cna.com.tw/news/afe/202610270307.aspx">中央社：保險業前 9 月賺 3,977 億、避險比率 40.95%（2026/10/27）</a>、<a href="https://money.udn.com/money/story/5613/9840696">經濟日報：壽險 9 月獲利縮水近八成（2026/10/27）</a>、<a href="https://www.ctee.com.tw/news/20261028700075-430305">工商時報：保險業前三季、Fed 9 月升息（2026/10/28）</a>、<a href="https://www.tochieye.com/en/global/fomc-hold-dissent-hike-october-2026-us-mortgage-2026-11/">Tochieye：10 月 FOMC</a>、<a href="https://finance.yahoo.com/markets/stocks/articles/asia-shares-bend-under-ai-004046810.html">Reuters／Yahoo：黃金與保證金、Binance 駭客事件</a>。串聯：<a href="#q23">南山與 IFRS 17</a>、<a href="../insurance/interview.html#q04">IFRS 17 與 TW-ICS</a>、<a href="../insurance/interview.html#q08">存續期間缺口</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 14 個名詞</summary><dl><div class="term-row"><dt>IFRS 17</dt><dd>保險合約的國際會計準則，台灣 2026 年起實施。用現時假設衡量保險負債，未賺的利潤放在 CSM 逐年認列。<span class="term-why">為什麼用：讓保險公司的獲利來源與負債價值更透明、可比較。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>金融資產分類</dt><dd>IFRS 9 把金融資產分成三類：AC（按攤銷後成本，市價波動不進帳）、FVOCI（按公允價值，波動進其他綜合損益、影響淨值不影響損益）、FVTPL（按公允價值，波動直接進損益）。<span class="term-why">為什麼用：同樣的市場波動，分在不同類別會出現在不同地方，所以看保險公司要同時看損益和淨值。</span><span class="term-eg">例：2026 年 9 月殖利率上升，FVTPL 債券跌價讓壽險獲利月減 79%，但淨值反而創新高。</span> <a class="term-see" href="../ntuc/interview.html#q35">完整說明 →</a></dd></div><div class="term-row"><dt>Duration</dt><dd>兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。<span class="term-why">為什麼用：衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。</span> <a class="term-see" href="../insurance/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>宣告利率</dt><dd>利變型商品每月或每年公布、用來累積保單價值的利率。<span class="term-why">為什麼用：讓保單收益能跟著市場利率調整；監理規定不得高於區隔資產近 24 個月平均報酬率加 2 碼。</span></dd></div><div class="term-row"><dt>解約權</dt><dd>保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。<span class="term-why">為什麼用：升息時解約增加，公司可能被迫賣跌價的債券付錢。</span></dd></div><div class="term-row"><dt>戰爭險</dt><dd>海上保險等對戰爭、武裝衝突造成損失的保障，通常要另外附加。<span class="term-why">為什麼用：衝突地區的船舶與貨物風險上升時，保費會跟著調整，也是地緣政治風險直接進入保險業的管道。</span></dd></div><div class="term-row"><dt>保證金</dt><dd>交易期貨或衍生品時存放、用來擔保履約的錢或資產。<span class="term-why">為什麼用：市場大動時要追繳，避險部位也可能造成現金需求。</span></dd></div><div class="term-row"><dt>流動性風險</dt><dd>需要付錢時，手上沒有足夠現金，只好賤賣資產或借不到錢。<span class="term-why">為什麼用：大量解約、巨災理賠時最容易出現，公司可能「有資產但沒現金」。</span></dd></div><div class="term-row"><dt>信用風險</dt><dd>借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。<span class="term-why">為什麼用：保險公司持有大量公司債，信用風險直接影響資產價值。</span> <a class="term-see" href="../risk/interview.html#q14">完整說明 →</a></dd></div><div class="term-row"><dt>股匯雙殺</dt><dd>股市和本國貨幣同時下跌，通常是外資賣股後把錢匯出造成的。<span class="term-why">為什麼用：對外資與本地投資人都是雙重損失；對持有大量未避險外幣資產的壽險公司，匯兌利益會抵銷一部分股票損失。</span><span class="term-eg">例：2026 年 11 月初外資 5 天賣超台股逾 5,100 億，新台幣貶到 32.9 以上。</span> <a class="term-see" href="../ntuc/interview.html#q33">完整說明 →</a></dd></div><div class="term-row"><dt>自然避險</dt><dd>兩種風險的方向相反，互相抵銷，不用額外成本。例如死亡率下降時壽險理賠減少、年金給付增加；外資撤出時台股跌、台幣貶，壽險公司的股票損失和匯兌利益互相抵銷。<span class="term-why">為什麼用：可以降低部分風險；但抵銷靠的是相關性，相關性會變，所以只能部分依賴，壓力測試要放兩邊一起虧的情境。</span> <a class="term-see" href="../ntuc/interview.html#q33">完整說明 →</a></dd></div><div class="term-row"><dt>壓力測試</dt><dd>直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。<span class="term-why">為什麼用：歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。</span></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>資本適足率</dt><dd>合格資本除以要求資本，衡量公司「承受壓力的能力」夠不夠。<span class="term-why">為什麼用：監理依比率高低採取不同措施。</span></dd></div></dl></details></article><article class="answer-card" id="q22"><div class="card-heading"><span class="question-number">台大財金丙組：風管×保險×統計 · 35</span><h2>如果進丙組，你想研究什麼？統計與衍生性的背景怎麼用上？</h2></div><div class="say-answer"><span class="answer-label">可以直接回答 · 先講結論，再講理由</span><p><strong>考官想確認：</strong>你的興趣是不是具體到可以變成一個研究問題，以及你知道要用什麼資料與方法。空泛的「我對保險有興趣」最扣分。</p>
 <p><strong>結論：</strong>我會用「問題 → 為什麼重要 → 資料 → 方法 → 預期結果」的順序講一個題目。以下三個方向都能直接用上統計與衍生性商品的訓練，選一個最貼近自己修課與專題經驗的講。</p>
 <ol>
 <li><strong>台灣<span class="term" tabindex="0" data-t="t133">長壽風險</span>與<span class="term" tabindex="0" data-t="t106">年金</span>定價：</strong>用內政部歷年<span class="term" tabindex="0" data-t="t136">生命表</span>估 <span class="term" tabindex="0" data-t="t139">Lee–Carter</span> 或 Cairns–Blake–Dowd 模型，模擬未來死亡率，計算年金與<span class="term" tabindex="0" data-t="t108">延壽年金</span>負債在<span class="term" tabindex="0" data-t="t134">死亡率改善</span>下的分配，並比較在 <span class="term" tabindex="0" data-t="t173">TW-ICS</span> 下需要多少長壽風險資本、<span class="term" tabindex="0" data-t="t140">長壽交換</span>能降低多少。方法是時間數列預測與<span class="term" tabindex="0" data-t="t021">蒙地卡羅</span>模擬。</li>
@@ -13585,4 +15338,4 @@ L 497.53 209.496
 <li><strong>「結果能給誰用？」</strong>保險公司的定價與 <span class="term" tabindex="0" data-t="t162">ALM</span>、監理機關評估開放新商品的影響、消費者理解商品的取捨。</li>
 </ul>
 <p><strong>提醒：</strong>實際經歷要依自己真正修過的課、做過的專題或實習回答；這裡的方向是框架，不是現成的經歷。若曾在銀行或其他實習接觸過授信、資產負債或資料分析，可以用來說明「我為什麼對保險負債的風險管理有興趣」。</p>
-<p>串聯：<a href="#q06">長壽風險與 Lee–Carter</a>、<a href="#q04">FIA 機制</a>、<a href="#q09">外溢保單的因果推論</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 22 個名詞</summary><dl><div class="term-row"><dt>長壽風險</dt><dd>對個人是「錢比命短」；對保險公司是整群年金保戶活得比定價假設久，要多付很多年。<span class="term-why">為什麼用：個別差異可以靠人數分散，但整體死亡率改善估錯是系統性風險，不會因人數多而消失。</span> <a class="term-see" href="../ntuc/interview.html#q01">完整說明 →</a></dd></div><div class="term-row"><dt>年金</dt><dd>用一筆或分期的保費，換取未來定期的給付。終身年金是「活著就一直領」。<span class="term-why">為什麼用：處理「活太久、錢用完」的長壽風險。</span></dd></div><div class="term-row"><dt>生命表</dt><dd>列出各年齡一年內死亡機率（q_x）的表。年金用的生命表死亡率比壽險用的低。<span class="term-why">為什麼用：所有壽險、年金定價與準備金的基礎。</span></dd></div><div class="term-row"><dt>Lee–Carter</dt><dd>預測死亡率的模型：把各年齡、各年度的對數死亡率拆成「年齡平均水準 + 年齡敏感度 × 時間指數 k_t」，再預測 k_t 怎麼往下走。<span class="term-why">為什麼用：能算出未來死亡率的機率分配，量化長壽風險。估計方法和 PCA 一樣，預測 k_t 用隨機漫步。</span> <a class="term-see" href="../ntuc/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>延壽年金</dt><dd>現在買，但要到很高的年齡（例如 80 或 85 歲）才開始領。<span class="term-why">為什麼用：很多人活不到起領年齡，所以保費很便宜，專門保高齡的尾端風險。</span> <a class="term-see" href="../ntuc/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>死亡率改善</dt><dd>同年齡的人，死亡率一年比一年低，平均壽命一直延長。<span class="term-why">為什麼用：年金定價若低估改善速度，就會多付；年金生命表會預留改善。</span></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>長壽交換</dt><dd>保險公司付「預期的年金給付」，換對方付「實際的年金給付」。保戶活得比預期久時，對方補差額。<span class="term-why">為什麼用：把長壽風險移轉給再保人或資本市場。</span></dd></div><div class="term-row"><dt>蒙地卡羅</dt><dd>用電腦隨機產生成千上萬條「可能的未來」，每條都算結果，再看結果的分配或平均。<span class="term-why">為什麼用：商品太複雜、公式算不出來時（例如保證商品、路徑相依），只能用模擬。</span><span class="term-eg">例：誤差大約與模擬次數的平方根成反比，要誤差減半需要四倍次數。</span></dd></div><div class="term-row"><dt>FIA</dt><dd>保本的年金，利息依股價指數的漲幅計算（打折或設上限），指數跌時利息為 0、本金不會減少。錢放在公司的一般帳戶。<span class="term-why">為什麼用：給怕虧本又想參與市場的人；公司用「債券＋買權」做出來。台灣金管會研議中、尚未開放。</span> <a class="term-see" href="../ntuc/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>保本</dt><dd>最差情況下也能拿回本金。FIA 靠買「到期剛好長回本金」的債券做到。<span class="term-why">為什麼用：吸引怕虧損的退休族群；金管會研議 FIA 的條件之一就是必須保本。</span></dd></div><div class="term-row"><dt>波動率</dt><dd>報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。<span class="term-why">為什麼用：選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。</span><span class="term-eg">例：年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。</span></dd></div><div class="term-row"><dt>參與率</dt><dd>指數漲幅中有多少比例計入保戶的利息。參與率 40%、指數漲 10%，保戶拿 4%。<span class="term-why">為什麼用：由「選擇權預算 ÷ 買權價格」決定：預算越多、選擇權越便宜，參與率越高。</span> <a class="term-see" href="../ntuc/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>上限</dt><dd>保戶最多能拿到的利率。cap 6%、指數漲 10%，保戶只拿 6%。<span class="term-why">為什麼用：有了上限，公司只要買「買權價差」，比買完整的買權便宜，才能在有限預算內給 100% 參與。</span> <a class="term-see" href="../ntuc/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>動態避險</dt><dd>隨著股價和時間變動，不斷調整持有的股票數量，讓部位維持對股價不敏感。<span class="term-why">為什麼用：保險公司賣出的長期保證買不到現成的選擇權，只能自己動態複製。</span> <a class="term-see" href="../ntuc/interview.html#q20">完整說明 →</a></dd></div><div class="term-row"><dt>選擇權</dt><dd>一種「權利但不是義務」的契約：在約定日期，可以用約定價格買（買權）或賣（賣權）某個資產。買方先付權利金。<span class="term-why">為什麼用：保險的很多保證（保本、最低給付）本質上就是選擇權，要用選擇權的方法定價。</span></dd></div><div class="term-row"><dt>外溢保單</dt><dd>保戶做到健康行為（步數、體檢、減重）就可以折減保費或增加保額的保單。<span class="term-why">為什麼用：希望改善健康、降低理賠；但要用統計方法分清「讓人變健康」和「只吸引到健康的人」。</span> <a class="term-see" href="../ntuc/interview.html#q09">完整說明 →</a></dd></div><div class="term-row"><dt>因果推論</dt><dd>分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。<span class="term-why">為什麼用：例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。</span> <a class="term-see" href="../ntuc/interview.html#q09">完整說明 →</a></dd></div><div class="term-row"><dt>差異中的差異</dt><dd>比較「處理組前後的變化」減去「對照組同期間的變化」，去掉兩組原本的差異與共同的時間趨勢。<span class="term-why">為什麼用：沒辦法做隨機實驗時，最常用的因果估計方法。前提是沒有處理的話兩組會同步變化（共同趨勢）。</span></dd></div><div class="term-row"><dt>傾向分數</dt><dd>每個人「會參加」的機率，用觀察得到的特徵估計，再讓分數相近的參加者與未參加者互相比較。<span class="term-why">為什麼用：讓比較的兩群人在可觀察的條件上相似。</span></dd></div><div class="term-row"><dt>利變年金</dt><dd>保單價值依「宣告利率」累積的年金，宣告利率會隨公司投資收益與市場利率調整，但有最低保證。<span class="term-why">為什麼用：台灣最主要的年金商品，公司與保戶共同承擔投資風險。</span></dd></div><div class="term-row"><dt>ALM</dt><dd>同時管理資產和負債，讓利率、匯率變動時兩邊的價值變動互相抵銷。<span class="term-why">為什麼用：保險公司的負債期限很長，資產沒配好，利率一動淨值就大幅變動。</span> <a class="term-see" href="../insurance/interview.html#q08">完整說明 →</a></dd></div></dl></details></article></main><script type="application/json" id="glossary-data">{"t000": {"n": "標準差", "w": "結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。", "y": "最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。", "e": "報酬一半 +10%、一半 −10%，平均 0，標準差 10%。", "s": ""}, "t001": {"n": "變異數", "w": "標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。", "y": "變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。", "e": "", "s": ""}, "t003": {"n": "相關係數", "w": "把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。", "y": "直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。", "e": "", "s": ""}, "t004": {"n": "波動率", "w": "報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。", "y": "選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。", "e": "年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。", "s": ""}, "t005": {"n": "分位數", "w": "把所有可能的結果由小排到大，第 95% 位置的那個值就是 95% 分位數。", "y": "VaR 就是損失分配的分位數，所以要先懂分位數才懂 VaR。", "e": "100 個情境排好，第 95 小的損失就是 95% 分位數。", "s": ""}, "t006": {"n": "損失分配", "w": "把「未來可能損失多少」和「各自的機率」畫成一張圖，橫軸是損失金額，縱軸是機率。", "y": "VaR、CTE、標準差都是從這張圖上讀出來的不同數字。", "e": "", "s": ""}, "t007": {"n": "信賴水準", "w": "VaR、CTE 設定的「有多保守」，例如 95%、99%、99.5%。越高代表看越罕見的壞情境。", "y": "保險監理常用一年 99.5%，意思是兩百年一遇的壞年。", "e": "", "s": ""}, "t008": {"n": "VaR", "w": "在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。", "y": "一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。", "e": "缺點是只說門檻、不說超過門檻後會賠多少。", "s": "../risk/interview.html#q03"}, "t009": {"n": "CTE", "w": "最差那一段情境的「平均損失」。95% CTE 就是最差 5% 的情境平均賠多少。ES（Expected Shortfall）、TVaR 是同一個概念的其他名字。", "y": "VaR 只告訴你門檻，CTE 告訴你「真的出事時平均多慘」，而且分散投資時一定不會變大（滿足次可加性）。", "e": "最差 5% 的損失是 10、20、30、40、50，CTE = 30。", "s": "../risk/interview.html#q03"}, "t010": {"n": "尾部", "w": "分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。", "y": "風險管理最在意的就是尾部，因為大災難都在那裡。", "e": "", "s": ""}, "t011": {"n": "厚尾", "w": "極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。", "y": "用常態假設會低估 99.5% 這種高分位數，資本就算少了。", "e": "", "s": "../ntuc/interview.html#q13"}, "t012": {"n": "偏態", "w": "分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。", "y": "右偏的損失，平均數會被少數大值拉高，用常態近似會失準。", "e": "", "s": ""}, "t013": {"n": "峰態", "w": "衡量尾巴有多厚。常態分配的峰態是 3，大於 3 表示極端值較多。", "y": "快速檢查資料是否厚尾。", "e": "", "s": ""}, "t014": {"n": "次可加性", "w": "兩個部位合起來的風險，不應該大於各自風險的加總，也就是「分散不會增加風險」。", "y": "好的風險指標要獎勵分散。VaR 有時違反這點，CTE 一定滿足，所以 CTE 被稱為一致性風險量測。", "e": "", "s": "../risk/interview.html#q03"}, "t016": {"n": "壓力測試", "w": "直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。", "y": "歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。", "e": "", "s": ""}, "t017": {"n": "情境分析", "w": "設定幾種可能的未來（基本、樂觀、悲觀），各自計算結果。", "y": "比單一數字更能看出結果對假設多敏感。", "e": "", "s": ""}, "t018": {"n": "回測", "w": "拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。", "y": "檢查模型是不是在低估風險。", "e": "", "s": "../ntuc/interview.html#q14"}, "t019": {"n": "歷史模擬法", "w": "直接把過去每一天的市場變動，套到今天的部位上，得到一堆「如果重演」的損益，再排序找 VaR。", "y": "不用假設分配，簡單直觀。缺點是過去沒發生的災難就看不到。", "e": "", "s": ""}, "t021": {"n": "蒙地卡羅", "w": "用電腦隨機產生成千上萬條「可能的未來」，每條都算結果，再看結果的分配或平均。", "y": "商品太複雜、公式算不出來時（例如保證商品、路徑相依），只能用模擬。", "e": "誤差大約與模擬次數的平方根成反比，要誤差減半需要四倍次數。", "s": ""}, "t022": {"n": "市場風險", "w": "利率、匯率、股價、信用利差等市場價格變動造成的損失。", "y": "保險公司資產大多是債券與股票，壽險負債又對利率敏感，是最大的風險來源之一。", "e": "", "s": ""}, "t023": {"n": "信用風險", "w": "借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。", "y": "保險公司持有大量公司債，信用風險直接影響資產價值。", "e": "", "s": "../risk/interview.html#q14"}, "t027": {"n": "A/E 比率", "w": "實際發生數（Actual）除以依假設預期的數（Expected）。例如實際死亡 90 人、生命表預期 100 人，A/E = 90%。", "y": "一眼看出經驗比假設好還是壞；長期偏離就要調整定價或準備金。", "e": "", "s": ""}, "t033": {"n": "系統性風險", "w": "整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。", "y": "CAPM 說只有系統性風險會被市場補償報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t035": {"n": "分散", "w": "持有多種不完全同步的資產或保單，讓個別的好壞互相抵銷。", "y": "在不降低平均報酬的情況下降低風險。相關係數越低，分散效果越大。", "e": "", "s": ""}, "t043": {"n": "效用函數", "w": "把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。", "y": "用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。", "e": "", "s": "../risk/interview.html#q06"}, "t044": {"n": "期望效用", "w": "先把每個結果換成效用，再按機率平均。", "y": "風險趨避的人比較的是期望效用，所以會願意付錢買保險。", "e": "各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。", "s": ""}, "t045": {"n": "邊際效用", "w": "多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。", "y": "邊際效用遞減（越來越小）就是風險趨避的來源。", "e": "", "s": ""}, "t047": {"n": "風險趨避", "w": "同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。", "y": "這是人願意買保險、願意付風險貼水的原因。", "e": "", "s": "../ntuc/interview.html#q17"}, "t048": {"n": "確定等值", "w": "一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。", "y": "用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。", "e": "各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。", "s": "../risk/interview.html#q05"}, "t049": {"n": "風險貼水", "w": "期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。", "y": "風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。", "e": "平均 250、確定等值 225，風險貼水 = 25。", "s": "../risk/interview.html#q05"}, "t050": {"n": "Arrow–Pratt 係數", "w": "衡量風險趨避強弱的公式，絕對風險趨避 = −u''/u'（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。", "y": "除以 u' 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。", "e": "", "s": "../risk/interview.html#q07"}, "t053": {"n": "Mossin 定理", "w": "保費如果比期望損失貴（有附加費用），風險趨避者最適的選擇是「部分保險」，不會買全額。", "y": "解釋為什麼現實中人會選自負額、共保。", "e": "", "s": "../ntuc/interview.html#q17"}, "t054": {"n": "選擇權", "w": "一種「權利但不是義務」的契約：在約定日期，可以用約定價格買（買權）或賣（賣權）某個資產。買方先付權利金。", "y": "保險的很多保證（保本、最低給付）本質上就是選擇權，要用選擇權的方法定價。", "e": "", "s": ""}, "t055": {"n": "買權", "w": "可以用履約價 K「買」標的的權利。到期股價高於 K 才會用，賺 S−K；低於 K 就放棄，最多損失權利金。", "y": "看漲時用；FIA 就是拿利息去買指數的買權。", "e": "K=100，到期股價 120，買權值 20；股價 80，買權值 0。", "s": ""}, "t056": {"n": "賣權", "w": "可以用履約價 K「賣」標的的權利。到期價格低於 K 才會用，賺 K−S。", "y": "像跌價保險；保險公司的最低保證就是賣出一個賣權給保戶。", "e": "K=100，到期 70，賣權值 30。", "s": ""}, "t057": {"n": "履約價", "w": "選擇權約定的買賣價格，記作 K。", "y": "決定選擇權什麼時候有價值；保證商品的「保證金額」就是履約價。", "e": "", "s": ""}, "t058": {"n": "權利金", "w": "買選擇權時付給賣方的價格。", "y": "買方最大損失就是權利金；賣方收權利金，但承擔可能很大的損失。", "e": "", "s": ""}, "t059": {"n": "價平", "w": "履約價等於目前價格的選擇權，例如股價 100、K = 100。", "y": "價平選擇權對波動率最敏感，常用來報價隱含波動率。", "e": "", "s": ""}, "t061": {"n": "歐式選擇權", "w": "只能在到期日履約的選擇權。", "y": "B–S 公式與平價關係都是對歐式選擇權推的。", "e": "", "s": ""}, "t066": {"n": "複製", "w": "用股票和借錢（或存錢）組合出一個部位，讓它在每種情況下的付款都和選擇權一樣。", "y": "複製的成本就是選擇權的價格，而且這個價格和大家猜股票會漲多少無關。", "e": "", "s": "../derivatives/interview.html#q16"}, "t068": {"n": "Black–Scholes", "w": "計算歐式選擇權價格的公式，只需要五個輸入：股價、履約價、到期時間、無風險利率、波動率。", "y": "最經典的選擇權定價模型，也產生了 Delta、Vega 這些避險語言。", "e": "", "s": "../derivatives/interview.html#q13"}, "t070": {"n": "風險中立機率", "w": "定價時用的「假想機率」，在這個機率下，所有資產平均只賺無風險利率。它不是真實的上漲機率，只是把「複製成本」寫成「折現期望值」時剛好出現的權重。", "y": "讓定價可以寫成「用無風險利率折現的平均付款」，方便計算；定價保證商品時要用它，算資本時才用真實世界機率。", "e": "", "s": "../derivatives/interview.html#q16"}, "t071": {"n": "漂移", "w": "股價模型中「平均會往哪個方向走」的部分，也就是預期報酬率 μ。", "y": "B–S 的推導中，持有適量股票避險後，漂移項會抵銷，所以選擇權價格和預期報酬無關。", "e": "", "s": "../derivatives/interview.html#q05"}, "t074": {"n": "隨機漫步", "w": "每一步隨機往前或往後，累加起來。今天的位置＝昨天＋隨機一步。", "y": "最簡單的價格模型；Lee–Carter 的死亡率指數也用帶趨勢的隨機漫步預測。", "e": "", "s": ""}, "t078": {"n": "Delta", "w": "標的價格動 1 元，選擇權價格動多少。買權 Delta 介於 0 和 1。", "y": "避險時持有 Delta 股股票，就能抵銷小幅股價變動的影響（Delta 避險）。", "e": "Delta 0.6，股價漲 1 元，買權約漲 0.6 元。", "s": "../ntuc/interview.html#q20"}, "t079": {"n": "Gamma", "w": "Delta 本身變化的速度，也就是價格曲線「有多彎」。Gamma 大，股價一動 Delta 就變很多，避險要常常調整。", "y": "Delta 避險只抓直線，Gamma 是彎曲造成的誤差；賣選擇權的人（例如賣保證的保險公司）承擔負 Gamma，大波動時會虧。", "e": "", "s": "../ntuc/interview.html#q20"}, "t080": {"n": "Vega", "w": "波動率上升 1 個百分點，選擇權價格變多少。", "y": "長天期保證對波動率非常敏感，波動率一飆高，保證的價值（公司的負債）就大增。", "e": "Vega 0.4，波動率從 20% 升到 21%，選擇權約貴 0.4。", "s": ""}, "t082": {"n": "Rho", "w": "利率變動 1 個百分點，選擇權價格變多少。", "y": "保證商品期間很長，對利率特別敏感，利率下降時保證變貴。", "e": "", "s": ""}, "t085": {"n": "動態避險", "w": "隨著股價和時間變動，不斷調整持有的股票數量，讓部位維持對股價不敏感。", "y": "保險公司賣出的長期保證買不到現成的選擇權，只能自己動態複製。", "e": "", "s": "../ntuc/interview.html#q20"}, "t086": {"n": "再平衡", "w": "避險部位偏離目標時，重新調整回來。", "y": "調整越頻繁避險越準，但交易成本越高。", "e": "", "s": ""}, "t087": {"n": "避險誤差", "w": "避險後仍然剩下的損益波動。", "y": "來自離散調整、波動率估錯、基差與保戶行為，所以避險不等於零風險。", "e": "", "s": ""}, "t090": {"n": "買權價差", "w": "買一個低履約價的買權，同時賣一個高履約價的買權。成本比單買一個買權低，但獲利有上限。", "y": "FIA 的「上限 cap」就是用買權價差做出來的。", "e": "", "s": "../derivatives/interview.html#q15"}, "t092": {"n": "期貨", "w": "約定未來以固定價格買賣某資產的標準化契約，在交易所交易、每天結算盈虧。", "y": "避險成本低、流動性好；保險公司用公債期貨調整利率風險。", "e": "", "s": ""}, "t093": {"n": "遠期", "w": "和期貨一樣約定未來價格，但是雙方私下訂的客製契約，到期才結算。", "y": "外匯避險最常用（遠期外匯）。", "e": "", "s": ""}, "t096": {"n": "保證金", "w": "交易期貨或衍生品時存放、用來擔保履約的錢或資產。", "y": "市場大動時要追繳，避險部位也可能造成現金需求。", "e": "", "s": ""}, "t097": {"n": "基差", "w": "避險工具和真正要避險的東西沒有完全一起動的差距。", "y": "例如用 S&P 500 期貨避保戶投資的基金、用全國死亡率避自家保戶死亡率，都會剩下基差。", "e": "", "s": ""}, "t098": {"n": "最小變異避險比率", "w": "讓避險後波動最小的避險數量，等於現貨與期貨的共變異數除以期貨變異數。", "y": "現貨和期貨不完全一樣，所以通常不是一比一。", "e": "", "s": ""}, "t099": {"n": "利率交換", "w": "雙方交換利息：一方付固定利率，一方付浮動利率，本金不交換。", "y": "收固定、付浮動會增加資產的利率敏感度（拉長 duration），壽險公司用來補 duration 缺口。", "e": "", "s": ""}, "t102": {"n": "換匯", "w": "今天用 A 貨幣換 B 貨幣，約定未來再換回來；換匯換利還會交換期間利息。", "y": "壽險公司用來避美元資產的匯率風險。", "e": "", "s": ""}, "t105": {"n": "解約權", "w": "保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。", "y": "升息時解約增加，公司可能被迫賣跌價的債券付錢。", "e": "", "s": ""}, "t106": {"n": "年金", "w": "用一筆或分期的保費，換取未來定期的給付。終身年金是「活著就一直領」。", "y": "處理「活太久、錢用完」的長壽風險。", "e": "", "s": ""}, "t107": {"n": "終身年金", "w": "開始給付後，只要被保險人活著就持續給付到過世。立即年金是買了馬上開始領。", "y": "唯一能直接保證「活多久領多久」的商品。", "e": "", "s": ""}, "t108": {"n": "延壽年金", "w": "現在買，但要到很高的年齡（例如 80 或 85 歲）才開始領。", "y": "很多人活不到起領年齡，所以保費很便宜，專門保高齡的尾端風險。", "e": "", "s": "../ntuc/interview.html#q07"}, "t109": {"n": "強化年金", "w": "健康較差（例如吸菸、慢性病）的人可以拿到較高年金率的年金。", "y": "對年金公司來說預期壽命短是「好風險」，用核保讓價格更貼近個人風險。", "e": "", "s": "../ntuc/interview.html#q07"}, "t110": {"n": "傳統年金", "w": "依「預定利率」計算的年金，買的時候就知道未來領多少。", "y": "給付確定，但投資風險全在公司；利率低時保費很貴。", "e": "", "s": ""}, "t111": {"n": "利變年金", "w": "保單價值依「宣告利率」累積的年金，宣告利率會隨公司投資收益與市場利率調整，但有最低保證。", "y": "台灣最主要的年金商品，公司與保戶共同承擔投資風險。", "e": "", "s": ""}, "t112": {"n": "宣告利率", "w": "利變型商品每月或每年公布、用來累積保單價值的利率。", "y": "讓保單收益能跟著市場利率調整；監理規定不得高於區隔資產近 24 個月平均報酬率加 2 碼。", "e": "", "s": ""}, "t113": {"n": "預定利率", "w": "定價時假設保費可以賺到的利率，用來把未來給付折現算保費。", "y": "預定利率越高，保費越便宜，但公司越可能面臨利差損。", "e": "", "s": ""}, "t114": {"n": "最低保證利率", "w": "契約保證的最低累積利率或最低給付，市場再差也不能低於它。", "y": "這是公司賣出的一個選擇權，利率低時成本很高。", "e": "", "s": ""}, "t115": {"n": "變額年金", "w": "保費放在分離帳戶投資基金，帳戶價值和年金金額跟著投資表現變動，投資風險由保戶承擔。", "y": "報酬潛力高；國外常加 GMxB 保證，讓保戶不怕大跌。", "e": "", "s": ""}, "t116": {"n": "分離帳戶", "w": "和公司自己資產分開管理的帳戶，裡面的錢屬於保戶、跟著保戶選的標的漲跌。", "y": "投資型保單與變額年金用分離帳戶，投資風險在保戶。", "e": "", "s": ""}, "t117": {"n": "一般帳戶", "w": "保險公司自己的資產池，由公司決定怎麼投資，承擔投資結果。", "y": "傳統、利變、FIA 商品的錢都在一般帳戶，所以公司要負責保證。", "e": "", "s": ""}, "t118": {"n": "投資型保單", "w": "保障加上分離帳戶的投資，帳戶價值隨保戶選的標的變動。", "y": "保戶承擔投資風險，公司收保險成本與管理費。", "e": "", "s": "../insurance/interview.html#q03"}, "t119": {"n": "GMxB", "w": "在投資型保單或變額年金上加的「最低給付保證」的總稱，x 代表不同種類（D 身故、A 累積、I 年金化、W 提領、LW 終身提領）。", "y": "讓保戶可以參與市場、又不怕大跌；對公司來說是賣出賣權，要定價和避險。台灣現在只能新設計 GMDB。", "e": "", "s": "../ntuc/interview.html#q02"}, "t120": {"n": "GMDB", "w": "Guaranteed Minimum Death Benefit，身故時至少給付保證金額（例如所繳保費），即使帳戶已經跌到更低。", "y": "保障家人；台灣目前附保證給付只能設計這一種，且不得高於所繳保費。", "e": "", "s": ""}, "t121": {"n": "GMAB", "w": "期滿時帳戶價值至少有保證金額，不足由公司補。", "y": "退休前的保本；等於公司賣給保戶一個到期日為期滿日的賣權。", "e": "", "s": ""}, "t122": {"n": "GMIB", "w": "年金化時，保證可以轉換成至少某個金額的年金。", "y": "保障退休後每期能領多少。", "e": "", "s": ""}, "t123": {"n": "GMWB", "w": "在約定期間內，每期保證可以提領一定金額，直到領完保證總額，即使帳戶已經用完。", "y": "讓保戶退休時有穩定現金流。", "e": "", "s": ""}, "t124": {"n": "GLWB", "w": "GMWB 的終身版：活多久就保證能提領多久，帳戶用完後由公司繼續付。", "y": "直接處理長壽風險，但同時把市場風險和長壽風險丟給公司，最難避險。", "e": "", "s": "../ntuc/interview.html#q03"}, "t125": {"n": "FIA", "w": "保本的年金，利息依股價指數的漲幅計算（打折或設上限），指數跌時利息為 0、本金不會減少。錢放在公司的一般帳戶。", "y": "給怕虧本又想參與市場的人；公司用「債券＋買權」做出來。台灣金管會研議中、尚未開放。", "e": "", "s": "../ntuc/interview.html#q04"}, "t128": {"n": "參與率", "w": "指數漲幅中有多少比例計入保戶的利息。參與率 40%、指數漲 10%，保戶拿 4%。", "y": "由「選擇權預算 ÷ 買權價格」決定：預算越多、選擇權越便宜，參與率越高。", "e": "", "s": "../ntuc/interview.html#q04"}, "t129": {"n": "上限", "w": "保戶最多能拿到的利率。cap 6%、指數漲 10%，保戶只拿 6%。", "y": "有了上限，公司只要買「買權價差」，比買完整的買權便宜，才能在有限預算內給 100% 參與。", "e": "", "s": "../ntuc/interview.html#q04"}, "t131": {"n": "選擇權預算", "w": "FIA 保費中，扣掉「為了保本買債券」和公司費用後剩下的錢，用來買指數選擇權。", "y": "預算多寡決定保戶能分到多少上漲，所以利率越高（債券越便宜），FIA 越有吸引力。", "e": "", "s": "../ntuc/interview.html#q04"}, "t132": {"n": "保本", "w": "最差情況下也能拿回本金。FIA 靠買「到期剛好長回本金」的債券做到。", "y": "吸引怕虧損的退休族群；金管會研議 FIA 的條件之一就是必須保本。", "e": "", "s": ""}, "t133": {"n": "長壽風險", "w": "對個人是「錢比命短」；對保險公司是整群年金保戶活得比定價假設久，要多付很多年。", "y": "個別差異可以靠人數分散，但整體死亡率改善估錯是系統性風險，不會因人數多而消失。", "e": "", "s": "../ntuc/interview.html#q01"}, "t134": {"n": "死亡率改善", "w": "同年齡的人，死亡率一年比一年低，平均壽命一直延長。", "y": "年金定價若低估改善速度，就會多付；年金生命表會預留改善。", "e": "", "s": ""}, "t135": {"n": "死亡率貼水", "w": "年金池中先過世的人沒領完的錢，分給還活著的人，讓活著的人拿到比自己投資更高的報酬。", "y": "解釋為什麼年金能用較少的錢保障長壽；年紀越大，這份貼水越大。", "e": "85 歲一年死亡率 12%、利率 3%，存活者報酬約 1.03/0.88−1 ≈ 17%。", "s": ""}, "t136": {"n": "生命表", "w": "列出各年齡一年內死亡機率（q_x）的表。年金用的生命表死亡率比壽險用的低。", "y": "所有壽險、年金定價與準備金的基礎。", "e": "", "s": ""}, "t137": {"n": "死亡力", "w": "某一瞬間的死亡速率，記作 μ_x，統計上就是「危險函數」。", "y": "死亡力積分後可以算存活機率；最大概似估計是死亡數除以曝險人年。", "e": "", "s": "../ntuc/interview.html#q16"}, "t138": {"n": "Gompertz", "w": "假設死亡力隨年齡呈指數成長的模型：μ_x = B·c^x。", "y": "取對數後是一條直線，可以平滑生命表並外推高齡。", "e": "", "s": ""}, "t139": {"n": "Lee–Carter", "w": "預測死亡率的模型：把各年齡、各年度的對數死亡率拆成「年齡平均水準 + 年齡敏感度 × 時間指數 k_t」，再預測 k_t 怎麼往下走。", "y": "能算出未來死亡率的機率分配，量化長壽風險。估計方法和 PCA 一樣，預測 k_t 用隨機漫步。", "e": "", "s": "../ntuc/interview.html#q06"}, "t140": {"n": "長壽交換", "w": "保險公司付「預期的年金給付」，換對方付「實際的年金給付」。保戶活得比預期久時，對方補差額。", "y": "把長壽風險移轉給再保人或資本市場。", "e": "", "s": ""}, "t141": {"n": "自然避險", "w": "公司內兩種業務的風險方向相反，互相抵銷。例如死亡率下降時壽險理賠減少、年金給付增加。", "y": "不用額外成本就能降低部分風險；但兩邊年齡、金額不同，只能部分抵銷。", "e": "", "s": ""}, "t142": {"n": "再保險", "w": "保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。", "y": "限制大損失、穩定盈餘、增加承保能量、降低資本需求。", "e": "", "s": "../insurance/interview.html#q15"}, "t145": {"n": "巨災債券", "w": "投資人買債券、領高票息；約定的巨災（如大地震）發生時，本金被拿去賠保險公司。", "y": "把保險業承擔不了的巨災風險轉給資本市場。", "e": "", "s": "../insurance/interview.html#q16"}, "t147": {"n": "準備金", "w": "保險公司為了未來要付給保戶的錢，現在先在帳上提列的負債。", "y": "保費收進來不等於賺到，大部分要留著準備未來給付。", "e": "", "s": ""}, "t148": {"n": "逆選擇", "w": "投保前，高風險的人比較想買保險，而公司分不出來，結果買保險的人平均比較危險。", "y": "若用平均費率，低風險者會退出、費率越來越高（死亡螺旋）。解法是核保、篩選、強制投保。", "e": "", "s": "../ntuc/interview.html#q18"}, "t149": {"n": "道德風險", "w": "投保後，因為損失有人分擔，人的行為改變（變得不小心、過度使用醫療、甚至詐欺）。", "y": "和逆選擇時點不同：一個在簽約前，一個在簽約後。解法是自負額、共保、理賠審核。", "e": "", "s": "../ntuc/interview.html#q18"}, "t151": {"n": "篩選", "w": "資訊少的一方（保險公司）設計不同方案，讓對方用選擇透露自己的風險類型。", "y": "例如高自負額低保費 vs 低自負額高保費，低風險的人會選前者。", "e": "", "s": ""}, "t152": {"n": "訊號", "w": "資訊多的一方（保戶）主動提供可信的資訊證明自己是低風險，例如體檢報告、良好駕駛紀錄。", "y": "解決逆選擇的另一種方式，和篩選方向相反。", "e": "", "s": ""}, "t153": {"n": "自負額", "w": "損失中先由保戶自己負擔的固定金額，超過的部分才由保險賠。", "y": "保留保戶的防損誘因（對付道德風險），也能做成選單篩選風險類型。", "e": "", "s": ""}, "t154": {"n": "共保", "w": "損失按比例由保戶和保險公司共同負擔，例如保戶自付 20%。", "y": "讓保戶在乎花費，減少過度使用。", "e": "", "s": ""}, "t155": {"n": "核保", "w": "保險公司審查投保人的風險，決定接不接受、用什麼費率。", "y": "防止逆選擇，讓保費反映風險。", "e": "", "s": ""}, "t156": {"n": "經驗費率", "w": "依保戶過去的理賠紀錄調整下一期保費，沒出險就減費。", "y": "鼓勵小心，也讓價格越來越貼近個人風險。", "e": "", "s": ""}, "t157": {"n": "外溢保單", "w": "保戶做到健康行為（步數、體檢、減重）就可以折減保費或增加保額的保單。", "y": "希望改善健康、降低理賠；但要用統計方法分清「讓人變健康」和「只吸引到健康的人」。", "e": "", "s": "../ntuc/interview.html#q09"}, "t158": {"n": "長照險", "w": "被保險人進入需要長期照顧的狀態（失能或失智）時給付。類長照依特定疾病、失能扶助依失能等級給付。", "y": "老化社會的重要保障；定價要估「進入失能的機率」和「失能多久」。", "e": "", "s": "../ntuc/interview.html#q08"}, "t159": {"n": "ADL", "w": "Activities of Daily Living，例如進食、移位、如廁、沐浴、平地行動、更衣。無法自理的項數用來判定失能。", "y": "讓長照理賠有客觀標準，降低道德風險與爭議。", "e": "", "s": ""}, "t160": {"n": "多狀態模型", "w": "把人分成幾個狀態（健康、失能、死亡），估每年從一個狀態轉到另一個的機率，用矩陣連乘預測未來。", "y": "長照、失能險的定價工具。", "e": "", "s": ""}, "t161": {"n": "三差", "w": "保險公司三種利潤來源：死差（實際理賠比假設少）、費差（實際費用比假設少）、利差（投資報酬比保單成本高）。利差損就是投資報酬不夠付保單保證的利率。", "y": "分析保險公司賺錢或虧錢來自哪裡。台灣過去高預定利率的保單在低利率時期造成利差損。", "e": "", "s": ""}, "t162": {"n": "ALM", "w": "同時管理資產和負債，讓利率、匯率變動時兩邊的價值變動互相抵銷。", "y": "保險公司的負債期限很長，資產沒配好，利率一動淨值就大幅變動。", "e": "", "s": "../insurance/interview.html#q08"}, "t163": {"n": "Duration", "w": "兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。", "y": "衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。", "e": "", "s": "../insurance/interview.html#q07"}, "t168": {"n": "IFRS 17", "w": "保險合約的國際會計準則，台灣 2026 年起實施。用現時假設衡量保險負債，未賺的利潤放在 CSM 逐年認列。", "y": "讓保險公司的獲利來源與負債價值更透明、可比較。", "e": "", "s": "../insurance/interview.html#q04"}, "t169": {"n": "CSM", "w": "Contractual Service Margin，保單預期會賺、但還沒提供服務所以還不能認列的利潤，放在負債裡，隨著服務期間逐年釋放成利潤。", "y": "避免簽約當天就認列全部利潤；新契約 CSM 也是衡量商品價值的指標。", "e": "", "s": ""}, "t171": {"n": "GMM、PAA、VFA", "w": "IFRS 17 的三種衡量方法。GMM 是一般模型；PAA 是給短期合約（如一年期產險）的簡化法；VFA 是給直接參與型合約（例如投資型保單）的方法。", "y": "不同性質的合約用不同衡量方式。", "e": "", "s": ""}, "t173": {"n": "TW-ICS", "w": "台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。", "y": "確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。", "e": "", "s": "../insurance/interview.html#q04"}, "t174": {"n": "RBC", "w": "舊制的資本適足率，自有資本 ÷ 風險資本，風險資本用「暴險 × 係數」計算，門檻 200%。", "y": "TW-ICS 實施前的監理標準，和新制不能直接比。", "e": "", "s": "../insurance/interview.html#q06"}, "t175": {"n": "資本適足率", "w": "合格資本除以要求資本，衡量公司「承受壓力的能力」夠不夠。", "y": "監理依比率高低採取不同措施。", "e": "", "s": ""}, "t177": {"n": "純保費", "w": "只用來付期望理賠的保費，等於理賠機率 × 理賠金額。", "y": "保費的基礎，再加上附加費用才是實際保費。", "e": "", "s": ""}, "t178": {"n": "安全附加", "w": "在純保費之外多收的部分，用來支付費用、利潤，以及「實際理賠高於平均」的風險。", "y": "靠中央極限定理可以算出要附加多少，保戶越多，每人需要的附加越少。", "e": "", "s": "../ntuc/interview.html#q10"}, "t179": {"n": "風險彙集", "w": "一群面對類似風險的人，把各自不確定的大損失放在一起按約定分攤；每個人用確定的小額分攤，換掉不確定的大損失。", "y": "保險能運作的根本原因：每人分攤金額的標準差按 1÷√人數縮小。", "e": "每人 1% 機率損失 100 萬：自己承擔不是 0 就是 100 萬；1 萬人分攤，每人幾乎都付 1 萬左右。", "s": "../ntuc/interview.html#q28"}, "t180": {"n": "大數法則", "w": "同樣的隨機事件重複很多次、彼此獨立時，平均會越來越接近期望值。它保證比例穩定，不保證次數會扳回來。", "y": "保戶夠多時，每人平均理賠會接近期望值，所以公司可以用期望損失定價。前提是風險彼此獨立、期望值存在且不一直改變。", "e": "丟 10 次硬幣正面比例可能在 20%～80%；丟 1 萬次幾乎都在 49%～51%。", "s": "../ntuc/interview.html#q27"}, "t181": {"n": "中央極限定理", "w": "不管原本分配長怎樣（只要有變異數），很多個獨立值的平均會接近常態分配，而且波動按 1/√n 縮小。", "y": "讓我們能算標準誤、信賴區間，也能算保險公司需要多少安全附加與資本。", "e": "", "s": "../statistics/interview.html#q02"}, "t182": {"n": "信賴度理論", "w": "資料少時，費率＝Z × 自己的經驗＋(1−Z) × 整體經驗。資料越多，Z 越接近 1，越相信自己的經驗。", "y": "小團體的經驗波動太大，直接用會定錯價。", "e": "", "s": "../ntuc/interview.html#q12"}, "t184": {"n": "樣本", "w": "實際觀察到的一部分資料。", "y": "用樣本算出的數字（估計量）來推估母體。", "e": "", "s": ""}, "t185": {"n": "估計量", "w": "用樣本算母體參數的規則，例如「樣本平均」是估計母體平均的估計量。", "y": "換一批樣本結果就不同，所以估計量本身是隨機的、有分配。", "e": "", "s": ""}, "t187": {"n": "標準誤", "w": "估計量的標準差。樣本平均的標準誤是 σ/√n。", "y": "告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。", "e": "個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。", "s": ""}, "t188": {"n": "信賴區間", "w": "估計值加減約 2 個標準誤的範圍。95% 信賴區間是指：重複抽樣很多次，約 95% 的區間會包住真值。", "y": "比只報一個數字更能表達不確定性。", "e": "", "s": ""}, "t189": {"n": "p 值", "w": "假設「其實沒有效果」（虛無假設）成立時，看到至少和目前一樣極端結果的機率。", "y": "p 值很小代表資料不太像只是運氣。它不是「虛無假設為真的機率」。", "e": "", "s": "../statistics/interview.html#q04"}, "t192": {"n": "檢定力", "w": "真的有效果時，檢定能抓到它的機率。", "y": "樣本太少時檢定力低，有問題的模型也可能通過（例如 VaR 回測）。", "e": "", "s": ""}, "t193": {"n": "第一型與第二型錯誤", "w": "第一型是「其實沒效果卻說有」，第二型是「其實有效果卻說沒有」。", "y": "兩者互相取捨；風險管理中第二型錯誤常常更危險（沒發現模型低估風險）。", "e": "", "s": ""}, "t194": {"n": "自由度", "w": "可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。", "y": "決定 t、卡方分配的形狀。", "e": "", "s": ""}, "t195": {"n": "t 分配", "w": "形狀像常態但尾巴比較厚的分配。自由度越小尾巴越厚，自由度大時接近常態。", "y": "母體標準差未知時檢定平均數；也用來描述厚尾的報酬或損失。", "e": "", "s": "../statistics/interview.html#q03"}, "t196": {"n": "卡方分配", "w": "常態變數平方加總的分配，只有正值、右偏。", "y": "檢定變異數、適合度，以及 VaR 回測的 Kupiec 檢定。", "e": "", "s": ""}, "t200": {"n": "均方誤差", "w": "估計誤差平方的平均，等於變異數＋偏誤的平方。", "y": "同時考慮準不準（偏誤）和穩不穩（變異），有時略有偏但很穩的估計量更好。", "e": "", "s": ""}, "t201": {"n": "最大概似估計", "w": "選一組參數，讓「觀察到目前這些資料」的機率最大。", "y": "最通用的估計方法，大樣本下性質很好；GLM、死亡率估計都用它。", "e": "Poisson 下死亡率的 MLE = 死亡數 ÷ 曝險人年。", "s": ""}, "t202": {"n": "OLS", "w": "選回歸係數讓「實際值和預測值差距的平方和」最小。", "y": "最基本的回歸方法；誤差常態時和最大概似一樣。", "e": "", "s": ""}, "t203": {"n": "GLM", "w": "回歸的推廣：結果可以是次數（Poisson）、金額（Gamma）、是否（Logistic），透過連結函數連到解釋變數。", "y": "保險定價的標準工具，係數取指數就是費率相對數。", "e": "", "s": "../ntuc/interview.html#q11"}, "t204": {"n": "Poisson 分配", "w": "描述「一段期間發生幾次」的分配，平均等於變異數。", "y": "理賠次數、死亡人數的標準模型。", "e": "", "s": ""}, "t205": {"n": "Offset", "w": "曝險量（有效保單年數、人年）。在 GLM 中以 log(曝險) 放進模型、係數固定為 1，讓模型比的是「每單位曝險的次數」。", "y": "保了半年和保一年的人理賠機會不同，要先換成同樣的單位。", "e": "", "s": ""}, "t206": {"n": "過度分散", "w": "資料的變異數比 Poisson 預期的大。", "y": "遇到時改用負二項分配，否則標準誤會低估。", "e": "", "s": ""}, "t207": {"n": "樣本外", "w": "模型用一段資料估計（樣本內），再拿沒用過的資料檢驗（樣本外）。", "y": "避免模型只是記住了樣本的雜訊（過度配適）。", "e": "", "s": ""}, "t210": {"n": "貝氏", "w": "先有一個看法（先驗），看到資料後更新成新的看法（後驗）。", "y": "資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。", "e": "", "s": ""}, "t211": {"n": "收縮估計", "w": "把估計值往整體平均「拉回」一點，用一點偏誤換大幅降低變異。", "y": "小樣本時讓均方誤差變小。", "e": "", "s": ""}, "t212": {"n": "極值理論", "w": "專門研究極端值的統計理論。只拿超過高門檻的資料，配一般化柏拉圖分配（GPD）來估很高的分位數。", "y": "估 99.5%、99.9% 這種罕見損失時，比用常態準。", "e": "", "s": "../ntuc/interview.html#q13"}, "t213": {"n": "QQ 圖", "w": "把資料的分位數和某個理論分配（例如常態）的分位數畫在一起，越接近直線越符合。", "y": "兩端彎離直線就表示厚尾。", "e": "", "s": ""}, "t214": {"n": "Kupiec 檢定", "w": "檢定「實際例外次數的比例」是不是和 VaR 宣稱的機率一致，用概似比統計量對照卡方分配。", "y": "VaR 回測的標準方法。", "e": "", "s": "../ntuc/interview.html#q14"}, "t215": {"n": "二項分配", "w": "做 n 次獨立試驗、每次成功機率 p，成功次數的分配。", "y": "VaR 正確時，250 天中超過 VaR 的天數服從 Binomial(250, 1%)，平均 2.5 次。", "e": "", "s": ""}, "t216": {"n": "Copula", "w": "把「每個風險自己的分配」和「風險之間怎麼一起動」分開描述的工具。", "y": "可以描述「平常不太相關、極端時一起崩」的尾部相依，相關係數做不到。", "e": "", "s": "../ntuc/interview.html#q15"}, "t217": {"n": "尾部相依", "w": "一個風險出現極端值時，另一個也出現極端值的機率。", "y": "常態假設的尾部相依是零，會低估危機時同時大損失的機率。", "e": "", "s": ""}, "t218": {"n": "因果推論", "w": "分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。", "y": "例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。", "e": "", "s": "../ntuc/interview.html#q09"}, "t219": {"n": "差異中的差異", "w": "比較「處理組前後的變化」減去「對照組同期間的變化」，去掉兩組原本的差異與共同的時間趨勢。", "y": "沒辦法做隨機實驗時，最常用的因果估計方法。前提是沒有處理的話兩組會同步變化（共同趨勢）。", "e": "", "s": ""}, "t220": {"n": "傾向分數", "w": "每個人「會參加」的機率，用觀察得到的特徵估計，再讓分數相近的參加者與未參加者互相比較。", "y": "讓比較的兩群人在可觀察的條件上相似。", "e": "", "s": ""}, "t221": {"n": "隨機分派", "w": "用抽籤決定誰接受處理，讓兩組事前條件相同。", "y": "因果推論的黃金標準。", "e": "", "s": ""}, "t223": {"n": "外生性", "w": "解釋變數和誤差項無關，也就是給定 X 後，沒有被遺漏的系統性因素。", "y": "係數能被解釋成因果效果的前提。", "e": "", "s": ""}, "t233": {"n": "差分", "w": "用「這期減上期」的變動量取代原本的數值。", "y": "讓有單根的數列變平穩。", "e": "用每天的報酬率取代股價；用每年死亡率指數下降多少取代指數本身。", "s": ""}, "t238": {"n": "GARCH", "w": "預測「明天波動有多大」的模型：今天的意外越大、今天的波動越大，明天的波動預測就越大，之後慢慢回到長期水準。", "y": "金融資料有「大波動之後常接大波動」的群聚現象，VaR 和避險都需要隨時調整的波動預測。", "e": "長期每日波動 1%，今天大跌 4%，明天的波動預測升到約 1.6%。", "s": "../regression/interview.html#q10"}, "t239": {"n": "EWMA", "w": "越近的資料權重越大的移動平均，用來估波動率。", "y": "比等權重的歷史波動更快反應市場變化。", "e": "", "s": ""}, "t241": {"n": "PCA", "w": "把很多個彼此相關的變數，濃縮成少數幾個互不相關的「綜合指標」，第一個抓住最多的變動。", "y": "殖利率曲線的前三個主成分是水準、斜率、曲度；Lee–Carter 也用同樣的方法估計死亡率。", "e": "30 個期限的利率變動，大部分可以用「整條移動、變陡、中間凸起」三個數字描述。", "s": "../regression/interview.html#q13"}, "t245": {"n": "獨立與不相關", "w": "獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。", "y": "保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。", "e": "", "s": ""}, "t246": {"n": "住宅地震基本保險", "w": "台灣的政策性地震保險，和住宅火險一起承保，全損最高賠 150 萬、臨時住宿 20 萬，年保費 1,350 元，由地震基金分層承擔。", "y": "2026 年投保率只有約四成，是保險普及與巨災管理的經典題。", "e": "", "s": "../ntuc/interview.html#q21"}, "t268": {"n": "大數據", "w": "量大、速度快、種類多的資料，例如駕駛行為、穿戴裝置、理賠影像。", "y": "可以更細地定價、更快地理賠、更早抓到詐欺；但資料多只能減少隨機誤差，減不了偏誤。", "e": "願意裝駕駛紀錄 App 的人本來就比較小心，用他們的資料替所有人定價會低估風險。", "s": "../ntuc/interview.html#q29"}, "t269": {"n": "小數據", "w": "有兩個意思：樣本很少的資料（新商品、巨災、高齡、小團體），或是少而深、能解釋原因的資料（理賠個案、訪談）。", "y": "樣本少時要用信賴度、貝氏、極值理論和專家判斷；少而深的資料用來找出數字背後的原因。", "e": "", "s": "../ntuc/interview.html#q29"}, "t270": {"n": "死亡螺旋", "w": "所有人付一樣保費時，低風險的人覺得太貴而退出，剩下的人風險更高、保費再漲、又有人退出，最後池子崩潰。", "y": "逆選擇讓風險集合失敗的典型過程，所以要核保、分級費率或強制加入。", "e": "一半平均損失 5,000、一半 15,000，收 10,000 時低風險退出，保費只好漲到 15,000。", "s": "../ntuc/interview.html#q28"}, "t271": {"n": "賭徒謬誤", "w": "以為連續出現某種結果後，相反的結果「比較快會來」。", "y": "大數法則靠的是新結果把偏差稀釋，不是之後會補回來；每次丟硬幣仍是 50%。", "e": "", "s": "../ntuc/interview.html#q27"}, "t272": {"n": "UBI 車險", "w": "依實際駕駛行為（里程、急煞、夜間駕駛）調整保費的車險。", "y": "讓保費更貼近個人風險；但要注意選擇偏誤與個資保護。", "e": "", "s": ""}, "t273": {"n": "鏈梯法", "w": "用過去「事故發生後，理賠金額每年累積成長幾倍」的規律，推估還沒申請的理賠，以提列準備金。拔靴法是重複抽樣看估計的可能範圍。", "y": "產險準備金最基本的方法。", "e": "今年事故已申請 120 萬，過去第一年到最終約成長 1.5 倍，預估最終 180 萬，先提 60 萬準備金。", "s": "../ntuc/interview.html#q30"}, "t276": {"n": "追蹤誤差", "w": "投資組合和基準報酬之間差距的標準差。", "y": "用來判斷 alpha 是能力還是運氣：alpha 的估計誤差約等於追蹤誤差 ÷ √年數。", "e": "", "s": ""}}</script><footer class="study-footer">參考擬答與教學試算。實際經歷請依自己完成的課程或專案回答。制度與時事查核日：2026/11/04。</footer></body></html>
+<p>串聯：<a href="#q06">長壽風險與 Lee–Carter</a>、<a href="#q04">FIA 機制</a>、<a href="#q09">外溢保單的因果推論</a>。</p></div></details><details class="term-box"><summary>名詞小抄：這題用到的 22 個名詞</summary><dl><div class="term-row"><dt>長壽風險</dt><dd>對個人是「錢比命短」；對保險公司是整群年金保戶活得比定價假設久，要多付很多年。<span class="term-why">為什麼用：個別差異可以靠人數分散，但整體死亡率改善估錯是系統性風險，不會因人數多而消失。</span> <a class="term-see" href="../ntuc/interview.html#q01">完整說明 →</a></dd></div><div class="term-row"><dt>年金</dt><dd>用一筆或分期的保費，換取未來定期的給付。終身年金是「活著就一直領」。<span class="term-why">為什麼用：處理「活太久、錢用完」的長壽風險。</span></dd></div><div class="term-row"><dt>生命表</dt><dd>列出各年齡一年內死亡機率（q_x）的表。年金用的生命表死亡率比壽險用的低。<span class="term-why">為什麼用：所有壽險、年金定價與準備金的基礎。</span></dd></div><div class="term-row"><dt>Lee–Carter</dt><dd>預測死亡率的模型：把各年齡、各年度的對數死亡率拆成「年齡平均水準 + 年齡敏感度 × 時間指數 k_t」，再預測 k_t 怎麼往下走。<span class="term-why">為什麼用：能算出未來死亡率的機率分配，量化長壽風險。估計方法和 PCA 一樣，預測 k_t 用隨機漫步。</span> <a class="term-see" href="../ntuc/interview.html#q06">完整說明 →</a></dd></div><div class="term-row"><dt>延壽年金</dt><dd>現在買，但要到很高的年齡（例如 80 或 85 歲）才開始領。<span class="term-why">為什麼用：很多人活不到起領年齡，所以保費很便宜，專門保高齡的尾端風險。</span> <a class="term-see" href="../ntuc/interview.html#q07">完整說明 →</a></dd></div><div class="term-row"><dt>死亡率改善</dt><dd>同年齡的人，死亡率一年比一年低，平均壽命一直延長。<span class="term-why">為什麼用：年金定價若低估改善速度，就會多付；年金生命表會預留改善。</span></dd></div><div class="term-row"><dt>TW-ICS</dt><dd>台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。<span class="term-why">為什麼用：確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。</span> <a class="term-see" href="../insurance/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>長壽交換</dt><dd>保險公司付「預期的年金給付」，換對方付「實際的年金給付」。保戶活得比預期久時，對方補差額。<span class="term-why">為什麼用：把長壽風險移轉給再保人或資本市場。</span></dd></div><div class="term-row"><dt>蒙地卡羅</dt><dd>用電腦隨機產生成千上萬條「可能的未來」，每條都算結果，再看結果的分配或平均。<span class="term-why">為什麼用：商品太複雜、公式算不出來時（例如保證商品、路徑相依），只能用模擬。</span><span class="term-eg">例：誤差大約與模擬次數的平方根成反比，要誤差減半需要四倍次數。</span></dd></div><div class="term-row"><dt>FIA</dt><dd>保本的年金，利息依股價指數的漲幅計算（打折或設上限），指數跌時利息為 0、本金不會減少。錢放在公司的一般帳戶。<span class="term-why">為什麼用：給怕虧本又想參與市場的人；公司用「債券＋買權」做出來。台灣金管會研議中、尚未開放。</span> <a class="term-see" href="../ntuc/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>保本</dt><dd>最差情況下也能拿回本金。FIA 靠買「到期剛好長回本金」的債券做到。<span class="term-why">為什麼用：吸引怕虧損的退休族群；金管會研議 FIA 的條件之一就是必須保本。</span></dd></div><div class="term-row"><dt>波動率</dt><dd>報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。<span class="term-why">為什麼用：選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。</span><span class="term-eg">例：年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。</span></dd></div><div class="term-row"><dt>參與率</dt><dd>指數漲幅中有多少比例計入保戶的利息。參與率 40%、指數漲 10%，保戶拿 4%。<span class="term-why">為什麼用：由「選擇權預算 ÷ 買權價格」決定：預算越多、選擇權越便宜，參與率越高。</span> <a class="term-see" href="../ntuc/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>上限</dt><dd>保戶最多能拿到的利率。cap 6%、指數漲 10%，保戶只拿 6%。<span class="term-why">為什麼用：有了上限，公司只要買「買權價差」，比買完整的買權便宜，才能在有限預算內給 100% 參與。</span> <a class="term-see" href="../ntuc/interview.html#q04">完整說明 →</a></dd></div><div class="term-row"><dt>動態避險</dt><dd>隨著股價和時間變動，不斷調整持有的股票數量，讓部位維持對股價不敏感。<span class="term-why">為什麼用：保險公司賣出的長期保證買不到現成的選擇權，只能自己動態複製。</span> <a class="term-see" href="../ntuc/interview.html#q20">完整說明 →</a></dd></div><div class="term-row"><dt>選擇權</dt><dd>一種「權利但不是義務」的契約：在約定日期，可以用約定價格買（買權）或賣（賣權）某個資產。買方先付權利金。<span class="term-why">為什麼用：保險的很多保證（保本、最低給付）本質上就是選擇權，要用選擇權的方法定價。</span></dd></div><div class="term-row"><dt>外溢保單</dt><dd>保戶做到健康行為（步數、體檢、減重）就可以折減保費或增加保額的保單。<span class="term-why">為什麼用：希望改善健康、降低理賠；但要用統計方法分清「讓人變健康」和「只吸引到健康的人」。</span> <a class="term-see" href="../ntuc/interview.html#q09">完整說明 →</a></dd></div><div class="term-row"><dt>因果推論</dt><dd>分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。<span class="term-why">為什麼用：例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。</span> <a class="term-see" href="../ntuc/interview.html#q09">完整說明 →</a></dd></div><div class="term-row"><dt>差異中的差異</dt><dd>比較「處理組前後的變化」減去「對照組同期間的變化」，去掉兩組原本的差異與共同的時間趨勢。<span class="term-why">為什麼用：沒辦法做隨機實驗時，最常用的因果估計方法。前提是沒有處理的話兩組會同步變化（共同趨勢）。</span></dd></div><div class="term-row"><dt>傾向分數</dt><dd>每個人「會參加」的機率，用觀察得到的特徵估計，再讓分數相近的參加者與未參加者互相比較。<span class="term-why">為什麼用：讓比較的兩群人在可觀察的條件上相似。</span></dd></div><div class="term-row"><dt>利變年金</dt><dd>保單價值依「宣告利率」累積的年金，宣告利率會隨公司投資收益與市場利率調整，但有最低保證。<span class="term-why">為什麼用：台灣最主要的年金商品，公司與保戶共同承擔投資風險。</span></dd></div><div class="term-row"><dt>ALM</dt><dd>同時管理資產和負債，讓利率、匯率變動時兩邊的價值變動互相抵銷。<span class="term-why">為什麼用：保險公司的負債期限很長，資產沒配好，利率一動淨值就大幅變動。</span> <a class="term-see" href="../insurance/interview.html#q08">完整說明 →</a></dd></div></dl></details></article></main><script type="application/json" id="glossary-data">{"t000": {"n": "標準差", "w": "結果平均離「平均值」多遠。先算每個結果和平均的差、平方後平均（這是變異數），再開根號回到原本的單位。", "y": "最簡單的「波動有多大」的尺，也能算出分散投資的效果。缺點是把大賺和大賠都算成風險。", "e": "報酬一半 +10%、一半 −10%，平均 0，標準差 10%。", "s": ""}, "t001": {"n": "變異數", "w": "標準差的平方。單位是「原單位的平方」，所以通常最後會開根號變回標準差。", "y": "變異數可以相加（獨立時兩個風險的變異數直接加），推導公式時比標準差方便。", "e": "", "s": ""}, "t003": {"n": "相關係數", "w": "把共變異數標準化到 −1 到 1 之間。1 是完全同步，0 是沒有線性關係，−1 是完全反向。", "y": "直接看兩個風險有多「同進退」。但它只抓線性關係，看不到「平常不相關、危機時一起崩」。", "e": "", "s": ""}, "t004": {"n": "波動率", "w": "報酬的標準差，通常換算成「一年」的尺度（年化），記作 σ（sigma）。", "y": "選擇權、保證商品的價格和波動率直接相關：波動越大，選擇權越貴。", "e": "年化波動 20%，大約表示一年報酬落在 ±20% 內的機率約三分之二。", "s": ""}, "t005": {"n": "分位數", "w": "把所有可能的結果由小排到大，第 95% 位置的那個值就是 95% 分位數。", "y": "VaR 就是損失分配的分位數，所以要先懂分位數才懂 VaR。", "e": "100 個情境排好，第 95 小的損失就是 95% 分位數。", "s": ""}, "t006": {"n": "損失分配", "w": "把「未來可能損失多少」和「各自的機率」畫成一張圖，橫軸是損失金額，縱軸是機率。", "y": "VaR、CTE、標準差都是從這張圖上讀出來的不同數字。", "e": "", "s": ""}, "t007": {"n": "信賴水準", "w": "VaR、CTE 設定的「有多保守」，例如 95%、99%、99.5%。越高代表看越罕見的壞情境。", "y": "保險監理常用一年 99.5%，意思是兩百年一遇的壞年。", "e": "", "s": ""}, "t008": {"n": "VaR", "w": "在一定期間與信賴水準下的「損失門檻」。99% 一日 VaR 是 100 萬，表示模型認為一天損失超過 100 萬的機率只有 1%。", "y": "一個數字就能溝通、設限額、算資本，所以銀行與保險最常用。", "e": "缺點是只說門檻、不說超過門檻後會賠多少。", "s": "../risk/interview.html#q03"}, "t009": {"n": "CTE", "w": "最差那一段情境的「平均損失」。95% CTE 就是最差 5% 的情境平均賠多少。ES（Expected Shortfall）、TVaR 是同一個概念的其他名字。", "y": "VaR 只告訴你門檻，CTE 告訴你「真的出事時平均多慘」，而且分散投資時一定不會變大（滿足次可加性）。", "e": "最差 5% 的損失是 10、20、30、40、50，CTE = 30。", "s": "../risk/interview.html#q03"}, "t010": {"n": "尾部", "w": "分配圖兩端機率很小的區域。用損失畫時，右邊是大損失（右尾）；用報酬畫時，左邊是大虧損（左尾）。", "y": "風險管理最在意的就是尾部，因為大災難都在那裡。", "e": "", "s": ""}, "t011": {"n": "厚尾", "w": "極端值出現的機率比常態分配高。常態分配的尾巴掉得很快，真實的金融與保險損失常常沒那麼快。", "y": "用常態假設會低估 99.5% 這種高分位數，資本就算少了。", "e": "", "s": "../ntuc/interview.html#q13"}, "t012": {"n": "偏態", "w": "分配是不是左右不對稱。右偏是右邊拖一條長尾巴，例如保險理賠：大部分人沒事，少數人理賠很大。", "y": "右偏的損失，平均數會被少數大值拉高，用常態近似會失準。", "e": "", "s": ""}, "t013": {"n": "峰態", "w": "衡量尾巴有多厚。常態分配的峰態是 3，大於 3 表示極端值較多。", "y": "快速檢查資料是否厚尾。", "e": "", "s": ""}, "t014": {"n": "次可加性", "w": "兩個部位合起來的風險，不應該大於各自風險的加總，也就是「分散不會增加風險」。", "y": "好的風險指標要獎勵分散。VaR 有時違反這點，CTE 一定滿足，所以 CTE 被稱為一致性風險量測。", "e": "", "s": "../risk/interview.html#q03"}, "t016": {"n": "壓力測試", "w": "直接假設一個極端情境（例如台幣升值 10%、利率跳 2 個百分點），算公司會損失多少。", "y": "歷史資料可能沒出現過那種災難，模型算不出來，就用情境補。", "e": "", "s": ""}, "t017": {"n": "情境分析", "w": "設定幾種可能的未來（基本、樂觀、悲觀），各自計算結果。", "y": "比單一數字更能看出結果對假設多敏感。", "e": "", "s": ""}, "t018": {"n": "回測", "w": "拿模型過去的預測和實際結果比對。VaR 回測就是數「實際損失超過 VaR 的天數」對不對。", "y": "檢查模型是不是在低估風險。", "e": "", "s": "../ntuc/interview.html#q14"}, "t019": {"n": "歷史模擬法", "w": "直接把過去每一天的市場變動，套到今天的部位上，得到一堆「如果重演」的損益，再排序找 VaR。", "y": "不用假設分配，簡單直觀。缺點是過去沒發生的災難就看不到。", "e": "", "s": ""}, "t021": {"n": "蒙地卡羅", "w": "用電腦隨機產生成千上萬條「可能的未來」，每條都算結果，再看結果的分配或平均。", "y": "商品太複雜、公式算不出來時（例如保證商品、路徑相依），只能用模擬。", "e": "誤差大約與模擬次數的平方根成反比，要誤差減半需要四倍次數。", "s": ""}, "t022": {"n": "市場風險", "w": "利率、匯率、股價、信用利差等市場價格變動造成的損失。", "y": "保險公司資產大多是債券與股票，壽險負債又對利率敏感，是最大的風險來源之一。", "e": "", "s": ""}, "t023": {"n": "信用風險", "w": "借錢給別人（買債券、再保、衍生品交易）而對方付不出來的損失。", "y": "保險公司持有大量公司債，信用風險直接影響資產價值。", "e": "", "s": "../risk/interview.html#q14"}, "t024": {"n": "流動性風險", "w": "需要付錢時，手上沒有足夠現金，只好賤賣資產或借不到錢。", "y": "大量解約、巨災理賠時最容易出現，公司可能「有資產但沒現金」。", "e": "", "s": ""}, "t027": {"n": "A/E 比率", "w": "實際發生數（Actual）除以依假設預期的數（Expected）。例如實際死亡 90 人、生命表預期 100 人，A/E = 90%。", "y": "一眼看出經驗比假設好還是壞；長期偏離就要調整定價或準備金。", "e": "", "s": ""}, "t033": {"n": "系統性風險", "w": "整個市場共同的風險，例如景氣衰退、利率上升，分散投資消除不了。", "y": "CAPM 說只有系統性風險會被市場補償報酬。", "e": "", "s": "../risk/interview.html#q10"}, "t035": {"n": "分散", "w": "持有多種不完全同步的資產或保單，讓個別的好壞互相抵銷。", "y": "在不降低平均報酬的情況下降低風險。相關係數越低，分散效果越大。", "e": "", "s": ""}, "t043": {"n": "效用函數", "w": "把「錢」換成「滿意度」的函數，記作 u(w)。錢越多越滿意，但每多一塊錢增加的滿意度可能越來越少。", "y": "用來描述人怎麼面對風險：比較「期望效用」而不是「期望金額」。", "e": "", "s": "../risk/interview.html#q06"}, "t044": {"n": "期望效用", "w": "先把每個結果換成效用，再按機率平均。", "y": "風險趨避的人比較的是期望效用，所以會願意付錢買保險。", "e": "各半拿 100 或 400、u=√w，期望效用 = (10+20)/2 = 15。", "s": ""}, "t045": {"n": "邊際效用", "w": "多一塊錢能增加多少滿意度，就是效用函數的斜率（一階導數）。", "y": "邊際效用遞減（越來越小）就是風險趨避的來源。", "e": "", "s": ""}, "t047": {"n": "風險趨避", "w": "同樣的平均金額，比較喜歡確定拿到，而不喜歡有風險的賭局。", "y": "這是人願意買保險、願意付風險貼水的原因。", "e": "", "s": "../ntuc/interview.html#q17"}, "t048": {"n": "確定等值", "w": "一個「確定」的金額，讓你覺得和參加某個賭局「一樣好」。問自己：「最少要給我多少確定的錢，我才願意放棄這個賭局？」那個金額就是確定等值。", "y": "用金額就能衡量風險趨避，不需要知道效用函數。確定等值越低，越討厭風險。", "e": "各半拿 100 或 400（平均 250），某人說「確定給我 225 我就換」，他的確定等值是 225。", "s": "../risk/interview.html#q05"}, "t049": {"n": "風險貼水", "w": "期望值減確定等值，也就是為了「把風險換成確定」願意放棄的錢。", "y": "風險貼水越大，越風險趨避；它也是保險公司收的保費可以高於期望損失的空間。", "e": "平均 250、確定等值 225，風險貼水 = 25。", "s": "../risk/interview.html#q05"}, "t050": {"n": "Arrow–Pratt 係數", "w": "衡量風險趨避強弱的公式，絕對風險趨避 = −u''/u'（效用彎曲程度除以斜率），相對風險趨避 = 財富 × 絕對風險趨避。", "y": "除以 u' 是為了消除效用單位的影響，讓不同人可以比較；小風險下，風險貼水 ≈ ½ × 係數 × 變異數。", "e": "", "s": "../risk/interview.html#q07"}, "t053": {"n": "Mossin 定理", "w": "保費如果比期望損失貴（有附加費用），風險趨避者最適的選擇是「部分保險」，不會買全額。", "y": "解釋為什麼現實中人會選自負額、共保。", "e": "", "s": "../ntuc/interview.html#q17"}, "t054": {"n": "選擇權", "w": "一種「權利但不是義務」的契約：在約定日期，可以用約定價格買（買權）或賣（賣權）某個資產。買方先付權利金。", "y": "保險的很多保證（保本、最低給付）本質上就是選擇權，要用選擇權的方法定價。", "e": "", "s": ""}, "t055": {"n": "買權", "w": "可以用履約價 K「買」標的的權利。到期股價高於 K 才會用，賺 S−K；低於 K 就放棄，最多損失權利金。", "y": "看漲時用；FIA 就是拿利息去買指數的買權。", "e": "K=100，到期股價 120，買權值 20；股價 80，買權值 0。", "s": ""}, "t056": {"n": "賣權", "w": "可以用履約價 K「賣」標的的權利。到期價格低於 K 才會用，賺 K−S。", "y": "像跌價保險；保險公司的最低保證就是賣出一個賣權給保戶。", "e": "K=100，到期 70，賣權值 30。", "s": ""}, "t057": {"n": "履約價", "w": "選擇權約定的買賣價格，記作 K。", "y": "決定選擇權什麼時候有價值；保證商品的「保證金額」就是履約價。", "e": "", "s": ""}, "t058": {"n": "權利金", "w": "買選擇權時付給賣方的價格。", "y": "買方最大損失就是權利金；賣方收權利金，但承擔可能很大的損失。", "e": "", "s": ""}, "t059": {"n": "價平", "w": "履約價等於目前價格的選擇權，例如股價 100、K = 100。", "y": "價平選擇權對波動率最敏感，常用來報價隱含波動率。", "e": "", "s": ""}, "t061": {"n": "歐式選擇權", "w": "只能在到期日履約的選擇權。", "y": "B–S 公式與平價關係都是對歐式選擇權推的。", "e": "", "s": ""}, "t066": {"n": "複製", "w": "用股票和借錢（或存錢）組合出一個部位，讓它在每種情況下的付款都和選擇權一樣。", "y": "複製的成本就是選擇權的價格，而且這個價格和大家猜股票會漲多少無關。", "e": "", "s": "../derivatives/interview.html#q16"}, "t068": {"n": "Black–Scholes", "w": "計算歐式選擇權價格的公式，只需要五個輸入：股價、履約價、到期時間、無風險利率、波動率。", "y": "最經典的選擇權定價模型，也產生了 Delta、Vega 這些避險語言。", "e": "", "s": "../derivatives/interview.html#q13"}, "t070": {"n": "風險中立機率", "w": "定價時用的「假想機率」，在這個機率下，所有資產平均只賺無風險利率。它不是真實的上漲機率，只是把「複製成本」寫成「折現期望值」時剛好出現的權重。", "y": "讓定價可以寫成「用無風險利率折現的平均付款」，方便計算；定價保證商品時要用它，算資本時才用真實世界機率。", "e": "", "s": "../derivatives/interview.html#q16"}, "t071": {"n": "漂移", "w": "股價模型中「平均會往哪個方向走」的部分，也就是預期報酬率 μ。", "y": "B–S 的推導中，持有適量股票避險後，漂移項會抵銷，所以選擇權價格和預期報酬無關。", "e": "", "s": "../derivatives/interview.html#q05"}, "t074": {"n": "隨機漫步", "w": "每一步隨機往前或往後，累加起來。今天的位置＝昨天＋隨機一步。", "y": "最簡單的價格模型；Lee–Carter 的死亡率指數也用帶趨勢的隨機漫步預測。", "e": "", "s": ""}, "t078": {"n": "Delta", "w": "標的價格動 1 元，選擇權價格動多少。買權 Delta 介於 0 和 1。", "y": "避險時持有 Delta 股股票，就能抵銷小幅股價變動的影響（Delta 避險）。", "e": "Delta 0.6，股價漲 1 元，買權約漲 0.6 元。", "s": "../ntuc/interview.html#q20"}, "t079": {"n": "Gamma", "w": "Delta 本身變化的速度，也就是價格曲線「有多彎」。Gamma 大，股價一動 Delta 就變很多，避險要常常調整。", "y": "Delta 避險只抓直線，Gamma 是彎曲造成的誤差；賣選擇權的人（例如賣保證的保險公司）承擔負 Gamma，大波動時會虧。", "e": "", "s": "../ntuc/interview.html#q20"}, "t080": {"n": "Vega", "w": "波動率上升 1 個百分點，選擇權價格變多少。", "y": "長天期保證對波動率非常敏感，波動率一飆高，保證的價值（公司的負債）就大增。", "e": "Vega 0.4，波動率從 20% 升到 21%，選擇權約貴 0.4。", "s": ""}, "t082": {"n": "Rho", "w": "利率變動 1 個百分點，選擇權價格變多少。", "y": "保證商品期間很長，對利率特別敏感，利率下降時保證變貴。", "e": "", "s": ""}, "t085": {"n": "動態避險", "w": "隨著股價和時間變動，不斷調整持有的股票數量，讓部位維持對股價不敏感。", "y": "保險公司賣出的長期保證買不到現成的選擇權，只能自己動態複製。", "e": "", "s": "../ntuc/interview.html#q20"}, "t086": {"n": "再平衡", "w": "避險部位偏離目標時，重新調整回來。", "y": "調整越頻繁避險越準，但交易成本越高。", "e": "", "s": ""}, "t087": {"n": "避險誤差", "w": "避險後仍然剩下的損益波動。", "y": "來自離散調整、波動率估錯、基差與保戶行為，所以避險不等於零風險。", "e": "", "s": ""}, "t090": {"n": "買權價差", "w": "買一個低履約價的買權，同時賣一個高履約價的買權。成本比單買一個買權低，但獲利有上限。", "y": "FIA 的「上限 cap」就是用買權價差做出來的。", "e": "", "s": "../derivatives/interview.html#q15"}, "t092": {"n": "期貨", "w": "約定未來以固定價格買賣某資產的標準化契約，在交易所交易、每天結算盈虧。", "y": "避險成本低、流動性好；保險公司用公債期貨調整利率風險。", "e": "", "s": ""}, "t093": {"n": "遠期", "w": "和期貨一樣約定未來價格，但是雙方私下訂的客製契約，到期才結算。", "y": "外匯避險最常用（遠期外匯）。", "e": "", "s": ""}, "t096": {"n": "保證金", "w": "交易期貨或衍生品時存放、用來擔保履約的錢或資產。", "y": "市場大動時要追繳，避險部位也可能造成現金需求。", "e": "", "s": ""}, "t097": {"n": "基差", "w": "避險工具和真正要避險的東西沒有完全一起動的差距。", "y": "例如用 S&P 500 期貨避保戶投資的基金、用全國死亡率避自家保戶死亡率，都會剩下基差。", "e": "", "s": ""}, "t098": {"n": "最小變異避險比率", "w": "讓避險後波動最小的避險數量，等於現貨與期貨的共變異數除以期貨變異數。", "y": "現貨和期貨不完全一樣，所以通常不是一比一。", "e": "", "s": ""}, "t099": {"n": "利率交換", "w": "雙方交換利息：一方付固定利率，一方付浮動利率，本金不交換。", "y": "收固定、付浮動會增加資產的利率敏感度（拉長 duration），壽險公司用來補 duration 缺口。", "e": "", "s": ""}, "t102": {"n": "換匯", "w": "今天用 A 貨幣換 B 貨幣，約定未來再換回來；換匯換利還會交換期間利息。", "y": "壽險公司用來避美元資產的匯率風險。", "e": "", "s": ""}, "t105": {"n": "解約權", "w": "保戶可以提前終止保單、領回解約金的權利。動態解約是指解約率會隨市場利率、帳戶價值改變。", "y": "升息時解約增加，公司可能被迫賣跌價的債券付錢。", "e": "", "s": ""}, "t106": {"n": "年金", "w": "用一筆或分期的保費，換取未來定期的給付。終身年金是「活著就一直領」。", "y": "處理「活太久、錢用完」的長壽風險。", "e": "", "s": ""}, "t107": {"n": "終身年金", "w": "開始給付後，只要被保險人活著就持續給付到過世。立即年金是買了馬上開始領。", "y": "唯一能直接保證「活多久領多久」的商品。", "e": "", "s": ""}, "t108": {"n": "延壽年金", "w": "現在買，但要到很高的年齡（例如 80 或 85 歲）才開始領。", "y": "很多人活不到起領年齡，所以保費很便宜，專門保高齡的尾端風險。", "e": "", "s": "../ntuc/interview.html#q07"}, "t109": {"n": "強化年金", "w": "健康較差（例如吸菸、慢性病）的人可以拿到較高年金率的年金。", "y": "對年金公司來說預期壽命短是「好風險」，用核保讓價格更貼近個人風險。", "e": "", "s": "../ntuc/interview.html#q07"}, "t110": {"n": "傳統年金", "w": "依「預定利率」計算的年金，買的時候就知道未來領多少。", "y": "給付確定，但投資風險全在公司；利率低時保費很貴。", "e": "", "s": ""}, "t111": {"n": "利變年金", "w": "保單價值依「宣告利率」累積的年金，宣告利率會隨公司投資收益與市場利率調整，但有最低保證。", "y": "台灣最主要的年金商品，公司與保戶共同承擔投資風險。", "e": "", "s": ""}, "t112": {"n": "宣告利率", "w": "利變型商品每月或每年公布、用來累積保單價值的利率。", "y": "讓保單收益能跟著市場利率調整；監理規定不得高於區隔資產近 24 個月平均報酬率加 2 碼。", "e": "", "s": ""}, "t113": {"n": "預定利率", "w": "定價時假設保費可以賺到的利率，用來把未來給付折現算保費。", "y": "預定利率越高，保費越便宜，但公司越可能面臨利差損。", "e": "", "s": ""}, "t114": {"n": "最低保證利率", "w": "契約保證的最低累積利率或最低給付，市場再差也不能低於它。", "y": "這是公司賣出的一個選擇權，利率低時成本很高。", "e": "", "s": ""}, "t115": {"n": "變額年金", "w": "保費放在分離帳戶投資基金，帳戶價值和年金金額跟著投資表現變動，投資風險由保戶承擔。", "y": "報酬潛力高；國外常加 GMxB 保證，讓保戶不怕大跌。", "e": "", "s": ""}, "t116": {"n": "分離帳戶", "w": "和公司自己資產分開管理的帳戶，裡面的錢屬於保戶、跟著保戶選的標的漲跌。", "y": "投資型保單與變額年金用分離帳戶，投資風險在保戶。", "e": "", "s": ""}, "t117": {"n": "一般帳戶", "w": "保險公司自己的資產池，由公司決定怎麼投資，承擔投資結果。", "y": "傳統、利變、FIA 商品的錢都在一般帳戶，所以公司要負責保證。", "e": "", "s": ""}, "t118": {"n": "投資型保單", "w": "保障加上分離帳戶的投資，帳戶價值隨保戶選的標的變動。", "y": "保戶承擔投資風險，公司收保險成本與管理費。", "e": "", "s": "../insurance/interview.html#q03"}, "t119": {"n": "GMxB", "w": "在投資型保單或變額年金上加的「最低給付保證」的總稱，x 代表不同種類（D 身故、A 累積、I 年金化、W 提領、LW 終身提領）。", "y": "讓保戶可以參與市場、又不怕大跌；對公司來說是賣出賣權，要定價和避險。台灣現在只能新設計 GMDB。", "e": "", "s": "../ntuc/interview.html#q02"}, "t120": {"n": "GMDB", "w": "Guaranteed Minimum Death Benefit，身故時至少給付保證金額（例如所繳保費），即使帳戶已經跌到更低。", "y": "保障家人；台灣目前附保證給付只能設計這一種，且不得高於所繳保費。", "e": "", "s": ""}, "t121": {"n": "GMAB", "w": "期滿時帳戶價值至少有保證金額，不足由公司補。", "y": "退休前的保本；等於公司賣給保戶一個到期日為期滿日的賣權。", "e": "", "s": ""}, "t122": {"n": "GMIB", "w": "年金化時，保證可以轉換成至少某個金額的年金。", "y": "保障退休後每期能領多少。", "e": "", "s": ""}, "t123": {"n": "GMWB", "w": "在約定期間內，每期保證可以提領一定金額，直到領完保證總額，即使帳戶已經用完。", "y": "讓保戶退休時有穩定現金流。", "e": "", "s": ""}, "t124": {"n": "GLWB", "w": "GMWB 的終身版：活多久就保證能提領多久，帳戶用完後由公司繼續付。", "y": "直接處理長壽風險，但同時把市場風險和長壽風險丟給公司，最難避險。", "e": "", "s": "../ntuc/interview.html#q03"}, "t125": {"n": "FIA", "w": "保本的年金，利息依股價指數的漲幅計算（打折或設上限），指數跌時利息為 0、本金不會減少。錢放在公司的一般帳戶。", "y": "給怕虧本又想參與市場的人；公司用「債券＋買權」做出來。台灣金管會研議中、尚未開放。", "e": "", "s": "../ntuc/interview.html#q04"}, "t128": {"n": "參與率", "w": "指數漲幅中有多少比例計入保戶的利息。參與率 40%、指數漲 10%，保戶拿 4%。", "y": "由「選擇權預算 ÷ 買權價格」決定：預算越多、選擇權越便宜，參與率越高。", "e": "", "s": "../ntuc/interview.html#q04"}, "t129": {"n": "上限", "w": "保戶最多能拿到的利率。cap 6%、指數漲 10%，保戶只拿 6%。", "y": "有了上限，公司只要買「買權價差」，比買完整的買權便宜，才能在有限預算內給 100% 參與。", "e": "", "s": "../ntuc/interview.html#q04"}, "t131": {"n": "選擇權預算", "w": "FIA 保費中，扣掉「為了保本買債券」和公司費用後剩下的錢，用來買指數選擇權。", "y": "預算多寡決定保戶能分到多少上漲，所以利率越高（債券越便宜），FIA 越有吸引力。", "e": "", "s": "../ntuc/interview.html#q04"}, "t132": {"n": "保本", "w": "最差情況下也能拿回本金。FIA 靠買「到期剛好長回本金」的債券做到。", "y": "吸引怕虧損的退休族群；金管會研議 FIA 的條件之一就是必須保本。", "e": "", "s": ""}, "t133": {"n": "長壽風險", "w": "對個人是「錢比命短」；對保險公司是整群年金保戶活得比定價假設久，要多付很多年。", "y": "個別差異可以靠人數分散，但整體死亡率改善估錯是系統性風險，不會因人數多而消失。", "e": "", "s": "../ntuc/interview.html#q01"}, "t134": {"n": "死亡率改善", "w": "同年齡的人，死亡率一年比一年低，平均壽命一直延長。", "y": "年金定價若低估改善速度，就會多付；年金生命表會預留改善。", "e": "", "s": ""}, "t135": {"n": "死亡率貼水", "w": "年金池中先過世的人沒領完的錢，分給還活著的人，讓活著的人拿到比自己投資更高的報酬。", "y": "解釋為什麼年金能用較少的錢保障長壽；年紀越大，這份貼水越大。", "e": "85 歲一年死亡率 12%、利率 3%，存活者報酬約 1.03/0.88−1 ≈ 17%。", "s": ""}, "t136": {"n": "生命表", "w": "列出各年齡一年內死亡機率（q_x）的表。年金用的生命表死亡率比壽險用的低。", "y": "所有壽險、年金定價與準備金的基礎。", "e": "", "s": ""}, "t137": {"n": "死亡力", "w": "某一瞬間的死亡速率，記作 μ_x，統計上就是「危險函數」。", "y": "死亡力積分後可以算存活機率；最大概似估計是死亡數除以曝險人年。", "e": "", "s": "../ntuc/interview.html#q16"}, "t138": {"n": "Gompertz", "w": "假設死亡力隨年齡呈指數成長的模型：μ_x = B·c^x。", "y": "取對數後是一條直線，可以平滑生命表並外推高齡。", "e": "", "s": ""}, "t139": {"n": "Lee–Carter", "w": "預測死亡率的模型：把各年齡、各年度的對數死亡率拆成「年齡平均水準 + 年齡敏感度 × 時間指數 k_t」，再預測 k_t 怎麼往下走。", "y": "能算出未來死亡率的機率分配，量化長壽風險。估計方法和 PCA 一樣，預測 k_t 用隨機漫步。", "e": "", "s": "../ntuc/interview.html#q06"}, "t140": {"n": "長壽交換", "w": "保險公司付「預期的年金給付」，換對方付「實際的年金給付」。保戶活得比預期久時，對方補差額。", "y": "把長壽風險移轉給再保人或資本市場。", "e": "", "s": ""}, "t141": {"n": "自然避險", "w": "兩種風險的方向相反，互相抵銷，不用額外成本。例如死亡率下降時壽險理賠減少、年金給付增加；外資撤出時台股跌、台幣貶，壽險公司的股票損失和匯兌利益互相抵銷。", "y": "可以降低部分風險；但抵銷靠的是相關性，相關性會變，所以只能部分依賴，壓力測試要放兩邊一起虧的情境。", "e": "", "s": "../ntuc/interview.html#q33"}, "t142": {"n": "再保險", "w": "保險公司的保險。原保險公司把一部分風險與保費分給再保險公司。", "y": "限制大損失、穩定盈餘、增加承保能量、降低資本需求。", "e": "", "s": "../insurance/interview.html#q15"}, "t145": {"n": "巨災債券", "w": "投資人買債券、領高票息；約定的巨災（如大地震）發生時，本金被拿去賠保險公司。", "y": "把保險業承擔不了的巨災風險轉給資本市場。", "e": "", "s": "../insurance/interview.html#q16"}, "t147": {"n": "準備金", "w": "保險公司為了未來要付給保戶的錢，現在先在帳上提列的負債。", "y": "保費收進來不等於賺到，大部分要留著準備未來給付。", "e": "", "s": ""}, "t148": {"n": "逆選擇", "w": "投保前，高風險的人比較想買保險，而公司分不出來，結果買保險的人平均比較危險。", "y": "若用平均費率，低風險者會退出、費率越來越高（死亡螺旋）。解法是核保、篩選、強制投保。", "e": "", "s": "../ntuc/interview.html#q18"}, "t149": {"n": "道德風險", "w": "投保後，因為損失有人分擔，人的行為改變（變得不小心、過度使用醫療、甚至詐欺）。", "y": "和逆選擇時點不同：一個在簽約前，一個在簽約後。解法是自負額、共保、理賠審核。", "e": "", "s": "../ntuc/interview.html#q18"}, "t151": {"n": "篩選", "w": "資訊少的一方（保險公司）設計不同方案，讓對方用選擇透露自己的風險類型。", "y": "例如高自負額低保費 vs 低自負額高保費，低風險的人會選前者。", "e": "", "s": ""}, "t152": {"n": "訊號", "w": "資訊多的一方（保戶）主動提供可信的資訊證明自己是低風險，例如體檢報告、良好駕駛紀錄。", "y": "解決逆選擇的另一種方式，和篩選方向相反。", "e": "", "s": ""}, "t153": {"n": "自負額", "w": "損失中先由保戶自己負擔的固定金額，超過的部分才由保險賠。", "y": "保留保戶的防損誘因（對付道德風險），也能做成選單篩選風險類型。", "e": "", "s": ""}, "t154": {"n": "共保", "w": "損失按比例由保戶和保險公司共同負擔，例如保戶自付 20%。", "y": "讓保戶在乎花費，減少過度使用。", "e": "", "s": ""}, "t155": {"n": "核保", "w": "保險公司審查投保人的風險，決定接不接受、用什麼費率。", "y": "防止逆選擇，讓保費反映風險。", "e": "", "s": ""}, "t156": {"n": "經驗費率", "w": "依保戶過去的理賠紀錄調整下一期保費，沒出險就減費。", "y": "鼓勵小心，也讓價格越來越貼近個人風險。", "e": "", "s": ""}, "t157": {"n": "外溢保單", "w": "保戶做到健康行為（步數、體檢、減重）就可以折減保費或增加保額的保單。", "y": "希望改善健康、降低理賠；但要用統計方法分清「讓人變健康」和「只吸引到健康的人」。", "e": "", "s": "../ntuc/interview.html#q09"}, "t158": {"n": "長照險", "w": "被保險人進入需要長期照顧的狀態（失能或失智）時給付。類長照依特定疾病、失能扶助依失能等級給付。", "y": "老化社會的重要保障；定價要估「進入失能的機率」和「失能多久」。", "e": "", "s": "../ntuc/interview.html#q08"}, "t159": {"n": "ADL", "w": "Activities of Daily Living，例如進食、移位、如廁、沐浴、平地行動、更衣。無法自理的項數用來判定失能。", "y": "讓長照理賠有客觀標準，降低道德風險與爭議。", "e": "", "s": ""}, "t160": {"n": "多狀態模型", "w": "把人分成幾個狀態（健康、失能、死亡），估每年從一個狀態轉到另一個的機率，用矩陣連乘預測未來。", "y": "長照、失能險的定價工具。", "e": "", "s": ""}, "t161": {"n": "三差", "w": "保險公司三種利潤來源：死差（實際理賠比假設少）、費差（實際費用比假設少）、利差（投資報酬比保單成本高）。利差損就是投資報酬不夠付保單保證的利率。", "y": "分析保險公司賺錢或虧錢來自哪裡。台灣過去高預定利率的保單在低利率時期造成利差損。", "e": "", "s": ""}, "t162": {"n": "ALM", "w": "同時管理資產和負債，讓利率、匯率變動時兩邊的價值變動互相抵銷。", "y": "保險公司的負債期限很長，資產沒配好，利率一動淨值就大幅變動。", "e": "", "s": "../insurance/interview.html#q08"}, "t163": {"n": "Duration", "w": "兩個意思：①現金流的「平均回收時間」（Macaulay duration）；②利率變動 1 個百分點，價格大約變動幾 %（修正 duration）。", "y": "衡量利率風險。duration 8 的債券，利率升 1%，價格約跌 8%。", "e": "", "s": "../insurance/interview.html#q07"}, "t168": {"n": "IFRS 17", "w": "保險合約的國際會計準則，台灣 2026 年起實施。用現時假設衡量保險負債，未賺的利潤放在 CSM 逐年認列。", "y": "讓保險公司的獲利來源與負債價值更透明、可比較。", "e": "", "s": "../insurance/interview.html#q04"}, "t169": {"n": "CSM", "w": "Contractual Service Margin，保單預期會賺、但還沒提供服務所以還不能認列的利潤，放在負債裡，隨著服務期間逐年釋放成利潤。", "y": "避免簽約當天就認列全部利潤；新契約 CSM 也是衡量商品價值的指標。", "e": "", "s": ""}, "t171": {"n": "GMM、PAA、VFA", "w": "IFRS 17 的三種衡量方法。GMM 是一般模型；PAA 是給短期合約（如一年期產險）的簡化法；VFA 是給直接參與型合約（例如投資型保單）的方法。", "y": "不同性質的合約用不同衡量方式。", "e": "", "s": ""}, "t173": {"n": "TW-ICS", "w": "台灣 2026 年起實施的保險業資本標準，資產與負債用市場一致的方式評價，再用相當於一年 99.5% 的壓力情境算需要的資本。", "y": "確保壞情境下公司仍有足夠資本履約。資本適足率門檻 100%。", "e": "", "s": "../insurance/interview.html#q04"}, "t174": {"n": "RBC", "w": "舊制的資本適足率，自有資本 ÷ 風險資本，風險資本用「暴險 × 係數」計算，門檻 200%。", "y": "TW-ICS 實施前的監理標準，和新制不能直接比。", "e": "", "s": "../insurance/interview.html#q06"}, "t175": {"n": "資本適足率", "w": "合格資本除以要求資本，衡量公司「承受壓力的能力」夠不夠。", "y": "監理依比率高低採取不同措施。", "e": "", "s": ""}, "t177": {"n": "純保費", "w": "只用來付期望理賠的保費，等於理賠機率 × 理賠金額。", "y": "保費的基礎，再加上附加費用才是實際保費。", "e": "", "s": ""}, "t178": {"n": "安全附加", "w": "在純保費之外多收的部分，用來支付費用、利潤，以及「實際理賠高於平均」的風險。", "y": "靠中央極限定理可以算出要附加多少，保戶越多，每人需要的附加越少。", "e": "", "s": "../ntuc/interview.html#q10"}, "t179": {"n": "風險彙集", "w": "一群面對類似風險的人，把各自不確定的大損失放在一起按約定分攤；每個人用確定的小額分攤，換掉不確定的大損失。", "y": "保險能運作的根本原因：每人分攤金額的標準差按 1÷√人數縮小。", "e": "每人 1% 機率損失 100 萬：自己承擔不是 0 就是 100 萬；1 萬人分攤，每人幾乎都付 1 萬左右。", "s": "../ntuc/interview.html#q28"}, "t180": {"n": "大數法則", "w": "同樣的隨機事件重複很多次、彼此獨立時，平均會越來越接近期望值。它保證比例穩定，不保證次數會扳回來。", "y": "保戶夠多時，每人平均理賠會接近期望值，所以公司可以用期望損失定價。前提是風險彼此獨立、期望值存在且不一直改變。", "e": "丟 10 次硬幣正面比例可能在 20%～80%；丟 1 萬次幾乎都在 49%～51%。", "s": "../ntuc/interview.html#q27"}, "t181": {"n": "中央極限定理", "w": "不管原本分配長怎樣（只要有變異數），很多個獨立值的平均會接近常態分配，而且波動按 1/√n 縮小。", "y": "讓我們能算標準誤、信賴區間，也能算保險公司需要多少安全附加與資本。", "e": "", "s": "../statistics/interview.html#q02"}, "t182": {"n": "信賴度理論", "w": "資料少時，費率＝Z × 自己的經驗＋(1−Z) × 整體經驗。資料越多，Z 越接近 1，越相信自己的經驗。", "y": "小團體的經驗波動太大，直接用會定錯價。", "e": "", "s": "../ntuc/interview.html#q12"}, "t184": {"n": "樣本", "w": "實際觀察到的一部分資料。", "y": "用樣本算出的數字（估計量）來推估母體。", "e": "", "s": ""}, "t185": {"n": "估計量", "w": "用樣本算母體參數的規則，例如「樣本平均」是估計母體平均的估計量。", "y": "換一批樣本結果就不同，所以估計量本身是隨機的、有分配。", "e": "", "s": ""}, "t187": {"n": "標準誤", "w": "估計量的標準差。樣本平均的標準誤是 σ/√n。", "y": "告訴你估計值大概會差多少；和「標準差」不同，標準差描述個別資料的差異。", "e": "個別理賠標準差 100、抽 100 人，平均數的標準誤是 10。", "s": ""}, "t188": {"n": "信賴區間", "w": "估計值加減約 2 個標準誤的範圍。95% 信賴區間是指：重複抽樣很多次，約 95% 的區間會包住真值。", "y": "比只報一個數字更能表達不確定性。", "e": "", "s": ""}, "t189": {"n": "p 值", "w": "假設「其實沒有效果」（虛無假設）成立時，看到至少和目前一樣極端結果的機率。", "y": "p 值很小代表資料不太像只是運氣。它不是「虛無假設為真的機率」。", "e": "", "s": "../statistics/interview.html#q04"}, "t192": {"n": "檢定力", "w": "真的有效果時，檢定能抓到它的機率。", "y": "樣本太少時檢定力低，有問題的模型也可能通過（例如 VaR 回測）。", "e": "", "s": ""}, "t193": {"n": "第一型與第二型錯誤", "w": "第一型是「其實沒效果卻說有」，第二型是「其實有效果卻說沒有」。", "y": "兩者互相取捨；風險管理中第二型錯誤常常更危險（沒發現模型低估風險）。", "e": "", "s": ""}, "t194": {"n": "自由度", "w": "可以自由變動的資料個數。算樣本變異數前先估了平均，所以只剩 n−1 個自由度。", "y": "決定 t、卡方分配的形狀。", "e": "", "s": ""}, "t195": {"n": "t 分配", "w": "形狀像常態但尾巴比較厚的分配。自由度越小尾巴越厚，自由度大時接近常態。", "y": "母體標準差未知時檢定平均數；也用來描述厚尾的報酬或損失。", "e": "", "s": "../statistics/interview.html#q03"}, "t196": {"n": "卡方分配", "w": "常態變數平方加總的分配，只有正值、右偏。", "y": "檢定變異數、適合度，以及 VaR 回測的 Kupiec 檢定。", "e": "", "s": ""}, "t200": {"n": "均方誤差", "w": "估計誤差平方的平均，等於變異數＋偏誤的平方。", "y": "同時考慮準不準（偏誤）和穩不穩（變異），有時略有偏但很穩的估計量更好。", "e": "", "s": ""}, "t201": {"n": "最大概似估計", "w": "選一組參數，讓「觀察到目前這些資料」的機率最大。", "y": "最通用的估計方法，大樣本下性質很好；GLM、死亡率估計都用它。", "e": "Poisson 下死亡率的 MLE = 死亡數 ÷ 曝險人年。", "s": ""}, "t202": {"n": "OLS", "w": "選回歸係數讓「實際值和預測值差距的平方和」最小。", "y": "最基本的回歸方法；誤差常態時和最大概似一樣。", "e": "", "s": ""}, "t203": {"n": "GLM", "w": "回歸的推廣：結果可以是次數（Poisson）、金額（Gamma）、是否（Logistic），透過連結函數連到解釋變數。", "y": "保險定價的標準工具，係數取指數就是費率相對數。", "e": "", "s": "../ntuc/interview.html#q11"}, "t204": {"n": "Poisson 分配", "w": "描述「一段期間發生幾次」的分配，平均等於變異數。", "y": "理賠次數、死亡人數的標準模型。", "e": "", "s": ""}, "t205": {"n": "Offset", "w": "曝險量（有效保單年數、人年）。在 GLM 中以 log(曝險) 放進模型、係數固定為 1，讓模型比的是「每單位曝險的次數」。", "y": "保了半年和保一年的人理賠機會不同，要先換成同樣的單位。", "e": "", "s": ""}, "t206": {"n": "過度分散", "w": "資料的變異數比 Poisson 預期的大。", "y": "遇到時改用負二項分配，否則標準誤會低估。", "e": "", "s": ""}, "t207": {"n": "樣本外", "w": "模型用一段資料估計（樣本內），再拿沒用過的資料檢驗（樣本外）。", "y": "避免模型只是記住了樣本的雜訊（過度配適）。", "e": "", "s": ""}, "t210": {"n": "貝氏", "w": "先有一個看法（先驗），看到資料後更新成新的看法（後驗）。", "y": "資料少時可以結合外部經驗；信賴度理論就是貝氏估計的線性版。", "e": "", "s": ""}, "t211": {"n": "收縮估計", "w": "把估計值往整體平均「拉回」一點，用一點偏誤換大幅降低變異。", "y": "小樣本時讓均方誤差變小。", "e": "", "s": ""}, "t212": {"n": "極值理論", "w": "專門研究極端值的統計理論。只拿超過高門檻的資料，配一般化柏拉圖分配（GPD）來估很高的分位數。", "y": "估 99.5%、99.9% 這種罕見損失時，比用常態準。", "e": "", "s": "../ntuc/interview.html#q13"}, "t213": {"n": "QQ 圖", "w": "把資料的分位數和某個理論分配（例如常態）的分位數畫在一起，越接近直線越符合。", "y": "兩端彎離直線就表示厚尾。", "e": "", "s": ""}, "t214": {"n": "Kupiec 檢定", "w": "檢定「實際例外次數的比例」是不是和 VaR 宣稱的機率一致，用概似比統計量對照卡方分配。", "y": "VaR 回測的標準方法。", "e": "", "s": "../ntuc/interview.html#q14"}, "t215": {"n": "二項分配", "w": "做 n 次獨立試驗、每次成功機率 p，成功次數的分配。", "y": "VaR 正確時，250 天中超過 VaR 的天數服從 Binomial(250, 1%)，平均 2.5 次。", "e": "", "s": ""}, "t216": {"n": "Copula", "w": "把「每個風險自己的分配」和「風險之間怎麼一起動」分開描述的工具。", "y": "可以描述「平常不太相關、極端時一起崩」的尾部相依，相關係數做不到。", "e": "", "s": "../ntuc/interview.html#q15"}, "t217": {"n": "尾部相依", "w": "一個風險出現極端值時，另一個也出現極端值的機率。", "y": "常態假設的尾部相依是零，會低估危機時同時大損失的機率。", "e": "", "s": ""}, "t218": {"n": "因果推論", "w": "分辨「X 讓 Y 改變」和「只是 X 和 Y 一起出現」。選擇偏誤是比較的兩群人本來就不一樣。", "y": "例如外溢保單參加者理賠少，可能只是健康的人比較愛參加。", "e": "", "s": "../ntuc/interview.html#q09"}, "t219": {"n": "差異中的差異", "w": "比較「處理組前後的變化」減去「對照組同期間的變化」，去掉兩組原本的差異與共同的時間趨勢。", "y": "沒辦法做隨機實驗時，最常用的因果估計方法。前提是沒有處理的話兩組會同步變化（共同趨勢）。", "e": "", "s": ""}, "t220": {"n": "傾向分數", "w": "每個人「會參加」的機率，用觀察得到的特徵估計，再讓分數相近的參加者與未參加者互相比較。", "y": "讓比較的兩群人在可觀察的條件上相似。", "e": "", "s": ""}, "t221": {"n": "隨機分派", "w": "用抽籤決定誰接受處理，讓兩組事前條件相同。", "y": "因果推論的黃金標準。", "e": "", "s": ""}, "t223": {"n": "外生性", "w": "解釋變數和誤差項無關，也就是給定 X 後，沒有被遺漏的系統性因素。", "y": "係數能被解釋成因果效果的前提。", "e": "", "s": ""}, "t231": {"n": "平穩", "w": "資料的平均、波動大小、「今天和昨天有多相關」都不隨時間改變。偏離後會被拉回平均。", "y": "用過去估計未來，規律就不能一直變；不平穩的資料直接回歸可能得到假關係。", "e": "每月理賠率和正常水準的差距是平穩的；股價不是。", "s": "../regression/interview.html#q06"}, "t233": {"n": "差分", "w": "用「這期減上期」的變動量取代原本的數值。", "y": "讓有單根的數列變平穩。", "e": "用每天的報酬率取代股價；用每年死亡率指數下降多少取代指數本身。", "s": ""}, "t238": {"n": "GARCH", "w": "預測「明天波動有多大」的模型：今天的意外越大、今天的波動越大，明天的波動預測就越大，之後慢慢回到長期水準。", "y": "金融資料有「大波動之後常接大波動」的群聚現象，VaR 和避險都需要隨時調整的波動預測。", "e": "長期每日波動 1%，今天大跌 4%，明天的波動預測升到約 1.6%。", "s": "../regression/interview.html#q10"}, "t239": {"n": "EWMA", "w": "越近的資料權重越大的移動平均，用來估波動率。", "y": "比等權重的歷史波動更快反應市場變化。", "e": "", "s": ""}, "t241": {"n": "PCA", "w": "把很多個彼此相關的變數，濃縮成少數幾個互不相關的「綜合指標」，第一個抓住最多的變動。", "y": "殖利率曲線的前三個主成分是水準、斜率、曲度；Lee–Carter 也用同樣的方法估計死亡率。", "e": "30 個期限的利率變動，大部分可以用「整條移動、變陡、中間凸起」三個數字描述。", "s": "../regression/interview.html#q13"}, "t245": {"n": "獨立與不相關", "w": "獨立是知道一個完全不影響另一個的分配；不相關只是沒有線性關係。獨立一定不相關，不相關不一定獨立。", "y": "保險的大數法則需要獨立；相關係數為零不代表危機時不會一起出事。", "e": "", "s": ""}, "t246": {"n": "住宅地震基本保險", "w": "台灣的政策性地震保險，和住宅火險一起承保，全損最高賠 150 萬、臨時住宿 20 萬，年保費 1,350 元，由地震基金分層承擔。", "y": "2026 年投保率只有約四成，是保險普及與巨災管理的經典題。", "e": "", "s": "../ntuc/interview.html#q21"}, "t268": {"n": "大數據", "w": "量大、速度快、種類多的資料，例如駕駛行為、穿戴裝置、理賠影像。", "y": "可以更細地定價、更快地理賠、更早抓到詐欺；但資料多只能減少隨機誤差，減不了偏誤。", "e": "願意裝駕駛紀錄 App 的人本來就比較小心，用他們的資料替所有人定價會低估風險。", "s": "../ntuc/interview.html#q29"}, "t269": {"n": "小數據", "w": "有兩個意思：樣本很少的資料（新商品、巨災、高齡、小團體），或是少而深、能解釋原因的資料（理賠個案、訪談）。", "y": "樣本少時要用信賴度、貝氏、極值理論和專家判斷；少而深的資料用來找出數字背後的原因。", "e": "", "s": "../ntuc/interview.html#q29"}, "t270": {"n": "死亡螺旋", "w": "所有人付一樣保費時，低風險的人覺得太貴而退出，剩下的人風險更高、保費再漲、又有人退出，最後池子崩潰。", "y": "逆選擇讓風險集合失敗的典型過程，所以要核保、分級費率或強制加入。", "e": "一半平均損失 5,000、一半 15,000，收 10,000 時低風險退出，保費只好漲到 15,000。", "s": "../ntuc/interview.html#q28"}, "t271": {"n": "賭徒謬誤", "w": "以為連續出現某種結果後，相反的結果「比較快會來」。", "y": "大數法則靠的是新結果把偏差稀釋，不是之後會補回來；每次丟硬幣仍是 50%。", "e": "", "s": "../ntuc/interview.html#q27"}, "t272": {"n": "UBI 車險", "w": "依實際駕駛行為（里程、急煞、夜間駕駛）調整保費的車險。", "y": "讓保費更貼近個人風險；但要注意選擇偏誤與個資保護。", "e": "", "s": ""}, "t273": {"n": "鏈梯法", "w": "用過去「事故發生後，理賠金額每年累積成長幾倍」的規律，推估還沒申請的理賠，以提列準備金。拔靴法是重複抽樣看估計的可能範圍。", "y": "產險準備金最基本的方法。", "e": "今年事故已申請 120 萬，過去第一年到最終約成長 1.5 倍，預估最終 180 萬，先提 60 萬準備金。", "s": "../ntuc/interview.html#q30"}, "t276": {"n": "追蹤誤差", "w": "投資組合和基準報酬之間差距的標準差。", "y": "用來判斷 alpha 是能力還是運氣：alpha 的估計誤差約等於追蹤誤差 ÷ √年數。", "e": "", "s": ""}, "t278": {"n": "金融資產分類", "w": "IFRS 9 把金融資產分成三類：AC（按攤銷後成本，市價波動不進帳）、FVOCI（按公允價值，波動進其他綜合損益、影響淨值不影響損益）、FVTPL（按公允價值，波動直接進損益）。", "y": "同樣的市場波動，分在不同類別會出現在不同地方，所以看保險公司要同時看損益和淨值。", "e": "2026 年 9 月殖利率上升，FVTPL 債券跌價讓壽險獲利月減 79%，但淨值反而創新高。", "s": "../ntuc/interview.html#q35"}, "t279": {"n": "股匯雙殺", "w": "股市和本國貨幣同時下跌，通常是外資賣股後把錢匯出造成的。", "y": "對外資與本地投資人都是雙重損失；對持有大量未避險外幣資產的壽險公司，匯兌利益會抵銷一部分股票損失。", "e": "2026 年 11 月初外資 5 天賣超台股逾 5,100 億，新台幣貶到 32.9 以上。", "s": "../ntuc/interview.html#q33"}, "t280": {"n": "分裂政府", "w": "總統和國會（至少一院）由不同政黨掌握。", "y": "政策要兩黨妥協，新的支出與法律比較難通過；現有的行政措施（例如關稅）不會因此直接取消。", "e": "2026 年期中選舉後，民主黨掌握參眾兩院，總統是共和黨的川普。", "s": "../ntuc/interview.html#q34"}, "t281": {"n": "戰爭險", "w": "海上保險等對戰爭、武裝衝突造成損失的保障，通常要另外附加。", "y": "衝突地區的船舶與貨物風險上升時，保費會跟著調整，也是地緣政治風險直接進入保險業的管道。", "e": "", "s": ""}}</script><footer class="study-footer">參考擬答與教學試算。實際經歷請依自己完成的課程或專案回答。制度與時事查核日：2026/11/04。</footer></body></html>

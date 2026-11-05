@@ -801,11 +801,79 @@ def stats_rm():
     ax.text(.3, 1.98, '統計工具', fontsize=9, color=BLUE)
     save(fig, 'stats_rm')
 
+# 49. 2026 年 10～11 月市場震盪的傳導鏈
+def crash_chain():
+    fig, ax = plt.subplots(figsize=(8.4, 4.0)); ax.axis('off'); ax.set_xlim(0, 10); ax.set_ylim(0, 5)
+    def box(x, y, t, fc='#ffffff', ec=INK, w=1.9, h=.75):
+        ax.add_patch(plt.Rectangle((x - w / 2, y - h / 2), w, h, fc=fc, ec=ec, lw=1.1)); ax.text(x, y, t, ha='center', va='center', fontsize=8.8)
+    def arr(a, b):
+        ax.annotate('', b, a, arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.1, mutation_scale=11))
+    box(1.1, 4.3, '中東戰事\n油價一度 >110 美元', LIGHT_RED, RED)
+    box(3.5, 4.3, '通膨升溫\nFed 9 月升息', LIGHT_RED, RED)
+    box(6.0, 4.3, '美債殖利率上升\n10 年期一度 5.36%', LIGHT_RED, RED)
+    box(8.6, 4.3, '債券跌價\n9 月壽險獲利月減 79%', LIGHT_GOLD, GOLD, w=2.2)
+    box(1.1, 2.6, 'AI 資本支出疑慮\nIntel 財報、借錢成本', LIGHT_RED, RED)
+    box(3.5, 2.6, 'AI 股拋售\n費半單日 −7.2%', LIGHT_RED, RED)
+    box(6.0, 2.6, '外資賣台股\n5 天逾 5,100 億', LIGHT_RED, RED)
+    box(8.6, 2.6, '股匯雙殺\n台幣逼近 33', LIGHT_GOLD, GOLD, w=2.2)
+    box(3.5, .9, '期中選舉\n民主黨拿下兩院', '#d5e3ef', BLUE)
+    box(6.4, .9, '油價、殖利率、美元回落\n但資料中心監管疑慮', '#d5e3ef', BLUE, w=2.6)
+    for a, b in [((2.05, 4.3), (2.55, 4.3)), ((4.45, 4.3), (5.05, 4.3)), ((6.95, 4.3), (7.5, 4.3)),
+                 ((2.05, 2.6), (2.55, 2.6)), ((4.45, 2.6), (5.05, 2.6)), ((6.95, 2.6), (7.5, 2.6)),
+                 ((4.45, .9), (5.1, .9)), ((6.0, 3.92), (3.9, 2.98)), ((6.4, 1.28), (3.9, 2.22))]:
+        arr(a, b)
+    ax.text(4.9, 3.55, '折現率上升，成長股估值被壓', fontsize=8.5, color=RED)
+    ax.text(5.3, 1.75, '晶片股續跌', fontsize=8.5, color=BLUE)
+    save(fig, 'crash_chain')
+
+# 50. 利率上升時，成長股跌得比較多
+def valuation_rate():
+    r = np.linspace(.06, .12, 61)
+    def pv(cfs, rr): return sum(c / (1 + rr) ** (t + 1) for t, c in enumerate(cfs))
+    A = [10] * 300; B = [2 * 1.25 ** t for t in range(10)]; last = B[-1]; B += [last * 1.03 ** (t + 1) for t in range(290)]
+    va = np.array([pv(A, x) for x in r]); vb = np.array([pv(B, x) for x in r])
+    fig, ax = plt.subplots(figsize=(7.4, 3.2))
+    ax.plot(r * 100, va / pv(A, .08) * 100, color=BLUE, lw=2, label='成熟公司：每年穩定配 10')
+    ax.plot(r * 100, vb / pv(B, .08) * 100, color=RED, lw=2, label='AI 成長股：現在賺很少，未來快速成長')
+    ax.axvline(8, color=GREY, ls=':', lw=1); ax.axvline(9, color=GREY, ls=':', lw=1)
+    ax.annotate('折現率 8%→9%\n成熟股 −11%', (9, 88.9), (9.6, 98), fontsize=9, color=BLUE, arrowprops=dict(arrowstyle='->', color=BLUE))
+    ax.annotate('成長股 −20%', (9, 79.9), (9.6, 72), fontsize=9, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    ax.set_xlabel('折現率（%）'); ax.set_ylabel('股價（折現率 8% 時＝100）'); ax.legend(frameon=False, fontsize=9, loc='upper right')
+    save(fig, 'valuation_rate')
+
+# 51. 壽險業避險比率與四桶金
+def fx_trend():
+    fig, ax = plt.subplots(figsize=(7.4, 3.2))
+    x = ['2025 年底', '2026/3', '2026/6', '2026/9']; hr = [50, 45.15, 42.89, 40.95]
+    ax.plot(x, hr, color=RED, marker='o', lw=2, label='外匯避險比率（%，左軸）')
+    for i, v in enumerate(hr): ax.text(i, v + .6, f'{v:g}%', ha='center', fontsize=9, color=RED)
+    ax.set_ylim(35, 55); ax.set_ylabel('避險比率（%）')
+    ax2 = ax.twinx(); ax2.bar([1, 2, 3], [9111, 10648, 11109], width=.35, color=LIGHT_GREEN, label='四桶金合計（億，右軸）', zorder=0)
+    for i, v in zip([1, 2, 3], [9111, 10648, 11109]): ax2.text(i, v + 150, f'{v:,}', ha='center', fontsize=9, color=GREEN)
+    ax2.set_ylim(0, 14000); ax2.set_ylabel('四桶金（億元）'); ax2.spines['right'].set_visible(True)
+    ax.set_zorder(ax2.get_zorder() + 1); ax.patch.set_visible(False)
+    h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=9, loc='lower left')
+    ax.set_title('避險越來越少，防火牆越來越厚', loc='left', fontsize=10.5)
+    save(fig, 'fx_trend')
+
+# 52. 外資撤出時的「自然避險」（示意）
+def natural_hedge():
+    fig, axs = plt.subplots(1, 2, figsize=(8, 3.1), sharey=True)
+    for ax, (t, a, b) in zip(axs, [('外資撤出：台股跌、台幣貶', -1.0, 1.05), ('外資湧入：台股漲、台幣升', 1.0, -1.05)]):
+        vals = [a, b, a + b]; cols = [GREEN if v >= 0 else RED for v in vals]
+        ax.bar(['台股部位\n（10，±10%）', '未避險美元資產\n（35，台幣 ±3%）', '合計'], vals, color=cols, width=.55)
+        for i, v in enumerate(vals): ax.text(i, v + (.06 if v >= 0 else -.14), f'{v:+.2f}', ha='center', fontsize=10)
+        ax.axhline(0, color=GREY, lw=.8); ax.set_title(t, loc='left', fontsize=10.5); ax.tick_params(axis='x', labelsize=8.5)
+    axs[0].set_ylabel('損益（資產 100 的公司）'); axs[0].set_ylim(-1.4, 1.4)
+    save(fig, 'natural_hedge')
+
 if __name__ == '__main__':
     for f in [tail_var_cte, return_vs_loss, normal_vs_t, var_subadd, cte_same, payoff_basic, payoff_strategies, binomial,
               fia, gmxb, delta_gamma, pooling, duration_gap, survival, reins_layers, copula, kupiec, utility, clt, smile, swap, price_yield, bs_nd, iv_solve,
               ts_stationary, shock_decay, spurious, acf_pacf, rw_drift_fan, coint, garch_cluster, walk_forward, logit, yield_pca, hetero_auto,
               ols_fit, pvalue, iv_dag, chow,
               nanshan_bridge, merger_capital, covid_vs_auto, fx_buckets,
-              parity, frontier, lln_running, pool_dist, stats_rm]:
+              parity, frontier, lln_running, pool_dist, stats_rm,
+              crash_chain, valuation_rate, fx_trend, natural_hedge]:
         f()
