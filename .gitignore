@@ -2,3 +2,9 @@
 __pycache__/
 *.pyc
 .venv/
+*.bak*
+*.tgz
+*.tar
+_tmp*/
+_to_delete*/
+.Rhistory
